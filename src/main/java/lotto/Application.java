@@ -1,6 +1,10 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Application {
     static final int LOTTO_PRICE = 1000;
@@ -8,6 +12,7 @@ public class Application {
     public static void main(String[] args) {
         int amount = getAmount();
         int lottoCount = getLottoCount(amount);
+        List<Lotto> lottos = issueLotto(lottoCount);
     }
 
     static int getAmount() {
@@ -33,5 +38,18 @@ public class Application {
 
     private static int getLottoCount(int amount) {
         return amount/LOTTO_PRICE;
+    }
+
+    static List<Lotto> issueLotto(int count) {
+        List<Lotto> lottoList = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            Lotto lotto = new Lotto(getNumbers());
+            lottoList.add(lotto);
+        }
+        return lottoList;
+    }
+
+    private static List<Integer> getNumbers() {
+        return Randoms.pickUniqueNumbersInRange(1, 45, 6);
     }
 }
