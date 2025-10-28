@@ -40,6 +40,10 @@ public class Money implements Comparable<Money> {
         return new Money(this.money.remainder(other.money));
     }
 
+    public Money mul(Quantity quantity) {
+        return new Money(this.money.multiply(quantity.value()));
+    }
+
     public boolean lt(Money other) {
         return compareTo(other) < 0;
     }

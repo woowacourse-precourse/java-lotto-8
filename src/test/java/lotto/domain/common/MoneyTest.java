@@ -59,6 +59,21 @@ class MoneyTest {
     }
 
     @Test
+    void mulByQuantity() {
+        // give
+        Money money = createMoney(1000);
+        Quantity quantity = Quantity.from(BigDecimal.valueOf(5));
+
+        // when
+        Money mul = money.mul(quantity);
+
+        //then
+        assertThat(mul).isEqualTo(createMoney(5000));
+
+
+    }
+
+    @Test
     void add() {
         // give
         Money money1 = createMoney(8000);
