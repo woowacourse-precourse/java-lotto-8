@@ -45,8 +45,15 @@ public class Application {
     static List<Integer> getWinningNumbers() {
         System.out.println("당첨 번호를 입력해 주세요.");
         String[] input = Console.readLine().split(",");
+        validateNumbers(input);
         List<Integer> winningNumbers = new ArrayList<>();
         return winningNumbers;
+    }
+
+    private static void validateNumbers(String[] input) {
+        if (input.length != 6) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+        }
     }
 
     static List<Lotto> issueLotto(int count) {
