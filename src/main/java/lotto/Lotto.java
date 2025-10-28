@@ -26,4 +26,8 @@ public class Lotto {
         }
         return count;
     }
+
+    public boolean containBonusNumber(int bonusNumber) {
+        return numbers.contains(bonusNumber);
+    }
 }
