@@ -5,6 +5,7 @@ import camp.nextstep.edu.missionutils.Console;
 public class Application {
     public static void main(String[] args) {
         int amount = getAmount();
+        int lottoCount = getLottoCount(amount);
     }
 
     static int getAmount() {
@@ -26,5 +27,9 @@ public class Application {
         if (amount < 1000 || amount % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 로또는 1장 이상 구매해주세요. 1장의 금액은 1,000원입니다.");
         }
+    }
+
+    private static int getLottoCount(int amount) {
+        return amount/1000;
     }
 }
