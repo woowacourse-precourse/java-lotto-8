@@ -1,12 +1,15 @@
-package lotto;
+package lotto.factory;
+
+import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import camp.nextstep.edu.missionutils.Randoms;
+import lotto.domain.Lotto;
 
-public class LottoFactory {
+public class AutoLottoFactory implements LottoFactory {
 
+    @Override
     public List<Lotto> printLotto(int amount) {
         List<Lotto> lotto = new ArrayList<>();
         for(int i = 0; i < amount; i++){
