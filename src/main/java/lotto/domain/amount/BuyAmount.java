@@ -1,0 +1,36 @@
+package lotto.domain.amount;
+
+import static lotto.domain.amount.BuyAmountErrorMessage.*;
+import static lotto.domain.amount.BuyAmountRole.*;
+import static lotto.domain.lotto.LottoRole.LOTTO_UNIT_PRICE;
+
+public class BuyAmount {
+
+    private final int amount;
+
+    public BuyAmount(int amount) {
+        validate(amount);
+        this.amount = amount;
+    }
+
+    private void validate(int amount) {
+        validateBuyAmount(amount);
+        validateDivisionAmount(amount);
+    }
+
+    private void validateBuyAmount(int amount) {
+        if (amount > MAX_BUY_AMOUNT.get()) {
+            throw new IllegalArgumentException(LOTTO_BUY_AMOUNT_OVER.getMessage());
+        }
+        if (amount < MIN_BUY_AMOUNT.get()) {
+            throw new IllegalArgumentException(LOTTO_BUY_AMOUNT_UNDER.getMessage());
+        }
+    }
+
+    private void validateDivisionAmount(int amount) {
+        if (amount % LOTTO_UNIT_PRICE.get() != REMAIN_VALUE.get()) {
+            throw new IllegalArgumentException(NOT_DIVIDED_LOTTO_UNIT_PRICE.getMessage());
+        }
+    }
+
+}
