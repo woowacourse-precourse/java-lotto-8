@@ -20,5 +20,8 @@ public class Application {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 금액은 1,000원 이상의 숫자로 입력해주세요.");
         }
+        if (amount < 1000 || amount % 1000 != 0) {
+            throw new IllegalArgumentException("[ERROR] 로또는 1장 이상 구매해주세요. 1장의 금액은 1,000원입니다.");
+        }
     }
 }
