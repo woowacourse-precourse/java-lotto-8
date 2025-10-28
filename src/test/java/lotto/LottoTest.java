@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.domain.lotto.Lotto;
+import lotto.domain.lotto.WinningLotto;
 import lotto.interfaces.adapter.outbound.ErrorMessages;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -15,6 +16,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
+
+    private Lotto createLotto(int... args) {
+        return Arrays.stream(args)
+                .boxed()
+                .collect(Collectors.collectingAndThen(Collectors.toList(), Lotto::new));
+    }
+
     @Test
     void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6, 7)))
@@ -52,9 +60,27 @@ class LottoTest {
                 .hasMessage(ErrorMessages.LOTTO_NUMBERS_DUPLICATE_MESSAGE.formatObject());
     }
 
-    private Lotto createLotto(int... args) {
-        return Arrays.stream(args)
-                .boxed()
-                .collect(Collectors.collectingAndThen(Collectors.toList(), Lotto::new));
+    @Test
+    @DisplayName("당첨 번호 매칭 테스트 코드")
+    void 당첨_번호_매칭_테스트_코드() {
+        // give
+        Lotto lotto = createLotto(1, 2, 3, 4, 5, 6);
+
+        // when
+        int allMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 3, 4, 5, 6));
+        int fiveMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 3, 4, 5, 7));
+        int fourMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 3, 4, 7, 8));
+        int threeMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 3, 7, 8, 9));
+        int twoMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 7, 8, 9, 10));
+        int oneMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 7, 8, 9, 10, 11));
+
+        // then
+        assertThat(allMatch).isEqualTo(6);
+        assertThat(fiveMatch).isEqualTo(5);
+        assertThat(fourMatch).isEqualTo(4);
+        assertThat(threeMatch).isEqualTo(3);
+        assertThat(twoMatch).isEqualTo(2);
+        assertThat(oneMatch).isEqualTo(1);
     }
+
 }

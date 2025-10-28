@@ -15,6 +15,12 @@ public class Lotto {
         this.numbers = numbers;
     }
 
+    public int calculateContainsMatchesNumber(Lotto other) {
+        return (int) other.numbers.stream()
+                .filter(this::contains)
+                .count();
+    }
+
     private void rangeWithinValidate(List<Integer> numbers) {
         if (numbers.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBERS_LENGTH_MESSAGE.formatObject());
