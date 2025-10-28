@@ -10,10 +10,13 @@ public class Application {
     static int getAmount() {
         String input = Console.readLine();
         validateAmount(input);
-        return Integer.parseInt(Console.readLine());
+        return Integer.parseInt(input);
     }
 
     private static void validateAmount(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            throw new IllegalArgumentException("[ERROR] 금액을 입력해주세요.");
+        }
         int amount = 0;
         try {
             amount = Integer.parseInt(input);
