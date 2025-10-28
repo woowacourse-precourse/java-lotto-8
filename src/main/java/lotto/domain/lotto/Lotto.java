@@ -1,5 +1,8 @@
 package lotto.domain.lotto;
 
+import lotto.interfaces.adapter.outbound.ErrorMessages;
+
+import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
@@ -7,18 +10,25 @@ public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        validate(numbers);
+        rangeWithinValidate(numbers);
+        duplicateNumbersValidate(numbers);
         this.numbers = numbers;
     }
 
-    private void validate(List<Integer> numbers) {
+    private void rangeWithinValidate(List<Integer> numbers) {
         if (numbers.size() != LOTTO_SIZE) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBERS_LENGTH_MESSAGE.formatObject());
         }
     }
+
+    private void duplicateNumbersValidate(List<Integer> numbers) {
+        int exceptedDuplicateNumbers = new HashSet<>(numbers).size();
+        if (exceptedDuplicateNumbers != LOTTO_SIZE) {
+            throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBERS_DUPLICATE_MESSAGE.formatObject());
+        }
+    }
+
     public boolean contains(int number) {
         return numbers.contains(number);
     }
-
-    // TODO: 추가 기능 구현
 }
