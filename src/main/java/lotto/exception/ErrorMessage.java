@@ -1,0 +1,28 @@
+package lotto.exception;
+
+public enum ErrorMessage {
+    // 공통
+    EMPTY_INPUT("입력은 공란일 수 없습니다."),
+    INVALID_NUMBER_FORMAT("올바르지 않은 숫자 형식입니다."),
+
+    // 로또 관련
+    INVALID_LOTTO_NUMBER("로또 번호는 6개여야 합니다."),
+
+    // 보너스 숫자 관련
+    INVALID_BONUS_NUMBER_RANGE("보너스 숫자는 1~45 사이여야 합니다."),
+
+    //금액 관련
+    INVALID_AMOUNT_FORMAT("올바르지 않은 금액 형식입니다."),
+    ;
+
+
+    private final String message;
+
+    ErrorMessage(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return "[ERROR]" + message;
+    }
+}
