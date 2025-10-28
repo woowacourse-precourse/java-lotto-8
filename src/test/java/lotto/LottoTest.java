@@ -1,10 +1,16 @@
 package lotto;
 
+import lotto.domain.lotto.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -21,5 +27,25 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("해당 하는 번호가 있는지 확인한다")
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2, 3, 4, 5, 6})
+    void 당첨_번호가_있을경우(int n) {
+        Lotto lotto = createLotto(1, 2, 3, 4, 5, 6);
+        assertThat(lotto.contains(n)).isTrue();
+    }
+
+    @DisplayName("해당 하는 번호가 없는지 확인한다")
+    @ParameterizedTest
+    @ValueSource(ints = {7, 8, 9, 11, 12, 13})
+    void 당첨_번호가_없을경우(int n) {
+        Lotto lotto = createLotto(1, 2, 3, 4, 5, 6);
+        assertThat(lotto.contains(n)).isFalse();
+    }
+
+    private Lotto createLotto(int... args) {
+        return Arrays.stream(args)
+                .boxed()
+                .collect(Collectors.collectingAndThen(Collectors.toList(), Lotto::new));
+    }
 }
