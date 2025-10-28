@@ -17,4 +17,13 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
+    public int compare(List<Integer> winningNumber) {
+        int count = 0;
+        for (int number : numbers) {
+            if (winningNumber.contains(number)) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
