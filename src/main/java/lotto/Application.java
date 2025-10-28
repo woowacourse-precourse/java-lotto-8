@@ -12,6 +12,8 @@ public class Application {
     public static void main(String[] args) {
         int amount = getAmount();
         int lottoCount = getLottoCount(amount);
+        List<Integer> winningNumbers = getWinningNumbers();
+
         List<Lotto> lottos = issueLotto(lottoCount);
     }
 
@@ -38,6 +40,13 @@ public class Application {
 
     private static int getLottoCount(int amount) {
         return amount/LOTTO_PRICE;
+    }
+
+    static List<Integer> getWinningNumbers() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        String[] input = Console.readLine().split(",");
+        List<Integer> winningNumbers = new ArrayList<>();
+        return winningNumbers;
     }
 
     static List<Lotto> issueLotto(int count) {
