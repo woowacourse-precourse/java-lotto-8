@@ -3,6 +3,7 @@ package lotto.validator;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 import lotto.constant.Constant;
 
 public class InputValidator {
@@ -35,7 +36,7 @@ public class InputValidator {
     }
 
     public List<Integer> asListInt() {
-        return List.of(asInt());
+        return Arrays.stream(input.split(Constant.SEPARATOR)).map(String::trim).map(Integer::parseInt).toList();
     }
 
 
@@ -48,7 +49,7 @@ public class InputValidator {
         List<String> numbers = Arrays.asList(input.split(Constant.SEPARATOR));
 
         numbers.forEach(num -> {
-            if (!num.matches(Constant.NUMERIC_REGEX)) {
+            if (!num.trim().matches(Constant.NUMERIC_REGEX)) {
                 throw new IllegalArgumentException(errorMessage);
             }
         });
