@@ -3,10 +3,12 @@ package lotto.model;
 public class Validator {
 
 
-    public void purchaseAmount(String purchaseAmount) {
+    public int purchaseAmount(String purchaseAmount) {
         int digitPurchaseAmount = isDigit(purchaseAmount);
         isThousandUnit(digitPurchaseAmount);
         isNotZeroOrNegative(digitPurchaseAmount);
+
+        return digitPurchaseAmount;
     }
 
     private void isNotZeroOrNegative(int digitPurchaseAmount) {
