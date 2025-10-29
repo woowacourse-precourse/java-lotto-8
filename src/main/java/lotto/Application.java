@@ -8,6 +8,8 @@ import java.util.List;
 
 public class Application {
     static final int LOTTO_PRICE = 1000;
+    static final int LOTTO_FIRST = 1;
+    static final int LOTTO_LAST = 45;
 
     public static void main(String[] args) {
         int amount = getAmount();
@@ -65,6 +67,9 @@ public class Application {
             number = Integer.parseInt(token);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 숫자를 입력해주세요.");
+        }
+        if (number < LOTTO_FIRST || number > LOTTO_LAST) {
+            throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
         }
     }
 
