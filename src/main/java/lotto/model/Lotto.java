@@ -16,7 +16,7 @@ public class Lotto {
         }
     }
 
-    public List<Integer> sort(List<Integer> numbers){
+    public List<Integer> sort(List<Integer> numbers) {
         numbers.sort(Integer::compareTo);
         return numbers;
     }

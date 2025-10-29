@@ -8,7 +8,7 @@ public class Lotto {
         // TODO: 가진 모든 돈으로 로또를 구입해서 N개의 로또를 얻는다.
     }
 
-    public Map<Integer, Integer> getWinningResult (List<Lotto> lottos) {
+    public Map<Integer, Integer> getWinningResult(List<Lotto> lottos) {
         // TODO: 로또 당첨 여부 계산하여 결과 반환
     }
 
