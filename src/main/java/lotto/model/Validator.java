@@ -6,6 +6,8 @@ public class Validator {
     public void purchaseAmount(String purchaseAmount) {
         try {
             int digitPurchaseAmount = isDigit(purchaseAmount);
+            isThousandUnit(digitPurchaseAmount);
+
         } catch (IllegalArgumentException e) {
         }
     }
@@ -18,5 +20,9 @@ public class Validator {
         }
     }
 
-
+    private void isThousandUnit(int purchaseAmount) {
+        if (purchaseAmount % 1_000 != 0) {
+            throw new IllegalArgumentException("[ERROR] 구입금액은 1,000원 단위로 나누어떨어져야합니다.");
+        }
+    }
 }
