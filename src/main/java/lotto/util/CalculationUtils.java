@@ -5,9 +5,8 @@ public class CalculationUtils {
     private CalculationUtils() {
     }
 
-    public static int purchaseQuantityReturn(String purchaseAmount){
-        int purchaseQuantity = Integer.parseInt(purchaseAmount);
-        return purchaseQuantity / 1000;
+    public static int purchaseQuantityReturn(int purchaseAmount){
+        return purchaseAmount / 1000;
     }
 
     public static double calculateProfitRate(int purchaseAmount, int winningAmount){

@@ -19,7 +19,7 @@ src/main/java/lotto/
 ├── util/
 │   ├── CalculationUtils.java
 │   ├── LottoNumberGenerator.java
-│   ├── LottoNumberGenerator.java
+│   ├── LottoValidator.java
 │   ├── ErrorMessage.java
 │
 └── view/
@@ -57,7 +57,7 @@ src/main/java/lotto/
 - [ ] 당첨 번호와 구매 번호가 몇 개 일치하는지 조회
   > **[요구사항]** `else` 문과 `switch` 문을 사용하지 않고 구현
 
-## 예외 처리
+## 예외 처리(검증 기능)
 
 - [ ] 구입 금액이 1000원 미만일 경우 예외 발생
 - [ ] 구입 금액은 1000원 단위로만 구입이 가능함 
