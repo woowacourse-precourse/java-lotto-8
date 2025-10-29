@@ -40,4 +40,10 @@ public class Lotto {
         return matchedAmount;
     }
 
+    private boolean checkBonusMatched(int bonusNumber) {
+        HashSet lottoNumbers = new HashSet<>(numbers);
+        if (lottoNumbers.contains(bonusNumber)) return true;
+        return false;
+    }
+
 }
