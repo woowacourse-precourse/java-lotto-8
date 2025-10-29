@@ -11,6 +11,10 @@ public class OutputView {
         System.out.println("구입금액을 입력해 주세요.");
     }
 
+    static void printWinningNumberRequest() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+    }
+
 
     public static void printBuyAmount(int amount) {
         System.out.println(String.format("%d개를 구매했습니다.", amount));
@@ -25,6 +29,5 @@ public class OutputView {
             printLottoNumber(lotto.getNumbers());
         }
     }
-
 
 }
