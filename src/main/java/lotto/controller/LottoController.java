@@ -27,5 +27,8 @@ public class LottoController {
         // 당첨 결과 계산
         LottoResult result = lottoService.calculateResult(lottos, winningNumbers, bonusNumber);
 
+        // 당첨 결과 출력
+        OutputView.printResult(result, purchaseAmount);
+
     }
 }
