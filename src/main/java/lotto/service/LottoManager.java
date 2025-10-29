@@ -48,5 +48,19 @@ public class LottoManager {
     }
 
 
+    private static Map<LottoResult, Integer> getLottoResultCountMap(List<Lotto> lottos, Lotto winningNumbers, int bonusNumber) {
+        Map<LottoResult, Integer> totalLottoResult = new LinkedHashMap<>();
+        LottoResult[] lottoResults = LottoResult.values();
+        for (int i = lottoResults.length - 1; 0 <= i; i--) {
+            totalLottoResult.put(lottoResults[i], 0);
+        }
+
+        for (Lotto lotto: lottos) {
+            LottoResult lottoResult = lotto.getLottoResult(winningNumbers.getNumbers(), bonusNumber);
+            totalLottoResult.put(lottoResult, totalLottoResult.get(lottoResult) + 1);
+        }
+        return totalLottoResult;
+    }
+
 
 }
