@@ -3,7 +3,6 @@ package lotto.validator;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 import lotto.constant.Constant;
 
 public class InputValidator {
