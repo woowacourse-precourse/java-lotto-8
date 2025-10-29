@@ -19,6 +19,8 @@ src/main/java/lotto/
 ├── util/
 │   ├── CalculationUtils.java
 │   ├── LottoNumberGenerator.java
+│   ├── LottoNumberGenerator.java
+│   ├── ErrorMessage.java
 │
 └── view/
     ├── InputView.java
@@ -58,7 +60,12 @@ src/main/java/lotto/
 ## 예외 처리
 
 - [ ] 구입 금액이 1000원 미만일 경우 예외 발생
+- [ ] 구입 금액은 1000원 단위로만 구입이 가능함 
 - [ ] 구입 금액이 100,000원을 초과할 경우 예외 발생 (최대 10만원으로 제한)
 - [ ] 입력값이 `int` 형이 아닌 다른 포맷(형식)일 경우 예외 발생
+-[ ]  로또 번호끼리 중복되면 예외
+- [ ]  구매번호와 보너스 번호가 같으면 예외
+- [ ]  로또 번호는 1부터 45의 숫자만 가능
+- [ ]  로또 번호는 6개만 가능
 
 -----
