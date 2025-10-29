@@ -15,13 +15,13 @@ public final class NumberParser {
     private NumberParser() {}
 
     public static List<Integer> parseNumbers(String numbers) {
-        validateNumbersIsNotNull(numbers);
+        validateNotNull(numbers);
         String[] parts = numbers.split(DELIMITER, -1);
 
         return trimAndParse(parts);
     }
 
-    private static void validateNumbersIsNotNull(String numbers) {
+    private static void validateNotNull(String numbers) {
         if (numbers == null) {
             throw illegalArgumentException(ERROR_INPUT_NULL);
         }
