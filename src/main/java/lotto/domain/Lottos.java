@@ -11,6 +11,7 @@ public class Lottos implements Iterable<Lotto>{
         this.lottos = List.copyOf(lottos);
     }
 
+
     @Override
     public Iterator<Lotto> iterator() {
         return lottos.iterator();

@@ -6,10 +6,10 @@ public class BonusNumber {
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
 
-    private int bonusNumber;
+    private final int bonusNumber;
 
     public BonusNumber(int bonusNumber) {
-        validateRange(bonusNumber);
+        validate(bonusNumber);
         this.bonusNumber = bonusNumber;
     }
 
@@ -17,7 +17,7 @@ public class BonusNumber {
         return bonusNumber;
     }
 
-    private void validateRange(int bonusNumber) {
+    private void validate(int bonusNumber) {
         if (bonusNumber < MIN_NUMBER || bonusNumber > MAX_NUMBER) {
             throw new IllegalArgumentException(
                 ErrorMessage.INVALID_BONUS_NUMBER_RANGE.getMessage());

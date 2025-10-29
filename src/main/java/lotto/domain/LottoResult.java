@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class LottoResult {
 
-    Map<Prize, Integer> prizeCount;
+    private final Map<Prize, Integer> prizeCount;
 
     public LottoResult() {
         this.prizeCount = new EnumMap<>(Prize.class);

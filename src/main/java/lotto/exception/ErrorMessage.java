@@ -14,6 +14,7 @@ public enum ErrorMessage {
 
     //금액 관련
     INVALID_AMOUNT_FORMAT("올바르지 않은 금액 형식입니다."),
+    INVALID_AMOUNT_VALUE("구입 금액은 양수이며 1,000의 배수여야 합니다.."),
     ;
 
 
