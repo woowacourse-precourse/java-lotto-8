@@ -34,8 +34,8 @@ public class LottoService {
         Map<Rank, Integer> counts = new EnumMap<>(Rank.class);
         int totalPrize = 0;
 
-        List<Integer> winNums = winningNumbers.getNumbers();
-        int bonus = winningNumbers.getBonus();
+        List<Integer> winNums = winningNumbers.getLottoNumbers();
+        int bonus = winningNumbers.getBonusNumber();
 
         for (Lotto lotto : lottos) {
             List<Integer> nums = lotto.getNumbers();
