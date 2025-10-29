@@ -23,6 +23,17 @@ public class LottoManager {
         }
     }
 
+    private void validateLottoNumber(int winningNumber) {
+        if (winningNumber < STARTING_NUMBER || winningNumber > ENDING_NUMBER) {
+            throw new IllegalArgumentException("로또 번호는 1~45 사이의 자연수여야 합니다.");
+        }
+    }
+
+    private void validateWinningNumbers(List<Integer> winningNumbers) {
+        for (int i = 0; i < winningNumbers.size(); i++) {
+            validateLottoNumber(winningNumbers.get(i));
+        }
+    }
 
     private int calculateLottoAmount(int price) {
         return price / LOTTO_PRICE;
