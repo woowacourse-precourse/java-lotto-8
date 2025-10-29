@@ -11,8 +11,8 @@ public class LottoBonusNumber {
         this.bonusNumber = bonusNumber;
     }
 
-    private void validateBonusNumber(int bonusNumber){
-        if(bonusNumber < 1 || bonusNumber > 45){
+    private void validateBonusNumber(int bonusNumber) {
+        if (bonusNumber < 1 || bonusNumber > 45) {
             throw new IllegalArgumentException(INVALID_LOTTO_NUMBER_RANGE.getMessage());
         }
     }

@@ -18,8 +18,8 @@ public class LottoWiningNumbers {
     }
 
     private void validate(List<Integer> mainNumbers, int bonusNumber) {
-      if (mainNumbers.contains(bonusNumber)){
-          throw new IllegalArgumentException("보너스 번호는 최초 입력 6자리 번호와 겹칠수 없습니다");
-      }
+        if (mainNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("보너스 번호는 최초 입력 6자리 번호와 겹칠수 없습니다");
+        }
     }
 }
