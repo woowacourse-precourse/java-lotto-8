@@ -2,7 +2,7 @@ package lotto.handler;
 
 import java.util.List;
 import lotto.converter.InputConverter;
-import lotto.domain.Amount;
+import lotto.domain.PurchaseAmount;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.util.InputParser;
@@ -20,10 +20,10 @@ public class InputHandler {
         this.converter = converter;
     }
 
-    public Amount readPurchaseAmount() {
+    public PurchaseAmount readPurchaseAmount() {
         String input = view.readPurchaseAmount();
-        int amount = parser.parseAmount(input);
-        return converter.toAmount(amount);
+        int purchaseAmount = parser.parsePurchaseAmount(input);
+        return converter.toPurchaseAmount(purchaseAmount);
     }
 
     public Lotto readLotto() {

@@ -1,56 +1,70 @@
 package lotto.controller;
 
-import java.util.ArrayList;
-import java.util.List;
-import lotto.domain.Amount;
+import java.util.function.Supplier;
+import lotto.domain.LottoResult;
+import lotto.domain.PurchaseAmount;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.Lottos;
+import lotto.domain.WinningNumber;
 import lotto.handler.InputHandler;
 import lotto.handler.OutputHandler;
+import lotto.service.LottoMatcher;
 import lotto.service.LottoNumberGenerator;
-import lotto.view.OutputView;
 
 public class LottoController {
+
     private final InputHandler inputHandler;
     private final OutputHandler outputHandler;
-
     private final LottoNumberGenerator lottoNumberGenerator;
-
-    private final int LOTTO_PRICE = 1_000;
+    private final LottoMatcher lottoMatcher;
 
     public LottoController(InputHandler inputHandler, OutputHandler outputHandler,
-                           LottoNumberGenerator lottoNumberGenerator) {
+                           LottoNumberGenerator lottoNumberGenerator, LottoMatcher lottoMatcher) {
         this.inputHandler = inputHandler;
         this.outputHandler = outputHandler;
         this.lottoNumberGenerator = lottoNumberGenerator;
+        this.lottoMatcher = lottoMatcher;
     }
 
     public void run() {
-        Amount amount = inputHandler.readPurchaseAmount();
-
-        // 이부분 분리
-        int lottoQuantity = amount.getAmount() / LOTTO_PRICE;
-        Lottos lottos = new Lottos(generateLottos(lottoQuantity));
-        outputHandler.printLottoNumber(lottos);
-
-
-        Lotto lotto = inputHandler.readLotto();
-        BonusNumber bonusNumber = inputHandler.readBonusNumber();
+        PurchaseAmount purchaseAmount = readPurchaseAmountWithRetry();
+        Lottos lottos = lottoNumberGenerator.generate(purchaseAmount);
+        WinningNumber winningNumber = readWinningNumberWithRetry();
 
         // 당첨 확인
-
+        LottoResult lottoResult = lottoMatcher.matchLotto(lottos, winningNumber);
 
         // 결과 출력
-        outputHandler.printResult();
+        outputHandler.printResult(lottoResult);
     }
 
-    private List<Lotto> generateLottos(int lottoQuantity) {
-        List<Lotto> lottos = new ArrayList<>();
-        for (int i = 0; i < lottoQuantity; i++) {
-            Lotto lotto = lottoNumberGenerator.generate();
-            lottos.add(lotto);
-        }
-        return lottos;
+    private PurchaseAmount readPurchaseAmountWithRetry() {
+        return retryOnException(inputHandler::readPurchaseAmount);
     }
+
+    private WinningNumber readWinningNumberWithRetry() {
+        Lotto lotto = readLottoWithRetry();
+        BonusNumber bonusNumber = readBonusNumberWithRetry();
+        return new WinningNumber(lotto, bonusNumber);
+    }
+
+    private Lotto readLottoWithRetry() {
+        return retryOnException(inputHandler::readLotto);
+    }
+
+    private BonusNumber readBonusNumberWithRetry() {
+        return retryOnException(inputHandler::readBonusNumber);
+    }
+
+    private <T> T retryOnException(Supplier<T> supplier) {
+        while (true) {
+            try {
+                return supplier.get();
+            } catch (IllegalArgumentException e) {
+                outputHandler.printError(e.getMessage());
+            }
+        }
+    }
+
 }

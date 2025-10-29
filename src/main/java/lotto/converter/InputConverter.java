@@ -1,14 +1,14 @@
 package lotto.converter;
 
 import java.util.List;
-import lotto.domain.Amount;
+import lotto.domain.PurchaseAmount;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 
 public class InputConverter {
 
-    public Amount toAmount(int amount) {
-        return new Amount(amount);
+    public PurchaseAmount toPurchaseAmount(int purchaseAmount) {
+        return new PurchaseAmount(purchaseAmount);
     }
 
     public Lotto toLotto(List<Integer> lotto) {

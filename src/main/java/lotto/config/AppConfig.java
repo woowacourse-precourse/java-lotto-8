@@ -4,6 +4,7 @@ import lotto.controller.LottoController;
 import lotto.converter.InputConverter;
 import lotto.handler.InputHandler;
 import lotto.handler.OutputHandler;
+import lotto.service.LottoMatcher;
 import lotto.service.LottoNumberGenerator;
 import lotto.service.RandomLottoNumberGenerator;
 import lotto.util.InputParser;
@@ -25,8 +26,9 @@ public class AppConfig {
         OutputHandler outputHandler = new OutputHandler(outputView, outputFormatter);
 
         LottoNumberGenerator lottoNumberGenerator = new RandomLottoNumberGenerator();
+        LottoMatcher lottoMatcher = new LottoMatcher();
 
-        return new LottoController(inputHandler, outputHandler, lottoNumberGenerator);
+        return new LottoController(inputHandler, outputHandler, lottoNumberGenerator, lottoMatcher);
     }
 
 }

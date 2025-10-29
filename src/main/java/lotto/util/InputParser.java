@@ -8,7 +8,7 @@ public class InputParser {
 
     private static final String LOTTO_NUMBER_DELIMITER = ",";
 
-    public int parseAmount(String input) {
+    public int parsePurchaseAmount(String input) {
         validateEmpty(input);
         return parseNumber(input);
     }

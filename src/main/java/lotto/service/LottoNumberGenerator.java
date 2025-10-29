@@ -1,7 +1,8 @@
 package lotto.service;
 
-import lotto.domain.Lotto;
+import lotto.domain.Lottos;
+import lotto.domain.PurchaseAmount;
 
 public interface LottoNumberGenerator {
-    Lotto generate();
+    Lottos generate(PurchaseAmount purchaseAmount);
 }
