@@ -10,5 +10,8 @@ public class Validator {
         if (amount % LOTTO_PRICE != 0) {
             throw new IllegalArgumentException(Constant.ErrorConstants.PURCHASE_THOUSAND_ERROR);
         }
+        if (amount <= 0) {
+            throw new IllegalArgumentException(Constant.ErrorConstants.PURCHASE_AMOUNT_MIN_ERROR);
+        }
     }
 }
