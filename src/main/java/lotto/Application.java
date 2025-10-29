@@ -25,9 +25,14 @@ public class Application {
         winningPrint();
     }
 
-    private static void userInputValidation(String price) {
-        if (price.isBlank()) {
+    private static void userInputValidation(String inputPrice) {
+        if (inputPrice.isBlank()) {
             throw new IllegalArgumentException();
+        }
+
+        purchasePrice = Integer.parseInt(inputPrice);
+        if (purchasePrice < 1000) {
+            throw new IllegalArgumentException("[ERROR] 구입금액은 최소 1000원 이상이여야 합니다.");
         }
     }
 
@@ -37,10 +42,9 @@ public class Application {
             String price = Console.readLine();
             try {
                 userInputValidation(price);
-                purchasePrice = Integer.parseInt(price);
                 break;
             } catch (IllegalArgumentException e) {
-                System.err.println("[ERROR] " + e.getMessage());
+                System.err.println(e.getMessage());
             }
         }
     }
