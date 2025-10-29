@@ -1,6 +1,11 @@
 package lotto.view;
 
+import java.text.DecimalFormat;
+import java.util.EnumMap;
+import java.util.List;
+import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
+import lotto.domain.Rank;
 
 public class OutputView {
 
@@ -8,9 +13,7 @@ public class OutputView {
         System.out.println();
         System.out.println(lottos.size() + "개를 구매했습니다.");
         for (Lotto lotto : lottos) {
-            List<Integer> copy = new ArrayList<>(lotto.getNumbers());
-            Collections.sort(copy);
-            System.out.println(copy);
+            System.out.println(lotto.getNumbers());
         }
     }
 
@@ -35,5 +38,4 @@ public class OutputView {
     public void printError(String message) {
         System.out.println(message);
     }
-}
 }
