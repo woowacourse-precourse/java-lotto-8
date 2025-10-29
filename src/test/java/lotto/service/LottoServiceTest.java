@@ -1,5 +1,7 @@
 package lotto.service;
 
+import lotto.common.util.RandomNumbersGenerator;
+import lotto.common.util.RandomNumbersGeneratorImpl;
 import lotto.domain.Lotto;
 import lotto.domain.Rank;
 import lotto.domain.Result;
@@ -25,7 +27,8 @@ class LottoServiceTest {
 
     @BeforeEach
     void setup() {
-        lottoService = new LottoService();
+        RandomNumbersGenerator randomNumbersGenerator = new RandomNumbersGeneratorImpl();
+        lottoService = new LottoService(randomNumbersGenerator);
     }
 
     @Test

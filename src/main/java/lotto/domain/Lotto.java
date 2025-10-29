@@ -41,4 +41,8 @@ public class Lotto {
             throw illegalArgumentException(ERROR_DUPLICATED);
         }
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
 }

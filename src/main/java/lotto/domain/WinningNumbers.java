@@ -47,4 +47,12 @@ public class WinningNumbers {
             throw illegalArgumentException(ERROR_DUPLICATED);
         }
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    public int getBonus() {
+        return bonus;
+    }
 }
