@@ -37,7 +37,7 @@
 - [x] `NumberParser` 를 구현한다.
 - [x] `ProfitCalculator` 를 구현한다.
 - [x] `InputView` 와 `OutputView` 를 구현한다.
-- [x] `LottoService` 를 구현한다.
+- [ ] `LottoService` 를 구현한다.
 - [ ] `LottoController` 를 구현한다.
 - [x] `RandomNumbersGenerator` 를 구현한다.
 - [x] `Rank` 를 구현한다.
