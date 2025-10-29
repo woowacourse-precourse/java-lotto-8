@@ -32,13 +32,13 @@
 # TODO
 
 - [x] 상수는 별개의 클래스로 분리한다.
-- [ ] `AppConfig`로 객체들을 조립한다.
+- [x] `AppConfig`로 객체들을 조립한다.
 - [x] `Lotto` 를 구현한다.
 - [x] `NumberParser` 를 구현한다.
 - [x] `ProfitCalculator` 를 구현한다.
 - [x] `InputView` 와 `OutputView` 를 구현한다.
 - [x] `LottoService` 를 구현한다.
-- [ ] `LottoController` 를 구현한다.
+- [x] `LottoController` 를 구현한다.
 - [x] `RandomNumbersGenerator` 를 구현한다.
 - [x] `Rank` 를 구현한다.
 - [x] `Result` 를 구현한다.
