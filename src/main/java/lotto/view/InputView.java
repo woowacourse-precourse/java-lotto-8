@@ -6,7 +6,7 @@ public class InputView {
     private static final String BONUS_NUMBER_MESSAGE = "보너스번호를 입력해 주세요.";
 
     public String enterPurchaseAmount(){
-        System.out.println("PURCHASE_AMOUNT_MESSAGE = " + PURCHASE_AMOUNT_MESSAGE);
+        System.out.println(PURCHASE_AMOUNT_MESSAGE);
         return Console.readLine();
     }
 
