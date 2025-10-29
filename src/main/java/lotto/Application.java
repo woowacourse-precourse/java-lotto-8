@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Application {
@@ -48,16 +49,23 @@ public class Application {
         System.out.println("당첨 번호를 입력해 주세요.");
         String[] input = Console.readLine().split(",");
         validateNumbers(input);
+        return getWinningNumbers(input);
+    }
+
+    private static List<Integer> getWinningNumbers(String[] input) {
         List<Integer> winningNumbers = new ArrayList<>();
+        for (String token : input) {
+            validateToken(token);
+            int number = Integer.parseInt(token);
+            validateContain(winningNumbers, number);
+            winningNumbers.add(number);
+        }
         return winningNumbers;
     }
 
     private static void validateNumbers(String[] input) {
         if (input.length != 6) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
-        }
-        for (String token : input) {
-            validateToken(token);
         }
     }
 
@@ -73,6 +81,12 @@ public class Application {
         }
         if (number < LOTTO_FIRST || number > LOTTO_LAST) {
             throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
+        }
+    }
+
+    private static void validateContain(List<Integer> winningNumbers, int number) {
+        if (winningNumbers.contains(number)) {
+            throw new IllegalArgumentException("[ERROR] 중복된 숫자가 있습니다.");
         }
     }
 
