@@ -19,11 +19,8 @@ public class BuyAmount {
     }
 
     private void validateBuyAmount(int amount) {
-        if (amount > MAX_BUY_AMOUNT.get()) {
-            throw new IllegalArgumentException(LOTTO_BUY_AMOUNT_OVER.getMessage());
-        }
-        if (amount < MIN_BUY_AMOUNT.get()) {
-            throw new IllegalArgumentException(LOTTO_BUY_AMOUNT_UNDER.getMessage());
+        if (amount < MIN_BUY_AMOUNT.get() || amount > MAX_BUY_AMOUNT.get()) {
+            throw new IllegalArgumentException(INVALID_LOTTO_BUY_AMOUNT.getMessage());
         }
     }
 
@@ -33,4 +30,7 @@ public class BuyAmount {
         }
     }
 
+    public int getAmount() {
+        return amount;
+    }
 }
