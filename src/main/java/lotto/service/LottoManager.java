@@ -23,8 +23,17 @@ public class LottoManager {
         }
     }
 
+
     private int calculateLottoAmount(int price) {
         return price / LOTTO_PRICE;
+    }
+
+    private List<Lotto> generateLottos(int amount) {
+        List<Lotto> lottos = new ArrayList<>();
+        for (int i = 0; i < amount; i++) {
+            lottos.add(new Lotto(LottoNumberGenerator.generateLottoNumber()));
+        }
+        return lottos;
     }
 
 
