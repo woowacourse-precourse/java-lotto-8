@@ -37,5 +37,5 @@
 
 ## NumberParser
 
-- [ ] `NumberParserTest` 를 작성한다.
-- [ ] `NumberParserTest` 를 통과하는 `NumberParser` 를 작성한다.
+- [x] `NumberParserTest` 를 작성한다.
+- [x] `NumberParserTest` 를 통과하는 `NumberParser` 를 작성한다.
