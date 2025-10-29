@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import validator.Validator;
+
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -23,8 +25,8 @@ class LottoTest {
 
     @DisplayName("구매 금액이 1,000원 단위가 아니면 예외가 발생한다.")
     @Test
-    void 구매_금액이_1,000원_단위가_아니면_예외가_발생한다() {
-        assertThatThrownBy(() -> Validator.validatorPurchaseAmonut(3500))
+    void 구매_금액이_1000원_단위가_아니면_예외가_발생한다() {
+        assertThatThrownBy(() -> Validator.validatorPurchaseAmount(3500))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
