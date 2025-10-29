@@ -1,4 +1,4 @@
-package lotto.valid.domain;
+package lotto.domain;
 
 import lotto.valid.error.ErrorMessage;
 
