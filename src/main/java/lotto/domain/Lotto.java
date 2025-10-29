@@ -1,5 +1,13 @@
 package lotto.domain;
 
+import static lotto.common.constants.LottoConstant.ERROR_DUPLICATED;
+import static lotto.common.constants.LottoConstant.ERROR_PREFIX;
+import static lotto.common.constants.LottoConstant.ERROR_RANGE;
+import static lotto.common.constants.LottoConstant.ERROR_SIZE;
+import static lotto.common.constants.LottoConstant.LOTTO_MAX_NUMBER;
+import static lotto.common.constants.LottoConstant.LOTTO_MIN_NUMBER;
+import static lotto.common.constants.LottoConstant.LOTTO_SIZE;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -15,14 +23,14 @@ public class Lotto {
     }
 
     private void validateNumberCount(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers.size() != LOTTO_SIZE) {
+            throw new IllegalArgumentException(ERROR_PREFIX + ERROR_SIZE);
         }
     }
 
     private void validateNumberRange(List<Integer> numbers) {
-        if (numbers.stream().anyMatch(number -> number < 1 || number > 45)) {
-            throw new IllegalArgumentException("[ERROR] 유효하지 않은 로또 번호입니다.");
+        if (numbers.stream().anyMatch(number -> number < LOTTO_MIN_NUMBER || number > LOTTO_MAX_NUMBER)) {
+            throw new IllegalArgumentException(ERROR_PREFIX + ERROR_RANGE);
         }
     }
 
@@ -30,7 +38,7 @@ public class Lotto {
         Set<Integer> distinctNumbers = new HashSet<>(numbers);
 
         if (distinctNumbers.size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ERROR_PREFIX + ERROR_DUPLICATED);
         }
     }
 }
