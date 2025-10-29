@@ -1,5 +1,7 @@
 package lotto.view;
 
+import lotto.domain.Lotto;
+
 import java.util.List;
 
 public class OutputView
@@ -25,12 +27,12 @@ public class OutputView
         System.out.println(count + Message.AMOUNT.getMessage());
     }
 
-//    public void printLottos(List<Lotto> lottos)
-//    {
-//        for (Lotto lotto : lottos) {
-//            System.out.println(lotto.getNumbers());
-//        }
-//    }
+    public void printLottos(List<Lotto> lottos)
+    {
+        for (Lotto lotto : lottos) {
+            System.out.println(lotto.getNumbers());
+        }
+    }
 
     public void printStatisticsHeader()
     {
