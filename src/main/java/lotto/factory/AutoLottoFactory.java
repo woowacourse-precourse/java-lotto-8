@@ -13,12 +13,12 @@ public class AutoLottoFactory implements LottoFactory {
     public List<Lotto> printLotto(int amount) {
         List<Lotto> lotto = new ArrayList<>();
         for(int i = 0; i < amount; i++){
-            lotto.add(generateLotto());
+            lotto.add(generateRandomLotto());
         }
         return lotto;
     }
 
-    private Lotto generateLotto() {
-        return Lotto.of(Randoms.pickUniqueNumbersInRange(1,45,6));
+    private Lotto generateRandomLotto() {
+        return Lotto.of(Randoms.pickUniqueNumbersInRange(1, 45, 6));
     }
 }
