@@ -1,4 +1,4 @@
-package lotto.randomnumbergenerator;
+package lotto.lottogenerator.randomnumbergenerator;
 
 import camp.nextstep.edu.missionutils.Randoms;
 

@@ -1,7 +1,6 @@
 package lotto.lottogenerator;
 
-import camp.nextstep.edu.missionutils.Randoms;
-import lotto.randomnumbergenerator.RandomNumberGenerator;
+import lotto.lottogenerator.randomnumbergenerator.RandomNumberGenerator;
 
 import java.util.*;
 
@@ -11,8 +10,8 @@ import java.util.*;
  */
 public class LottoNumbersGenerator {
 
-    private final static int START = 1;
-    private final static int END = 45;
+    public final static int START = 1;
+    public final static int END = 45;
     private final RandomNumberGenerator randomNumberGenerator;
 
     public LottoNumbersGenerator(RandomNumberGenerator randomNumberGenerator) {
