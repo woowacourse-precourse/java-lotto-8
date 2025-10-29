@@ -19,6 +19,6 @@ public enum ErrorMessage {
     }
 
     public IllegalArgumentException exception() {
-        return new IllegalArgumentException(message);
+        return new IllegalArgumentException("[ERROR] " + message);
     }
 }
