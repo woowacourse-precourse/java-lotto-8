@@ -10,9 +10,17 @@ public class LottoController {
     private final LottoService lottoService = new LottoService();
 
     public void run() {
+        // 구입 금액 입력 및 검증
         int purchaseAmount = lottoService.inputPurchaseAmount();
+
+        // 로또 발행
         List<Lotto> lottos = lottoService.createLottos(purchaseAmount);
+
+        // 발행 결과 출력
         OutputView.printPurchasedLottos(lottos);
 
+        // 당첨 번호 및 보너스 번호 입력
+        List<Integer> winningNumbers = lottoService.inputWinningNumbers();
+        int bonusNumber = lottoService.inputBonusNumber(winningNumbers);
     }
 }
