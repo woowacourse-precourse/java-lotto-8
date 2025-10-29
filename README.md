@@ -29,3 +29,12 @@ cd java-lotto-8
 # 빌드 및 실행
 ./gradlew run
 
+
+##  클래스 구조 (Class Overview)
+# 클래스명	역할
+InputView	사용자 입력 처리 (구입 금액, 당첨 번호, 보너스 번호) 및 검증
+InputValidator	입력 값 검증 담당 (숫자 여부, 범위, 개수, 중복 등)
+Lotto	한 장의 로또 번호를 객체로 표현, 번호 유효성 검증 포함
+LottoGenerator	랜덤 로또 번호 생성, 여러 장 생성 가능
+LottoRankCalculator	로또 번호와 당첨 번호 비교, 등수 결정
+LottoGame	게임 흐름 관리, 입력 → 로또 생성 → 결과 출력 → 수익률 계산
