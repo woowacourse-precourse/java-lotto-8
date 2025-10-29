@@ -183,7 +183,7 @@ public class Application {
         System.out.println("6개 일치 (2,000,000,000원) - " + ranks.get(Rank.FIRST) + "개");
 
         double profit = ((double) total / purchasePrice) * 100;
-        System.out.printf("총 수익률은 %.1f%% 입니다.", profit);
+        System.out.printf("총 수익률은 %.1f%%입니다.", profit);
     }
 
 }
