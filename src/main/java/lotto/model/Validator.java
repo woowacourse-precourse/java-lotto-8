@@ -7,8 +7,15 @@ public class Validator {
         try {
             int digitPurchaseAmount = isDigit(purchaseAmount);
             isThousandUnit(digitPurchaseAmount);
-
+            isNotZeroOrNegative(digitPurchaseAmount);
         } catch (IllegalArgumentException e) {
+
+        }
+    }
+
+    private void isNotZeroOrNegative(int digitPurchaseAmount) {
+        if (digitPurchaseAmount <= 0) {
+            throw new IllegalArgumentException("[ERROR] 구입금액은 음수를 입력할 수 없습니다.");
         }
     }
 
