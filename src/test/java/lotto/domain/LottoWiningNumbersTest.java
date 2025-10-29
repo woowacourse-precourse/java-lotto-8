@@ -1,6 +1,7 @@
-package lotto.domain.lotto;
+package lotto.domain;
 
-import lotto.domain.LottoWiningNumbers;
+import lotto.domain.lotto.Lotto;
+import lotto.domain.lotto.LottoBonusNumber;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
