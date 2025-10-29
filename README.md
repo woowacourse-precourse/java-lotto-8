@@ -25,11 +25,17 @@
 - [ ] 구현 후 코드 리포매팅을 진행하였는가
 - [ ] import문에서 와일드카드가 사용되지 않았는가
 - [ ] 미사용 import문이 존재하지 않는가
+- [ ] 각 클래스는 적절한 책임을 가지고 있는가
+- [ ] `Lotto` 클래스에 별도의 인스턴스 변수를 추가하지 않았는가
+- [ ] `Lotto` 클래스의 `numbers` 변수의 접근 제어자를 `private` 로 유지하였는가
 
 # TODO
 
 - [x] 상수는 별개의 클래스로 분리한다.
-- [ ] AppConfig로 객체들을 조립한다.
+- [ ] `AppConfig`로 객체들을 조립한다.
 - [x] `Lotto` 를 구현한다.
 - [x] `NumberParser` 를 구현한다.
 - [x] `ProfitCalculator` 를 구현한다.
+- [ ] `InputView` 와 `OutputView` 를 구현한다.
+- [ ] `LottoService` 를 구현한다.
+- [ ] `LottoController` 를 구현한다.
