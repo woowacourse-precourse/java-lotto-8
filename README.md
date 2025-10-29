@@ -14,7 +14,7 @@
 - [ ] 3항 연산자를 사용하지 않았는가
 - [ ] 메서드의 길이가 15라인을 넘어가지 않도록 구현한다.
 - [ ] else 예약어를 사용하지 않았는가 (switch - else 또한 허용 X) (if 조건절에서 값을 return하는 방식으로 구현해보자)
-- [ ] Java Enum을 적용하여 프로그램을 구현하였는가
+- [x] Java Enum을 적용하여 프로그램을 구현하였는가
 - [ ] UI(System.out, System.in, Scanner) 로직은 제외한 기능에 대해 단위 테스트를 작성하였는가
 - [ ] overflow 관련 예외 처리가 있는가
 - [ ] getter/setter를 지양하였는가 (assoc. 디미터의 법칙)
@@ -40,5 +40,5 @@
 - [ ] `LottoService` 를 구현한다.
 - [ ] `LottoController` 를 구현한다.
 - [x] `RandomNumbersGenerator` 를 구현한다.
-- [ ] `Rank` 를 구현한다.
+- [x] `Rank` 를 구현한다.
 - [ ] `WinningNumbers` 를 구현한다.
