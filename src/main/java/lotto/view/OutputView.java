@@ -33,4 +33,29 @@ public class OutputView {
         }
     }
 
+    private static void printLottoResult(Map.Entry<LottoResult, Integer> lottoResultEntry) {
+        LottoResult lottoResult = lottoResultEntry.getKey();
+        if (lottoResult.getBonusMatched()) {
+            System.out.println(String.format("%d개 일치, 보너스 볼 일치 (%,d원) - %d개", lottoResult.getMatchedAmount(), lottoResult.getReward(), lottoResultEntry.getValue()));
+            return;
+        }
+        System.out.println(String.format("%d개 일치 (%,d원) - %d개", lottoResult.getMatchedAmount(), lottoResult.getReward(), lottoResultEntry.getValue()));
+    }
+
+    public static void printTotalLottoResult(Map<LottoResult, Integer> totalLottoResult) {
+        System.out.println("당첨 통계");
+        System.out.println("---");
+        for (Map.Entry<LottoResult, Integer> lottoResult: totalLottoResult.entrySet()) {
+            printLottoResult(lottoResult);
+        }
+    }
+
+    public static void printRevenueRate(double revenueRate) {
+        System.out.println(String.format("총 수익률은 %.1f%%입니다.", revenueRate));
+    }
+
+    public static void printErrorMessage(String message) {
+        System.out.println(String.format("[ERROR] %s", message));
+    }
+
 }
