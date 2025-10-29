@@ -54,6 +54,46 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 구입금액이_1000원_단위가_아닌_경우_예외를_반환한다() {
+        assertSimpleTest(() -> {
+            runException("1500");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 당첨번호에_숫자가_아닌_문자가_포함되면_예외가_발생한다() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,a,4,5,6"); // 'a' 포함
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 당첨번호에_중복된_숫자가_있으면_예외가_발생한다() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,2,4,5,6");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 보너스번호가_범위를_벗어나면_예외가_발생한다() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6", "46"); // 1~45 초과
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 보너스번호가_당첨번호와_중복되면_예외가_발생한다() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6", "6"); // 중복
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
