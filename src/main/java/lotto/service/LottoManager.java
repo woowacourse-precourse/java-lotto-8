@@ -93,7 +93,18 @@ public class LottoManager {
         OutputView.printRevenueRate(revenueRate);
     }
 
-
+    private int getBonusNumber() {
+        int bonusNumber;
+        while (true) {
+            try {
+                bonusNumber = InputView.getBonusNumber();
+                validateLottoNumber(bonusNumber);
+                return bonusNumber;
+            } catch (IllegalArgumentException e) {
+                OutputView.printErrorMessage(e.getMessage());
+            }
+        }
+    }
 
     private Lotto getWinningNumbers() {
         while (true) {
