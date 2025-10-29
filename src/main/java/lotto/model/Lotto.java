@@ -16,5 +16,8 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<Integer> sort(List<Integer> numbers){
+        numbers.sort(Integer::compareTo);
+        return numbers;
+    }
 }
