@@ -2,8 +2,9 @@ package lotto.service;
 
 import java.util.List;
 import java.util.Map;
+import lotto.model.Lotto;
 
-public class Lotto {
+public class LottoService {
     public List<Lotto> purchases(int money) {
         // TODO: 가진 모든 돈으로 로또를 구입해서 N개의 로또를 얻는다.
     }
