@@ -47,6 +47,19 @@ public class LottoManager {
         return lottos;
     }
 
+    public void runLottoManager() {
+        int lottoBuyPrice = getLottoBuyPrice();
+        int lottoAmount = getLottoAmount(lottoBuyPrice);
+
+        List<Lotto> lottos = getLottos(lottoAmount);
+        Lotto winningNumbers = getWinningNumbers();
+        int bonusNumber = getBonusNumber();
+
+        Map<LottoResult, Integer> totalLottoResult = getLottoResultCountMap(lottos, winningNumbers, bonusNumber);
+
+        double revenueRate = getRevenueRate(lottos, winningNumbers, bonusNumber, lottoAmount);
+        printLottoResult(totalLottoResult, revenueRate);
+    }
 
     private List<Lotto> getLottos(int lottoAmount) {
         List<Lotto> lottos = generateLottos(lottoAmount);
