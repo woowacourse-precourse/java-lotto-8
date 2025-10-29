@@ -93,5 +93,17 @@ public class LottoManager {
         OutputView.printRevenueRate(revenueRate);
     }
 
-
+    private int getLottoBuyPrice() {
+        int lottoBuyPrice = -1;
+        while (true) {
+            try {
+                lottoBuyPrice = InputView.getLottoBuyPrice();
+                validateLottoBuyPrice(lottoBuyPrice);
+                break;
+            } catch (IllegalArgumentException e) {
+                OutputView.printErrorMessage(e.getMessage());
+            }
+        }
+        return lottoBuyPrice;
+    }
 }
