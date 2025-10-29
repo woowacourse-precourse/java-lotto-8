@@ -2,6 +2,7 @@ package lotto.service;
 
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.LottoResult;
 import lotto.validation.PurchaseValidator;
 import lotto.validation.WinningNumberValidator;
 import lotto.view.InputView;
@@ -62,6 +63,11 @@ public class LottoService {
                 System.out.println(e.getMessage());
             }
         }
+    }
+
+    // 당첨 결과 계산
+    public LottoResult calculateResult(List<Lotto> lottos, List<Integer> winningNumbers, int bonusNumber) {
+        return new LottoResult(lottos, winningNumbers, bonusNumber);
     }
 
 

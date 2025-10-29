@@ -1,6 +1,7 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
 import lotto.service.LottoService;
 import lotto.view.OutputView;
 
@@ -22,5 +23,9 @@ public class LottoController {
         // 당첨 번호 및 보너스 번호 입력
         List<Integer> winningNumbers = lottoService.inputWinningNumbers();
         int bonusNumber = lottoService.inputBonusNumber(winningNumbers);
+
+        // 당첨 결과 계산
+        LottoResult result = lottoService.calculateResult(lottos, winningNumbers, bonusNumber);
+
     }
 }
