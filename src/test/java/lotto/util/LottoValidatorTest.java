@@ -47,6 +47,12 @@ class LottoValidatorTest {
         Assertions.assertThrows(IllegalArgumentException.class,
                 () -> LottoValidator.validateBonusNumber(numbers, bonusNumber));
     }
+    @Test
+    @DisplayName("당첨 번호 입력에 숫자가 아닌 입력이 들어오면 안된다.")
+    void parseWinningNumbers(){
+        String inputMessage = "1,2,3,a";
+        Assertions.assertThrows(IllegalArgumentException.class, () -> LottoValidator.parseWinningNumbers(inputMessage));
+    }
 
     @Test
     @DisplayName("입력값이 숫자가 아니면 안된다.")

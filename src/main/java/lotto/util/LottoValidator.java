@@ -1,11 +1,23 @@
 package lotto.util;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 public class LottoValidator {
     private LottoValidator() {
+    }
+
+    public static List<Integer> parseWinningNumbers(String inputMessage) {
+        List<Integer> numbers = new ArrayList<>();
+        String[] splitMessage = inputMessage.split(",");
+
+        for (String splitString : splitMessage) {
+            int number = parseNumber(splitString.trim());
+            numbers.add(number);
+        }
+        return numbers;
     }
 
     public static int parseNumber(String inputMessage) {
