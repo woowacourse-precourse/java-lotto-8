@@ -18,10 +18,8 @@ public class Lotto {
     }
 
     private void validateNumberRange(List<Integer> numbers) {
-        for (Integer number : numbers) {
-            if (number < 1 || number > 45) {
-                throw new IllegalArgumentException("[ERROR] 유효하지 않은 로또 번호입니다.");
-            }
+        if (numbers.stream().anyMatch(number -> number < 1 || number > 45)) {
+            throw new IllegalArgumentException("[ERROR] 유효하지 않은 로또 번호입니다.");
         }
     }
 }
