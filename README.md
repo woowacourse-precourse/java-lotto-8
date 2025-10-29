@@ -27,4 +27,4 @@
 
 ## Lotto
 - [x] `LottoTest` 테스트를 강화한다.
-- [ ] `LottoTest` 를 통과하는 로직을 작성한다.
+- [x] `LottoTest` 를 통과하는 로직을 작성한다.
