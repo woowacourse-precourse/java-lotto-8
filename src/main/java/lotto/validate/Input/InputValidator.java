@@ -1,13 +1,13 @@
-package validate.Input;
+package lotto.validate.Input;
 
 import java.util.regex.Pattern;
 
-import static validate.Input.InputErrorMessage.BLANK_INPUT;
-import static validate.Input.InputErrorMessage.NOT_INPUT_FORMAT;
+import static lotto.validate.Input.InputErrorMessage.BLANK_INPUT;
+import static lotto.validate.Input.InputErrorMessage.NOT_INPUT_FORMAT;
 
 public class InputValidator {
 
-    private final Pattern inputFormat = Pattern.compile("^[0-9, ]*$");
+    private static final Pattern inputFormat = Pattern.compile("^[0-9, ]*$");
 
     public void validate(String input) {
         validateBlank(input);
