@@ -1,5 +1,7 @@
 package lotto.domain.lotto;
 
+import lotto.domain.common.Money;
+import lotto.domain.common.Quantity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
@@ -18,8 +20,10 @@ class WinningPlaceTest {
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
+        Money money = WinningPlace.FIRST_PLACE.calculateTotalAmount(Quantity.one());
 
         // then
+        assertThat(money).isEqualTo(WinningPlace.FIRST_PLACE.getMoney());
         assertThat(byMatchedNumber).isEqualTo(WinningPlace.FIRST_PLACE);
     }
 
@@ -31,8 +35,10 @@ class WinningPlaceTest {
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
+        Money money = WinningPlace.SECOND_PLACE.calculateTotalAmount(Quantity.one());
 
         // then
+        assertThat(money).isEqualTo(WinningPlace.SECOND_PLACE.getMoney());
         assertThat(byMatchedNumber).isEqualTo(WinningPlace.SECOND_PLACE);
     }
 
@@ -44,8 +50,10 @@ class WinningPlaceTest {
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
+        Money money = WinningPlace.THIRD_PLACE.calculateTotalAmount(Quantity.one());
 
         // then
+        assertThat(money).isEqualTo(WinningPlace.THIRD_PLACE.getMoney());
         assertThat(byMatchedNumber).isEqualTo(WinningPlace.THIRD_PLACE);
     }
 
@@ -57,8 +65,10 @@ class WinningPlaceTest {
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
+        Money money = WinningPlace.FOURTH_PLACE.calculateTotalAmount(Quantity.one());
 
         // then
+        assertThat(money).isEqualTo(WinningPlace.FOURTH_PLACE.getMoney());
         assertThat(byMatchedNumber).isEqualTo(WinningPlace.FOURTH_PLACE);
     }
 
@@ -70,8 +80,10 @@ class WinningPlaceTest {
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
+        Money money = WinningPlace.FIFTH_PLACE.calculateTotalAmount(Quantity.one());
 
         // then
+        assertThat(money).isEqualTo(WinningPlace.FIFTH_PLACE.getMoney());
         assertThat(byMatchedNumber).isEqualTo(WinningPlace.FIFTH_PLACE);
     }
 

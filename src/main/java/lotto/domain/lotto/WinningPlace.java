@@ -1,6 +1,8 @@
 package lotto.domain.lotto;
 
 import lotto.domain.common.Money;
+import lotto.domain.common.Quantity;
+
 import java.math.BigDecimal;
 import java.util.Arrays;
 
@@ -33,6 +35,9 @@ public enum WinningPlace {
                 .orElse(WinningPlace.LAST_PLACE);
     }
 
+    public Money calculateTotalAmount(Quantity quantity) {
+        return this.money.mul(quantity);
+    }
 
     public boolean matches(int matchCount, int matchedCountWithBonusNumber) {
         return this.matchedCount == matchCount;
