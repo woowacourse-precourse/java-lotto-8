@@ -20,4 +20,15 @@ public class Lotto {
     public void print() {
         System.out.println(numbers);
     }
+
+    public boolean hasNumber(int number) {
+        return numbers.contains(number);
+    }
+
+    public int getMatch(List<Integer> winningNumbers) {
+        long count = this.numbers.stream()
+                .filter(winningNumbers::contains)
+                .count();
+        return (int) count;
+    }
 }
