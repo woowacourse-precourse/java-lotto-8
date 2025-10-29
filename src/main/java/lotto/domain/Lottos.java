@@ -15,6 +15,9 @@ public class Lottos implements Iterable<Lotto>{
         return lottos.size();
     }
 
+    public List<Lotto> getLottos() {
+        return lottos;
+    }
 
     @Override
     public Iterator<Lotto> iterator() {

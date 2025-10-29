@@ -37,7 +37,7 @@ public class LottoController {
 
         LottoResult lottoResult = lottoMatcher.match(lottos, winningNumber);
 
-        outputHandler.printResult(lottoResult);
+        outputHandler.printResult(lottoResult, purchaseAmount);
     }
 
     private PurchaseAmount readPurchaseAmountWithRetry() {
@@ -46,9 +46,8 @@ public class LottoController {
 
     private void printGeneratedLottos(Lottos lottos) {
         outputHandler.printGeneratedLottosNumber(lottos.size());
-        for (Lotto lotto : lottos) {
-            outputHandler.printGeneratedLotto(lotto);
-        }
+        outputHandler.printGeneratedLottos(lottos);
+
     }
 
     private WinningNumber readWinningNumberWithRetry() {

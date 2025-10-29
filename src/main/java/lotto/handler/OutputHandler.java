@@ -3,6 +3,7 @@ package lotto.handler;
 import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
 import lotto.domain.Lottos;
+import lotto.domain.PurchaseAmount;
 import lotto.util.OutputFormatter;
 import lotto.view.OutputView;
 
@@ -21,13 +22,13 @@ public class OutputHandler {
         view.print(result);
     }
 
-    public void printGeneratedLotto(Lotto lotto) {
-        String result = formatter.formatGeneratedLotto(lotto);
+    public void printGeneratedLottos(Lottos lottos) {
+        String result = formatter.formatGeneratedLottos(lottos);
         view.print(result);
     }
 
-    public void printResult(LottoResult lottoResult) {
-        String result = formatter.formatResult(lottoResult);
+    public void printResult(LottoResult lottoResult, PurchaseAmount purchaseAmount) {
+        String result = formatter.formatResult(lottoResult, purchaseAmount);
         view.print(result);
     }
 
