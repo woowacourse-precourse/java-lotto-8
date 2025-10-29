@@ -47,6 +47,7 @@ public class LottoManager {
         return lottos;
     }
 
+
     private List<Lotto> getLottos(int lottoAmount) {
         List<Lotto> lottos = generateLottos(lottoAmount);
         OutputView.printLottoNumbers(lottos);
@@ -85,6 +86,11 @@ public class LottoManager {
                 .setScale(1, RoundingMode.HALF_UP)
                 .doubleValue();
         return revenueRate;
+    }
+
+    private static void printLottoResult(Map<LottoResult, Integer> totalLottoResult, double revenueRate) {
+        OutputView.printTotalLottoResult(totalLottoResult);
+        OutputView.printRevenueRate(revenueRate);
     }
 
 
