@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +31,8 @@ class InputValidatorTest {
     void checkNumberList() {
         String numbers = "1,2,3,4,5,6";
         validator = new InputValidator(numbers);
-        assertThat(validator.checkNumeric("").asListInt()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(validator.checkNumeric("")
+                            .asListInt()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
     }
 
     @Test
@@ -38,6 +40,8 @@ class InputValidatorTest {
     void checkNumberListException() {
         String numbers = "a,2,3,4,5,6";
         validator = new InputValidator(numbers);
-        assertThatThrownBy(() -> validator.checkNumeric("").asListInt()).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> validator.checkNumeric("")
+                                          .asListInt())
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
