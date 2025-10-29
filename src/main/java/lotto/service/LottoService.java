@@ -1,7 +1,11 @@
 package lotto.service;
 
+import lotto.domain.Lotto;
+import lotto.domain.LottoMachine;
 import lotto.validation.PurchaseValidator;
 import lotto.view.InputView;
+
+import java.util.List;
 
 public class LottoService {
     private static final int UNIT_PRICE = 1000;
@@ -18,7 +22,8 @@ public class LottoService {
         }
     }
 
-    public int calculateLottoCount(int amount) {
-        return amount / UNIT_PRICE;
+    public List<Lotto> createLottos(int purchaseAmount) {
+        return LottoMachine.generateLottos(purchaseAmount);
     }
+
 }
