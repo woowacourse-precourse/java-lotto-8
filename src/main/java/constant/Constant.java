@@ -22,4 +22,14 @@ public class Constant {
         public static final String FIVE_AND_BONUS_MATCHES = "5개 일치, 보너스 볼 일치 (30,000,000원) -";
         public static final String SIX_MATCHES = "6개 일치 (2,000,000,000원) -";
     }
+    public final class ErrorConstants {
+        public static final String NUMBER_RANGE_ERROR = "[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.";
+        public static final String INVALID_LOTTO_NUMBER_COUNT_ERROR = "[ERROR] 로또 번호는 6개여야 합니다.";
+        public static final String INVALID_BONUS_NUMBER_COUNT_ERROR = "[ERROR] 보너스 번호는 1개여야 합니다.";
+        public static final String PURCHASE_WORD_INPUT_ERROR = "[ERROR] 구매 금액은 숫자만 입력하셔야 합니다.";
+        public static final String PURCHASE_THOUSAND_ERROR = "[ERROR] 1,000원 단위로 입력하셔야 합니다.";
+        public static final String WINNING_NUMBER_NOT_NUMERIC_ERROR = "[ERROR] 당첨 번호는 숫자만 입력하셔야 합니다.";
+        public static final String BONUS_NUMBER_NOT_NUMERIC_ERROR = "[ERROR] 보너스 번호는 숫자만 입력하셔야 합니다";
+
+    }
 }
