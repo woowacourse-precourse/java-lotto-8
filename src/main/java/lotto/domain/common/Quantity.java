@@ -1,24 +1,30 @@
 package lotto.domain.common;
 
-import java.math.BigDecimal;
 import java.util.Objects;
 
 public class Quantity {
-    private final BigDecimal quantity;
+    private final Long quantity;
 
-    private Quantity(BigDecimal quantity) {
+    private Quantity(Long quantity) {
         this.quantity = quantity;
     }
 
-    public static Quantity from(BigDecimal quantity) {
+    public static Quantity from(Long quantity) {
         return new Quantity(quantity);
     }
     public static Quantity zero() {
-        return new Quantity(BigDecimal.ZERO);
+        return new Quantity(0L);
+    }
+    public static Quantity one() {
+        return new Quantity(1L);
+    }
+    public Quantity add(Quantity other) {
+        return new Quantity(this.quantity + other.quantity);
     }
 
-    public BigDecimal value() {
+    public long value() {
         return quantity;
+
     }
 
     @Override
