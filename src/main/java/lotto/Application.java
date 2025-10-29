@@ -27,7 +27,7 @@ public class Application {
 
     private static void userInputValidation(String inputPrice) {
         if (inputPrice.isBlank()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("[ERROR] 구입금액이 비어있습니다.");
         }
 
         purchasePrice = Integer.parseInt(inputPrice);
@@ -43,8 +43,10 @@ public class Application {
             try {
                 userInputValidation(price);
                 break;
+            } catch (NumberFormatException e) {
+                System.out.println("[ERROR] 구입금액은 숫자여야 합니다.");
             } catch (IllegalArgumentException e) {
-                System.err.println(e.getMessage());
+                System.out.println(e.getMessage());
             }
         }
     }
