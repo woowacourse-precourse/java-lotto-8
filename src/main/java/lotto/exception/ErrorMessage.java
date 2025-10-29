@@ -6,7 +6,8 @@ public enum ErrorMessage {
     INVALID_NUMBER_FORMAT("올바르지 않은 숫자 형식입니다."),
 
     // 로또 관련,
-    INVALID_LOTTO_NUMBER("로또 번호는 6개여야 합니다."),
+    INVALID_LOTTO_NUMBER_COUNT("로또 번호는 6개여야 합니다."),
+    DUPLICATED_LOTTO_NUMBER("로또 번호는 중복될 수 없습니다."),
 
     // 보너스 숫자 관련
     INVALID_BONUS_NUMBER_RANGE("보너스 숫자는 1~45 사이여야 합니다."),
