@@ -18,6 +18,7 @@ src/main/java/lotto/
 │
 ├── util/
 │   ├── CalculationUtils.java
+│   ├── LottoNumberGenerator.java
 │
 └── view/
     ├── InputView.java
