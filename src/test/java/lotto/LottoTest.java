@@ -29,5 +29,13 @@ class LottoTest {
         assertThatThrownBy(() -> Validator.validatePurchaseAmount(3500))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+    @DisplayName("구매 금액이 0원 이하이면 예외가 발생한다.")
+    @Test
+    void 구매_금액이_0원_이하일경우_예외가_발생한다() {
+        assertThatThrownBy(() -> Validator.validatePurchaseAmount(0))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Validator.validatePurchaseAmount(-1000))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
 }
