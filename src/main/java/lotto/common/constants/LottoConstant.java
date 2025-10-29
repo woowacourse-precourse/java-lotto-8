@@ -2,7 +2,7 @@ package lotto.common.constants;
 
 public class LottoConstant {
 
-    public static final String DELEMITER = ",";
+    public static final String DELIMITER = ",";
 
     public static final int LOTTO_SIZE = 6;
     public static final int LOTTO_MIN_NUMBER = 1;

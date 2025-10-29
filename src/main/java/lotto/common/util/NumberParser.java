@@ -1,6 +1,6 @@
 package lotto.common.util;
 
-import static lotto.common.constants.LottoConstant.DELEMITER;
+import static lotto.common.constants.LottoConstant.DELIMITER;
 import static lotto.common.constants.LottoConstant.ERROR_INPUT_BLANK;
 import static lotto.common.constants.LottoConstant.ERROR_INPUT_INTEGER_OVERFLOW;
 import static lotto.common.constants.LottoConstant.ERROR_INPUT_NOT_INTEGER;
@@ -16,7 +16,7 @@ public final class NumberParser {
 
     public static List<Integer> parseNumbers(String numbers) {
         validateNumbersIsNotNull(numbers);
-        String[] parts = numbers.split(DELEMITER, -1);
+        String[] parts = numbers.split(DELIMITER, -1);
 
         return trimAndParse(parts);
     }
