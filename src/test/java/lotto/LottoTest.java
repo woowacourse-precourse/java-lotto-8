@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.model.Lotto;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,4 +24,13 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    @DisplayName("로또는 생성 될 때 정렬을 보장한다")
+    void sortCreateTest(){
+        List<Integer> numbers = List.of(6,5,4,3,2,1);
+        Lotto lotto = new Lotto(numbers);
+        Assertions.assertThat(lotto.getNumbers()).contains(1,2,3,4,5,6);
+    }
+    @Test
+
 }
