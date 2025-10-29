@@ -6,4 +6,8 @@ public class Amount {
     public Amount(int amount) {
         this.amount = amount;
     }
+
+    public int getAmount() {
+        return amount;
+    }
 }

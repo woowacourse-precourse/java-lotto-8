@@ -9,32 +9,32 @@ import lotto.util.InputParser;
 import lotto.view.InputView;
 
 public class InputHandler {
-    private final InputView inputView;
-    private final InputParser inputParser;
-    private final InputConverter inputConverter;
+    private final InputView view;
+    private final InputParser parser;
+    private final InputConverter converter;
 
-    public InputHandler(InputView inputView, InputParser inputParser,
-                        InputConverter inputConverter) {
-        this.inputView = inputView;
-        this.inputParser = inputParser;
-        this.inputConverter = inputConverter;
+    public InputHandler(InputView view, InputParser parser,
+                        InputConverter converter) {
+        this.view = view;
+        this.parser = parser;
+        this.converter = converter;
     }
 
     public Amount readPurchaseAmount() {
-        String input = inputView.readPurchaseAmount();
-        int amount = inputParser.parseAmount(input);
-        return inputConverter.toAmount(amount);
+        String input = view.readPurchaseAmount();
+        int amount = parser.parseAmount(input);
+        return converter.toAmount(amount);
     }
 
     public Lotto readLotto() {
-        String input = inputView.readLotto();
-        List<Integer> lotto = inputParser.parseLotto(input);
-        return inputConverter.toLotto(lotto);
+        String input = view.readLotto();
+        List<Integer> lotto = parser.parseLotto(input);
+        return converter.toLotto(lotto);
     }
 
     public BonusNumber readBonusNumber() {
-        String input = inputView.readBonusNumber();
-        int bonusNumber = inputParser.parseBonusNumber(input);
-        return inputConverter.toBonusNumber(bonusNumber);
+        String input = view.readBonusNumber();
+        int bonusNumber = parser.parseBonusNumber(input);
+        return converter.toBonusNumber(bonusNumber);
     }
 }
