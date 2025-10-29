@@ -46,4 +46,10 @@ public class Lotto {
         return false;
     }
 
+    public LottoResult getLottoResult(List<Integer> winningNumbers, int bonusNumber) {
+        int matchedAmount = getMatchedAmount(winningNumbers);
+        boolean isBonusMatched = checkBonusMatched(bonusNumber);
+
+        return LottoResult.of(matchedAmount, isBonusMatched);
+    }
 }
