@@ -35,7 +35,7 @@ public final class NumberParser {
             result.add(number);
         }
 
-        return result;
+        return List.copyOf(result);
     }
 
     private static int validateTokenAndParse(String token) {
