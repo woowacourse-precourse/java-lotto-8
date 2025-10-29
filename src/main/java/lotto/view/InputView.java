@@ -32,4 +32,13 @@ public class InputView {
         }
     }
 
+    public static int getBonusNumber() {
+        OutputView.printBonusNumberRequest();
+        try {
+            String bonusNumberInput = Console.readLine();
+            return Integer.parseInt(bonusNumberInput);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("보너스 번호는 1~45 사이의 자연수여야 합니다.");
+        }
+    }
 }
