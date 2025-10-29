@@ -1,11 +1,12 @@
 package lotto.common.util;
 
-import static lotto.common.constants.LottoConstant.ERROR_PURCHASE_NOT_ZERO;
+import static lotto.common.constants.ErrorMessage.ERROR_PURCHASE_NOT_ZERO;
 import static lotto.common.constants.LottoConstant.SCALE_DECIMAL;
 import static lotto.common.exception.ExceptionFactory.illegalArgumentException;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import lotto.common.constants.ErrorMessage;
 
 public final class ProfitCalculator {
 

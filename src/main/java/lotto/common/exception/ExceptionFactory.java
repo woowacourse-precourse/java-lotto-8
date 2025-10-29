@@ -1,6 +1,6 @@
 package lotto.common.exception;
 
-import static lotto.common.constants.LottoConstant.ERROR_PREFIX;
+import static lotto.common.constants.ErrorMessage.ERROR_PREFIX;
 
 public final class ExceptionFactory {
 
