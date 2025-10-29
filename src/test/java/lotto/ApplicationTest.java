@@ -1,6 +1,8 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -52,6 +54,141 @@ class ApplicationTest extends NsTest {
             runException("1000j");
             assertThat(output()).contains(ERROR_MESSAGE);
         });
+    }
+
+    @Nested
+    @DisplayName("구매 금액 관련")
+    class 구매_금액_관련
+    {
+        @Test
+        @DisplayName("예외 테스트 - 구매 금액이 1000원 단위가 아님")
+        void 구매금액_천원단위_아님_예외()
+        {
+            assertSimpleTest(() -> {
+                runException("1500");
+                assertThat(output()).contains("[ERROR]");
+            });
+        }
+
+        @Test
+        @DisplayName("예외 테스트 - 구매 금액이 음수")
+        void 구매금액_음수_예외()
+        {
+            assertSimpleTest(() -> {
+                runException("-1000");
+                assertThat(output()).contains("[ERROR]");
+            });
+        }
+
+        @Test
+        @DisplayName("예외 테스트 - 구매 금액이 0원")
+        void 구매금액_영_예외()
+        {
+            assertSimpleTest(() -> {
+                runException("0");
+                assertThat(output()).contains("[ERROR]");
+            });
+        }
+    }
+
+    @Nested
+    @DisplayName("당첨번호 관련")
+    class 당첨번호_관련
+    {
+        @Test
+        @DisplayName("당첨 번호가 6개가 아님")
+        void 당첨번호_개수_예외()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "1,2,3,4,5");
+                assertThat(output()).contains("[ERROR]");
+            });
+        }
+
+        @Test
+        @DisplayName("당첨 번호에 숫자가 아닌 값 포함")
+        void 당첨번호_숫자_아님_예외()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "1,2,3,4,5,a");
+                assertThat(output()).contains("[ERROR]");
+            });
+        }
+
+        @Test
+        @DisplayName("당첨 번호 범위 초과")
+        void 당첨번호_범위_초과_예외()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "1,2,3,4,5,46");
+                assertThat(output()).contains("[ERROR]");
+            });
+        }
+
+        @Test
+        @DisplayName("당첨 번호 범위 미만")
+        void 당첨번호_범위_미만_예외()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "0,2,3,4,5,6");
+                assertThat(output()).contains("[ERROR]");
+            });
+        }
+
+        @Test
+        @DisplayName("당첨 번호 중복")
+        void 당첨번호_중복_예외()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "1,1,3,4,5,6");
+                assertThat(output()).contains("[ERROR]");
+            });
+        }
+    }
+
+    @Nested
+    @DisplayName("보너스 번호 예외 테스트")
+    class 보너스번호_예외_테스트
+    {
+        @Test
+        @DisplayName("보너스 번호가 숫자가 아님")
+        void 보너스번호_숫자_아님()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "1,2,3,4,5,6", "a");
+                assertThat(output()).contains(ERROR_MESSAGE);
+            });
+        }
+
+        @Test
+        @DisplayName("보너스 번호 범위 초과")
+        void 보너스번호_범위_초과()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "1,2,3,4,5,6", "46");
+                assertThat(output()).contains(ERROR_MESSAGE);
+            });
+        }
+
+        @Test
+        @DisplayName("보너스 번호 범위 미만")
+        void 보너스번호_범위_미만()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "1,2,3,4,5,6", "0");
+                assertThat(output()).contains(ERROR_MESSAGE);
+            });
+        }
+
+        @Test
+        @DisplayName("보너스 번호가 당첨 번호와 중복")
+        void 보너스번호_중복()
+        {
+            assertSimpleTest(() -> {
+                runException("8000", "1,2,3,4,5,6", "1");
+                assertThat(output()).contains(ERROR_MESSAGE);
+            });
+        }
     }
 
     @Override
