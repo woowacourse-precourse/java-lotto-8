@@ -15,7 +15,7 @@ public enum Message
     MATCH6("6개 일치 (2,000,000,000원)"),
     NUMBER("개"),
     TOTAL("총 수익률은 "),
-    PERCENT("%입니다."),
+    PERCENT("%%입니다."),
     HYPHEN(" - "),
     OPENBRACKET("["),
     CLOSEBRACKET("]"),

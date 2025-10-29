@@ -8,15 +8,15 @@ public class InputView
 {
     public String readLine()
     {
-        try
-        {
+//        try
+//        {
             return Console.readLine();
-        }
-        catch (NoSuchElementException e)
-        {
-            throw new IllegalStateException(ErrorMessage.ERROR.getMessage() +
-                    ErrorMessage.EMPTYINPUT.getMessage() +
-                    ErrorMessage.ASKREPEAT.getMessage());
-        }
+//        }
+//        catch (NoSuchElementException e)
+//        {
+//            throw new IllegalStateException(ErrorMessage.ERROR.getMessage() +
+//                    ErrorMessage.EMPTYINPUT.getMessage() +
+//                    ErrorMessage.ASKREPEAT.getMessage());
+//        }
     }
 }

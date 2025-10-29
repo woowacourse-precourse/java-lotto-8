@@ -71,7 +71,7 @@ public class OutputView
 
     public void printProfitRate(double rate)
     {
-        System.out.printf(Message.TOTAL + "%.1f%%" + Message.PERCENT.getMessage(), rate);
+        System.out.printf(Message.TOTAL.getMessage() + "%.1f" + Message.PERCENT.getMessage(), rate);
     }
 
 
