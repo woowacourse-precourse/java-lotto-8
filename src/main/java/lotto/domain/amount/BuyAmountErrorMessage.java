@@ -1,5 +1,7 @@
 package lotto.domain.amount;
 
+import static lotto.LogTag.ERROR;
+
 public enum BuyAmountErrorMessage {
 
     NOT_DIVIDED_LOTTO_UNIT_PRICE("1000원 단위로 나누어 떨어지는 금액이여야 합니다."),
@@ -13,6 +15,6 @@ public enum BuyAmountErrorMessage {
     }
 
     public String getMessage() {
-        return "[ERROR] " + message;
+        return ERROR.getTag() + message;
     }
 }
