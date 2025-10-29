@@ -62,6 +62,9 @@ public class Application {
     }
 
     private static void validateToken(String token) {
+        if (token == null || token.trim().isEmpty()) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호를 입력해주세요.");
+        }
         int number = 0;
         try {
             number = Integer.parseInt(token);
