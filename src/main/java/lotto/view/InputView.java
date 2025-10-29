@@ -14,7 +14,7 @@ public class InputView
         }
         catch (NoSuchElementException e)
         {
-            throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage() +
+            throw new IllegalStateException(ErrorMessage.ERROR.getMessage() +
                     ErrorMessage.EMPTYINPUT.getMessage() +
                     ErrorMessage.ASKREPEAT.getMessage());
         }
