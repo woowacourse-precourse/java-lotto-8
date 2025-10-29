@@ -18,4 +18,18 @@ public class InputView {
         }
     }
 
+    public static List<Integer> getWinningNumbers() {
+        OutputView.printWinningNumberRequest();
+        try {
+            String winningNumberInput = readLine();
+            return List.of(winningNumberInput.trim().split(","))
+                    .stream()
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .toList();
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("당첨 번호는 1~45 사이의 자연수 6개여야 합니다.");
+        }
+    }
+
 }
