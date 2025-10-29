@@ -32,7 +32,7 @@ public class LottoController {
         Lottos lottos = lottoNumberGenerator.generate(purchaseAmount);
         WinningNumber winningNumber = readWinningNumberWithRetry();
 
-        LottoResult lottoResult = lottoMatcher.matchLotto(lottos, winningNumber);
+        LottoResult lottoResult = lottoMatcher.match(lottos, winningNumber);
 
         outputHandler.printResult(lottoResult);
     }

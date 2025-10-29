@@ -29,4 +29,8 @@ public class LottoResult {
     public Map<Prize, Integer> getPrizeCount() {
         return prizeCount;
     }
+
+    public int getCount(Prize prize) {
+        return prizeCount.get(prize);
+    }
 }

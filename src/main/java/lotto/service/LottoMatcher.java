@@ -7,7 +7,7 @@ import lotto.domain.Prize;
 import lotto.domain.WinningNumber;
 
 public class LottoMatcher {
-    public LottoResult matchLotto(Lottos lottos, WinningNumber winningNumber) {
+    public LottoResult match(Lottos lottos, WinningNumber winningNumber) {
         LottoResult result = new LottoResult();
 
         for (Lotto userLotto : lottos) {
