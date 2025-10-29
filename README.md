@@ -15,7 +15,7 @@
 | Money         | - 금액에 관한 로직을 수행한다                                                                                                                                                             |
 | PurcahseMoney | - 로또 구입 금액<br>-수익률을 계산후 반환한다                                                                                                                                                  |
 | Quantity      | -수량                                                                                                                                                                           |
-| WinningPlace  | - 전략 패턴을 사용하여 해당 값에 맞는 순위를 반환한다<br>-만약 꼴등이라면 꼴등값은 무효로 처리한다                                                                                                                    |
+| WinningPlace  | - 전략 패턴을 사용하여 해당 값에 맞는 순위를 반환한다<br>-만약 꼴등이라면 꼴등값은 무효로 처리한다<br>-당첨금액 로직 추가                                                                                                     |
 |MatchCount| -튜플 기능<br>-보너스 번호제외 매칭 카운트, 보너스번호포함 매칭카운트                                                                                                                                     |
 
 ### 입력 예외 상황
@@ -28,6 +28,8 @@
 | PurchaseMoney | -구입금액이 1,000원 단위로 나누어 떨어지지 않을경우 예외 발생               |
 | WinningLotto  | -보너스 번호가 WinningLotto에 있는 번호랑 중복일 경우 예외 발생          |
 
+### 외부 라이브러리 사용
+- Randoms.pickUniqueNumbersInRange(1, 45, 6);
 ## 실행 결과
 
 ```
