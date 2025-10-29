@@ -30,7 +30,7 @@ public class LottoResult {
     }
 
     private void printProfit() {
-        final String profitMessage = String.format("총 수익률은 %.1f%%입니다.", getProfit());
+        final String profitMessage = String.format("총 수익률은 %,.1f%%입니다.", getProfit());
 
         System.out.println(profitMessage);
     }
