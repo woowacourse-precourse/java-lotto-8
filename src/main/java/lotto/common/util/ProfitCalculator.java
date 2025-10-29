@@ -1,6 +1,7 @@
 package lotto.common.util;
 
 import static lotto.common.constants.LottoConstant.ERROR_PURCHASE_NOT_ZERO;
+import static lotto.common.constants.LottoConstant.SCALE_DECIMAL;
 import static lotto.common.exception.ExceptionFactory.illegalArgumentException;
 
 import java.math.BigDecimal;
@@ -26,7 +27,7 @@ public final class ProfitCalculator {
     private static BigDecimal roundProfitPercent(BigDecimal totalPrize, BigDecimal purchaseAmount) {
         return totalPrize
                 .multiply(BigDecimal.valueOf(100))
-                .divide(purchaseAmount, 1, RoundingMode.HALF_UP);
+                .divide(purchaseAmount, SCALE_DECIMAL, RoundingMode.HALF_UP);
     }
 
     private static String addPercentSign(BigDecimal percent) {
