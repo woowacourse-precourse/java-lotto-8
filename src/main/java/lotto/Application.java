@@ -23,16 +23,13 @@ public class Application {
     }
 
     private static void validateAmount(String input) {
-        if (input == null || input.trim().isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 금액을 입력해주세요.");
-        }
         int amount = 0;
         try {
             amount = Integer.parseInt(input);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 금액은 1,000원 이상의 숫자로 입력해주세요.");
         }
-        if (amount < LottoConfig.DEFAULT.getPrice() || amount % LottoConfig.DEFAULT.getPrice() != 0) {
+        if (!LottoConfig.DEFAULT.isValidPrice(amount)) {
             throw new IllegalArgumentException("[ERROR] 로또는 1장 이상 구매해주세요. 1장의 금액은 1,000원입니다.");
         }
     }
@@ -60,22 +57,19 @@ public class Application {
     }
 
     private static void validateNumbers(String[] input) {
-        if (input.length != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+        if (LottoConfig.DEFAULT.isValidSize(input.length)) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 " + LottoConfig.DEFAULT.getSize() + "개여야 합니다.");
         }
     }
 
     private static void validateToken(String token) {
-        if (token == null || token.trim().isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호를 입력해주세요.");
-        }
         int number = 0;
         try {
             number = Integer.parseInt(token);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 숫자를 입력해주세요.");
         }
-        if (number < LottoConfig.DEFAULT.getRangeStart() || number > LottoConfig.DEFAULT.getRangeEnd()) {
+        if (LottoConfig.DEFAULT.isValidNumber(number)) {
             throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
         }
     }
