@@ -28,16 +28,8 @@
 
 # TODO
 
-## Common
-
 - [x] 상수는 별개의 클래스로 분리한다.
 - [ ] AppConfig로 객체들을 조립한다.
-
-## Lotto
-- [x] `LottoTest` 테스트를 강화한다.
-- [x] `LottoTest` 를 통과하는 로직을 작성한다.
-
-## NumberParser
-
-- [x] `NumberParserTest` 를 작성한다.
-- [x] `NumberParserTest` 를 통과하는 `NumberParser` 를 작성한다.
+- [x] `Lotto` 를 구현한다.
+- [x] `NumberParser` 를 구현한다.
+- [x] `ProfitCalculator` 를 구현한다.
