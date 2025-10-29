@@ -30,6 +30,14 @@ public class InputValidator {
         return this;
     }
 
+    public int asInt() {
+        return Integer.parseInt(input);
+    }
+
+    public List<Integer> asListInt() {
+        return List.of(asInt());
+    }
+
 
     private boolean hasSeparator() {
         return input.contains(Constant.SEPARATOR);
