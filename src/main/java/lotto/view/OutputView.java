@@ -1,12 +1,6 @@
 package lotto.view;
 
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.List;
-import lotto.domain.Lotto;
-import lotto.domain.Rank;
+import lotto.domain.LottoResult;
 
 public class OutputView {
 
@@ -20,25 +14,26 @@ public class OutputView {
         }
     }
 
-    public void printStatistics(EnumMap<Rank, Integer> rankCountMap, double yieldPercent) {
+    public void printStatistics(LottoResult lottoResult) {
         System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---");
 
+        EnumMap<Rank, Integer> rankCountMap = lottoResult.getRankCount();
         for (Rank r : Rank.values()) {
             if (!r.shouldDisplay()) {
                 continue;
             }
             int count = rankCountMap.get(r);
-            // 예: "3개 일치 (5,000원) - 1개"
             System.out.println(r.getDescription() + " - " + count + "개");
         }
 
         DecimalFormat df = new DecimalFormat("0.0");
-        System.out.println("총 수익률은 " + df.format(yieldPercent) + "%입니다.");
+        System.out.println("총 수익률은 " + df.format(lottoResult.getYield()) + "%입니다.");
     }
 
     public void printError(String message) {
         System.out.println(message);
     }
+}
 }

@@ -30,7 +30,14 @@ public class LottoService {
         return new WinLotto(winningNumbers, bonusNumber);
     }
 
-    public EnumMap<Rank, Integer> evaluateAll(List<Lotto> userLottos, WinLotto winLotto) {
+    public LottoResult createResult(List<Lotto> userLottos, WinLotto winLotto, PurchaseAmount amount) {
+        EnumMap<Rank, Integer> rankCount = evaluateAll(userLottos, winLotto);
+        long totalPrize = calculateTotalPrize(rankCount);
+        double yield = calculateYieldPercent(totalPrize, amount);
+        return new LottoResult(rankCount, yield);
+    }
+
+    private EnumMap<Rank, Integer> evaluateAll(List<Lotto> userLottos, WinLotto winLotto) {
         EnumMap<Rank, Integer> rankCountMap = initRankCountMap();
 
         for (Lotto lotto : userLottos) {

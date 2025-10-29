@@ -1,8 +1,7 @@
 package lotto.controller;
 
 
-import java.util.EnumMap;
-import java.util.List;
+import lotto.domain.LottoResult;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.WinLotto;
 import lotto.service.LottoService;
@@ -28,11 +27,8 @@ public class LottoController {
 
         WinLotto winLotto = readWinningLotto();
 
-        EnumMap<lotto.domain.Rank, Integer> rankCount = lottoService.evaluateAll(userLottos, winLotto);
-        long totalPrize = lottoService.calculateTotalPrize(rankCount);
-        double yieldPercent = lottoService.calculateYieldPercent(totalPrize, amount);
-
-        outputView.printStatistics(rankCount, yieldPercent);
+        LottoResult lottoResult = lottoService.createResult(userLottos, winLotto, amount);
+        outputView.printStatistics(lottoResult);
     }
 
     private PurchaseAmount readPurchaseAmount() {
