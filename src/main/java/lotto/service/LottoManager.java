@@ -47,6 +47,17 @@ public class LottoManager {
         return lottos;
     }
 
+    private List<Lotto> getLottos(int lottoAmount) {
+        List<Lotto> lottos = generateLottos(lottoAmount);
+        OutputView.printLottoNumbers(lottos);
+        return lottos;
+    }
+
+    private int getLottoAmount(int lottoBuyPrice) {
+        int lottoAmount = calculateLottoAmount(lottoBuyPrice);
+        OutputView.printBuyAmount(lottoAmount);
+        return lottoAmount;
+    }
 
     private static Map<LottoResult, Integer> getLottoResultCountMap(List<Lotto> lottos, Lotto winningNumbers, int bonusNumber) {
         Map<LottoResult, Integer> totalLottoResult = new LinkedHashMap<>();
@@ -60,6 +71,20 @@ public class LottoManager {
             totalLottoResult.put(lottoResult, totalLottoResult.get(lottoResult) + 1);
         }
         return totalLottoResult;
+    }
+
+    private static double getRevenueRate(List<Lotto> lottos, Lotto winningNumbers, int bonusNumber, int lottoAmount) {
+        int revenue = 0;
+        for (Lotto lotto: lottos) {
+            LottoResult lottoResult = lotto.getLottoResult(winningNumbers.getNumbers(), bonusNumber);
+            revenue += lottoResult.getReward();
+        }
+
+        double revenueRate = BigDecimal
+                .valueOf(revenue * 100.0 / (lottoAmount * LOTTO_PRICE))
+                .setScale(1, RoundingMode.HALF_UP)
+                .doubleValue();
+        return revenueRate;
     }
 
 
