@@ -39,3 +39,4 @@
 - [x] `InputView` 와 `OutputView` 를 구현한다.
 - [ ] `LottoService` 를 구현한다.
 - [ ] `LottoController` 를 구현한다.
+- [ ] `RandomNumbersGenerator` 를 구현한다.
