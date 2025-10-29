@@ -8,10 +8,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Application {
-    static final int LOTTO_PRICE = 1000;
-    static final int LOTTO_FIRST = 1;
-    static final int LOTTO_LAST = 45;
-
     public static void main(String[] args) {
         int amount = getAmount();
         int lottoCount = getLottoCount(amount);
@@ -36,13 +32,13 @@ public class Application {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 금액은 1,000원 이상의 숫자로 입력해주세요.");
         }
-        if (amount < LOTTO_PRICE || amount % LOTTO_PRICE != 0) {
+        if (amount < LottoConfig.DEFAULT.getPrice() || amount % LottoConfig.DEFAULT.getPrice() != 0) {
             throw new IllegalArgumentException("[ERROR] 로또는 1장 이상 구매해주세요. 1장의 금액은 1,000원입니다.");
         }
     }
 
     private static int getLottoCount(int amount) {
-        return amount/LOTTO_PRICE;
+        return amount/LottoConfig.DEFAULT.getPrice();
     }
 
     static List<Integer> getWinningNumbers() {
@@ -79,7 +75,7 @@ public class Application {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 숫자를 입력해주세요.");
         }
-        if (number < LOTTO_FIRST || number > LOTTO_LAST) {
+        if (number < LottoConfig.DEFAULT.getRangeStart() || number > LottoConfig.DEFAULT.getRangeEnd()) {
             throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
         }
     }
