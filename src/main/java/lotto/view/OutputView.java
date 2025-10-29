@@ -20,5 +20,11 @@ public class OutputView {
         System.out.println(lottoNumber.toString());
     }
 
+    public static void printLottoNumbers(List<Lotto> lottos) {
+        for (Lotto lotto : lottos) {
+            printLottoNumber(lotto.getNumbers());
+        }
+    }
+
 
 }
