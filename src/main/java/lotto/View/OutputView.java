@@ -11,6 +11,7 @@ public class OutputView {
     public void printInfoOfLotto(int lottoCount){
         System.out.println(lottoCount + "개를 구매했습니다.");
         printLottoNumbers(lottoCount);
+        System.out.println();
     }
 
     public void printLottoNumbers(int lottoCount){
@@ -22,6 +23,11 @@ public class OutputView {
                                         .collect(Collectors.joining(", "));
             System.out.println("[" + numbers + "]");
         }
+    }
+
+    public void printResult(){
+        System.out.println("당첨 통계");
+        System.out.println("---");
     }
 
 }

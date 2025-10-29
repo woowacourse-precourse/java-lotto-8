@@ -13,10 +13,13 @@ public class LottoController {
     }
 
     public void lotto(){
-        inputView.getInput();
-
+        inputView.getLottoPrice();
         int lottoCount = inputView.getLottoCount();
         outputView.printInfoOfLotto(lottoCount);
+
+        inputView.pickWinningNumbers();
+
+        outputView.printResult();
 
     }
 
