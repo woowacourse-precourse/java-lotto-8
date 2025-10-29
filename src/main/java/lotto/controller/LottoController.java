@@ -29,7 +29,10 @@ public class LottoController {
 
     public void run() {
         PurchaseAmount purchaseAmount = readPurchaseAmountWithRetry();
+
         Lottos lottos = lottoNumberGenerator.generate(purchaseAmount);
+        printGeneratedLottos(lottos);
+
         WinningNumber winningNumber = readWinningNumberWithRetry();
 
         LottoResult lottoResult = lottoMatcher.match(lottos, winningNumber);
@@ -39,6 +42,13 @@ public class LottoController {
 
     private PurchaseAmount readPurchaseAmountWithRetry() {
         return retryOnException(inputHandler::readPurchaseAmount);
+    }
+
+    private void printGeneratedLottos(Lottos lottos) {
+        outputHandler.printGeneratedLottosNumber(lottos.size());
+        for (Lotto lotto : lottos) {
+            outputHandler.printGeneratedLotto(lotto);
+        }
     }
 
     private WinningNumber readWinningNumberWithRetry() {

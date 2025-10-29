@@ -1,5 +1,6 @@
 package lotto.handler;
 
+import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
 import lotto.domain.Lottos;
 import lotto.util.OutputFormatter;
@@ -15,8 +16,13 @@ public class OutputHandler {
         this.formatter = formatter;
     }
 
-    public void printLottoNumber(Lottos lottos) {
-        String result = formatter.formatLottoNumber(lottos);
+    public void printGeneratedLottosNumber(int count) {
+        String result = formatter.formatPurchaseLottoCount(count);
+        view.print(result);
+    }
+
+    public void printGeneratedLotto(Lotto lotto) {
+        String result = formatter.formatGeneratedLotto(lotto);
         view.print(result);
     }
 
