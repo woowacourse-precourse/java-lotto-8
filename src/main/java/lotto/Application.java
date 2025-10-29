@@ -14,7 +14,7 @@ public class Application {
         int lottoCount = getLottoCount(amount);
         List<Integer> winningNumbers = getWinningNumbers();
 
-        List<Lotto> lottos = issueLotto(lottoCount);
+        List<Lotto> lottoList = issueLotto(lottoCount);
     }
 
     static int getAmount() {
@@ -53,6 +53,18 @@ public class Application {
     private static void validateNumbers(String[] input) {
         if (input.length != 6) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+        }
+        for (String token : input) {
+            validateToken(token);
+        }
+    }
+
+    private static void validateToken(String token) {
+        int number = 0;
+        try {
+            number = Integer.parseInt(token);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자를 입력해주세요.");
         }
     }
 
