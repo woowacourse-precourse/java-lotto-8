@@ -1,6 +1,8 @@
-package lotto;
+package lotto.service;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -12,9 +14,30 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException("로또 번호는 6개여야 합니다.");
+        }
+        Set<Integer> usedNumbers = new HashSet<>();
+        for (Integer number: numbers) {
+            if (usedNumbers.contains(number)) {
+                throw new IllegalArgumentException("로또 번호는 중복될 수 없습니다.");
+            }
+            usedNumbers.add(number);
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    private int getMatchedAmount(List<Integer> winningNumbers) {
+        HashSet<Integer> winningSet = new HashSet<>(winningNumbers);
+        int matchedAmount = 0;
+        for (Integer number: numbers) {
+            if (winningSet.contains(number)) {
+                matchedAmount += 1;
+            }
+        }
+        return matchedAmount;
+    }
+
 }
