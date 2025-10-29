@@ -6,10 +6,7 @@ import lotto.view.OutputView;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static lotto.service.LottoConfig.*;
 
@@ -23,8 +20,8 @@ public class LottoManager {
         }
     }
 
-    private void validateLottoNumber(int winningNumber) {
-        if (winningNumber < STARTING_NUMBER || winningNumber > ENDING_NUMBER) {
+    private void validateLottoNumber(int lottoNumber) {
+        if (lottoNumber < STARTING_NUMBER || lottoNumber > ENDING_NUMBER) {
             throw new IllegalArgumentException("로또 번호는 1~45 사이의 자연수여야 합니다.");
         }
     }
@@ -32,6 +29,20 @@ public class LottoManager {
     private void validateWinningNumbers(List<Integer> winningNumbers) {
         for (int i = 0; i < winningNumbers.size(); i++) {
             validateLottoNumber(winningNumbers.get(i));
+        }
+    }
+
+    private void validateBonusNumberNotInWinningNumbers(int bonusNumber, List<Integer> winningNumbers) {
+        Set<Integer> winningNumberSet = new HashSet<>(winningNumbers);
+        if (winningNumberSet.contains(bonusNumber)) throw new IllegalArgumentException("보너스 번호와 당첨 번호는 중복될 수 없습니다.");
+    }
+
+    private void validateBonusNumber(int bonusNumber, List<Integer> winningNumbers) {
+        try {
+            validateLottoNumber(bonusNumber);
+            validateBonusNumberNotInWinningNumbers(bonusNumber, winningNumbers);
+        } catch (IllegalArgumentException e) {
+            throw e;
         }
     }
 
@@ -53,7 +64,7 @@ public class LottoManager {
 
         List<Lotto> lottos = getLottos(lottoAmount);
         Lotto winningNumbers = getWinningNumbers();
-        int bonusNumber = getBonusNumber();
+        int bonusNumber = getBonusNumber(winningNumbers.getNumbers());
 
         Map<LottoResult, Integer> totalLottoResult = getLottoResultCountMap(lottos, winningNumbers, bonusNumber);
 
@@ -106,12 +117,12 @@ public class LottoManager {
         OutputView.printRevenueRate(revenueRate);
     }
 
-    private int getBonusNumber() {
+    private int getBonusNumber(List<Integer> winningNumbers) {
         int bonusNumber;
         while (true) {
             try {
                 bonusNumber = InputView.getBonusNumber();
-                validateLottoNumber(bonusNumber);
+                validateBonusNumber(bonusNumber, winningNumbers);
                 return bonusNumber;
             } catch (IllegalArgumentException e) {
                 OutputView.printErrorMessage(e.getMessage());
