@@ -1,4 +1,4 @@
-package lotto.common.view;
+package lotto.view;
 
 import static lotto.common.constants.ViewMessage.MESSAGE_OUTPUT_PROFIT;
 import static lotto.common.constants.ViewMessage.MESSAGE_OUTPUT_PURCHASED_COUNT;

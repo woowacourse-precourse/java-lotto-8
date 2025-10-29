@@ -1,4 +1,4 @@
-package lotto.common.view;
+package lotto.view;
 
 import static lotto.common.constants.ViewMessage.MESSAGE_INPUT_BONUS_NUMBER;
 import static lotto.common.constants.ViewMessage.MESSAGE_INPUT_PURCHASE_AMOUNT;
