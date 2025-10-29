@@ -24,10 +24,6 @@ public class LottoNumber {
         }
     }
 
-    public Integer getValue() {
-        return value;
-    }
-
     @Override
     public final boolean equals(final Object o) {
         if (!(o instanceof final LottoNumber that)) {
@@ -45,5 +41,9 @@ public class LottoNumber {
     @Override
     public String toString() {
         return value.toString();
+    }
+
+    public Integer getValue() {
+        return value;
     }
 }
