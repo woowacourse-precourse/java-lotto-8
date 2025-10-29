@@ -31,27 +31,22 @@ public enum Rank {
     }
 
     public static Rank of(int matchCount, boolean bonusMatched) {
-        return Arrays.stream(values())
-                .filter(rank -> rank.isSame(matchCount, bonusMatched))
-                .findFirst()
-                .orElse(MISS);
-    }
-
-    private boolean isSame(int matchCount, boolean bonusMatched) {
-        if (this == MISS) {
-            return false;
+        if (matchCount == 6) {
+            return FIRST;
         }
-        if (this.matchCount != matchCount) {
-            return false;
+        if (matchCount == 5 && bonusMatched) {
+            return SECOND;
         }
-        if (this.requiresBonus && !bonusMatched) {
-            return false;
+        if (matchCount == 5) {
+            return THIRD;
         }
-        if (!this.requiresBonus && bonusMatched && this.matchCount == 5) {
-            // 5개 + 보너스 맞추면 SECOND 이어야 함
-            return false;
+        if (matchCount == 4) {
+            return FOURTH;
         }
-        return true;
+        if (matchCount == 3) {
+            return FIFTH;
+        }
+        return MISS;
     }
 
     public boolean shouldDisplay() {
