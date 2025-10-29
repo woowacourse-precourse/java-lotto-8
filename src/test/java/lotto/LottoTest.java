@@ -21,5 +21,10 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("구매 금액이 1,000원 단위가 아니면 예외가 발생한다.")
+    @Test
+    void 구매_금액이_1,000원_단위가_아니면_예외가_발생한다() {
+        assertThatThrownBy(() -> Validator.validatorPurchaseAmonut(3500))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
