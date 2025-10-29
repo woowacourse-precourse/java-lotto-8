@@ -16,8 +16,21 @@ public class Game {
     }
 
     public void play() {
-        output.requestPurchaseAmount();
-        String purchaseAmount = input.consoleInput();
-        validator.purchaseAmount(purchaseAmount);
+
+        int purchaseAmount = savePurchaseAmount();
+
+    }
+
+    private int savePurchaseAmount() {
+        while (true) {
+            try {
+                output.requestPurchaseAmount();
+                String purchaseAmount = input.consoleInput();
+                return validator.purchaseAmount(purchaseAmount);
+            } catch (IllegalArgumentException e) {
+                output.errorMessage(e.getMessage());
+            }
+        }
+
     }
 }
