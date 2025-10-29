@@ -24,3 +24,7 @@
 - [ ] TDD 방법론으로 구현하였는가
 
 # TODO
+
+## Lotto
+- [ ] `LottoTest` 테스트를 강화한다.
+- [ ] `LottoTest` 를 통과하는 로직을 작성한다.
