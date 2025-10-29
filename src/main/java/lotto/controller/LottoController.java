@@ -32,10 +32,8 @@ public class LottoController {
         Lottos lottos = lottoNumberGenerator.generate(purchaseAmount);
         WinningNumber winningNumber = readWinningNumberWithRetry();
 
-        // 당첨 확인
         LottoResult lottoResult = lottoMatcher.matchLotto(lottos, winningNumber);
 
-        // 결과 출력
         outputHandler.printResult(lottoResult);
     }
 

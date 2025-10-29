@@ -5,7 +5,7 @@ public enum ErrorMessage {
     EMPTY_INPUT("입력은 공란일 수 없습니다."),
     INVALID_NUMBER_FORMAT("올바르지 않은 숫자 형식입니다."),
 
-    // 로또 관련
+    // 로또 관련,
     INVALID_LOTTO_NUMBER("로또 번호는 6개여야 합니다."),
 
     // 보너스 숫자 관련
