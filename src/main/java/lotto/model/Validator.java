@@ -4,13 +4,9 @@ public class Validator {
 
 
     public void purchaseAmount(String purchaseAmount) {
-        try {
-            int digitPurchaseAmount = isDigit(purchaseAmount);
-            isThousandUnit(digitPurchaseAmount);
-            isNotZeroOrNegative(digitPurchaseAmount);
-        } catch (IllegalArgumentException e) {
-
-        }
+        int digitPurchaseAmount = isDigit(purchaseAmount);
+        isThousandUnit(digitPurchaseAmount);
+        isNotZeroOrNegative(digitPurchaseAmount);
     }
 
     private void isNotZeroOrNegative(int digitPurchaseAmount) {
