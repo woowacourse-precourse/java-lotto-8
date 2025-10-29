@@ -3,6 +3,8 @@ package lotto;
 import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
+    private static int purchasePrice;
+
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         userInput();
@@ -20,9 +22,10 @@ public class Application {
             String price = Console.readLine();
             try {
                 userInputValidation(price);
+                purchasePrice = Integer.parseInt(price);
                 break;
             } catch (IllegalArgumentException e) {
-                System.err.println("[ERROR]" + e.getMessage());
+                System.err.println("[ERROR] " + e.getMessage());
             }
         }
     }
