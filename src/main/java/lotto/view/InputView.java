@@ -22,6 +22,7 @@ public class InputView {
     }
 
     public int inputBonusNumber() {
+        System.out.println();
         System.out.println(MESSAGE_INPUT_BONUS_NUMBER);
         return Integer.parseInt(Console.readLine());
     }

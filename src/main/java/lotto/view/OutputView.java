@@ -15,10 +15,12 @@ import java.util.List;
 public class OutputView {
 
     public void outputPurchasedLottos(List<List<Integer>> lottos) {
+        System.out.println();
         System.out.printf(MESSAGE_OUTPUT_PURCHASED_COUNT + "\n", lottos.size());
         for (List<Integer> lotto : lottos) {
             System.out.println(orderLottos(lotto));
         }
+        System.out.println();
     }
 
     private String orderLottos(List<Integer> numbers) {
@@ -27,6 +29,7 @@ public class OutputView {
     }
 
     public void outputStatisticsHeader() {
+        System.out.println();
         System.out.println(MESSAGE_OUTPUT_STATISTICS_HEADER);
         System.out.println(MESSAGE_OUTPUT_STATISTICS_SEPARATOR);
     }
