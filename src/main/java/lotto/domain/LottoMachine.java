@@ -8,6 +8,8 @@ import java.util.stream.IntStream;
 
 public class LottoMachine {
 
+    private static final String LOTTO_TICKET_PURCHASE_MESSAGE = "개를 구매했습니다.";
+
     private final Money money;
     private final List<Lotto> lottos;
 
@@ -18,11 +20,15 @@ public class LottoMachine {
 
     public void printLottoTicket() {
         System.out.println();
-        System.out.println(countLottoTicket() + "개를 구매했습니다.");
+        System.out.println(countLottoTicket() + LOTTO_TICKET_PURCHASE_MESSAGE);
 
         for (final Lotto lotto : lottos) {
             System.out.println(lotto);
         }
+    }
+
+    public Integer countLottoTicket() {
+        return money.getValue() / MIN_LOTTO_PRICE;
     }
 
     private List<Lotto> generateLottos() {
@@ -35,10 +41,6 @@ public class LottoMachine {
                     return new Lotto(randomNumbers);
                 })
                 .toList();
-    }
-
-    public Integer countLottoTicket() {
-        return money.getValue() / MIN_LOTTO_PRICE;
     }
 
     public Integer getMoney() {
