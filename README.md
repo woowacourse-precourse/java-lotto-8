@@ -41,5 +41,5 @@
 - [ ] `LottoController` 를 구현한다.
 - [x] `RandomNumbersGenerator` 를 구현한다.
 - [x] `Rank` 를 구현한다.
-- [ ] `Result` 를 구현한다.
+- [x] `Result` 를 구현한다.
 - [x] `WinningNumbers` 를 구현한다.
