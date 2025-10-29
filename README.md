@@ -1,52 +1,27 @@
 # java-lotto-precourse
-로또 구입 금액 입력 지시문을 출력한다
-
-로또 구입 금액 입력을 받는다
-
-로또 구입 금액이 유효한지 확인한다
-
-로또 구입 금액 → 로또 개수를 계산한다
-
-로또 번호 1세트(6개 숫자)를 반환한다(오름차순)
-
-로또 수량을 출력한다
-
-모든 로또 번호 세트를 반환한다
-
-로또 번호 1세트를 출력한다
-
-모든 로또 번호 세트를 출력한다
-
-당첨 번호 입력 지시문을 출력한다
-
-당첨 번호 입력을 받는다
-
-당첨 번호가 유효한지 확인한다
-
-당첨 번호들이 유효한지 확인한다
-
-보너스 번호 입력 지시문을 출력한다
-
-보너스 번호를 입력 받는다
-
-보너스 번호가 유효한지 확인한다
-
-로또 결과 열거형을 정의한다
-
-로또 번호 1세트의 당첨 개수를 확인한다
-
-로또 번호 1세트의 보너스 당첨 여부를 확인한다
-
-로또 번호 1세트의 보상을 확인한다
-
-모든 로또 번호 세트의 당첨 개수, 보너스 당첨 여부를 확인한다
-
-한 등수(1위, 2위 등)의 당첨 결과를 출력한다
-
-전체 당첨 통계를 출력한다
-
-수익률을 계산한다
-
-수익률을 출력한다
-
-예외 상황 에러 문구를 출력한다
+- 로또 구입 금액 입력 지시문을 출력한다: view/OutputView.printBuyAmountRequest()
+- 로또 구입 금액 입력을 받는다: view/InputView.getLottoBuyPrice()
+- 로또 구입 금액이 유효한지 확인한다: service/LottoManager.validateLottoBuyPrice()
+- 로또 구입 금액 -> 로또 개수를 계산한다: service/LottoManager.calculateLottoAmount(int price)
+- 로또 번호 1세트(6개 숫자)를 반환한다(오름차순): util/LottoNumberGenerator.generateLottoNumber()
+- 로또 수량을 출력한다: view/OutputView.printBuyAmount(int amount)
+- 모든 로또 번호 세트를 반환한다: service/LottoManager.generateLottos(int amount)
+- 로또 번호 1세트를 출력한다: view/OutputView.printLottoNumber(List<Integer> lottoNumber)
+- 모든 로또 번호 세트를 출력한다: view/OutputView.printLottoNumbers(List<Lotto> lottos)
+- 당첨 번호 입력 지시문을 출력한다: view/OutputView.printWinningNumberRequest()
+- 당첨 번호 입력을 받는다: view/InputView.getWinningNumbers()
+- 당첨 번호가 유효한지 확인한다: service/LottoManager.validateLottoNumber(int winningNumber)
+- 당첨 번호들이 유효한지 확인한다: service/LottoManager.validateWinningNumbers(int[] winningNumbers)
+- 보너스 번호 입력 지시문을 출력한다: view/OutputView.printBonusNumberRequest()
+- 보너스 번호를 입력 받는다: view/InputView.getBonusNumber()
+- 보너스 번호가 유효한지 확인한다: service/LottoManager.validateLottoNumber(int winningNumber)
+- 로또 결과 열거형: service/LottoResult
+- 로또 번호 1세트의 당첨 개수를 확인한다: service/Lotto.getMatchedAmount(List<Integer> winningNumbers)
+- 로또 번호 1세트의 보너스 당첨 여부를 확인한다: service/Lotto.isBonusMatched(int bonusNumber)
+- 로또 번호 1세트의 보상을 확인한다: service/Lotto.getLottoResult(List<Integer> winningNumbers, int bonusNumber)
+- 모든 로또 번호 세트의 당첨 개수, 보너스 당첨 여부를 확인한다:
+- 한 등수(1위, 2위, etc)의 당첨 결과를 출력한다: view/OutputView.printLottoResult(Map.Entry<LottoResult, Integer> lottoResultEntry)
+- 전체 당첨 통계를 출력한다: view/OutputView.printTotalLottoResult(Map<LottoResult, Integer> totalLottoResult)
+- 수익률을 계산한다: service/LottoManater.calculateRevenueRate(int revenue, int lottoAmount)
+- 수익률을 출력한다: view/OutputView.printRevenueRate(double revenueRate)
+- 예외 상황 에러 문구를 출력한다: view/OutputView.printErrorMessage(String message)
