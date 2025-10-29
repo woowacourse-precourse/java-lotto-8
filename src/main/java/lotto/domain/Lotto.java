@@ -28,7 +28,7 @@ public class Lotto {
              .count();
     }
 
-    public boolean hasBonusNumber(BonusNumber bonusNumber) {
+    public boolean matchBonusNumber(BonusNumber bonusNumber) {
         return lotto.contains(bonusNumber.getBonusNumber());
     }
 
