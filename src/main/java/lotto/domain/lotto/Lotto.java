@@ -6,6 +6,7 @@ import static lotto.domain.lotto.LottoErrorMessage.*;
 import static lotto.domain.lotto.LottoRole.LOTTO_FORMAT_COUNT;
 
 public class Lotto {
+
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -42,5 +43,9 @@ public class Lotto {
         if (numbers.size() != result) {
             throw new IllegalArgumentException(DUPLICATE_LOTTO_NUMBER.getMessage());
         }
+    }
+
+    public List<Integer> getNumbers() {
+        return numbers;
     }
 }
