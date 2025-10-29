@@ -12,6 +12,7 @@ public class Application {
     private static int ticket;
     private static List<Lotto> lottos = new ArrayList<>();
     private static List<Integer> winnings = new ArrayList<>();
+    private static int bonus;
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -20,6 +21,7 @@ public class Application {
         lottoTicket();
         printLotto();
         winningNumberInput();
+        bonusNumberInput();
     }
 
     private static void userInputValidation(String price) {
@@ -97,6 +99,33 @@ public class Application {
                 break;
             } catch (NumberFormatException e) {
                 System.out.println("[ERROR] 당첨 번호는 숫자여야 합니다.");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private static void bonusNumberValidation(int bonusNumber, List<Integer> winningsNumber) {
+        if (bonusNumber < 1 || bonusNumber > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1 ~ 45 사이의 숫자여야 합니다.");
+        }
+
+        if (winningsNumber.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복 될 수 없습니다");
+        }
+    }
+
+    private static void bonusNumberInput() {
+        while (true) {
+            System.out.println("보너스 번호를 입력해 주세요.");
+            String bonusNumberInput = Console.readLine();
+            try {
+                int bonusNumber = Integer.parseInt(bonusNumberInput);
+                bonusNumberValidation(bonusNumber, winnings);
+                bonus = bonusNumber;
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("[ERROR] 보너스 번호는 숫자여야 합니다.");
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
