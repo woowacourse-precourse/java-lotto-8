@@ -35,7 +35,10 @@ public class InputValidator {
     }
 
     public List<Integer> asListInt() {
-        return Arrays.stream(input.split(Constant.SEPARATOR)).map(String::trim).map(Integer::parseInt).toList();
+        return Arrays.stream(input.split(Constant.SEPARATOR))
+                     .map(String::trim)
+                     .map(Integer::parseInt)
+                     .toList();
     }
 
 

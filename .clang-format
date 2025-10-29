@@ -16,3 +16,7 @@ KeepEmptyLines:
   AtStartOfFile: false
   AtStartOfBlock: false
   AtEndOfFile: false
+
+# 메서드 체이닝 줄바꿈
+BreakAfterMethodCallChains: true
+
