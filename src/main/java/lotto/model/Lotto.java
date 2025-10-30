@@ -3,6 +3,7 @@ package lotto.model;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lotto.common.exception.ErrorMessage;
 
 public class Lotto {
 
@@ -23,16 +24,16 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호가 비어있으면 안됩니다.");
+            throw new IllegalArgumentException(ErrorMessage.NULL_LOTTO_NUMBERS.message());
         }
         if (!hasValidSize(numbers)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_SIZE.message());
         }
         if (isDuplicate(numbers)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_LOTTO_NUMBER.message());
         }
         if (isOutOfRange(numbers)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1  ~ 45 범위까지만 허용됩니다.");
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE.message());
         }
     }
 
