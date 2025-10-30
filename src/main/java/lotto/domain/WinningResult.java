@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.text.DecimalFormat;
+import java.util.List;
 import java.util.Map;
 
 public class WinningResult {
@@ -29,7 +30,7 @@ public class WinningResult {
         DecimalFormat rateFormatter = new DecimalFormat("###.#");
         StringBuilder sb = new StringBuilder();
 
-        WinningRank[] ranks = WinningRank.values();
+        List<WinningRank> ranks = WinningRank.getPrintableRanks();
         for (WinningRank rank : ranks) {
             Long count = result.getOrDefault(rank, 0L);
             sb.append(rank).append(" - ").append(count).append("개\n");

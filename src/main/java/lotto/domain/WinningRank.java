@@ -2,6 +2,8 @@ package lotto.domain;
 
 import java.text.DecimalFormat;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -38,6 +40,17 @@ public enum WinningRank {
 
     public Long getPrizeMoney() {
         return prizeMoney;
+    }
+
+    public static List<WinningRank> getPrintableRanks() {
+        return Arrays.stream(values())
+                .filter(WinningRank::isPrintable)
+                .sorted(Comparator.reverseOrder())
+                .toList();
+    }
+
+    private boolean isPrintable() {
+        return this != NONE;
     }
 
     @Override
