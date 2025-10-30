@@ -29,11 +29,11 @@ class PurchaseMoneyServiceTest {
         purchaseMoneyUseCase.registerPurchaseMoney(3000);
 
         // when
-        PurchaseMoney actual = purchaseMoneyProvider.get();
+        PurchaseMoney purchaseMoney = purchaseMoneyProvider.get();
 
         // then
-        assertThat(actual).isNotNull();
-        assertThat(actual.purchaseAbleLottoTicketCount()).isEqualTo(3);
+        assertThat(purchaseMoney).isNotNull();
+        assertThat(purchaseMoney.purchaseAbleLottoTicketCount()).isEqualTo(3);
     }
 
     @Test
@@ -43,11 +43,11 @@ class PurchaseMoneyServiceTest {
         purchaseMoneyUseCase.registerPurchaseMoney(8000);
 
         // when
-        BigDecimal actual = purchaseMoneyUseCase.calculateProfit(Money.from(BigDecimal.valueOf(5000)));
+        BigDecimal profit = purchaseMoneyUseCase.calculateProfit(Money.from(BigDecimal.valueOf(5000)));
 
         // then
-        assertThat(actual).isNotNull();
-        assertThat(actual.compareTo(BigDecimal.valueOf(62.5)) == 0).isTrue();
+        assertThat(profit).isNotNull();
+        assertThat(profit.compareTo(BigDecimal.valueOf(62.5)) == 0).isTrue();
     }
 
     private static final class MockitoPurChaseMoneyProvider implements Provider<PurchaseMoney> {
