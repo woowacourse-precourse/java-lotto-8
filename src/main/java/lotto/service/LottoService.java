@@ -38,17 +38,27 @@ public class LottoService {
         int bonus = winningNumbers.getBonusNumber();
 
         for (Lotto lotto : lottos) {
-            List<Integer> nums = lotto.getNumbers();
-
-            int match = (int) nums.stream().filter(winNums::contains).count();
-            boolean bonusMatched = nums.contains(bonus);
-
-            Rank rank = Rank.of(match, bonusMatched);
+            Rank rank = determineRank(lotto, winNums, bonus);
             counts.merge(rank, 1, Integer::sum);
             totalPrize += rank.prize();
         }
 
         return new Result(counts, totalPrize);
+    }
+
+    private Rank determineRank(Lotto lotto, List<Integer> winNums, int bonus) {
+        List<Integer> numbers = lotto.getNumbers();
+        int match = countMatches(numbers, winNums);
+        boolean bonusMatched = isBonusMatched(numbers, bonus);
+        return Rank.of(match, bonusMatched);
+    }
+
+    private int countMatches(List<Integer> lottos, List<Integer> winNums) {
+        return (int) lottos.stream().filter(winNums::contains).count();
+    }
+
+    private boolean isBonusMatched(List<Integer> lottos, int bonus) {
+        return lottos.contains(bonus);
     }
 
     public String profitPercent(Result result, int purchaseAmount) {
