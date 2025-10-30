@@ -9,7 +9,7 @@ import java.util.List;
 
 public class LottoNumbersGenerator {
 
-    public List<Integer> generateLottoNumbers() {
+    public static List<Integer> generateLottoNumbers() {
         return Randoms.pickUniqueNumbersInRange(LOTTO_LOWER_BOUND, LOTTO_UPPER_BOUND, NUMBERS_COUNT);
     }
 }
