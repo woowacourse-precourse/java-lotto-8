@@ -8,5 +8,9 @@ public class InputView {
         System.out.println(Constant.MessageConstants.INPUT_PURCHASE_PROMPT);
         return Console.readLine();
     }
+    public static String inputBonusNumber() {
+        System.out.println(Constant.MessageConstants.INPUT_BOUNS_NUMBER_PROMPT);
+        return Console.readLine();
+    }
 
 }
