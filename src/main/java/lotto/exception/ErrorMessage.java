@@ -12,6 +12,7 @@ public enum ErrorMessage {
 
     // 보너스 숫자 관련
     INVALID_BONUS_NUMBER_RANGE("보너스 숫자는 1~45 사이여야 합니다."),
+    BONUS_NUMBER_DUPLICATED_WINNING_NUMBER("보너스 숫자는 당첨 숫자와 중복될 수 없습니다."),
 
     //금액 관련
     INVALID_AMOUNT_FORMAT("올바르지 않은 금액 형식입니다."),
