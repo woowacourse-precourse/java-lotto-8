@@ -2,8 +2,10 @@ package lotto;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Collectors;
 
 public class Application {
@@ -11,12 +13,17 @@ public class Application {
         //돈 입력 받기
         int money= inputMoney();
         //당첨 번호 입력 받기
-        ArrayList<Integer> winningNumbers= readWinningNumbers();
+        List<Integer> winningNumbers= readWinningNumbers();
         //보너스 번호 입력 받기
         int bonus=readBonus();
-
-
-
+        ArrayList<Lotto> lottoTickets = new ArrayList<>();
+        //롯또 만들기
+        for (int i=0; i<money/1000;i++){
+            Lotto lotto=new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6));
+            lotto.printNumbers();
+            lottoTickets.add(lotto);
+        }
+        //당첨 체크
 
     }
     //인풋 받기 함수
@@ -45,7 +52,7 @@ public class Application {
         return number;
     }
     //당첨 번호 받기 함수
-    private static ArrayList<Integer> readWinningNumbers() {
+    private static List<Integer> readWinningNumbers() {
         while (true) {
             try {
                 String input = readLine();
@@ -56,7 +63,7 @@ public class Application {
         }
     }
 
-    private static ArrayList<Integer> parseWinningNumbers(String input) {
+    private static List<Integer> parseWinningNumbers(String input) {
         try {
             return Arrays.stream(input.split(","))
                 .map(String::trim)
