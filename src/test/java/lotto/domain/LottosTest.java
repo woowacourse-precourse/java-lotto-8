@@ -4,13 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class LottosTest {
     private static final Integer BONUS_NUMBER = 10;
-    
+
     @DisplayName("당첨 결과에 대한 등수별 개수 집계")
     @Test
     void 당첨_등수별_개수_집계() {
@@ -42,12 +41,7 @@ class LottosTest {
                 List.of(11, 12, 13, 14, 15, 16)         // 꽝
         );
 
-        NumberPicker mockNumberPicker = createMockNumberPicker(generatedNumbers);
+        NumberPicker mockNumberPicker = new MockNumberPicker(generatedNumbers);
         return new Lottos(generatedNumbers.size(), mockNumberPicker);
-    }
-
-    private NumberPicker createMockNumberPicker(List<List<Integer>> generatedNumbers) {
-        AtomicInteger index = new AtomicInteger(0);
-        return (start, end, count) -> generatedNumbers.get(index.getAndIncrement());
     }
 }
