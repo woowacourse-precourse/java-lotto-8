@@ -1,5 +1,8 @@
 package lotto.service;
 
+import static lotto.exception.LottoErrorMessage.INVALID_UNIT_OF_MONEY;
+import static lotto.exception.LottoErrorMessage.TOO_LITTLE_MONEY;
+
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,10 +40,10 @@ public class LottoService {
 
     private void isValidatePurchasingMoney(int money) {
         if (money <= 1000) {
-            throw new IllegalArgumentException("금액은 1000원 이상이어야 합니다.");
+            throw new IllegalArgumentException(TOO_LITTLE_MONEY.getMessage());
         }
         if (money % 1000 > 0) {
-            throw new IllegalArgumentException("금액은 1000원 단위여야 합니다.");
+            throw new IllegalArgumentException(INVALID_UNIT_OF_MONEY.getMessage());
         }
     }
 

@@ -1,5 +1,7 @@
 package lotto.service;
 
+import static lotto.exception.LottoErrorMessage.INVALID_UNIT_OF_MONEY;
+import static lotto.exception.LottoErrorMessage.TOO_LITTLE_MONEY;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
@@ -15,7 +17,7 @@ class LottoServiceTest {
         // when & then
         assertThatThrownBy(() -> lottoService.purchases(money))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("금액은 1000원 단위여야 합니다.");
+                .hasMessage(INVALID_UNIT_OF_MONEY.getMessage());
     }
 
     @Test
@@ -27,6 +29,6 @@ class LottoServiceTest {
         // when & then
         assertThatThrownBy(() -> lottoService.purchases(money))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("금액은 1000원 이상이어야 합니다.");
+                .hasMessage(TOO_LITTLE_MONEY.getMessage());
     }
 }
