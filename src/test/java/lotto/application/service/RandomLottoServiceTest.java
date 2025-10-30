@@ -24,7 +24,7 @@ class RandomLottoServiceTest {
     @BeforeEach
     void init() {
         lottoTicketsProvider = new MockitoLottoTicketsProvider();
-        lottoTicketsUseCase = new RandomLottoService(FIXED_GENERATOR, lottoTicketsProvider, new LottoRowMapper());
+        lottoTicketsUseCase = new RandomLottoService(FIXED_GENERATOR, lottoTicketsProvider);
     }
 
 

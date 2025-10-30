@@ -15,12 +15,10 @@ import java.util.stream.Stream;
 public class RandomLottoService implements LottoTicketsUseCase {
     private final LottoNumberGenerator lottoNumberGenerator;
     private final Provider<LottoTickets> provider;
-    private final LottoRowMapper lottoRowMapper;
 
-    public RandomLottoService(LottoNumberGenerator lottoNumberGenerator, Provider<LottoTickets> provider, LottoRowMapper lottoRowMapper) {
+    public RandomLottoService(LottoNumberGenerator lottoNumberGenerator, Provider<LottoTickets> provider) {
         this.lottoNumberGenerator = lottoNumberGenerator;
         this.provider = provider;
-        this.lottoRowMapper = lottoRowMapper;
     }
 
     @Override
@@ -37,16 +35,18 @@ public class RandomLottoService implements LottoTicketsUseCase {
     @Override
     public List<LottoRow> crateLottoRow() {
         LottoTickets lottoTickets = getLottoTickets();
-        return lottoTickets.asList()
-                .stream()
+        return lottoTickets.asList().stream()
                 .map(LottoTicket::value)
-                .map(lottoRowMapper::toRow)
+                .map(this::toRow)
                 .toList();
     }
 
     @Override
     public LottoTickets getLottoTickets() {
         return provider.get();
+    }
+    private LottoRow toRow(Lotto lotto) {
+        return new LottoRow(lotto.value());
     }
 
 }
