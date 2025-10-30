@@ -18,10 +18,6 @@ public class LottoInputParser {
         return paymentAmount;
     }
 
-    public int parsePurchaseCount(String purchaseCountInput) {
-        return parsePositiveInteger(purchaseCountInput);
-    }
-
     public Set<Integer> parseLottoNumbers(String lottoNumbersInput) {
         try {
             String[] lottoNumbers = lottoNumbersInput.split(",");
@@ -33,7 +29,7 @@ public class LottoInputParser {
                 throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않는 6개여야 합니다.");
             return unorderedLottoNumbers;
         } catch (Exception e) {
-            throw new IllegalArgumentException("[ERROR] 쉼표 구분자를 통해 6개의 숫자를 구분해주세요.");
+            throw new IllegalArgumentException("[ERROR] 쉼표 구분자를 통해 중복되지 않는 6개의 숫자를 구분해주세요.");
         }
     }
 
