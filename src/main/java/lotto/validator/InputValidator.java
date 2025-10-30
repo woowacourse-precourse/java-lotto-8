@@ -10,8 +10,12 @@ import lotto.constant.Constant;
 public class InputValidator {
     private final String input;
 
-    public InputValidator(String input) {
+    private InputValidator(String input) {
         this.input = input;
+    }
+
+    public static InputValidator of(String input) {
+        return new InputValidator(input);
     }
 
     public InputValidator checkEmpty() {
