@@ -1,5 +1,11 @@
 package lotto.controller;
 
+import static lotto.domain.Rank.FIVE;
+import static lotto.domain.Rank.FIVE_BONUS;
+import static lotto.domain.Rank.FOUR;
+import static lotto.domain.Rank.SIX;
+import static lotto.domain.Rank.THREE;
+
 import java.util.List;
 import java.util.Map;
 import lotto.domain.Lotto;
@@ -23,30 +29,35 @@ public class LottoController {
     }
 
     public void run() {
-        int purchaseAmount = inputView.inputPurchaseAmount();
+        try {
+            int purchaseAmount = inputView.inputPurchaseAmount();
 
-        List<Lotto> lottos = lottoService.buy(purchaseAmount);
-        outputView.outputPurchasedLottos(
-                lottos.stream().map(Lotto::getNumbers).toList()
-        );
+            List<Lotto> lottos = lottoService.buy(purchaseAmount);
+            outputView.outputPurchasedLottos(
+                    lottos.stream().map(Lotto::getNumbers).toList()
+            );
 
-        List<Integer> winning = inputView.inputWinningNumbers();
-        int bonus = inputView.inputBonusNumber();
-        WinningNumbers winningNumbers = new WinningNumbers(winning, bonus);
+            List<Integer> winning = inputView.inputWinningNumbers();
+            int bonus = inputView.inputBonusNumber();
+            WinningNumbers winningNumbers = new WinningNumbers(winning, bonus);
 
-        Result result = lottoService.evaluate(lottos, winningNumbers);
+            Result result = lottoService.evaluate(lottos, winningNumbers);
 
-        outputView.outputStatisticsHeader();
-        Map<Rank, Integer> counts = result.counts();
-        outputView.outputStatistics(
-                counts.getOrDefault(Rank.THREE, 0),
-                counts.getOrDefault(Rank.FOUR, 0),
-                counts.getOrDefault(Rank.FIVE, 0),
-                counts.getOrDefault(Rank.FIVE_BONUS, 0),
-                counts.getOrDefault(Rank.SIX, 0)
-        );
+            outputView.outputStatisticsHeader();
+            Map<Rank, Integer> counts = result.counts();
+            outputView.outputStatistics(
+                    counts.getOrDefault(THREE, 0),
+                    counts.getOrDefault(FOUR, 0),
+                    counts.getOrDefault(FIVE, 0),
+                    counts.getOrDefault(FIVE_BONUS, 0),
+                    counts.getOrDefault(SIX, 0)
+            );
 
-        String profit = lottoService.profitPercent(result, purchaseAmount);
-        outputView.outputProfit(profit);
+            String profit = lottoService.profitPercent(result, purchaseAmount);
+            outputView.outputProfit(profit);
+        } catch (IllegalArgumentException ex) {
+            System.out.println(ex.getMessage());
+            return;
+        }
     }
 }
