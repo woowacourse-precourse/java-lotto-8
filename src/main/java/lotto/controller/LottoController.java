@@ -38,7 +38,7 @@ public class LottoController {
 
         Set<Integer> myLottoNumbers = getMyLottoNumbers();
 
-        int bonusNumber = getBonusNumber();
+        int bonusNumber = getBonusNumber(myLottoNumbers);
         Map<LottoReward, Integer> lottoRewardCount = lottoService.getLottoRewardCount(lottos, myLottoNumbers, bonusNumber);
 
         showStatistics(lottoRewardCount, paymentAmount);
@@ -66,9 +66,9 @@ public class LottoController {
         return repeatUntilValid(lottoInputProcessor::processUserLottoNumbers);
     }
 
-    private int getBonusNumber() {
+    private int getBonusNumber(Set<Integer> myLottoNumbers) {
         lottoOutputProcessor.printMessage(REQUEST_BONUS_NUMBER.getMessage());
-        return repeatUntilValid(lottoInputProcessor::processBonusNumber);
+        return repeatUntilValid(() -> lottoInputProcessor.processBonusNumber(myLottoNumbers));
     }
 
     private <T> T repeatUntilValid(Supplier<T> inputSupplier) {

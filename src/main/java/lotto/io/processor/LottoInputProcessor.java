@@ -1,31 +1,31 @@
 package lotto.io.processor;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.io.parser.LottoInputParser;
+import lotto.io.validator.LottoInputValidator;
 
 import java.util.Set;
 
 public class LottoInputProcessor {
 
-    private final LottoInputParser inputParser;
+    private final LottoInputValidator inputVlidator;
 
-    public LottoInputProcessor(LottoInputParser inputParser) {
-        this.inputParser = inputParser;
+    public LottoInputProcessor(LottoInputValidator inputParser) {
+        this.inputVlidator = inputParser;
     }
 
     public int processPayment(){
         String paymentInput = Console.readLine();
-        return inputParser.parsePayment(paymentInput);
+        return inputVlidator.validatePayment(paymentInput);
     }
 
     public Set<Integer> processUserLottoNumbers(){
         String userLottoNumbersInput = Console.readLine();
-        return inputParser.parseLottoNumbers(userLottoNumbersInput);
+        return inputVlidator.validateLottoNumbers(userLottoNumbersInput);
     }
 
-    public int processBonusNumber(){
+    public int processBonusNumber(Set<Integer> myLottoNumbers){
         String bonusNumberInput = Console.readLine();
-        return inputParser.parseBonusNumber(bonusNumberInput);
+        return inputVlidator.validateBonusNumber(bonusNumberInput,myLottoNumbers);
     }
 
 }

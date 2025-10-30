@@ -1,4 +1,4 @@
-package lotto.io.parser;
+package lotto.io.validator;
 
 import java.util.Arrays;
 import java.util.Set;
@@ -9,9 +9,9 @@ import static lotto.io.constant.LottoUnit.LOTTO_PRICE;
 import static lotto.lottogenerator.LottoNumbersGenerator.END;
 import static lotto.lottogenerator.LottoNumbersGenerator.START;
 
-public class LottoInputParser {
+public class LottoInputValidator {
 
-    public int parsePayment(String paymentInput) {
+    public int validatePayment(String paymentInput) {
         int paymentAmount = parsePositiveInteger(paymentInput);
         if (paymentAmount % LOTTO_PRICE.getUnit() != 0) {
             throw new IllegalArgumentException(UNIT_ERROR.getMessage());
@@ -19,12 +19,12 @@ public class LottoInputParser {
         return paymentAmount;
     }
 
-    public Set<Integer> parseLottoNumbers(String lottoNumbersInput) {
+    public Set<Integer> validateLottoNumbers(String lottoNumbersInput) {
         try {
             String[] lottoNumbers = lottoNumbersInput.split(",");
             Set<Integer> unorderedLottoNumbers = Arrays.stream(lottoNumbers)
                     .map(this::parsePositiveInteger)
-                    .peek(LottoInputParser::checkLottoNumberRange)
+                    .peek(LottoInputValidator::checkLottoNumberRange)
                     .collect(Collectors.toSet());
             if (unorderedLottoNumbers.size() != 6)
                 throw new IllegalArgumentException(NUMBER_DUPLICATED_ERROR.getMessage());
@@ -34,9 +34,11 @@ public class LottoInputParser {
         }
     }
 
-    public int parseBonusNumber(String bonusNumberInput) {
+    public int validateBonusNumber(String bonusNumberInput, Set<Integer> myLottoNumbers) {
         int bonusNumber = parsePositiveInteger(bonusNumberInput);
         checkLottoNumberRange(bonusNumber);
+        if(myLottoNumbers.contains(bonusNumber))
+            throw new IllegalArgumentException(INVALID_BONUS_NUMBER.getMessage());
         return bonusNumber;
     }
 
