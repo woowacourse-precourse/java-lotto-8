@@ -16,10 +16,7 @@ public enum Message
     NUMBER("개"),
     TOTAL("총 수익률은 "),
     PERCENT("%%입니다."),
-    HYPHEN(" - "),
-    OPENBRACKET("["),
-    CLOSEBRACKET("]"),
-    COMMA(", ");
+    HYPHEN(" - ");
 
 
     private final String message;

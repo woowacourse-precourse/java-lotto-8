@@ -2,8 +2,6 @@ package lotto.domain;
 
 import lotto.view.ErrorMessage;
 
-import java.util.List;
-
 public class BonusNumber
 {
     private static final int MIN_NUMBER = 1;

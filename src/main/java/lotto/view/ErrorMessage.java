@@ -3,7 +3,6 @@ package lotto.view;
 public enum ErrorMessage
 {
     ERROR("[ERROR]"),
-    EMPTYINPUT("빈 문자열이 입력 되었습니다."),
     DUPLICATIONBONUS("입력한 보너스 번호는 중복되었습니다."),
     NEGATIVE("입력한 금액은 양수여야 합니다."),
     NOTSIX("입력 받은 숫자가 6개가 아닙니다."),
