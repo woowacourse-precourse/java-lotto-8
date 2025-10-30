@@ -26,24 +26,24 @@ public class Lotto {
         }
     }
 
-    public WinningRank getWinningRank(List<Integer> winningNumber, Integer bonusNumber) {
-        Long matchCount = getMatchCount(winningNumber);
-        boolean hasBonusMatch = hasBonusMatch(winningNumber, bonusNumber, matchCount);
+    public WinningRank getWinningRank(List<Integer> winningNumbers, Integer bonusNumber) {
+        Long matchCount = getMatchCount(winningNumbers);
+        boolean hasBonusMatch = hasBonusMatch(matchCount, bonusNumber);
 
         return WinningRank.getWinningRank(matchCount.intValue(), hasBonusMatch);
     }
 
-    private Long getMatchCount(List<Integer> predictedNumber) {
+    private Long getMatchCount(List<Integer> winningNumbers) {
         return numbers.stream()
-                .filter(predictedNumber::contains)
+                .filter(winningNumbers::contains)
                 .count();
     }
 
-    private boolean hasBonusMatch(List<Integer> predictedNumber, Integer bonusNumber, Long matchCount) {
+    private boolean hasBonusMatch(Long matchCount, Integer bonusNumber) {
         boolean hasBonusMatch = false;
 
         if (matchCount.equals(MATCH_COUNT_FOR_BONUS_CHECK)) {
-            hasBonusMatch = predictedNumber.contains(bonusNumber);
+            hasBonusMatch = numbers.contains(bonusNumber);
         }
 
         return hasBonusMatch;
