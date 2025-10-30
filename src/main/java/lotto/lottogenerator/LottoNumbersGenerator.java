@@ -12,27 +12,21 @@ public class LottoNumbersGenerator {
 
     public final static int START = 1;
     public final static int END = 45;
+    private final static int COUNT = 6;
+
     private final RandomNumberGenerator randomNumberGenerator;
 
     public LottoNumbersGenerator(RandomNumberGenerator randomNumberGenerator) {
         this.randomNumberGenerator = randomNumberGenerator;
     }
 
-    public int generateSingleLottoNumber(int start, int end) {
-        return randomNumberGenerator.generateRandomNumberInRange(start, end);
-    }
-
     public List<Integer> generateLottoNumbers() {
-        final Set<Integer> lottoNumbers = new HashSet<>();
-        while (lottoNumbers.size() < 6)
-            lottoNumbers.add(generateSingleLottoNumber(START, END));
-        return getSortedLottoNumbersASC(lottoNumbers);
+        return getSortedLottoNumbersASC(randomNumberGenerator.generateUniqueNumbersInRangeWithCount(START, END, COUNT));
     }
 
-    public List<Integer> getSortedLottoNumbersASC(Set<Integer> lottoNumbers){
-        List<Integer> sortedLottoNumbers = new ArrayList<>(lottoNumbers);
-        Collections.sort(sortedLottoNumbers);
-        return sortedLottoNumbers;
+    private List<Integer> getSortedLottoNumbersASC(List<Integer> lottoNumbers) {
+        Collections.sort(lottoNumbers);
+        return lottoNumbers;
     }
 
 }

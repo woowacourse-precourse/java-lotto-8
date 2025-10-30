@@ -1,5 +1,7 @@
 package lotto.lottogenerator.randomnumbergenerator;
 
+import java.util.List;
+
 public interface RandomNumberGenerator {
-    int generateRandomNumberInRange(int start, int end);
+    List<Integer> generateUniqueNumbersInRangeWithCount(int start, int end, int count);
 }
