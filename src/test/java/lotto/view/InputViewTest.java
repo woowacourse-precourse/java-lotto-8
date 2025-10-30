@@ -117,4 +117,31 @@ class InputViewTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+
+
+    @Test
+    @DisplayName("[SUCCESS] 보너스 번호는 1~45 범위의 1개의 숫자여야 한다.")
+    void 보너스_번호_범위() {
+        // given
+        String rawNumber = "7";
+        int expected = 7;
+
+        // when
+        int winningNumbers = inputView.getBonusNumber(rawNumber);
+
+        // then
+        Assertions.assertThat(winningNumbers).isEqualTo(expected);
+    }
+
+    @Test
+    @DisplayName("[ERROR] 보너스 번호에 숫자가 아닌 문자가 포함되면 예외가 발생한다.")
+    void 당첨_숫자_정수_x() {
+        // given
+        String rawNumber = "1,";
+
+        // when & then
+        Assertions.assertThatThrownBy(() -> inputView.getBonusNumber(rawNumber))
+                .hasMessageContaining(WINNING_NUMBER_NOT_INTEGER.getMessage())
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
