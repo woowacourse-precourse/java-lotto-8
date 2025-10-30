@@ -2,6 +2,7 @@ package lotto.domain.lotto;
 
 import lotto.interfaces.adapter.outbound.ErrorMessages;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.IntSupplier;
 
@@ -15,8 +16,8 @@ public class WinningLotto {
         this.bonusNumber = bonusNumber;
     }
 
-    public static WinningLotto of(Lotto winningLotto) {
-        return new WinningLotto(winningLotto, null);
+    public static WinningLotto of(List<Integer> numbers) {
+        return new WinningLotto(new Lotto(numbers), null);
     }
 
     public WinningLotto with(BonusNumber bonusNumber) {
@@ -25,10 +26,10 @@ public class WinningLotto {
     }
 
     public int countMatches(Lotto other) {
-        return this.lotto.calculateContainsMatchesNumber(other);
+        return this.lotto.calculateIncludeMatchesCount(other);
     }
 
-    public int countMatchesIncludingBonus(Lotto other) {
+    public int countMatchesIncludeBonusNumber(Lotto other) {
         return countMatches(other) + calculateMatchesBonusNumber(other);
     }
 
@@ -37,21 +38,21 @@ public class WinningLotto {
         return bonusNumberHelper(other);
     }
 
-    private int bonusNumberHelper(Lotto lotto) {
-        boolean contains = lotto.contains(bonusNumber.getNumber());
+    private int bonusNumberHelper(Lotto other) {
+        boolean contains = other.contains(bonusNumber.getNumber());
         return strategy.get(contains).getAsInt();
     }
 
 
     private void checkBonusNumberPresent() {
         if (bonusNumber == null) {
-            throw new IllegalArgumentException(ErrorMessages.BONUS_NUMBER_NULL_VALIDATE.formatObject());
+            throw new IllegalArgumentException(ErrorMessages.BONUS_NUMBER_NULL_MESSAGE.formatObject());
         }
     }
 
     private void duplicateBonusNumberValidate(BonusNumber bonusNumber) {
         if (lotto.contains(bonusNumber.getNumber())) {
-            throw new IllegalArgumentException(ErrorMessages.BONUS_NUMBER_DUPLICATE_WITH_WINNING_NUMBERS.formatObject());
+            throw new IllegalArgumentException(ErrorMessages.BONUS_NUMBER_DUPLICATE_WITH_WINNING_NUMBERS_MESSAGE.formatObject());
         }
     }
 }

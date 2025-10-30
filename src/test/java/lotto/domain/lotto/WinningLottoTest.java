@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -13,15 +14,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class WinningLottoTest {
     private static WinningLotto createWinningLotto() {
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        return WinningLotto.of(lotto);
+        return WinningLotto.of(List.of(1, 2, 3, 4, 5, 6));
     }
-
-    private static Lotto createLotto(int... arg) {
-        List<Integer> numbers = Arrays.stream(arg)
-                .boxed()
-                .toList();
-        return new Lotto(numbers);
+    private static Lotto createLotto(int... args) {
+        return Arrays.stream(args).boxed()
+                .collect(Collectors.collectingAndThen(Collectors.toList(), Lotto::new));
     }
 
     @Test
@@ -29,16 +26,16 @@ class WinningLottoTest {
     void 보너스_번호_당첨_번호_중복_예외_테스트() {
         assertThatThrownBy(() -> createWinningLotto().with(new BonusNumber(6)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.BONUS_NUMBER_DUPLICATE_WITH_WINNING_NUMBERS.formatObject());
+                .hasMessage(ErrorMessages.BONUS_NUMBER_DUPLICATE_WITH_WINNING_NUMBERS_MESSAGE.formatObject());
 
     }
 
     @Test
     @DisplayName("보너스 번호를 초기화 하지 않을경우 예외 발생")
     void 보너스_번호_초기화_예외_테스트() {
-        assertThatThrownBy(() -> createWinningLotto().countMatchesIncludingBonus(createLotto(1, 2, 3, 4, 5, 6)))
+        assertThatThrownBy(() -> createWinningLotto().countMatchesIncludeBonusNumber(createLotto(1, 2, 3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.BONUS_NUMBER_NULL_VALIDATE.formatObject());
+                .hasMessage(ErrorMessages.BONUS_NUMBER_NULL_MESSAGE.formatObject());
     }
 
     @Test
@@ -71,12 +68,12 @@ class WinningLottoTest {
         WinningLotto winningLotto = createWinningLotto().with(new BonusNumber(7));
 
         // when
-        int allMatch = winningLotto.countMatchesIncludingBonus(createLotto(1, 2, 3, 4, 5, 6));
-        int fiveMatch = winningLotto.countMatchesIncludingBonus(createLotto(1, 2, 3, 4, 5, 7));
-        int fourMatch = winningLotto.countMatchesIncludingBonus(createLotto(1, 2, 3, 4, 7, 8));
-        int threeMatch = winningLotto.countMatchesIncludingBonus(createLotto(1, 2, 3, 7, 8, 9));
-        int twoMatch = winningLotto.countMatchesIncludingBonus(createLotto(1, 2, 7, 8, 9, 10));
-        int oneMatch = winningLotto.countMatchesIncludingBonus(createLotto(1, 7, 8, 9, 10, 11));
+        int allMatch = winningLotto.countMatchesIncludeBonusNumber(createLotto(1, 2, 3, 4, 5, 6));
+        int fiveMatch = winningLotto.countMatchesIncludeBonusNumber(createLotto(1, 2, 3, 4, 5, 7));
+        int fourMatch = winningLotto.countMatchesIncludeBonusNumber(createLotto(1, 2, 3, 4, 7, 8));
+        int threeMatch = winningLotto.countMatchesIncludeBonusNumber(createLotto(1, 2, 3, 7, 8, 9));
+        int twoMatch = winningLotto.countMatchesIncludeBonusNumber(createLotto(1, 2, 7, 8, 9, 10));
+        int oneMatch = winningLotto.countMatchesIncludeBonusNumber(createLotto(1, 7, 8, 9, 10, 11));
 
         // then
         assertThat(allMatch).isEqualTo(6);
