@@ -53,5 +53,17 @@ class NumberParserTest {
                             .isInstanceOf(IllegalArgumentException.class)
             );
         }
+
+        @Test
+        void 정수_범위를_초과하면_예외가_발생한다() {
+            assertThatThrownBy(() -> NumberParser.parseInt("2147483648"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
+
+        @Test
+        void 정수_범위를_초과하는_값이_하나라도_있으면_예외가_발생한다() {
+            assertThatThrownBy(() -> NumberParser.parseNumbers("1,2,2147483648,4,5,6"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
     }
 }
