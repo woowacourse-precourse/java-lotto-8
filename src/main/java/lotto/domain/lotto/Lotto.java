@@ -7,11 +7,14 @@ import java.util.List;
 
 public class Lotto {
     private static final int LOTTO_SIZE = 6;
+    private static final int LOTTO_NUMBER_MIN = 1;
+    private static final int LOTTO_NUMBER_MAX = 45;
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
         rangeWithinValidate(numbers);
         duplicateNumbersValidate(numbers);
+        outOfRangeValidate(numbers);
         this.numbers = sorted(numbers);
     }
 
@@ -46,6 +49,16 @@ public class Lotto {
         if (exceptedDuplicateNumbers != LOTTO_SIZE) {
             throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBERS_DUPLICATE_MESSAGE.formatObject());
         }
+    }
+
+    private void outOfRangeValidate(List<Integer> numbers) {
+        if (numbers.stream().anyMatch(this::isOutOfRange)) {
+            throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBER_OUT_OF_RANGE.formatObject());
+        }
+    }
+
+    private boolean isOutOfRange(Integer number) {
+        return number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX;
     }
 
 }

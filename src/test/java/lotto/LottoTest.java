@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -80,6 +81,20 @@ class LottoTest {
         assertThat(threeMatch).isEqualTo(3);
         assertThat(twoMatch).isEqualTo(2);
         assertThat(oneMatch).isEqualTo(1);
+    }
+
+    @ParameterizedTest
+    @DisplayName("로또 범위를 초과했을 경우 예외")
+    @ValueSource(ints = {-1, 0, 46})
+    void 로또_범위를_초과할_경우_예외(int n) {
+        // give
+        List<Integer> numbers = new ArrayList<>(List.of(1, 2, 3, 4, 5));
+
+        // when
+        numbers.add(n);
+        assertThatThrownBy(() -> new Lotto(numbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ErrorMessages.LOTTO_NUMBER_OUT_OF_RANGE.formatObject());
     }
 
 }
