@@ -34,11 +34,7 @@ class MoneyTest {
 
         // when
         Money div1 = money2.div(money1);
-        System.out.println(div1.getMoney());
-        Money money = createMoney(13213213);
-        Money div = money.div(money2);
-        System.out.println(div.getMoney());
-        System.out.println(13213213.0 / 5000.0);
+
         // then
         assertThatMoney(div1, 0.625);
     }
@@ -62,7 +58,7 @@ class MoneyTest {
     void mulByQuantity() {
         // give
         Money money = createMoney(1000);
-        Quantity quantity = Quantity.from(BigDecimal.valueOf(5));
+        Quantity quantity = Quantity.from(5L);
 
         // when
         Money mul = money.mul(quantity);

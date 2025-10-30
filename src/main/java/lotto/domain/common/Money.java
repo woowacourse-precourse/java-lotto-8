@@ -41,15 +41,18 @@ public class Money implements Comparable<Money> {
     }
 
     public Money mul(Quantity quantity) {
-        return new Money(this.money.multiply(quantity.value()));
+        return new Money(this.money.multiply(BigDecimal.valueOf(quantity.value())));
     }
 
     public boolean lt(Money other) {
         return compareTo(other) < 0;
     }
 
-    public BigDecimal getMoney() {
+    public BigDecimal value() {
         return money;
+    }
+    public long longValue() {
+        return money.longValue();
     }
 
     @Override
