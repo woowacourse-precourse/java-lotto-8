@@ -11,11 +11,11 @@ public class CalculationUtils {
         return purchaseAmount / 1000;
     }
 
-    public static double calculateProfitRate(int purchaseAmount, int winningAmount){
+    public static double calculateProfitRate(int purchaseAmount, long winningAmount){
         return ((double) winningAmount / purchaseAmount) * 100;
     }
 
-    public static int totalRewardMoney(LottoRank lottoRank){
+    public static long totalRewardMoney(LottoRank lottoRank){
         return Integer.parseInt(lottoRank.getRewardMoney().replace(",",""));
     }
 
