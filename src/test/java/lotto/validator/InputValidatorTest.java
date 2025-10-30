@@ -14,7 +14,7 @@ class InputValidatorTest {
     @Test
     void checkEmpty() {
         String input = "";
-        validator = new InputValidator(input);
+        validator =InputValidator.of(input);
         assertThatThrownBy(() -> validator.checkEmpty())
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -23,14 +23,14 @@ class InputValidatorTest {
     @Test
     void checkNumber1() {
         String input = "123";
-        validator = new InputValidator(input);
+        validator =InputValidator.of(input);
         assertThat(validator.asInt()).isEqualTo(123);
     }
 
     @Test
     void checkNumber2() {
         String input = "1ab";
-        validator = new InputValidator(input);
+        validator =InputValidator.of(input);
         assertThatThrownBy(() -> validator.checkNumeric(""))
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -39,7 +39,7 @@ class InputValidatorTest {
     @DisplayName("숫자를 나열했을 때 Integer리스트 반환")
     void checkNumberList() {
         String numbers = "1,2,3,4,5,6";
-        validator = new InputValidator(numbers);
+        validator = InputValidator.of(numbers);
         assertThat(validator.checkNumeric()
                             .asListInt()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
     }
@@ -48,7 +48,7 @@ class InputValidatorTest {
     @DisplayName("숫자가아닌 문자가 섞여있을 때 예외가 터진다")
     void checkNumberListException() {
         String numbers = "a,2,3,4,5,6";
-        validator = new InputValidator(numbers);
+        validator = InputValidator.of(numbers);
         assertThatThrownBy(() -> validator.checkNumeric("").asListInt())
                 .isInstanceOf(IllegalArgumentException.class);
     }
