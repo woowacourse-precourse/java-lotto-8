@@ -29,25 +29,26 @@ class LottoTest {
 
     @DisplayName("당첨 등수를 확인할 수 있다")
     @ParameterizedTest(name = "{0}")
-    @MethodSource("predictWinningRank")
-    void 당첨_등수_확인(String title, List<Integer> winningNumber, WinningRank expectedRank) {
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 11));
+    @MethodSource("lottoNumbers")
+    void 당첨_등수_확인(String title, List<Integer> lottoNumbers, WinningRank expectedRank) {
+        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        Lotto lotto = new Lotto(lottoNumbers);
 
-        WinningRank rank = lotto.getWinningRank(winningNumber, BONUS_NUMBER);
+        WinningRank rank = lotto.getWinningRank(winningNumbers, BONUS_NUMBER);
 
         assertThat(rank).isEqualTo(expectedRank);
     }
 
-    private static Stream<Arguments> predictWinningRank() {
+    private static Stream<Arguments> lottoNumbers() {
         return Stream.of(
-                Arguments.of("1등: 6개", List.of(1, 2, 3, 4, 5, 11), WinningRank.FIRST),
+                Arguments.of("1등: 6개", List.of(1, 2, 3, 4, 5, 6), WinningRank.FIRST),
                 Arguments.of("2등: 5개 + 보너스 번호", List.of(1, 2, 3, 4, 5, BONUS_NUMBER), WinningRank.SECOND),
-                Arguments.of("3등: 5개", List.of(1, 2, 3, 4, 5, 12), WinningRank.THIRD),
-                Arguments.of("4등: 4개", List.of(1, 2, 3, 4, 6, 13), WinningRank.FORTH),
-                Arguments.of("5등: 3개", List.of(1, 2, 3, 6, 7, 10), WinningRank.FIFTH),
-                Arguments.of("꽝: 2개 이하", List.of(1, 2, 6, 7, 8, 10), WinningRank.NONE),
-                Arguments.of("꽝: 2개 이하", List.of(1, 6, 7, 8, 9, 10), WinningRank.NONE),
-                Arguments.of("꽝: 2개 이하", List.of(0, 6, 7, 8, 9, 10), WinningRank.NONE)
+                Arguments.of("3등: 5개", List.of(1, 2, 3, 4, 5, 11), WinningRank.THIRD),
+                Arguments.of("4등: 4개", List.of(1, 2, 3, 4, 11, 12), WinningRank.FORTH),
+                Arguments.of("5등: 3개", List.of(1, 2, 3, 11, 12, 13), WinningRank.FIFTH),
+                Arguments.of("꽝: 2개 이하", List.of(1, 2, 11, 12, 13, 14), WinningRank.NONE),
+                Arguments.of("꽝: 2개 이하", List.of(1, 11, 12, 13, 14, 15), WinningRank.NONE),
+                Arguments.of("꽝: 2개 이하", List.of(11, 12, 13, 14, 15, 16), WinningRank.NONE)
         );
     }
 }
