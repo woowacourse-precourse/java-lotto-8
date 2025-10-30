@@ -3,6 +3,8 @@ package lotto.validator;
 
 import java.util.Arrays;
 import java.util.List;
+
+import lotto.Error.Error;
 import lotto.constant.Constant;
 
 public class InputValidator {
@@ -19,16 +21,25 @@ public class InputValidator {
         return this;
     }
 
-    public InputValidator checkNumeric(String errorMessage) {
-        if (hasSeparator()) {
-            checkNumbers(errorMessage);
-        }
+    public InputValidator checkNumeric() {
+        List<String> numbers = Arrays.asList(input.split(Constant.SEPARATOR));
 
+        numbers.forEach(num -> {
+            if (!num.trim().matches(Constant.NUMERIC_REGEX)) {
+                throw new IllegalArgumentException(Error.INVALID_NUMBERS_NUMERIC.getMessage());
+            }
+        });
+        return this;
+    }
+
+    public InputValidator checkNumeric(String errorMessage) {
         if (!input.matches(Constant.NUMERIC_REGEX)) {
             throw new IllegalArgumentException(errorMessage);
         }
         return this;
     }
+
+
 
     public int asInt() {
         return Integer.parseInt(input);
@@ -39,21 +50,5 @@ public class InputValidator {
                      .map(String::trim)
                      .map(Integer::parseInt)
                      .toList();
-    }
-
-
-    private boolean hasSeparator() {
-        return input.contains(Constant.SEPARATOR);
-    }
-
-
-    private void checkNumbers(String errorMessage) {
-        List<String> numbers = Arrays.asList(input.split(Constant.SEPARATOR));
-
-        numbers.forEach(num -> {
-            if (!num.trim().matches(Constant.NUMERIC_REGEX)) {
-                throw new IllegalArgumentException(errorMessage);
-            }
-        });
     }
 }

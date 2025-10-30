@@ -2,7 +2,8 @@ package lotto.Error;
 
 public enum Error {
     EMPTY("입력값이 비어있습니다."),
-    INVALID_NUMERIC("숫자를 입력해주세요."),
+    INVALID_NUMERIC("숫자만 입력할 수 있습니다."),
+    INVALID_NUMBERS_NUMERIC("당첨 번호의 입력 형식을 확인해 주세요."),
     INVALID_AMOUNT_UNIT("금액은 1000원 단위로 입력할 수 있습니다."),
     OUT_OF_AMOUNT_LIMIT("로또는 최대 10만원까지 가능합니다"),
     INVALID_BALL_NUMBER("로또 번호는 1 ~ 45까지 가능합니다."),
