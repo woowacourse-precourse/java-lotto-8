@@ -1,0 +1,35 @@
+package lotto.model;
+
+import java.util.Arrays;
+
+public enum LottoRank {
+
+    FIRST_PLACE(6, false, 2000000000),
+    SECOND_PLACE(5, true, 30000000),
+    THIRD_PLACE(5, false, 1500000),
+    FOURTH_PLACE(4, false, 50000),
+    FIFTH_PLACE(3, false, 5000);
+
+    private final int matchingCount;
+    private final boolean hasBonus;
+    private final int prize;
+
+    LottoRank(int matchingCount, boolean hasBouns, int prize) {
+        this.matchingCount = matchingCount;
+        this.hasBonus = hasBouns;
+        this.prize = prize;
+    }
+
+    public static LottoRank from(int matchingCount, boolean hasBouns) {
+        return Arrays.stream(LottoRank.values())
+                .filter(rank -> rank.matchingCount == matchingCount
+                        && rank.getHasBonus() == hasBouns
+                )
+                .findFirst()
+                .orElse(null);
+    }
+
+    public boolean getHasBonus() {
+        return this.hasBonus;
+    }
+}
