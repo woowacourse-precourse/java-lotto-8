@@ -10,9 +10,10 @@ public class WinningNumber {
     }
 
     public Prize match(Lotto userLotto) {
-        int matchCount = winningLotto.matchWinningNumber(userLotto);
-        boolean matchBonus = userLotto.matchBonusNumber(bonusNumber);
+        int matchCount = userLotto.countMatches(winningLotto);
+        boolean matchBonus = userLotto.contains(bonusNumber.getBonusNumber());
 
         return Prize.valueOf(matchCount, matchBonus);
     }
+
 }

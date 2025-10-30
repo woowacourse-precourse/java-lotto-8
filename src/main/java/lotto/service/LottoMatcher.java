@@ -4,7 +4,6 @@ import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
 import lotto.domain.Lottos;
 import lotto.domain.Prize;
-import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningNumber;
 
 public class LottoMatcher {

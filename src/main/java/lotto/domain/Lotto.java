@@ -6,13 +6,13 @@ import lotto.exception.ErrorMessage;
 public class Lotto {
 
     private final static int LOTTO_NUMBER_COUNT = 6;
-    private final List<Integer> lotto;
+    private final List<Integer> numbers;
 
     public Lotto(List<Integer> lotto) {
         validate(lotto);
-        this.lotto = lotto.stream()
-                          .sorted()
-                          .toList();
+        this.numbers = lotto.stream()
+                            .sorted()
+                            .toList();
     }
 
     private void validate(List<Integer> numbers) {
@@ -26,17 +26,21 @@ public class Lotto {
         }
     }
 
-    public int matchWinningNumber(Lotto winningNumbers) {
-        return (int) lotto.stream()
-                          .filter(winningNumbers.getLotto()::contains)
-                          .count();
+    public boolean contains(int number) {
+        return numbers.contains(number);
     }
 
-    public boolean matchBonusNumber(BonusNumber bonusNumber) {
-        return lotto.contains(bonusNumber.getBonusNumber());
+    public int countMatches(Lotto winningNumber) {
+        return (int) numbers.stream()
+                            .filter(winningNumber::contains)
+                            .count();
     }
 
-    public List<Integer> getLotto() {
-        return lotto;
+
+    public List<String> getStringLotto() {
+        return numbers.stream()
+                      .sorted()
+                      .map(String::valueOf)
+                      .toList();
     }
 }

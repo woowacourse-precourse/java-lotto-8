@@ -30,9 +30,8 @@ public class OutputFormatter {
     }
 
     private String formatGeneratedLotto(Lotto lotto) {
-        return lotto.getLotto().stream()
-                    .sorted()
-                    .map(String::valueOf)
+        return lotto.getStringLotto()
+                    .stream()
                     .collect(Collectors.joining(", ", LEFT_SQUARE_BRACKETS, RIGHT_SQUARE_BRACKETS));
     }
 
@@ -52,7 +51,8 @@ public class OutputFormatter {
     }
 
     private String formatPrizeLine(Prize prize, int count) {
-        return String.format(PRIZE_LINE_FORMAT, prize.getDescription(), prize.getPrizeAmount(), count);
+        return String.format(PRIZE_LINE_FORMAT, prize.getDescription(), prize.getPrizeAmount(),
+            count);
     }
 
     public String formatError(String message) {
