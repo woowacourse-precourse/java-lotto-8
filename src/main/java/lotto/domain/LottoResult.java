@@ -33,9 +33,7 @@ public class LottoResult {
     }
 
     public List<PrizeStatistic> getPrizeStatistic() {
-        List<Prize> prizes = Prize.getDisplayOrder();
-
-        return prizes.stream()
+        return Prize.getDisplayOrder().stream()
               .map(prize -> new PrizeStatistic(prize, getCount(prize)))
               .toList();
     }

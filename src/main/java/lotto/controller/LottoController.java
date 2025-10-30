@@ -28,42 +28,29 @@ public class LottoController {
     }
 
     public void run() {
-        PurchaseAmount purchaseAmount = readPurchaseAmountWithRetry();
+        PurchaseAmount purchaseAmount = readWithRetry(inputHandler::readPurchaseAmount);
 
         Lottos lottos = lottoNumberGenerator.generate(purchaseAmount);
         printGeneratedLottos(lottos);
 
-        WinningNumber winningNumber = readWinningNumberWithRetry();
+        WinningNumber winningNumber = readWinningNumber();
 
         LottoResult lottoResult = lottoMatcher.match(lottos, winningNumber);
         outputHandler.printResult(lottoResult, purchaseAmount);
     }
 
-    private PurchaseAmount readPurchaseAmountWithRetry() {
-        return retryOnException(inputHandler::readPurchaseAmount);
-    }
-
     private void printGeneratedLottos(Lottos lottos) {
         outputHandler.printGeneratedLottosNumber(lottos.size());
         outputHandler.printGeneratedLottos(lottos);
-
     }
 
-    private WinningNumber readWinningNumberWithRetry() {
-        Lotto lotto = readLottoWithRetry();
-        BonusNumber bonusNumber = readBonusNumberWithRetry();
-        return new WinningNumber(lotto, bonusNumber);
+    private WinningNumber readWinningNumber() {
+        Lotto winningLotto = readWithRetry(inputHandler::readLotto);
+        BonusNumber bonusNumber = readWithRetry(inputHandler::readBonusNumber);
+        return new WinningNumber(winningLotto, bonusNumber);
     }
 
-    private Lotto readLottoWithRetry() {
-        return retryOnException(inputHandler::readLotto);
-    }
-
-    private BonusNumber readBonusNumberWithRetry() {
-        return retryOnException(inputHandler::readBonusNumber);
-    }
-
-    private <T> T retryOnException(Supplier<T> supplier) {
+    private <T> T readWithRetry(Supplier<T> supplier) {
         while (true) {
             try {
                 return supplier.get();
