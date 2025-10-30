@@ -7,7 +7,7 @@ public enum WinningRecordStandard {
     FIVE_WITH_BONUS(5, 30_000_000),
     SIX(6, 2_000_000_000);
 
-    private final long matchNum;
+    private final int matchNum;
     private final long prize;
 
     WinningRecordStandard(int matchNum, long prize) {
