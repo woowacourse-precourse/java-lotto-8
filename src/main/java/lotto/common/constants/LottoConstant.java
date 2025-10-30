@@ -10,9 +10,5 @@ public final class LottoConstant {
 
     public static final int SCALE_DECIMAL = 1;
 
-    public static final int RANDOM_START_INCLUSIVE = 1;
-    public static final int RANDOM_END_INCLUSIVE = 45;
-    public static final int RANDOM_COUNT = 6;
-
     private LottoConstant() {}
 }

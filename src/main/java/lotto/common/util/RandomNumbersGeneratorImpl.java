@@ -1,8 +1,8 @@
 package lotto.common.util;
 
-import static lotto.common.constants.LottoConstant.RANDOM_COUNT;
-import static lotto.common.constants.LottoConstant.RANDOM_END_INCLUSIVE;
-import static lotto.common.constants.LottoConstant.RANDOM_START_INCLUSIVE;
+import static lotto.common.constants.LottoConstant.LOTTO_MIN_NUMBER;
+import static lotto.common.constants.LottoConstant.LOTTO_MAX_NUMBER;
+import static lotto.common.constants.LottoConstant.LOTTO_SIZE;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.List;
@@ -11,6 +11,6 @@ public class RandomNumbersGeneratorImpl implements RandomNumbersGenerator {
 
     @Override
     public List<Integer> pick() {
-        return Randoms.pickUniqueNumbersInRange(RANDOM_START_INCLUSIVE, RANDOM_END_INCLUSIVE, RANDOM_COUNT);
+        return Randoms.pickUniqueNumbersInRange(LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER, LOTTO_SIZE);
     }
 }
