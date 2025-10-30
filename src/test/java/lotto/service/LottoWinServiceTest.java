@@ -137,4 +137,52 @@ class LottoWinServiceTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(DUPLICATED_LOTTO_NUMBER.getMessage());
     }
+
+    @Test
+    void 당첨_내역에_따라_수익률을_계산한다() {
+        // given
+        LottoWinService lottoWinService = new LottoWinService();
+        int money = 14000;
+        Map<LottoRank, Integer> winningResult = Map.of(
+                LottoRank.SECOND_PLACE, 1,
+                LottoRank.FIFTH_PLACE, 1
+        );
+
+        // when
+        double rateOfReturn =
+                lottoWinService.rateOfReturn(money, winningResult);
+
+        // then
+        assertThat(rateOfReturn).isEqualTo(2146.4);
+    }
+
+    @Test
+    void 당첨_내역이_존재하지_않는다() {
+        LottoWinService lottoWinService = new LottoWinService();
+        int money = 14000;
+        Map<LottoRank, Integer> winningResult = Map.of();
+
+        // when
+        double rateOfReturn =
+                lottoWinService.rateOfReturn(money, winningResult);
+
+        // then
+        assertThat(rateOfReturn).isEqualTo(0.0);
+    }
+
+    @Test
+    void 엄청_큰_금액에_당첨된다() {
+        LottoWinService lottoWinService = new LottoWinService();
+        int money = 2000000000; // 2000000장 구입
+        Map<LottoRank, Integer> winningResult = Map.of(
+                LottoRank.FIRST_PLACE, 2000000 // 2000000장 모두 1등 당첨
+        );
+
+        // when
+        double rateOfReturn =
+                lottoWinService.rateOfReturn(money, winningResult);
+
+        // then
+        assertThat(rateOfReturn).isEqualTo(2000000000.0);
+    }
 }

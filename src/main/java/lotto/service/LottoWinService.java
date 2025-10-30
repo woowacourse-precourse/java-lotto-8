@@ -45,7 +45,7 @@ public class LottoWinService {
         return rankResult;
     }
 
-    public double rateOfReturn(Map<Integer, Integer> winningResult) {
+    public double rateOfReturn(int money, Map<LottoRank, Integer> winningResult) {
         // TODO: 로또 수익률 계산
         return 0.0;
     }
