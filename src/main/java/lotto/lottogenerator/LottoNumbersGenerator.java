@@ -22,7 +22,7 @@ public class LottoNumbersGenerator {
         return randomNumberGenerator.generateRandomNumberInRange(start, end);
     }
 
-    public List<Integer> initializeLottoNumbers() {
+    public List<Integer> generateLottoNumbers() {
         final Set<Integer> lottoNumbers = new HashSet<>();
         while (lottoNumbers.size() < 6)
             lottoNumbers.add(generateSingleLottoNumber(START, END));
