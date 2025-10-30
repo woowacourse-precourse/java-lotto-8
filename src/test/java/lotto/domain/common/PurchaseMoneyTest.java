@@ -24,7 +24,6 @@ class PurchaseMoneyTest {
         PurchaseMoney purchaseMoney = createPurchaseMoney(8000);
         Money profit = Money.from(new BigDecimal(5000));
         Money zero = Money.zero();
-        System.out.println(purchaseMoney.purchaseAbleLottoTicketCount());
 
         // when
         Money calculateProfit = purchaseMoney.calculateProfit(profit);
