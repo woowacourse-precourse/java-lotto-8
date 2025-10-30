@@ -40,7 +40,7 @@ class PurchaseMoneyTest {
     void 티켓_가격_단위로_나누어지지_않을_경우_예외_테스트(String n) {
         assertThatThrownBy(() -> createPurchaseMoney(n))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.PURCHASE_MONEY_VALIDATE.formatObject());
+                .hasMessage(ErrorMessages.PURCHASE_MONEY_REMAIN_MESSAGE.formatObject());
     }
 
     @ParameterizedTest
@@ -57,7 +57,7 @@ class PurchaseMoneyTest {
     void 최소_주문_금액_테스트(String n) {
         assertThatThrownBy(() -> createPurchaseMoney(n))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.PURCHASE_MINIMUM_MONEY_VALIDATE.formatObject());
+                .hasMessage(ErrorMessages.PURCHASE_MONEY_MINIMUM_MESSAGE.formatObject());
     }
 
 

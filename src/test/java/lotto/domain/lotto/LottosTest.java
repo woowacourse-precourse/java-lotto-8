@@ -1,7 +1,6 @@
 package lotto.domain.lotto;
 
 import lotto.domain.common.Quantity;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -17,8 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class LottosTest {
 
     private static WinningLotto winningLotto() {
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        return WinningLotto.of(lotto).with(new BonusNumber(7));
+        return WinningLotto.of(List.of(1,2,3,4,5,6)).with(new BonusNumber(7));
     }
 
     private static LottoTickets lottoTickets() {
