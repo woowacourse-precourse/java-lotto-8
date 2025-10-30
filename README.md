@@ -51,12 +51,19 @@
 | - `calculateYield(Map, Money)` : 수익률 계산                                                            | ☐  |
 | - `summarize()` : 최종 `Statistics` 생성 및 반환                                                          | ☐  |
 | **11. util (`util.LottoGenerator`)**                                                               |    |
-| - `generate()` : 랜덤 숫자 리스트 반환                                                                      | ☐  |
-| **12. 테스트 (TDD)**                                                                                  |    |
+| - `generate()` : 랜덤 숫자 리스트 반환                                                                      | ✅  |
+| **12. util (`util.MoneyParser`)**                                                                  |    |
+| - `parse()` : 투입 금액                                                                                | ✅  |
+| **11. util (`util.LottoParsor`)**                                                                  |    |
+| - `parse()` : 숫자 리스트 반환                                                                            | ✅  |
+| **13. 테스트 (TDD)**                                                                                  |    |
 | - `Lotto` 6개 검증, 중복, 범위 예외 테스트                                                                     | ✅  |
 | - `WinLotto` 보너스 중복 및 범위 검증 테스트                                                                    | ✅  |
 | - `Money` 1,000원 단위 및 음수 입력 예외 테스트                                                                 | ✅  |
 | - `Rank.of()` 조합 테스트                                                                               | ✅  |
+| - `MoneyParser` 돈 입력 단위 검증 및 입력 예외 테스트                                                             | ✅  |
+| - `LottoParser` 로또 번호 검증 및 입력 예외 테스트                                                               | ✅  |
+| - `LottoGenerator` 랜덤 정수 배열 n개 만큼 생성 테스트                                                           | ✅  |
 | - `LottoService` 통합 테스트 (집계/수익률)                                                                   | ☐  |
 
 ---
