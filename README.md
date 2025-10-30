@@ -44,12 +44,12 @@
 | - **OutputView**: 구매 로또, 통계, 수익률 출력                                                                | ☐  |
 | - 출력 포맷 예시:<br>`3개 일치 (5,000원) - 1개`<br>`5개 일치, 보너스 볼 일치 (30,000,000원) - 2개`<br>`총 수익률은 62.5%입니다.` | ✅  |
 | **10. 서비스 (`service.LottoService`)**                                                               |    |
-| - `createLottos(Money)` : 구입 금액 기반으로 `Randoms.pickUniqueNumbersInRange()` 호출                       | ☐  |
-| - `matchCount(Lotto, WinLotto)` : 당첨번호와 교집합 개수 계산                                                  | ☐  |
-| - `evaluateRank(Lotto, WinLotto)` : 일치 개수 + 보너스 여부로 `Rank` 판정                                      | ☐  |
-| - `aggregateRanks(PurchasedLottos, WinLotto)` : 등수별 개수 집계                                          | ☐  |
-| - `calculateYield(Map, Money)` : 수익률 계산                                                            | ☐  |
-| - `summarize()` : 최종 `Statistics` 생성 및 반환                                                          | ☐  |
+| - `createLottos(Money)` : 구입 금액 기반으로 `Randoms.pickUniqueNumbersInRange()` 호출                       | ✅  |
+| - `matchCount(Lotto, WinLotto)` : 당첨번호와 교집합 개수 계산                                                  | ✅  |
+| - `evaluateRank(Lotto, WinLotto)` : 일치 개수 + 보너스 여부로 `Rank` 판정                                      | ✅  |
+| - `aggregateRanks(PurchasedLottos, WinLotto)` : 등수별 개수 집계                                          | ✅  |
+| - `calculateYield(Map, Money)` : 수익률 계산                                                            | ✅  |
+| - `summarize()` : 최종 `Statistics` 생성 및 반환                                                          | ✅  |
 | **11. util (`util.LottoGenerator`)**                                                               |    |
 | - `generate()` : 랜덤 숫자 리스트 반환                                                                      | ✅  |
 | **12. util (`util.MoneyParser`)**                                                                  |    |
@@ -64,7 +64,7 @@
 | - `MoneyParser` 돈 입력 단위 검증 및 입력 예외 테스트                                                             | ✅  |
 | - `LottoParser` 로또 번호 검증 및 입력 예외 테스트                                                               | ✅  |
 | - `LottoGenerator` 랜덤 정수 배열 n개 만큼 생성 테스트                                                           | ✅  |
-| - `LottoService` 통합 테스트 (집계/수익률)                                                                   | ☐  |
+| - `LottoService` 통합 테스트 (집계/수익률)                                                                   | ✅  |
 
 ---
 
@@ -72,13 +72,13 @@
 
 | 예외 구분                                       | 예외 조건                | 상태 |
 |---------------------------------------------|----------------------|----|
-| **입력 예외 (`view.InputView`)**                | 구입 금액 입력값이 숫자가 아님    | ☐  |
-|                                             | 구입 금액이 0 이하          | ☐  |
-|                                             | 구입 금액이 1,000원 단위가 아님 | ☐  |
-|                                             | 당첨 번호가 6개가 아님        | ☐  |
-|                                             | 당첨 번호에 숫자 외 문자가 포함됨  | ☐  |
-|                                             | 보너스 번호 입력값이 숫자가 아님   | ☐  |
-|                                             | 보너스 번호가 1~45 범위를 벗어남 | ☐  |
+| **입력 예외 (`view.InputView`)**                | 구입 금액 입력값이 숫자가 아님    | ✅  |
+|                                             | 구입 금액이 0 이하          | ✅  |
+|                                             | 구입 금액이 1,000원 단위가 아님 | ✅  |
+|                                             | 당첨 번호가 6개가 아님        | ✅  |
+|                                             | 당첨 번호에 숫자 외 문자가 포함됨  | ✅  |
+|                                             | 보너스 번호 입력값이 숫자가 아님   | ✅  |
+|                                             | 보너스 번호가 1~45 범위를 벗어남 | ✅  |
 | **로또 예외 (`model.Lotto`)**                   | 번호 개수가 6개 미만 또는 초과   | ✅  |
 |                                             | 인자로 오는 리스트가 NULL     | ✅  |
 |                                             | 중복된 번호 존재            | ✅  |
@@ -87,5 +87,5 @@
 | **당첨 로또 예외 (`model.WinLotto`)**             | 보너스 번호가 당첨 번호와 중복    | ✅  |
 | **금액 예외 (`model.Money`)**                   | 음수 또는 0원 입력          | ✅  |
 |                                             | 1,000원 단위가 아님        | ✅  |
-| **서비스 예외 (`service.LottoService`)**         | 수익률 계산 중 0으로 나눔 발생   | ☐  |
+| **서비스 예외 (`service.LottoService`)**         | 수익률 계산 중 0으로 나눔 발생   | ✅  |
 | **공통 예외 (`common.exception.ErrorMessage`)** | 잘못된 입력 시 재입력 루프 미구현  | ☐  |
