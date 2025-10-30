@@ -51,7 +51,9 @@
 | - `aggregateRanks(PurchasedLottos, WinLotto)` : 등수별 개수 집계                                          | ☐  |
 | - `calculateYield(Map, Money)` : 수익률 계산                                                            | ☐  |
 | - `summarize()` : 최종 `Statistics` 생성 및 반환                                                          | ☐  |
-| **11. 테스트 (TDD)**                                                                                  |    |
+| **11. util (`util.LottoGenerator`)**                                                               |    |
+| - `generate()` : 랜덤 숫자 리스트 반환                                                                      | ☐  |
+| **12. 테스트 (TDD)**                                                                                  |    |
 | - `Lotto` 6개 검증, 중복, 범위 예외 테스트                                                                     | ☐  |
 | - `WinLotto` 보너스 중복 및 범위 검증 테스트                                                                    | ☐  |
 | - `Money` 1,000원 단위 및 음수 입력 예외 테스트                                                                 | ☐  |
