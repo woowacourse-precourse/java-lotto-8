@@ -22,7 +22,11 @@ public class PurchaseAmount {
         }
     }
 
-    public int getPurchaseAmount() {
-        return purchaseAmount;
+    public int calculateLottoCount() {
+        return purchaseAmount / LOTTO_PRICE;
+    }
+
+    public double calculateProfitRate(int totalPrize) {
+        return (double) totalPrize / purchaseAmount * 100;
     }
 }

@@ -7,11 +7,12 @@ import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 
-public class RandomLottoNumberGenerator implements LottoNumberGenerator{
+public class RandomLottoNumberGenerator implements LottoNumberGenerator {
+
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
     private static final int LOTTO_NUMBER_COUNT = 6;
-    private static final int LOTTO_PRICE = 1_000;
+
 
 
     @Override
@@ -26,13 +27,16 @@ public class RandomLottoNumberGenerator implements LottoNumberGenerator{
     }
 
     private Lotto generateLotto() {
-        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER,
-            LOTTO_NUMBER_COUNT);
+        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(
+            MIN_NUMBER,
+            MAX_NUMBER,
+            LOTTO_NUMBER_COUNT
+        );
         return new Lotto(numbers);
     }
 
     private int calculateLottoCount(PurchaseAmount purchaseAmount) {
-        return purchaseAmount.getPurchaseAmount() / LOTTO_PRICE;
+        return purchaseAmount.calculateLottoCount();
     }
 
 }

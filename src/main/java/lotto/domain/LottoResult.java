@@ -39,7 +39,8 @@ public class LottoResult {
     }
 
     public double calculateProfitRate(PurchaseAmount purchaseAmount) {
-        return (double) calculateTotalPrize() / purchaseAmount.getPurchaseAmount() * 100;
+        int totalPrize = calculateTotalPrize();
+        return purchaseAmount.calculateProfitRate(totalPrize);
     }
 
     public int calculateTotalPrize() {
