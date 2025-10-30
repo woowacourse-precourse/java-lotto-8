@@ -34,7 +34,7 @@ public class LottoManager {
     }
 
 
-    public int calculateMatchCount(Lotto purchasedLotto) {
+    int calculateMatchCount(Lotto purchasedLotto) {
         List<Integer> winningNums = winningNumbers.getNumbers();
         int matchCount = 0;
         for (Integer winningNum : winningNums) {
