@@ -5,18 +5,18 @@ import java.util.Objects;
 import java.util.Optional;
 
 public enum WinningRank {
-    FIRST(6, false, 2_000_000_000),
-    SECOND(5, true, 30_000_000),
-    THIRD(5, false, 1_500_000),
-    FORTH(4, false, 50_000),
-    FIFTH(3, false, 5_000),
-    NONE(0, false, 0);
+    FIRST(6, false, 2_000_000_000L),
+    SECOND(5, true, 30_000_000L),
+    THIRD(5, false, 1_500_000L),
+    FORTH(4, false, 50_000L),
+    FIFTH(3, false, 5_000L),
+    NONE(0, false, 0L);
 
     private final Integer matchCount;
     private final Boolean hasBonusMatch;
-    private final Integer prizeMoney;
+    private final Long prizeMoney;
 
-    WinningRank(Integer matchCount, Boolean hasBonusMatch, Integer prizeMoney) {
+    WinningRank(Integer matchCount, Boolean hasBonusMatch, Long prizeMoney) {
         this.matchCount = matchCount;
         this.hasBonusMatch = hasBonusMatch;
         this.prizeMoney = prizeMoney;
