@@ -12,13 +12,27 @@ public class Lotto {
     public Lotto(List<Integer> numbers) {
         rangeWithinValidate(numbers);
         duplicateNumbersValidate(numbers);
-        this.numbers = numbers;
+        this.numbers = sorted(numbers);
     }
 
-    public int calculateContainsMatchesNumber(Lotto other) {
+    public List<Integer> value() {
+        return numbers;
+    }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    public int calculateIncludeMatchesCount(Lotto other) {
         return (int) other.numbers.stream()
                 .filter(this::contains)
                 .count();
+    }
+
+    private List<Integer> sorted(List<Integer> numbers) {
+        return numbers.stream()
+                .sorted()
+                .toList();
     }
 
     private void rangeWithinValidate(List<Integer> numbers) {
@@ -34,7 +48,4 @@ public class Lotto {
         }
     }
 
-    public boolean contains(int number) {
-        return numbers.contains(number);
-    }
 }

@@ -1,7 +1,6 @@
 package lotto;
 
 import lotto.domain.lotto.Lotto;
-import lotto.domain.lotto.WinningLotto;
 import lotto.interfaces.adapter.outbound.ErrorMessages;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -67,12 +66,12 @@ class LottoTest {
         Lotto lotto = createLotto(1, 2, 3, 4, 5, 6);
 
         // when
-        int allMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 3, 4, 5, 6));
-        int fiveMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 3, 4, 5, 7));
-        int fourMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 3, 4, 7, 8));
-        int threeMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 3, 7, 8, 9));
-        int twoMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 2, 7, 8, 9, 10));
-        int oneMatch = lotto.calculateContainsMatchesNumber(createLotto(1, 7, 8, 9, 10, 11));
+        int allMatch = lotto.calculateIncludeMatchesCount(createLotto(1, 2, 3, 4, 5, 6));
+        int fiveMatch = lotto.calculateIncludeMatchesCount(createLotto(1, 2, 3, 4, 5, 7));
+        int fourMatch = lotto.calculateIncludeMatchesCount(createLotto(1, 2, 3, 4, 7, 8));
+        int threeMatch = lotto.calculateIncludeMatchesCount(createLotto(1, 2, 3, 7, 8, 9));
+        int twoMatch = lotto.calculateIncludeMatchesCount(createLotto(1, 2, 7, 8, 9, 10));
+        int oneMatch = lotto.calculateIncludeMatchesCount(createLotto(1, 7, 8, 9, 10, 11));
 
         // then
         assertThat(allMatch).isEqualTo(6);
