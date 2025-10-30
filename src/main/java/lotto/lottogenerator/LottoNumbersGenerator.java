@@ -25,8 +25,9 @@ public class LottoNumbersGenerator {
     }
 
     private List<Integer> getSortedLottoNumbersASC(List<Integer> lottoNumbers) {
-        Collections.sort(lottoNumbers);
-        return lottoNumbers;
+        List<Integer> sorted = new ArrayList<>(lottoNumbers);
+        Collections.sort(sorted);
+        return sorted;
     }
 
 }
