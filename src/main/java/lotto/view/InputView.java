@@ -13,7 +13,7 @@ public class InputView {
 
     public int inputPurchaseAmount() {
         System.out.println(MESSAGE_INPUT_PURCHASE_AMOUNT);
-        return Integer.parseInt(Console.readLine());
+        return NumberParser.parseInt(Console.readLine());
     }
 
     public List<Integer> inputWinningNumbers() {
@@ -24,6 +24,6 @@ public class InputView {
     public int inputBonusNumber() {
         System.out.println();
         System.out.println(MESSAGE_INPUT_BONUS_NUMBER);
-        return Integer.parseInt(Console.readLine());
+        return NumberParser.parseInt(Console.readLine());
     }
 }

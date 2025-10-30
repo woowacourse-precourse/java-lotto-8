@@ -15,6 +15,12 @@ public final class NumberParser {
 
     private NumberParser() {}
 
+    public static int parseInt(String number) {
+        validateNotNull(number);
+        String token = number.trim();
+        return validateTokenAndParse(token);
+    }
+
     public static List<Integer> parseNumbers(String numbers) {
         validateNotNull(numbers);
         String[] parts = numbers.split(DELIMITER, -1);
