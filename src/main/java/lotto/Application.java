@@ -8,6 +8,7 @@ import lotto.domain.LottoMaker;
 import lotto.view.LottoPrinter;
 
 public class Application {
+    private static final int COUNT_OF_WINNING_NUMBERS = 6;
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         System.out.println("구입금액을 입력해 주세요.");
@@ -19,5 +20,15 @@ public class Application {
             lottos.add(LottoMaker.makeLotto());
         }
         LottoPrinter.printPurchasedLottos(lottos);
+
+        System.out.println("당첨 번호를 입력해 주세요.");
+        List<Integer> winningNumbers = new ArrayList<>();
+        String[] input = Console.readLine().split(",");
+        for (int i = 0; i < COUNT_OF_WINNING_NUMBERS; i++) {
+            winningNumbers.add(Integer.parseInt(input[i]));
+        }
+
+        int bonusNumber = Integer.parseInt(Console.readLine());
+        winningNumbers.add(bonusNumber);
     }
 }
