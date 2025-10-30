@@ -26,6 +26,10 @@ public class Lottos {
                 .collect(groupingBy(identity(), counting()));
     }
 
+    public Integer size() {
+        return lottos.size();
+    }
+
     @Override
     public String toString() {
         return lottos.stream().map(Lotto::toString)
