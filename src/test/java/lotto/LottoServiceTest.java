@@ -1,5 +1,7 @@
 package lotto;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -54,12 +56,12 @@ public class LottoServiceTest {
     void aggregateRanks는_등수별_개수를_집계한다() {
         WinLotto win = new WinLotto(L(1, 2, 3, 4, 5, 6), 7);
         PurchasedLottos purchased = new PurchasedLottos(List.of(
-                L(1, 2, 3, 4, 5, 6),   // 1등
-                L(1, 2, 3, 4, 5, 7),   // 2등
-                L(1, 2, 3, 4, 5, 8),   // 3등
-                L(1, 2, 3, 4, 9, 10),  // 4등
-                L(1, 2, 3, 11, 12, 13),// 5등
-                L(40, 41, 42, 43, 44, 45) // MISS
+                L(1, 2, 3, 4, 5, 6),
+                L(1, 2, 3, 4, 5, 7),
+                L(1, 2, 3, 4, 5, 8),
+                L(1, 2, 3, 4, 9, 10),
+                L(1, 2, 3, 11, 12, 13),
+                L(40, 41, 42, 43, 44, 45)
         ));
 
         Map<Rank, Long> counts = service.aggregateRanks(purchased, win);
@@ -77,14 +79,13 @@ public class LottoServiceTest {
     void calculateYield는_총_소수점_1자리까지_계산한다() {
         WinLotto win = new WinLotto(L(1, 2, 3, 4, 5, 6), 7);
         PurchasedLottos purchased = new PurchasedLottos(List.of(
-                L(1, 2, 3, 4, 5, 6),   // 1등: 2,000,000,000
-                L(1, 2, 3, 4, 5, 8)    // 3등: 1,500,000
+                L(1, 2, 3, 4, 5, 6),
+                L(1, 2, 3, 4, 5, 8)
         ));
         Map<Rank, Long> counts = service.aggregateRanks(purchased, win);
-        Money money = new Money(2_000); // 2장
+        Money money = new Money(2_000);
         BigDecimal yield = service.calculateYield(counts, money);
 
-        // (2,000,000,000 + 1,500,000) / 2,000 * 100 = 100,075,000.0 %
         assertThat(yield).isEqualTo(new BigDecimal("100075000.0"));
     }
 
