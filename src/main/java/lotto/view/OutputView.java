@@ -45,4 +45,8 @@ public class OutputView {
     public void outputProfit(String profit) {
         System.out.printf(MESSAGE_OUTPUT_PROFIT + "\n", profit);
     }
+
+    public void outputError(String message) {
+        System.out.println(message);
+    }
 }

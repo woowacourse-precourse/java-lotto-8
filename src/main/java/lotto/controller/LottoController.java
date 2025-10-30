@@ -56,8 +56,7 @@ public class LottoController {
             String profit = lottoService.profitPercent(result, purchaseAmount);
             outputView.outputProfit(profit);
         } catch (IllegalArgumentException ex) {
-            System.out.println(ex.getMessage());
-            return;
+            outputView.outputError(ex.getMessage());
         }
     }
 }
