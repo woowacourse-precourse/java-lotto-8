@@ -1,7 +1,10 @@
 package lotto.enums;
 
 public enum ErrorMessages {
-    LOTTO_NUMBER_RANGE("로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+    LOTTO_NUMBER_RANGE("로또 번호는 1부터 45 사이의 숫자여야 합니다."),
+    PURCHASE_AMOUNT_NOT_NUMBER("로또 구입 금액은 양의 정수여야 합니다."),
+    PURCHASE_AMOUNT_RANGE_ERROR("로또 구입 금액은 1,000원 이상 9,223,372,036,854,775,000원 이하의 정수여야 합니다."),
+    UNITS_OF_LOTTO("로또는 1,000원 단위로만 구입할 수 있습니다.");
 
     private static final String PREFIX = "[ERROR] ";
     private final String message;
