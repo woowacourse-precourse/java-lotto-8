@@ -5,7 +5,7 @@ import java.math.RoundingMode;
 import java.util.Objects;
 
 public class Money implements Comparable<Money> {
-    private static final int SCALE = 3;
+    private static final int SCALE = 6;
     private final BigDecimal money;
 
     private Money(BigDecimal money) {
