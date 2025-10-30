@@ -205,7 +205,7 @@ N개를 구매했습니다.
 - [ ]  요청한 장수만큼 발행되었는지 확인한다.
 - [ ]  각 티켓이 6개/중복 없음/범위 만족/오름차순임을 확인한다.
 
-    - *(랜덤성은 제약 조건만 검증: 값 자체를 고정 검증하지 않음)*
+      *(랜덤성은 제약 조건만 검증: 값 자체를 고정 검증하지 않음)*
 
 
 ### 5. 등수 판정/집계
@@ -229,7 +229,7 @@ N개를 구매했습니다.
 - [ ]  수익률(%) = 총 상금 / 구매 금액 × 100 을 계산한다.
 - [ ]  수익률은 소수 둘째 자리에서 반올림하여 한 자리까지 표시한다. (예: 62.5)
 
-    - BigDecimal(value).setScale(1, RoundingMode.HALF_UP) 고려하기
+      BigDecimal(value).setScale(1, RoundingMode.HALF_UP) 고려하기
 
 
 **테스트)**
@@ -245,7 +245,8 @@ N개를 구매했습니다.
 - [ ]  구매 금액 입력 문자열을 정수로 파싱(공백/부호/문자/콤마 방지).
 - [ ]  당첨 번호 입력 문자열을 쉼표 기준으로 6개 파싱(공백/패딩 허용) 후 유효성 검증.
 - [ ]  보너스 번호 입력 문자열을 정수로 파싱하고, 당첨 6개와 중복 불가 검증.
-- [ ]  실패 시 `IllegalArgumentException("[ERROR] ...")` 를 던진다. (단계 재입력 전제)
+- [ ]  “실패 시 `IllegalArgumentException`(필요 시 `IllegalStateException`)을 던진다.”
+- [ ]  “에러 출력 시 **`[ERROR]`  접두사는 Output 어댑터가 부착한다.” *(예외 자체 메시지는 순수 문장)*
 
 **테스트)**
 
@@ -273,11 +274,6 @@ N개를 구매했습니다.
 - [ ]  흐름: 금액 입력→발행/출력→당첨 입력→보너스 입력→매칭/통계/수익률 출력→종료.
 - [ ]  `System.exit()` 미사용.
 
-    - **테스트)** *(통합 I/O 테스트는 과제 범위상 선택, 권장 X)*
-
-- [ ]  (선택) 가짜 입출력 어댑터로 예외 발생 시 **해당 단계**부터 재입력되는지 검증한다.
-- [ ]  (선택) 정상 시나리오에서 전체 흐름이 기대 순서대로 진행되는지 검증한다.
-
 ### 10. 공통: 상수/에러 메시지/불변성
 
 - [ ]  상수(`PRICE_PER_TICKET`, `MIN`, `MAX`, 상금 테이블 등)로 의미를 드러낸다.
@@ -302,39 +298,31 @@ N개를 구매했습니다.
 
 ```
 lotto
-├─ Application (그대로 유지)  // 흐름 오케스트레이션(단계별 재입력 루프)
-│
+├─ Application                  // 기존 위치/이름/패키지 유지 (조립 전용)
+├─ app
+│   └─ GameOrchestrator         // 실행 흐름(재입력 루프) 오케스트레이션
 ├─ domain
 │   ├─ model
-│   │   ├─ Lotto                // 6개, 정렬, 중복/범위 검증, 방어적 복사
-│   │   ├─ Lottos               // Lotto 컬렉션 집합 객체
-│   │   ├─ WinningNumbers       // 6개+보너스, 생성 시 불변식 강제
-│   │   ├─ Money                // 금액, 장수 계산, 1000 단위 검증
-│   │   └─ Rank(enum)           // 등수/상금 테이블 + from(match, bonus)
+│   │   ├─ Lotto
+│   │   ├─ Lottos
+│   │   ├─ WinningNumbers
+│   │   ├─ Money
+│   │   └─ Rank
 │   └─ service
-│       ├─ LottoMatcher         // Lotto vs WinningNumbers → Rank
-│       └─ Statistics           // RankCounts → 총 상금, 수익률(반올림 규칙)
-│
+│       ├─ LottoMatcher
+│       └─ Statistics
 ├─ port
 │   ├─ in
-│   │   ├─ InputPort            // 입력
-│   │   └─ Parser               // 입력 파싱
+│   │   └─ InputPort
 │   ├─ out
-│   │   └─ OutputPort           // 출력
+│   │   └─ OutputPort
 │   └─ random
-│       └─ NumberPickerPort     // 1..45 중 서로 다른 6개
-│
-├─ adapter
-│   ├─ consolein
-│   │   └─ ConsoleInputAdapter  // InputPort 구현(Console.readLine)
-│   ├─ consoleout
-│   │   └─ ConsoleOutputAdapter // OutputPort 구현(포맷 포함)
-│   └─ missionrandom
-│       └─ MissionRandomPicker  // NumberPickerPort 구현(Randoms.pickUnique...)
-│
-└─ view
-    └─ messages
-        ├─ ErrorMessages        // [ERROR] ... 뷰용 enum/클래스
-        ├─ InputMessages
-        └─ OutputMessages
+│       └─ NumberPickerPort
+└─ adapter
+    ├─ console
+    │   ├─ ConsoleInputAdapter      // InputPort 구현
+    │   ├─ ConsoleOutputAdapter     // OutputPort 구현
+    │   └─ messages                 // (선택) 뷰용 메시지/포맷 상수
+    └─ random
+        └─ MissionUtilsNumberPicker // NumberPickerPort 구현
 ```
