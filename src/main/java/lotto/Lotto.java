@@ -27,7 +27,7 @@ public class Lotto {
     }
 
     //랜덤 6개 생성
-    public static List<Lotto> createRandomTicket(int ticketCount){
+    public static List<Lotto> createRandomLotto(int ticketCount){
         List<Lotto> lottos = new ArrayList<>();
 
         for(int i = 0; i < ticketCount; i++){
@@ -39,5 +39,12 @@ public class Lotto {
         return lottos;
     }
 
+    //내가 입력한 값을 바탕으로 lotto 생성
+    public static Lotto createWinningLotto(List<Integer> lottoNumbers){
+        Collections.sort(lottoNumbers);
+        Lotto lotto = new Lotto(lottoNumbers);
+
+        return lotto;
+    }
     // TODO: 추가 기능 구현
 }

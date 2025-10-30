@@ -1,5 +1,8 @@
 package lotto;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class InputValidator {
 
     public static void isNullOrEmpty(String input) {
@@ -24,4 +27,14 @@ public class InputValidator {
         return amount / 1000;
     }
 
+    public static List<String> parseWithComma(String input) {
+        String[] result = input.split(",");
+        return Arrays.asList(result);
+    }
+
+    public static void isOutOfRange(Integer lottoNum) {
+        if(lottoNum < 1 || lottoNum > 45){
+            throw new IllegalArgumentException("입력 범위가 초과되었습니다. 1~45의 수를 입력해주세요");
+        }
+    }
 }
