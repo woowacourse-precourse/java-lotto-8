@@ -11,7 +11,7 @@ class LottoNumberGeneratorTest {
 
     @Test
     @DisplayName("로또 숫자 6개가 잘 생성되는지 테스트")
-    void lottoNumberReturnTest(){
+    void lottoNumberReturnTest() {
         List<Integer> lottoNumber = LottoNumberGenerator.lottoNumberReturn();
         Assertions.assertThat(lottoNumber.size()).isEqualTo(6);
     }

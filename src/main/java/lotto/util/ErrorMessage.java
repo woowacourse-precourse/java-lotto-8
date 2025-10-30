@@ -11,7 +11,6 @@ public enum ErrorMessage {
     DUPLICATE_BONUS_NUMBER("[ERROR] 보너스 번호와 당첨 번호가 중복되었습니다.");
 
 
-
     private final String message;
 
     ErrorMessage(String message) {

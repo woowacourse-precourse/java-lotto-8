@@ -20,10 +20,11 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
-    public List<Integer> getNumbers(){
+    public List<Integer> getNumbers() {
         return Collections.unmodifiableList(this.numbers);
     }
-    public boolean containsNumber(int bonusNumber){
+
+    public boolean containsNumber(int bonusNumber) {
         return numbers.contains(bonusNumber);
     }
 }

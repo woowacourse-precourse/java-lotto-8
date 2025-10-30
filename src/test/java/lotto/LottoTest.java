@@ -26,15 +26,16 @@ class LottoTest {
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
     @Test
     @DisplayName("로또는 생성 될 때 정렬을 보장한다")
-    void sortCreateTest(){
-        List<Integer> numbers = List.of(6,5,4,3,2,1);
+    void sortCreateTest() {
+        List<Integer> numbers = List.of(6, 5, 4, 3, 2, 1);
         Lotto lotto = new Lotto(numbers);
-        Assertions.assertThat(lotto.getNumbers()).contains(1,2,3,4,5,6);
+        Assertions.assertThat(lotto.getNumbers()).contains(1, 2, 3, 4, 5, 6);
     }
+
     @Test
     @DisplayName("특정 번호가 로또에 포함되어있는지 확인한다.")
-    void containsNumberTest(){
-        List<Integer> numbers = List.of(6,5,4,3,2,1);
+    void containsNumberTest() {
+        List<Integer> numbers = List.of(6, 5, 4, 3, 2, 1);
         Lotto lotto = new Lotto(numbers);
         Assertions.assertThat(lotto.containsNumber(3)).isEqualTo(true);
     }
