@@ -2,14 +2,19 @@ package lotto.validate.Input;
 
 import java.util.regex.Pattern;
 
-import static lotto.validate.Input.InputErrorMessage.BLANK_INPUT;
-import static lotto.validate.Input.InputErrorMessage.NOT_INPUT_FORMAT;
+import static lotto.validate.Input.InputErrorMessage.*;
 
 public class InputValidator {
 
-    private static final Pattern inputFormat = Pattern.compile("^[0-9, ]*$");
+    private static final Pattern MATCH_INPUT_FORMAT = Pattern.compile("^[0-9, ]*$");
+    private static final Pattern INPUT_NUMBER_FORMAT = Pattern.compile("^[0-9]*$");
 
-    public void validate(String input) {
+    public void matchNumberValidate(String input) {
+        validateBlank(input);
+        validateMatchInputFormat(input);
+    }
+
+    public void numberValidate(String input){
         validateBlank(input);
         validateInputFormat(input);
     }
@@ -20,9 +25,15 @@ public class InputValidator {
         }
     }
 
+    private void validateMatchInputFormat(String input) {
+        if (!MATCH_INPUT_FORMAT.matcher(input).matches()) {
+            throw new IllegalArgumentException(INVALID_MATCH_NUMBER_FORMAT.getMessage());
+        }
+    }
+
     private void validateInputFormat(String input) {
-        if (!inputFormat.matcher(input).matches()) {
-            throw new IllegalArgumentException(NOT_INPUT_FORMAT.getMessage());
+        if (!INPUT_NUMBER_FORMAT.matcher(input).matches()) {
+            throw new IllegalArgumentException(INVALID_NUMBER_INPUT_FORMAT.getMessage());
         }
     }
 }
