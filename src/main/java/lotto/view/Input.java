@@ -8,17 +8,17 @@ public class Input {
     private static final String INPUT_BONUS_MESSAGE = "보너스 번호를 입력해 주세요.";
 
 
-    public static String getAmount() {
+    public static String readAmount() {
         System.out.println(INPUT_AMOUNT_MESSAGE);
         return Console.readLine().trim();
     }
 
-    public static String getNumbers() {
+    public static String readNumbers() {
         System.out.println(INPUT_NUMBERS_MESSAGE);
         return Console.readLine().trim();
     }
 
-    public static String getBonus() {
+    public static String readBonus() {
         System.out.println(INPUT_BONUS_MESSAGE);
         return Console.readLine().trim();
     }
