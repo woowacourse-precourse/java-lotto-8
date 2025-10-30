@@ -1,8 +1,8 @@
 package lotto;
 
 import lotto.controller.LottoController;
-import lotto.io.LottoInputProcessor;
-import lotto.io.LottoOutputProcessor;
+import lotto.io.processor.LottoInputProcessor;
+import lotto.io.processor.LottoOutputProcessor;
 import lotto.io.parser.LottoInputParser;
 import lotto.lottogenerator.LottoNumbersGenerator;
 import lotto.lottogenerator.randomnumbergenerator.MissionUtilsRandomNumberGenerator;

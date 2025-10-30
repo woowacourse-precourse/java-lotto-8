@@ -1,14 +1,18 @@
 package lotto.controller;
 
 import lotto.Lotto;
-import lotto.io.LottoInputProcessor;
-import lotto.io.LottoOutputProcessor;
+import lotto.io.processor.LottoInputProcessor;
+import lotto.io.processor.LottoOutputProcessor;
 import lotto.service.LottoReward;
 import lotto.service.LottoService;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import static lotto.io.constant.InputMessage.*;
+import static lotto.io.constant.OutputMessage.*;
+import static lotto.io.constant.LottoUnit.LOTTO_PRICE;
 
 public class LottoController {
 
@@ -23,29 +27,31 @@ public class LottoController {
     }
 
     public void execute() {
-        lottoOutputProcessor.printMessage("구입금액을 입력해 주세요.");
+        lottoOutputProcessor.printMessage(REQUEST_PAYMENT_AMOUNT.getMessage());
         int paymentAmount = lottoInputProcessor.processPayment();
-        int purchaseAmount = paymentAmount / 1000;
+        int purchaseAmount = paymentAmount / LOTTO_PRICE.getUnit();
 
         List<Lotto> lottos = lottoService.initializeLottos(purchaseAmount);
 
-        lottoOutputProcessor.printMessage("\n" + purchaseAmount + "개를 구매했습니다.");
+        lottoOutputProcessor.printMessage(PURCHASE_AMOUNT.format(purchaseAmount));
         lottoOutputProcessor.printLottos(lottos);
 
-        lottoOutputProcessor.printMessage("\n당첨 번호를 입력해 주세요.");
+        lottoOutputProcessor.printMessage(REQUEST_LOTTO_NUMBERS.getMessage());
         Set<Integer> myLottoNumbers = lottoInputProcessor.processUserLottoNumbers();
 
-        lottoOutputProcessor.printMessage("\n보너스 번호를 입력해 주세요.");
+        lottoOutputProcessor.printMessage(REQUEST_BONUS_NUMBER.getMessage());
         int bonusNumber = lottoInputProcessor.processBonusNumber();
 
         Map<LottoReward, Integer> lottoRewardCount = lottoService.getLottoRewardCount(lottos, myLottoNumbers, bonusNumber);
-        System.out.println("\n당첨 통계\n---");
+        lottoOutputProcessor.printMessage(START_STATISTICS.format());
         for (Map.Entry<LottoReward, Integer> lottoRewardEntry : lottoRewardCount.entrySet()) {
-            lottoOutputProcessor.printMessage(lottoRewardEntry.getKey().getMessage() + " - " + lottoRewardEntry.getValue() + "개");
+            lottoOutputProcessor.printMessage(
+                    REWARD_COUNT.format(lottoRewardEntry.getKey().getMessage(), lottoRewardEntry.getValue())
+            );
         }
         int totalProfit = lottoService.calculateTotalProfit(lottoRewardCount);
         double profitRate = lottoService.calculateProfitRate(paymentAmount, totalProfit);
-        lottoOutputProcessor.printMessage("총 수익률은 " + Math.round(profitRate * 100.0) / 100.0 + "%입니다.");
+        lottoOutputProcessor.printMessage(PROFIT_RATE.format(profitRate));
     }
 
 }

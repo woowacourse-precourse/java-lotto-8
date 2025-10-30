@@ -2,9 +2,10 @@ package lotto.io.parser;
 
 import java.util.Arrays;
 import java.util.Set;
-import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
 
+import static lotto.io.constant.ErrorMessage.*;
+import static lotto.io.constant.LottoUnit.LOTTO_PRICE;
 import static lotto.lottogenerator.LottoNumbersGenerator.END;
 import static lotto.lottogenerator.LottoNumbersGenerator.START;
 
@@ -12,8 +13,8 @@ public class LottoInputParser {
 
     public int parsePayment(String paymentInput) {
         int paymentAmount = parsePositiveInteger(paymentInput);
-        if (paymentAmount % 1000 != 0) {
-            throw new IllegalArgumentException("[ERROR] 로또 단위는 1000원입니다. 1000의 배수값을 입력해주세요.");
+        if (paymentAmount % LOTTO_PRICE.getUnit() != 0) {
+            throw new IllegalArgumentException(UNIT_ERROR.getMessage());
         }
         return paymentAmount;
     }
@@ -26,10 +27,10 @@ public class LottoInputParser {
                     .peek(LottoInputParser::checkLottoNumberRange)
                     .collect(Collectors.toSet());
             if (unorderedLottoNumbers.size() != 6)
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않는 6개여야 합니다.");
+                throw new IllegalArgumentException(NUMBER_DUPLICATED_ERROR.getMessage());
             return unorderedLottoNumbers;
         } catch (Exception e) {
-            throw new IllegalArgumentException("[ERROR] 쉼표 구분자를 통해 중복되지 않는 6개의 숫자를 구분해주세요.");
+            throw new IllegalArgumentException(SEPARATOR_ERROR.getMessage());
         }
     }
 
@@ -41,17 +42,17 @@ public class LottoInputParser {
 
     private static void checkLottoNumberRange(Integer num) {
         if ((num < START || num > END))
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+            throw new IllegalArgumentException(RANGE_ERROR.getMessage());
     }
 
     private int parsePositiveInteger(String input) {
         try {
             int num = Integer.parseUnsignedInt(input);
-            if(num == 0)
-                throw new IllegalArgumentException("[ERROR] 양의 정수를 입력해주세요.");
+            if (num < START) // num == 0
+                throw new IllegalArgumentException(NON_POSITIVE_ERROR.getMessage());
             return num;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 양의 정수를 입력해주세요.");
+            throw new IllegalArgumentException(NON_POSITIVE_ERROR.getMessage());
         }
     }
 

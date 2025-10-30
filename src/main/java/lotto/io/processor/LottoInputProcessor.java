@@ -1,4 +1,4 @@
-package lotto.io;
+package lotto.io.processor;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.io.parser.LottoInputParser;
