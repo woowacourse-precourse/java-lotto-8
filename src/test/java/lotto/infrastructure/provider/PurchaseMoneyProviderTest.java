@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 
 class PurchaseMoneyProviderTest {
-    private static Provider<PurchaseMoney> purchaseMoneyProvider;
+    private Provider<PurchaseMoney> purchaseMoneyProvider;
 
     @BeforeEach
     void init() {

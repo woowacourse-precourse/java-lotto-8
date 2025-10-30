@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 class LottoTicketsProviderTest {
-    private static Provider<LottoTickets> lottoTicketsProvider;
+    private Provider<LottoTickets> lottoTicketsProvider;
 
     @BeforeEach
     void init() {
