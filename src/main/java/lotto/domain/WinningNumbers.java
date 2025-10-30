@@ -22,11 +22,10 @@ public class WinningNumbers {
         }
     }
 
-    public List<Integer> getLottoNumbers() {
-        return lottoNumbers.getNumbers();
-    }
-
-    public int getBonusNumber() {
-        return bonusNumber.getBonusNumber();
+    public Rank rankOf(Lotto lotto) {
+        List<Integer> numbers = lotto.getNumbers();
+        int match = (int) numbers.stream().filter(lottoNumbers::contains).count();
+        boolean bonusMatched = numbers.contains(bonusNumber.getBonusNumber());
+        return Rank.of(match, bonusMatched);
     }
 }
