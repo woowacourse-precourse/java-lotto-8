@@ -2,17 +2,23 @@ package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
 import static lotto.enums.ErrorMessages.*;
 
 public class InputView {
 
     private static final Long UNIT = 1_000L;
 
-    public InputView() {
+
+    public String readLine() {
+        return Console.readLine();
     }
 
-    public long getPurchaseAmount() {
-        String rawAmount = readLine();
+
+    public long getPurchaseAmount(String rawAmount) {
         return validateAmountUnit(
                 validateAmountRange(
                         parseLong(rawAmount)
@@ -20,7 +26,7 @@ public class InputView {
         );
     }
 
-    public long parseLong(String rawAmount) {
+    private long parseLong(String rawAmount) {
         try {
             return Long.parseLong(rawAmount);
         } catch (NumberFormatException e) {
@@ -28,21 +34,56 @@ public class InputView {
         }
     }
 
-    public long validateAmountRange(long amount) {
+    private long validateAmountRange(long amount) {
         if (amount < 0 || amount > 9_223_372_036_854_775_000L) {
             throw new IllegalArgumentException(PURCHASE_AMOUNT_RANGE_ERROR.getMessage());
         }
         return amount;
     }
 
-    public long validateAmountUnit(long amount) {
+    private long validateAmountUnit(long amount) {
         if (amount % UNIT != 0) {
             throw new IllegalArgumentException(UNITS_OF_LOTTO.getMessage());
         }
         return amount;
     }
 
-    public String readLine() {
-        return Console.readLine();
+    public List<Integer> getWinningNumbers(String input) {
+        String[] rawWinningNums = input.split(",", -1);
+        validateBlank(rawWinningNums);
+        List<Integer> winningNums = validateNumber(rawWinningNums);
+        validateLottoRange(winningNums);
+        return winningNums;
     }
+
+    private void validateBlank(String[] rawWinningNums) {
+        Optional<String> optional = Arrays.stream(rawWinningNums)
+                .map(String::trim)
+                .filter(String::isBlank)
+                .findAny();
+        if (optional.isPresent()) {
+            throw new IllegalArgumentException(WINNING_NUMBER_NOT_BLANK.getMessage());
+        }
+    }
+
+    private List<Integer> validateNumber(String[] rawWinningNums) {
+        try {
+            return Arrays.stream(rawWinningNums)
+                    .map(Integer::parseInt)
+                    .toList();
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(WINNING_NUMBER_NOT_INTEGER.getMessage());
+        }
+    }
+
+
+    private void validateLottoRange(List<Integer> winningNums) {
+        Optional<Integer> optional = winningNums.stream()
+                .filter(num -> (num < 0 || num > 46))
+                .findAny();
+        if (optional.isPresent()) {
+            throw new IllegalArgumentException(LOTTO_NUMBER_RANGE.getMessage());
+        }
+    }
+
 }

@@ -3,6 +3,8 @@ package lotto.controller;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
+import java.util.List;
+
 public class LottoController {
 
     private final InputView inputView;
@@ -14,6 +16,7 @@ public class LottoController {
     }
 
     public void run() {
-        long purchaseAmount = inputView.getPurchaseAmount();
+        long purchaseAmount = inputView.getPurchaseAmount(inputView.readLine());
+        List<Integer> winningNumbers = inputView.getWinningNumbers(inputView.readLine());
     }
 }

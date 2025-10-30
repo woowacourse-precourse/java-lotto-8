@@ -77,4 +77,5 @@ class InputViewTest {
                 .hasMessageContaining(PURCHASE_AMOUNT_NOT_NUMBER.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
 }
