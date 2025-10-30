@@ -34,20 +34,12 @@ public class WinningLotto {
     }
 
     private int calculateMatchesBonusNumber(Lotto other) {
-        checkBonusNumberPresent();
         return bonusNumberHelper(other);
     }
 
     private int bonusNumberHelper(Lotto other) {
         boolean contains = other.contains(bonusNumber.getNumber());
         return strategy.get(contains).getAsInt();
-    }
-
-
-    private void checkBonusNumberPresent() {
-        if (bonusNumber == null) {
-            throw new IllegalArgumentException(ErrorMessages.BONUS_NUMBER_NULL_MESSAGE.formatObject());
-        }
     }
 
     private void duplicateBonusNumberValidate(BonusNumber bonusNumber) {

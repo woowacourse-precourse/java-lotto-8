@@ -16,6 +16,7 @@ class WinningLottoTest {
     private static WinningLotto createWinningLotto() {
         return WinningLotto.of(List.of(1, 2, 3, 4, 5, 6));
     }
+
     private static Lotto createLotto(int... args) {
         return Arrays.stream(args).boxed()
                 .collect(Collectors.collectingAndThen(Collectors.toList(), Lotto::new));
@@ -28,14 +29,6 @@ class WinningLottoTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorMessages.BONUS_NUMBER_DUPLICATE_WITH_WINNING_NUMBERS_MESSAGE.formatObject());
 
-    }
-
-    @Test
-    @DisplayName("보너스 번호를 초기화 하지 않을경우 예외 발생")
-    void 보너스_번호_초기화_예외_테스트() {
-        assertThatThrownBy(() -> createWinningLotto().countMatchesIncludeBonusNumber(createLotto(1, 2, 3, 4, 5, 6)))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.BONUS_NUMBER_NULL_MESSAGE.formatObject());
     }
 
     @Test
