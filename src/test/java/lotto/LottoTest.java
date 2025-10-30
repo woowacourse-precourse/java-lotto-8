@@ -1,9 +1,9 @@
 package lotto;
 
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -21,10 +21,18 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("로또 번호가 1부터 45가 아닌 경우 예외 발생")
+    @Test
+    void 로또_번호가_1부터_45가_아닌_경우_예외_발생() {
+        assertThatThrownBy(() -> new Lotto(List.of(46, 2, 3, 4, 5, 6)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+    }
+
     @DisplayName("로또 번호가 중복 없는 6개인 경우 정상 생성")
     @Test
     void 로또_번호가_중복_없는_6개인_경우_정상_생성() {
-        Assertions.assertThatCode(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6)))
+        assertThatCode(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6)))
                 .doesNotThrowAnyException();
     }
 }
