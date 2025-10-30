@@ -17,6 +17,7 @@ public class Lottos {
     }
 
     public Map<WinningPlace, Quantity> winningPlaceStatistics() {
+        // TODO 여기에서 가공을 해서 유스케이스로 보내야함 vo를 만들던가 해야할듯 Map보다는 안정성 있어보임
         return countByWinningPlace();
     }
 
@@ -44,7 +45,7 @@ public class Lottos {
 
     private MatchCount computeMatchCount(LottoTicket lottoTicket) {
         int countMatches = winningLotto.countMatches(lottoTicket.value());
-        int countMatchesIncludingBonus = winningLotto.countMatchesIncludingBonus(lottoTicket.value());
+        int countMatchesIncludingBonus = winningLotto.countMatchesIncludeBonusNumber(lottoTicket.value());
         return new MatchCount(countMatches, countMatchesIncludingBonus);
     }
 
