@@ -16,4 +16,10 @@ public class LottoTicketing {
         List<Integer> numbers = Randoms.pickUniqueNumbersInRange(MIN, MAX, SIZE);
         return new Lotto(numbers);
     }
+
+    public static List<Lotto> issueMany(int count) {
+        return java.util.stream.IntStream.range(0, count)
+                .mapToObj(i -> issueOne())
+                .toList();
+    }
 }
