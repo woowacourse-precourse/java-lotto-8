@@ -1,4 +1,4 @@
-package lotto.domain;
+package lotto.domain.lotto;
 
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.counting;
@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import lotto.domain.numberpicker.NumberPicker;
+import lotto.domain.winning.WinningRank;
 
 public class Lottos {
 

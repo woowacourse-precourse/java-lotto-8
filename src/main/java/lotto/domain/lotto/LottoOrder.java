@@ -1,7 +1,10 @@
-package lotto.domain;
+package lotto.domain.lotto;
 
 import java.util.List;
 import java.util.Map;
+import lotto.domain.numberpicker.NumberPicker;
+import lotto.domain.winning.WinningRank;
+import lotto.domain.winning.WinningResult;
 
 public class LottoOrder {
     private static final Integer LOTTO_PRICE = 1000;

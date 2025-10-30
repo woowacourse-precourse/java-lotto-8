@@ -8,9 +8,9 @@ import static lotto.io.OutputView.showPurchaseResult;
 import static lotto.io.OutputView.showWinningStatistics;
 
 import java.util.List;
-import lotto.domain.LottoOrder;
-import lotto.domain.RandomNumberPicker;
-import lotto.domain.WinningResult;
+import lotto.domain.lotto.LottoOrder;
+import lotto.domain.numberpicker.RandomNumberPicker;
+import lotto.domain.winning.WinningResult;
 
 public class LottoController {
 

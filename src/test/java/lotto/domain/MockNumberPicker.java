@@ -2,6 +2,7 @@ package lotto.domain;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+import lotto.domain.numberpicker.NumberPicker;
 
 public class MockNumberPicker implements NumberPicker {
 

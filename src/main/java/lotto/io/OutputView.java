@@ -1,7 +1,7 @@
 package lotto.io;
 
-import lotto.domain.LottoOrder;
-import lotto.domain.WinningResult;
+import lotto.domain.lotto.LottoOrder;
+import lotto.domain.winning.WinningResult;
 
 public class OutputView {
 

@@ -1,9 +1,10 @@
-package lotto.domain;
+package lotto.domain.lotto;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import lotto.domain.winning.WinningRank;
 
 public class Lotto {
     private static final Long MATCH_COUNT_FOR_BONUS_CHECK = 5L;
