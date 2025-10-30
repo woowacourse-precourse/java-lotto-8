@@ -36,6 +36,10 @@ public enum WinningRank {
         return Objects.equals(this.matchCount, matchCount) && Objects.equals(this.hasBonusMatch, hasBonusMatch);
     }
 
+    public Long getPrizeMoney() {
+        return prizeMoney;
+    }
+
     @Override
     public String toString() {
         DecimalFormat prizeFormatter = new DecimalFormat("###,###");
