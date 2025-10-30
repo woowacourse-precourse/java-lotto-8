@@ -26,7 +26,7 @@ public class WinningResult {
 
     @Override
     public String toString() {
-        DecimalFormat rateFormatter = new DecimalFormat("###.##");
+        DecimalFormat rateFormatter = new DecimalFormat("###.#");
         StringBuilder sb = new StringBuilder();
 
         WinningRank[] ranks = WinningRank.values();
