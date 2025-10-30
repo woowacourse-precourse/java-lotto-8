@@ -1,17 +1,17 @@
 package lotto.domain;
 
 public class WinningNumber {
-    private final Lotto winningLotto;
+    private final Lotto winningNumbers;
     private final BonusNumber bonusNumber;
 
-    public WinningNumber(Lotto winningLotto, BonusNumber bonusNumber) {
-        this.winningLotto = winningLotto;
+    public WinningNumber(Lotto winningNumbers, BonusNumber bonusNumber) {
+        this.winningNumbers = winningNumbers;
         this.bonusNumber = bonusNumber;
     }
 
-    public Prize match(Lotto userLotto) {
-        int matchCount = userLotto.countMatches(winningLotto);
-        boolean matchBonus = userLotto.contains(bonusNumber.getBonusNumber());
+    public Prize match(Lotto userNumbers) {
+        int matchCount = userNumbers.countMatches(winningNumbers);
+        boolean matchBonus = bonusNumber.isMatching(userNumbers);
 
         return Prize.valueOf(matchCount, matchBonus);
     }

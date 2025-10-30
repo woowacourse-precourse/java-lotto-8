@@ -26,14 +26,14 @@ public class Lotto {
         }
     }
 
-    public boolean contains(int number) {
-        return numbers.contains(number);
-    }
-
     public int countMatches(Lotto winningNumber) {
         return (int) numbers.stream()
                             .filter(winningNumber::contains)
                             .count();
+    }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
     }
 
 

@@ -13,8 +13,8 @@ public class BonusNumber {
         this.bonusNumber = bonusNumber;
     }
 
-    public int getBonusNumber() {
-        return bonusNumber;
+    public boolean isMatching(Lotto lotto) {
+        return lotto.contains(bonusNumber);
     }
 
     private void validate(int bonusNumber) {
