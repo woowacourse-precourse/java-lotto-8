@@ -27,7 +27,6 @@
 | - `Lotto winLotto`와 `int bonusNumber`로 구성                                                          | ☐  |
 | - 보너스 번호 범위(1~45) 검증                                                                               | ☐  |
 | - 보너스 번호 중복 여부 검증 (`winLotto` 내부 번호와 겹침 금지)                                                        | ☐  |
-| - 교집합 개수 계산(`matchCount()`)                                                                        | ☐  |
 | **6. 금액 (`model.Money`)**                                                                          |    |
 | - `long value` 보유                                                                                  | ☐  |
 | - 금액이 1,000원 단위인지 검증                                                                               | ☐  |
