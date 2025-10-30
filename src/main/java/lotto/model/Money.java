@@ -10,8 +10,8 @@ public record Money(long value) {
         validate(value);
     }
 
-    public int tickets() {
-        return (int) (value / PRICE_PER_TICKET);
+    public long tickets() {
+        return value / PRICE_PER_TICKET;
     }
 
     private void validate(long value) {

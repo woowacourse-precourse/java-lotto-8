@@ -33,16 +33,16 @@ class MoneyTest {
     @Test
     void 천원단위_정상입력시_티켓수_계산() {
         Money money = new Money(5_000L);
-        assertThat(money.tickets()).isEqualTo(5);
+        assertThat(money.tickets()).isEqualTo(5L);
 
         Money money2 = new Money(123_000L);
-        assertThat(money2.tickets()).isEqualTo(123);
+        assertThat(money2.tickets()).isEqualTo(123L);
     }
 
     @DisplayName("1,000원이면 1장을 반환한다")
     @Test
     void 경계값_천원은_1장() {
         Money money = new Money(1_000L);
-        assertThat(money.tickets()).isEqualTo(1);
+        assertThat(money.tickets()).isEqualTo(1L);
     }
 }
