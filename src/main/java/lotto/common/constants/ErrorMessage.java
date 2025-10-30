@@ -1,6 +1,6 @@
 package lotto.common.constants;
 
-public class ErrorMessage {
+public final class ErrorMessage {
 
     public static final String ERROR_PREFIX = "[ERROR] ";
     public static final String ERROR_SIZE = "로또 번호는 6개여야 합니다.";

@@ -1,7 +1,7 @@
 # java-lotto-precourse
 
 # 요구사항 외 구현
-- `long` 타입으로 로또 구입 금액을 입력받는다.
+- `int` 타입으로 로또 구입 금액을 입력받는다.
 - 게임은 한 번만 진행한다.
 
 # Checklist

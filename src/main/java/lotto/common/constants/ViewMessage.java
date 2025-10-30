@@ -1,6 +1,6 @@
 package lotto.common.constants;
 
-public class ViewMessage {
+public final class ViewMessage {
 
     // InputView
     public static final String MESSAGE_INPUT_PURCHASE_AMOUNT = "구입금액을 입력해 주세요.";

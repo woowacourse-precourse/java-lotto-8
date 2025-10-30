@@ -1,6 +1,6 @@
 package lotto.common.constants;
 
-public class LottoConstant {
+public final class LottoConstant {
 
     public static final String DELIMITER = ",";
 
