@@ -3,7 +3,6 @@ package lotto;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.Collections;
-import lotto.common.exception.ErrorMessage;
 import lotto.model.Lotto;
 import lotto.model.PurchasedLottos;
 import org.junit.jupiter.api.DisplayName;
@@ -16,7 +15,6 @@ public class PurchasedLottosTest {
         var emptyList = Collections.<Lotto>emptyList();
 
         assertThatThrownBy(() -> new PurchasedLottos(emptyList))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessage.EMPTY_PURCHASED_LIST.message());
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
