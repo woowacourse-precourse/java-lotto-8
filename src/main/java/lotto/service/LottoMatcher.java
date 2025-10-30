@@ -1,6 +1,5 @@
 package lotto.service;
 
-import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
 import lotto.domain.Lottos;
 import lotto.domain.Prize;
@@ -10,8 +9,8 @@ public class LottoMatcher {
     public LottoResult match(Lottos lottos, WinningNumber winningNumber) {
         LottoResult result = new LottoResult();
 
-        lottos.forEach(userLotto -> {
-            Prize prize = winningNumber.match(userLotto);
+        lottos.forEach(userNumber -> {
+            Prize prize = winningNumber.match(userNumber);
             result.addPrize(prize);
         });
 

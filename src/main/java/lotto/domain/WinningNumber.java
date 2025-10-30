@@ -5,6 +5,7 @@ public class WinningNumber {
     private final BonusNumber bonusNumber;
 
     public WinningNumber(Lotto winningNumbers, BonusNumber bonusNumber) {
+        // winningNumber != bonusNumber 검증로직
         this.winningNumbers = winningNumbers;
         this.bonusNumber = bonusNumber;
     }
