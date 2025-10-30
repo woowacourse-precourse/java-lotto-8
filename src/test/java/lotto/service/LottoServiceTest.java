@@ -21,6 +21,7 @@ import static lotto.domain.Rank.THREE;
 import static lotto.domain.Rank.ZERO;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoServiceTest {
 
@@ -80,5 +81,22 @@ class LottoServiceTest {
     @Nested
     class 예외_테스트 {
 
+        @Test
+        void 구매_금액이_0원이라면_예외가_발생한다() {
+            assertThatThrownBy(() -> lottoService.buy(0))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
+
+        @Test
+        void 구매_금액이_음수라면_예외가_발생한다() {
+            assertThatThrownBy(() -> lottoService.buy(-1000))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
+
+        @Test
+        void 구매_금액이_1000원_단위가_아니라면_예외가_발생한다() {
+            assertThatThrownBy(() -> lottoService.buy(1500))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
     }
 }
