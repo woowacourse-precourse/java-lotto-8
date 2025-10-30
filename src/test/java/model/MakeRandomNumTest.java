@@ -17,7 +17,7 @@ public class MakeRandomNumTest {
         int max = MAXIMUM;
 
         //when
-        int ranNum = MakeRandomNum.makeRandomNum(MINIMUM,MAXIMUM);
+        int ranNum = NumberManager.makeRandomNum(MINIMUM,MAXIMUM);
 
         //then
         assertTrue(ranNum >= MINIMUM && ranNum <= MAXIMUM);
