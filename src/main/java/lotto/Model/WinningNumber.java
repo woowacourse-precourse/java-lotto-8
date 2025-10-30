@@ -11,11 +11,23 @@ public class WinningNumber {
     private int bonusNumber;
 
     public WinningNumber(String winningNumbers, String bonusNumber){
+
         String[] numbers = winningNumbers.split(",");
         this.winningNumbers = Arrays.stream(numbers)
                                     .map(Integer::parseInt)
                                     .collect(Collectors.toList());
+        Collections.sort(this.winningNumbers);
+
         this.bonusNumber = Integer.parseInt(bonusNumber);
+
+    }
+
+    public List<Integer> getWinningNumbers(){
+        return this.winningNumbers;
+    }
+
+    public int getBonusNumber(){
+        return this.bonusNumber;
     }
 
 }
