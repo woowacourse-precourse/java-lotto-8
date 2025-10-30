@@ -31,5 +31,7 @@ public class Constant {
         public static final String WINNING_NUMBER_NOT_NUMERIC_ERROR = "[ERROR] 당첨 번호는 숫자만 입력하셔야 합니다.";
         public static final String BONUS_NUMBER_NOT_NUMERIC_ERROR = "[ERROR] 보너스 번호는 숫자만 입력하셔야 합니다";
         public static final String PURCHASE_AMOUNT_MIN_ERROR = "[ERROR] 구매 금액은 1,000원 이상이어야 합니다.";
+        public static final String ERROR_DUPLICATE_LOTTO_NUMBER ="[ERROR] 중복 번호는 허용되지 않습니다.";
+
     }
 }
