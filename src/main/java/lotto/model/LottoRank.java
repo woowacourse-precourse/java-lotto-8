@@ -1,17 +1,19 @@
 package lotto.model;
 
-public enum LottoRank {
-    FIRST(6, 2_000_000_000),
-    SECOND(5, 30_000_000),
-    THIRD(5, 1_500_000),
-    FOURTH(4, 50_000),
-    FIFTH(3, 5_000),
-    MISS(0,0);
+public enum LottoRank{
+    FIRST(6, "2,000,000,000"),
+    SECOND(5, "30,000,000"),
+    THIRD(5, "1,500,000"),
+    FOURTH(4, "50,000"),
+    FIFTH(3, "5,000"),
+    MISS(0,"0");
 
     private final int matchCount;
-    private final int rewardMoney;
+    private final String rewardMoney;
 
-    LottoRank(int matchCount, int rewardMoney) {
+
+
+    LottoRank(int matchCount, String rewardMoney) {
         this.matchCount = matchCount;
         this.rewardMoney = rewardMoney;
     }
@@ -20,7 +22,7 @@ public enum LottoRank {
         return matchCount;
     }
 
-    public int getRewardMoney() {
+    public String getRewardMoney() {
         return rewardMoney;
     }
 
