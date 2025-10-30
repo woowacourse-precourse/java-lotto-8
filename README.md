@@ -11,9 +11,9 @@
 | - 사용자 입력 → 서비스 호출 → 통계 출력 일련의 과정 실행                                                                | ☐  |
 | - 잘못된 입력 시 예외 메시지 출력 후 재입력 요청                                                                      | ☐  |
 | **2. 통계 (`snapshot.Statistics`)**                                                                  |    |
-| - `Map<Rank, Long>`으로 등수별 당첨 개수 저장                                                                 | ☐  |
-| - `BigDecimal yield`로 수익률 저장                                                                       | ☐  |
-| - `formattedSummary()`로 출력용 문자열 생성                                                                 | ☐  |
+| - `Map<Rank, Long>`으로 등수별 당첨 개수 저장                                                                 | ✅  |
+| - `BigDecimal yield`로 수익률 저장                                                                       | ✅  |
+| - `formattedSummary()`로 출력용 문자열 생성                                                                 | ✅  |
 | **3. 로또 (`model.Lotto`)**                                                                          |    |
 | - `List<Integer> numbers` 보유                                                                       | ✅  |
 | - 번호 6개 검증 (`size == 6`)                                                                           | ✅  |
@@ -42,7 +42,7 @@
 | **9. 입력/출력 (`view`)**                                                                              |    |
 | - **InputView**: 금액, 당첨번호, 보너스번호 입력                                                                | ☐  |
 | - **OutputView**: 구매 로또, 통계, 수익률 출력                                                                | ☐  |
-| - 출력 포맷 예시:<br>`3개 일치 (5,000원) - 1개`<br>`5개 일치, 보너스 볼 일치 (30,000,000원) - 2개`<br>`총 수익률은 62.5%입니다.` | ☐  |
+| - 출력 포맷 예시:<br>`3개 일치 (5,000원) - 1개`<br>`5개 일치, 보너스 볼 일치 (30,000,000원) - 2개`<br>`총 수익률은 62.5%입니다.` | ✅  |
 | **10. 서비스 (`service.LottoService`)**                                                               |    |
 | - `createLottos(Money)` : 구입 금액 기반으로 `Randoms.pickUniqueNumbersInRange()` 호출                       | ☐  |
 | - `matchCount(Lotto, WinLotto)` : 당첨번호와 교집합 개수 계산                                                  | ☐  |
