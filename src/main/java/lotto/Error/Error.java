@@ -8,7 +8,8 @@ public enum Error {
     OUT_OF_AMOUNT_LIMIT("로또는 최대 10만원까지 가능합니다"),
     INVALID_BALL_NUMBER("로또 번호는 1 ~ 45까지 가능합니다."),
     DUPLICATE_BALL_NUMBER("당첨 번호에 중복된 숫자가 있습니다."),
-    INVALID_BONUS_BALL("보너스 번호는 당첨 번호와 중복될 수 없습니다.")
+    INVALID_BONUS_BALL("보너스 번호는 당첨 번호와 중복될 수 없습니다."),
+    INVALID_BALL_COUNT("로또 번호는 6개여야 합니다.")
     ;
 
 

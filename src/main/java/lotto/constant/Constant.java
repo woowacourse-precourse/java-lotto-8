@@ -7,4 +7,5 @@ public class Constant {
     public static final int MAX_AMOUNT = 100_000;
     public static final int MIN_BALL_NUMBER = 1;
     public static final int MAX_BALL_NUMBER = 45;
+    public static final int BALL_COUNT = 6;
 }

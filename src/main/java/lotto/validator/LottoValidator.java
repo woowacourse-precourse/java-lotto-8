@@ -48,4 +48,10 @@ public class LottoValidator {
         });
         return true;
     }
+
+    public void checkBallCount(List<Integer> numbers) {
+        if (numbers.size() != Constant.BALL_COUNT) {
+            throw new IllegalArgumentException(Error.INVALID_BALL_COUNT.getMessage());
+        }
+    }
 }
