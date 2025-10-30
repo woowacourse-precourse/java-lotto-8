@@ -37,6 +37,22 @@ public class InputHandler {
 			}
 		}
 	}
+
+	public static int getBonusNumber(Lotto winningNumbers){
+		while(true){
+			try{
+				String input = Console.readLine();
+				int bonusNumber = Integer.parseInt(input);
+				LottoValidator.validateBonusNumber(bonusNumber, winningNumbers);
+				return bonusNumber;
+			} catch (NumberFormatException e) {
+				System.out.println("[ERROR] 보너스 번호는 숫자로 입력해주세요.");
+			} catch (IllegalArgumentException e) {
+				System.out.println(e.getMessage());
+			}
+		}
+
+	}
 	private static List<Integer> parseCsvToInts(String input){
 		return Arrays.stream(input.split(","))
 			.map(String::trim)

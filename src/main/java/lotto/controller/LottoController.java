@@ -17,7 +17,10 @@ public class LottoController {
 
         System.out.println("당첨 번호를 입력해 주세요.");
         Lotto winningNumbers = InputHandler.getWinningNumbers();
-        System.out.println(winningNumbers.getNumbers().toString());
+        
+        System.out.println("보너스 번호를 입력해 주세요.");
+        int bonusNumber = InputHandler.getBonusNumber(winningNumbers);
+        System.out.println(bonusNumber);
 
     }
     
