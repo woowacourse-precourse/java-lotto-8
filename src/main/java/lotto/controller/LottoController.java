@@ -2,6 +2,9 @@ package lotto.controller;
 
 import lotto.util.InputHandler;
 import lotto.service.LottoService;
+import lotto.domain.Lotto;
+import java.util.List;
+import lotto.util.OutputHandler;
 
 public class LottoController {
 
@@ -9,8 +12,8 @@ public class LottoController {
         System.out.println("로또 구입 금액을 입력해 주세요.");
         int money = InputHandler.getMoney();
         int lottoCount = LottoService.calculateLottoCount(money);
-        
-        
+        List<Lotto> lottos = LottoService.generateLottoNumbers(lottoCount);
+        OutputHandler.printPurchased(lottos);
     }
     
 }
