@@ -32,5 +32,10 @@ class LottoTest {
         Assertions.assertThat(lotto.getNumbers()).contains(1,2,3,4,5,6);
     }
     @Test
-
+    @DisplayName("특정 번호가 로또에 포함되어있는지 확인한다.")
+    void containsNumberTest(){
+        List<Integer> numbers = List.of(6,5,4,3,2,1);
+        Lotto lotto = new Lotto(numbers);
+        Assertions.assertThat(lotto.containsNumber(3)).isEqualTo(true);
+    }
 }
