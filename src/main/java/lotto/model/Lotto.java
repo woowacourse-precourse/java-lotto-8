@@ -9,7 +9,7 @@ public class Lotto {
         this.numbers = numbers;
     }
 
-    private List<Integer> copyAndSort() {
+    public List<Integer> copyAndSort() {
         return numbers.stream().sorted().toList();
 
     }
