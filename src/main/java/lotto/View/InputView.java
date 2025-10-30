@@ -16,14 +16,14 @@ public class InputView {
         System.out.println();
     }
 
-    public void pickWinningNumbers(){
+    public String pickWinningNumbers(){
         System.out.println("당첨 번호를 입력해 주세요.");
-        winningNumbers = Console.readLine();
-        System.out.println();
+        return Console.readLine();
+    }
 
+    public String pickBonusNumbers(){
         System.out.println("보너스 번호를 입력해 주세요.");
-        bonusNumber = Console.readLine();
-        System.out.println();
+        return Console.readLine();
     }
 
     public int getLottoCount(){

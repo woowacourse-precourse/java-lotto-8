@@ -24,8 +24,8 @@ public class OutputView {
     public void printLottoNumbers(Lottos lottos){
         for (Lotto lotto : lottos.getLottos()){
             String numbers = lotto.getNumbers().stream()
-                    .map(String::valueOf)
-                    .collect(Collectors.joining(", "));
+                                            .map(String::valueOf)
+                                            .collect(Collectors.joining(", "));
             System.out.println("[" + numbers + "]");
         }
     }
