@@ -1,5 +1,10 @@
 package lotto.service;
 
+import static lotto.common.constants.ErrorMessage.ERROR_INVALID_PURCHASE;
+import static lotto.common.constants.ErrorMessage.ERROR_PURCHASE_NOT_ZERO;
+import static lotto.common.constants.ErrorMessage.ERROR_PURCHASE_OVERFLOW;
+import static lotto.common.exception.ExceptionFactory.illegalArgumentException;
+
 import lotto.common.util.ProfitCalculator;
 import lotto.common.util.RandomNumbersGenerator;
 import lotto.domain.Lotto;
@@ -21,6 +26,7 @@ public class LottoService {
     }
 
     public List<Lotto> buy(int purchaseAmount) {
+        validatePurchaseAmount(purchaseAmount);
         int count = purchaseAmount / 1000;
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < count; i++) {
@@ -28,6 +34,16 @@ public class LottoService {
         }
 
         return lottos;
+    }
+
+    private void validatePurchaseAmount(int amount) {
+        if (amount == 0) {
+            throw illegalArgumentException(ERROR_PURCHASE_NOT_ZERO);
+        }
+
+        if (amount < 0 || amount % 1000 != 0) {
+            throw illegalArgumentException(ERROR_INVALID_PURCHASE);
+        }
     }
 
     public Result evaluate(List<Lotto> lottos, WinningNumbers winningNumbers) {
