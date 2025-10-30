@@ -1,8 +1,7 @@
 package lotto.service;
 
-import static lotto.exception.LottoErrorMessage.BONUS_NUMBER_OUT_OF_RANGE;
 import static lotto.exception.LottoErrorMessage.DUPLICATED_LOTTO_NUMBER;
-import static lotto.exception.LottoErrorMessage.WINNING_NUMBER_OUT_OF_RANGE;
+import static lotto.exception.LottoErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -79,16 +78,16 @@ class LottoWinServiceTest {
         // when & then
         assertThatThrownBy(() -> lottoWinService.getWinningResult(bonusNumber, winningNumbers, lottos))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(BONUS_NUMBER_OUT_OF_RANGE.getMessage());
+                .hasMessage(LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
     }
 
     @Test
     void 당첨_숫자의_범위가_유효하지_않다() {
         // given
         LottoWinService lottoWinService = new LottoWinService();
-        int bonusNumber = 0;
+        int bonusNumber = 1;
 
-        List<Integer> winningNumbers = List.of(0, 2, 3, 4, 5, 46);
+        List<Integer> winningNumbers = List.of(-1, 2, 3, 4, 5, 46);
 
         List<Lotto> lottos = List.of(
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16))),
@@ -98,7 +97,7 @@ class LottoWinServiceTest {
         // when & then
         assertThatThrownBy(() -> lottoWinService.getWinningResult(bonusNumber, winningNumbers, lottos))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(WINNING_NUMBER_OUT_OF_RANGE.getMessage());
+                .hasMessage(LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
     }
 
     @Test

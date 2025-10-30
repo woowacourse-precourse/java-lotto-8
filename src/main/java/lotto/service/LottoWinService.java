@@ -1,8 +1,16 @@
 package lotto.service;
 
+import static lotto.constants.LottoConstant.MAXIMUM_NUMBER;
+import static lotto.constants.LottoConstant.MINIMUM_NUMBER;
+import static lotto.exception.LottoErrorMessage.DUPLICATED_LOTTO_NUMBER;
+import static lotto.exception.LottoErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import lotto.model.Lotto;
 import lotto.model.LottoMatcher;
 import lotto.model.LottoRank;
@@ -10,6 +18,7 @@ import lotto.model.LottoRank;
 public class LottoWinService {
 
     public Map<LottoRank, Integer> getWinningResult(int bonusNumber, List<Integer> winningNumbers, List<Lotto> lottos) {
+        validateLottoNumbers(bonusNumber, winningNumbers);
         LottoMatcher matcher = new LottoMatcher(bonusNumber, winningNumbers);
 
         Map<LottoRank, Integer> rankResult = new HashMap<>();
@@ -39,5 +48,23 @@ public class LottoWinService {
     public double rateOfReturn(Map<Integer, Integer> winningResult) {
         // TODO: 로또 수익률 계산
         return 0.0;
+    }
+
+    private void validateLottoNumbers(int bonusNumber, List<Integer> winningNumbers) {
+        List<Integer> lottoNumbers = new ArrayList<>(winningNumbers);
+        lottoNumbers.add(bonusNumber);
+
+        Set<Integer> notDuplicatedNumbers = new HashSet<>(lottoNumbers);
+
+        if (lottoNumbers.size() != notDuplicatedNumbers.size()) {
+            throw new IllegalArgumentException(DUPLICATED_LOTTO_NUMBER.getMessage());
+        }
+
+        boolean isOutOfRangeNumber = lottoNumbers.stream()
+                .anyMatch((num) -> num > MAXIMUM_NUMBER || num < MINIMUM_NUMBER);
+
+        if (isOutOfRangeNumber) {
+            throw new IllegalArgumentException(LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
+        }
     }
 }
