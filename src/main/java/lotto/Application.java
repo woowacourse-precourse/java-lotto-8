@@ -9,7 +9,7 @@ public class Application {
         InputView inputView = new InputView();
 
         LottoController lottoController = new LottoController(inputView);
-        lottoController.lotto();
+        lottoController.startLotto();
 
     }
 }
