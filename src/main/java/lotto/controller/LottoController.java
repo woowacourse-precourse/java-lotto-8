@@ -5,7 +5,7 @@ import lotto.service.LottoService;
 import lotto.domain.Lotto;
 import java.util.List;
 import lotto.util.OutputHandler;
-
+import lotto.domain.LottoResult;
 public class LottoController {
 
     public static void run(){
@@ -17,10 +17,12 @@ public class LottoController {
 
         System.out.println("당첨 번호를 입력해 주세요.");
         Lotto winningNumbers = InputHandler.getWinningNumbers();
-        
+
         System.out.println("보너스 번호를 입력해 주세요.");
         int bonusNumber = InputHandler.getBonusNumber(winningNumbers);
-        System.out.println(bonusNumber);
+        
+        LottoResult result = LottoService.evaluate(lottos, winningNumbers.getNumbers(), bonusNumber);
+        OutputHandler.printResult(result);
 
     }
     
