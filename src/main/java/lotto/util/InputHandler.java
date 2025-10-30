@@ -1,6 +1,10 @@
 package lotto.util;
-import camp.nextstep.edu.missionutils.Randoms;
+import java.util.List;
+import java.util.Arrays;
+import java.util.stream.Collectors;
+
 import camp.nextstep.edu.missionutils.Console;
+import lotto.domain.Lotto;
 import lotto.validator.LottoValidator;
 
 public class InputHandler {
@@ -18,6 +22,25 @@ public class InputHandler {
 				System.out.println(e.getMessage());
 			}
 		}
+	}
 
+	public static Lotto getWinningNumbers(){
+		while(true){
+			try{
+				String input = Console.readLine();
+				Lotto numbers = new Lotto(parseCsvToInts(input));
+				return numbers;
+			} catch (NumberFormatException e) {
+				System.out.println("[ERROR] 숫자만 입력해주세요. 예) 1,2,3,4,5,6");
+			} catch (IllegalArgumentException e) {
+				System.out.println(e.getMessage());
+			}
+		}
+	}
+	private static List<Integer> parseCsvToInts(String input){
+		return Arrays.stream(input.split(","))
+			.map(String::trim)
+			.map(Integer::parseInt)
+			.collect(Collectors.toList());
 	}
 }

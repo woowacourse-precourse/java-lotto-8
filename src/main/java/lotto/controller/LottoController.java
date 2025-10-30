@@ -14,6 +14,11 @@ public class LottoController {
         int lottoCount = LottoService.calculateLottoCount(money);
         List<Lotto> lottos = LottoService.generateLottoNumbers(lottoCount);
         OutputHandler.printPurchased(lottos);
+
+        System.out.println("당첨 번호를 입력해 주세요.");
+        Lotto winningNumbers = InputHandler.getWinningNumbers();
+        System.out.println(winningNumbers.getNumbers().toString());
+
     }
     
 }
