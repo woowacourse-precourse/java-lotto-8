@@ -36,7 +36,6 @@ public class LottoController {
         WinningNumber winningNumber = readWinningNumberWithRetry();
 
         LottoResult lottoResult = lottoMatcher.match(lottos, winningNumber);
-
         outputHandler.printResult(lottoResult, purchaseAmount);
     }
 

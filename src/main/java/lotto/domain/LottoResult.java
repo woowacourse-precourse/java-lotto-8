@@ -1,7 +1,9 @@
 package lotto.domain;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
+import lotto.dto.PrizeStatistic;
 
 public class LottoResult {
 
@@ -26,12 +28,16 @@ public class LottoResult {
         }
     }
 
-    public Map<Prize, Integer> getPrizeCount() {
-        return prizeCount;
+    public int getCount(Prize prize) {
+        return prizeCount.getOrDefault(prize, 0);
     }
 
-    public int getCount(Prize prize) {
-        return prizeCount.get(prize);
+    public List<PrizeStatistic> getPrizeStatistic() {
+        List<Prize> prizes = Prize.getDisplayOrder();
+
+        return prizes.stream()
+              .map(prize -> new PrizeStatistic(prize, getCount(prize)))
+              .toList();
     }
 
     public double calculateProfitRate(PurchaseAmount purchaseAmount) {

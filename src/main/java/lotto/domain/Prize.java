@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * 1등: 6개 번호 일치 / 2,000,000,000원 2등: 5개 번호 + 보너스 번호 일치 / 30,000,000원 3등: 5개 번호 일치 / 1,500,000원 4등:
@@ -20,6 +21,13 @@ public enum Prize {
     private final int prizeAmount;
     private final String description;
 
+    Prize(int matchCount, boolean matchBonus, int prizeAmount, String description) {
+        this.matchCount = matchCount;
+        this.matchBonus = matchBonus;
+        this.prizeAmount = prizeAmount;
+        this.description = description;
+    }
+
     public static Prize valueOf(int matchCount, boolean matchBonus) {
         return Arrays.stream(values())
                      .filter(prize -> prize.matchCount == matchCount)
@@ -28,11 +36,8 @@ public enum Prize {
                      .orElse(NONE);
     }
 
-    Prize(int matchCount, boolean matchBonus, int prizeAmount, String description) {
-        this.matchCount = matchCount;
-        this.matchBonus = matchBonus;
-        this.prizeAmount = prizeAmount;
-        this.description = description;
+    public static List<Prize> getDisplayOrder() {
+        return List.of(FIFTH, FOURTH, THIRD, SECOND, FIRST);
     }
 
     public String getDescription() {

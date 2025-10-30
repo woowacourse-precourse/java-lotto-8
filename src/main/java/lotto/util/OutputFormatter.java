@@ -1,6 +1,9 @@
 package lotto.util;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import lotto.domain.Lotto;
@@ -13,8 +16,7 @@ public class OutputFormatter {
 
     private static final String ERROR_MESSAGE = "[ERROR] ";
     private static final String PURCHASE_LOTTO_NUMBER = "%s개를 구매했습니다.";
-    private static final String LEFT_SQUARE_BRACKETS = "[";
-    private static final String RIGHT_SQUARE_BRACKETS = "]";
+    private static final String LOTTO_OUTPUT_FORMAT = "[%s]";
     private static final String PRIZE_LINE_FORMAT = "%s (%,d원) - %d개";
     private static final String RESULT_FORMAT = "당첨 통계\n---\n%s\n총 수익률은 %.1f%%입니다.";
 
@@ -30,29 +32,25 @@ public class OutputFormatter {
     }
 
     private String formatGeneratedLotto(Lotto lotto) {
-        return lotto.getStringLotto()
-                    .stream()
-                    .collect(Collectors.joining(", ", LEFT_SQUARE_BRACKETS, RIGHT_SQUARE_BRACKETS));
+        String numbers = String.join(", ", lotto.toStringList());
+        return String.format(LOTTO_OUTPUT_FORMAT, numbers);
+
     }
 
     public String formatResult(LottoResult lottoResult, PurchaseAmount purchaseAmount) {
-        Map<Prize, Integer> prizeCount = lottoResult.getPrizeCount();
-        Prize[] prizes = {Prize.FIFTH, Prize.FOURTH, Prize.THIRD, Prize.SECOND, Prize.FIRST};
-        String prizeLines = Arrays.stream(prizes)
-                                  .map(prize -> {
-                                      int count = prizeCount.getOrDefault(prize, 0);
-                                      return formatPrizeLine(prize, count);
-                                  })
-                                  .collect(Collectors.joining("\n"));
-
+        String prizeLines = formatPrizeLines(lottoResult);
         double profitRate = lottoResult.calculateProfitRate(purchaseAmount);
-
         return String.format(RESULT_FORMAT, prizeLines, profitRate);
     }
 
+    public String formatPrizeLines(LottoResult lottoResult) {
+        return lottoResult.getPrizeStatistic().stream()
+                   .map(ps -> formatPrizeLine(ps.prize(), ps.count()))
+                   .collect(Collectors.joining("\n"));
+    }
+
     private String formatPrizeLine(Prize prize, int count) {
-        return String.format(PRIZE_LINE_FORMAT, prize.getDescription(), prize.getPrizeAmount(),
-            count);
+        return String.format(PRIZE_LINE_FORMAT, prize.getDescription(), prize.getPrizeAmount(), count);
     }
 
     public String formatError(String message) {

@@ -37,7 +37,7 @@ public class Lotto {
     }
 
 
-    public List<String> getStringLotto() {
+    public List<String> toStringList() {
         return numbers.stream()
                       .sorted()
                       .map(String::valueOf)
