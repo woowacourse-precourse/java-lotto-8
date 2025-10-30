@@ -25,9 +25,7 @@ public class OutputFormatter {
     }
 
     public String formatGeneratedLottos(Lottos lottos) {
-        return lottos.getLottos()
-                     .stream()
-                     .map(this::formatGeneratedLotto)
+        return lottos.toFormattedStream(this::formatGeneratedLotto)
                      .collect(Collectors.joining("\n"));
     }
 

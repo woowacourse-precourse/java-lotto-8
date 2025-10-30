@@ -1,6 +1,9 @@
 package lotto.domain;
 
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 public class Lottos{
 
@@ -14,7 +17,11 @@ public class Lottos{
         return lottos.size();
     }
 
-    public List<Lotto> getLottos() {
-        return lottos;
+    public void forEach(Consumer<Lotto> consumer) {
+        lottos.forEach(consumer);
+    }
+
+    public Stream<String> toFormattedStream(Function<Lotto, String> function) {
+        return lottos.stream().map(function);
     }
 }

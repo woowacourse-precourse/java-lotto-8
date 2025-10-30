@@ -10,10 +10,10 @@ public class LottoMatcher {
     public LottoResult match(Lottos lottos, WinningNumber winningNumber) {
         LottoResult result = new LottoResult();
 
-        for (Lotto userLotto : lottos.getLottos()) {
+        lottos.forEach(userLotto -> {
             Prize prize = winningNumber.match(userLotto);
             result.addPrize(prize);
-        }
+        });
 
         return result;
     }
