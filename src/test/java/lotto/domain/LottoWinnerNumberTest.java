@@ -9,7 +9,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class LottoWiningNumbersTest {
+class LottoWinnerNumberTest {
 
     @DisplayName("보너스 번호가 최초 입력 6자리 번호와 겹치면 예외 발생")
     @Test
@@ -17,7 +17,7 @@ class LottoWiningNumbersTest {
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         LottoBonusNumber bonusNumber = new LottoBonusNumber(6);
 
-        assertThatThrownBy(() -> new LottoWiningNumbers(lotto, bonusNumber))
+        assertThatThrownBy(() -> new LottoWinnerNumber(lotto, bonusNumber))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

@@ -7,12 +7,12 @@ import java.util.List;
 
 import static lotto.domain.lotto.LottoErrorMessage.DUPLICATE_BONUS_NUMBER;
 
-public class LottoWiningNumbers {
+public class LottoWinnerNumber {
 
     private final Lotto mainLottoNumber;
     private final LottoBonusNumber bonusNumber;
 
-    public LottoWiningNumbers(Lotto mainLottoNumber, LottoBonusNumber bonusNumber) {
+    public LottoWinnerNumber(Lotto mainLottoNumber, LottoBonusNumber bonusNumber) {
         validate(mainLottoNumber.getNumbers(), bonusNumber.getBonusNumber());
 
         this.mainLottoNumber = mainLottoNumber;
