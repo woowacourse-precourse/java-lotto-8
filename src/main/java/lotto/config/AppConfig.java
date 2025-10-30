@@ -17,9 +17,8 @@ public class AppConfig {
     public LottoController create() {
         InputView inputView = new InputView();
         InputParser inputParser = new InputParser();
-        InputConverter inputConverter = new InputConverter();
 
-        InputHandler inputHandler = new InputHandler(inputView, inputParser, inputConverter);
+        InputHandler inputHandler = new InputHandler(inputView, inputParser);
 
         OutputView outputView = new OutputView();
         OutputFormatter outputFormatter = new OutputFormatter();

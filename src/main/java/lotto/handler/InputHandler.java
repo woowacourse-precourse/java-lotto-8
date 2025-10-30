@@ -11,30 +11,27 @@ import lotto.view.InputView;
 public class InputHandler {
     private final InputView view;
     private final InputParser parser;
-    private final InputConverter converter;
 
-    public InputHandler(InputView view, InputParser parser,
-                        InputConverter converter) {
+    public InputHandler(InputView view, InputParser parser) {
         this.view = view;
         this.parser = parser;
-        this.converter = converter;
     }
 
     public PurchaseAmount readPurchaseAmount() {
         String input = view.readPurchaseAmount();
         int purchaseAmount = parser.parsePurchaseAmount(input);
-        return converter.toPurchaseAmount(purchaseAmount);
+        return new PurchaseAmount(purchaseAmount);
     }
 
     public Lotto readLotto() {
         String input = view.readLotto();
         List<Integer> lotto = parser.parseLotto(input);
-        return converter.toLotto(lotto);
+        return new Lotto(lotto);
     }
 
     public BonusNumber readBonusNumber() {
         String input = view.readBonusNumber();
         int bonusNumber = parser.parseBonusNumber(input);
-        return converter.toBonusNumber(bonusNumber);
+        return new BonusNumber(bonusNumber);
     }
 }
