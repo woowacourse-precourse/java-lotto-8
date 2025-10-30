@@ -12,7 +12,7 @@ public class LottoOutputProcessor {
 
     public void printLottos(List<Lotto> lottos){
         for (Lotto lotto : lottos) {
-            System.out.println(lotto);
+            System.out.println(lotto.getNumbers());
         }
     }
 

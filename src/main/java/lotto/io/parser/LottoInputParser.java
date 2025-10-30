@@ -32,8 +32,8 @@ public class LottoInputParser {
             if (unorderedLottoNumbers.size() != 6)
                 throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않는 6개여야 합니다.");
             return unorderedLottoNumbers;
-        } catch (PatternSyntaxException e) {
-            throw new IllegalArgumentException("[ERROR] 쉼표 구분자를 통해 숫자를 구분해주세요.");
+        } catch (Exception e) {
+            throw new IllegalArgumentException("[ERROR] 쉼표 구분자를 통해 6개의 숫자를 구분해주세요.");
         }
     }
 
@@ -51,7 +51,8 @@ public class LottoInputParser {
     private int parsePositiveInteger(String input) {
         try {
             int num = Integer.parseUnsignedInt(input);
-            assert (num > 0);
+            if(num == 0)
+                throw new IllegalArgumentException("[ERROR] 양의 정수를 입력해주세요.");
             return num;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 양의 정수를 입력해주세요.");
