@@ -3,7 +3,6 @@ package lotto.view;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 import static lotto.enums.ErrorMessages.*;
 
@@ -51,7 +50,7 @@ public class InputView {
         String[] rawWinningNums = input.split(",", -1);
         validateBlank(rawWinningNums);
         List<Integer> winningNums = validateNumber(rawWinningNums);
-        validateLottoRange(winningNums);
+        validateRanges(winningNums);
         validateDuplicate(winningNums);
         return winningNums;
     }
@@ -76,21 +75,38 @@ public class InputView {
     private List<Integer> validateNumber(String[] rawWinningNums) {
         try {
             return Arrays.stream(rawWinningNums)
-                    .map(Integer::parseInt)
+                    .map(InputView::parseInt)
                     .toList();
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(WINNING_NUMBER_NOT_INTEGER.getMessage());
         }
     }
 
+    private static Integer parseInt(String lottoNumber) {
+        try {
+            return Integer.parseInt(lottoNumber);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(WINNING_NUMBER_NOT_INTEGER.getMessage());
+        }
+    }
 
-    private void validateLottoRange(List<Integer> winningNums) {
+    private void validateRanges(List<Integer> winningNums) {
         Optional<Integer> optional = winningNums.stream()
-                .filter(num -> (num < 0 || num > 46))
+                .filter(InputView::isInvalidNumber)
                 .findAny();
         if (optional.isPresent()) {
             throw new IllegalArgumentException(LOTTO_NUMBER_RANGE.getMessage());
         }
+    }
+
+    private static boolean isInvalidNumber(Integer num) {
+        return num < 0 || num > 46;
+    }
+
+    public int getBonusNumber(String input) {
+        Integer bonusNumber = parseInt(input);
+        validateRanges(List.of(bonusNumber));
+        return bonusNumber;
     }
 
 }

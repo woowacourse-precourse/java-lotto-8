@@ -18,5 +18,8 @@ public class LottoController {
     public void run() {
         long purchaseAmount = inputView.getPurchaseAmount(inputView.readLine());
         List<Integer> winningNumbers = inputView.getWinningNumbers(inputView.readLine());
+        int bonusNumber = inputView.getBonusNumber(inputView.readLine());
+
+
     }
 }
