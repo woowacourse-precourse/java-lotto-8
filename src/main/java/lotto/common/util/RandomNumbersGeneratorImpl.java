@@ -7,7 +7,7 @@ import static lotto.common.constants.LottoConstant.LOTTO_SIZE;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.List;
 
-public class RandomNumbersGeneratorImpl implements RandomNumbersGenerator {
+public final class RandomNumbersGeneratorImpl implements RandomNumbersGenerator {
 
     @Override
     public List<Integer> pick() {
