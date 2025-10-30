@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Optional;
@@ -33,5 +34,19 @@ public enum WinningRank {
 
     private boolean isSameRank(Integer matchCount, Boolean hasBonusMatch) {
         return Objects.equals(this.matchCount, matchCount) && Objects.equals(this.hasBonusMatch, hasBonusMatch);
+    }
+
+    @Override
+    public String toString() {
+        DecimalFormat prizeFormatter = new DecimalFormat("###,###");
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(matchCount).append("개 일치");
+        if (hasBonusMatch) {
+            sb.append(", 보너스 볼 일치");
+        }
+        sb.append(" (").append(prizeFormatter.format(prizeMoney)).append("원)");
+
+        return sb.toString();
     }
 }
