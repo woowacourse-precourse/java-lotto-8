@@ -1,9 +1,8 @@
 package lotto.domain;
 
-import java.util.Iterator;
 import java.util.List;
 
-public class Lottos implements Iterable<Lotto>{
+public class Lottos{
 
     private final List<Lotto> lottos;
 
@@ -17,10 +16,5 @@ public class Lottos implements Iterable<Lotto>{
 
     public List<Lotto> getLottos() {
         return lottos;
-    }
-
-    @Override
-    public Iterator<Lotto> iterator() {
-        return lottos.iterator();
     }
 }

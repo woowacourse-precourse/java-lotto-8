@@ -1,6 +1,5 @@
 package lotto.domain;
 
-import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -33,6 +32,10 @@ public class LottoResult {
 
     public int getCount(Prize prize) {
         return prizeCount.get(prize);
+    }
+
+    public double calculateProfitRate(PurchaseAmount purchaseAmount) {
+        return (double) calculateTotalPrize() / purchaseAmount.getPurchaseAmount() * 100;
     }
 
     public int calculateTotalPrize() {

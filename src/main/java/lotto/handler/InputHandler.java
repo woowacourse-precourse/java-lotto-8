@@ -1,10 +1,9 @@
 package lotto.handler;
 
 import java.util.List;
-import lotto.converter.InputConverter;
-import lotto.domain.PurchaseAmount;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
+import lotto.domain.PurchaseAmount;
 import lotto.util.InputParser;
 import lotto.view.InputView;
 

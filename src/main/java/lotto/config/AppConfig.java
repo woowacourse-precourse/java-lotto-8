@@ -1,7 +1,6 @@
 package lotto.config;
 
 import lotto.controller.LottoController;
-import lotto.converter.InputConverter;
 import lotto.handler.InputHandler;
 import lotto.handler.OutputHandler;
 import lotto.service.LottoMatcher;

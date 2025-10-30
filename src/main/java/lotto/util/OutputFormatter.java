@@ -45,8 +45,8 @@ public class OutputFormatter {
                                       return formatPrizeLine(prize, count);
                                   })
                                   .collect(Collectors.joining("\n"));
-        int totalPrize = lottoResult.calculateTotalPrize();
-        double profitRate = (double) totalPrize / purchaseAmount.getPurchaseAmount() * 100;
+
+        double profitRate = lottoResult.calculateProfitRate(purchaseAmount);
 
         return String.format(RESULT_FORMAT, prizeLines, profitRate);
     }
