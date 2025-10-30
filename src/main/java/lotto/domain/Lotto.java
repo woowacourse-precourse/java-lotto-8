@@ -3,6 +3,7 @@ package lotto.domain;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private static final Long MATCH_COUNT_FOR_BONUS_CHECK = 5L;
@@ -46,5 +47,12 @@ public class Lotto {
         }
 
         return hasBonusMatch;
+    }
+
+    @Override
+    public String toString() {
+        return "[" + numbers.stream().sorted()
+                .map(String::valueOf)
+                .collect(Collectors.joining(", ")) + "]";
     }
 }
