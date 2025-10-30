@@ -1,5 +1,7 @@
 package lotto.view;
 
+import lotto.strategy.InputStrategy;
+import lotto.strategy.TestStrategy;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,20 +12,18 @@ import static lotto.enums.ErrorMessages.*;
 
 class InputViewTest {
 
-    private final InputView inputView = new InputView();
-
     @Test
     @DisplayName("[SUCCESS] 로또 구입 금액은 1_000원 단위여야 한다.")
     void purchase_amount_unit_success() {
         // given
-        String rawAmount = "12000";
-        long expected = 12_000L;
+        InputStrategy strategy = new TestStrategy("12000", "1,2,3,4,5,6", "7");
+        InputView inputView = new InputView(strategy);
 
         // when
-        long validatedAmount = inputView.getPurchaseAmount(rawAmount);
+        long validatedAmount = inputView.getPurchaseAmount();
 
         // then
-        Assertions.assertThat(validatedAmount).isEqualTo(expected);
+        Assertions.assertThat(validatedAmount).isEqualTo(12_000);
     }
 
 
@@ -31,14 +31,14 @@ class InputViewTest {
     @DisplayName("[SUCCESS] 로또 구입 금액은 0원도 가능하다.")
     void purchase_amount_zero() {
         // given
-        String rawAmount = "0";
-        long expected = 0L;
+        InputStrategy strategy = new TestStrategy("0", "1,2,3,4,5,6", "7");
+        InputView inputView = new InputView(strategy);
 
         // when
-        long validatedAmount = inputView.getPurchaseAmount(rawAmount);
+        long validatedAmount = inputView.getPurchaseAmount();
 
         // then
-        Assertions.assertThat(validatedAmount).isEqualTo(expected);
+        Assertions.assertThat(validatedAmount).isEqualTo(0);
     }
 
 
@@ -46,23 +46,25 @@ class InputViewTest {
     @DisplayName("[ERROR] 로또 구입 금액은 1_000원 단위여야 한다.")
     void purchase_amount_unit_error() {
         // given
-        String rawAmount = "12345";
+        InputStrategy strategy = new TestStrategy("12345", "1,2,3,4,5,6", "7");
+        InputView inputView = new InputView(strategy);
 
         // when & then
-        Assertions.assertThatThrownBy(() -> inputView.getPurchaseAmount(rawAmount))
+        Assertions.assertThatThrownBy(inputView::getPurchaseAmount)
                 .hasMessageContaining(UNITS_OF_LOTTO.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
 
     @Test
-    @DisplayName("[ERROR] 로또 구입 금액이 Long 범위를 넘어서면 오류가 발생한다.")
+    @DisplayName("[ERROR] 로또 구입 금액이 범위를 넘어서면 오류가 발생한다.")
     void purchase_amount_range() {
         // given
-        String rawAmount = "124_534_675_765_876_867_234_634_759_212_345";
+        InputStrategy strategy = new TestStrategy("124534675765876867243634759212345", "1,2,3,4,5,6", "7");
+        InputView inputView = new InputView(strategy);
 
         // when & then
-        Assertions.assertThatThrownBy(() -> inputView.getPurchaseAmount(rawAmount))
+        Assertions.assertThatThrownBy(inputView::getPurchaseAmount)
                 .hasMessageContaining(PURCHASE_AMOUNT_NOT_NUMBER.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -72,10 +74,11 @@ class InputViewTest {
     @DisplayName("[ERROR] 문자열이 포함되면 오류가 발생한다.")
     void purchase_amount_not_number() {
         // given
-        String rawAmount = "1%2311611";
+        InputStrategy strategy = new TestStrategy("1%2311611", "1,2,3,4,5,6", "7");
+        InputView inputView = new InputView(strategy);
 
         // when & then
-        Assertions.assertThatThrownBy(() -> inputView.getPurchaseAmount(rawAmount))
+        Assertions.assertThatThrownBy(inputView::getPurchaseAmount)
                 .hasMessageContaining(PURCHASE_AMOUNT_NOT_NUMBER.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -84,10 +87,11 @@ class InputViewTest {
     @DisplayName("[SUCCESS] 당첨 번호는 1~45 범위의 6개의 숫자여야 한다.")
     void 당첨숫자_6개() {
         // given
-        String rawNumbers = "1,2,3,4,5,6";
+        InputStrategy strategy = new TestStrategy("12000", "1,2,3,4,5,6", "7");
+        InputView inputView = new InputView(strategy);
 
         // when
-        List<Integer> winningNumbers = inputView.getWinningNumbers(rawNumbers);
+        List<Integer> winningNumbers = inputView.getWinningNumbers();
 
         // then
         Assertions.assertThat(winningNumbers.size()).isEqualTo(6);
@@ -97,10 +101,11 @@ class InputViewTest {
     @DisplayName("[ERROR] 당첨 번호 숫자는 중복되지 않는 6개의 숫자여야 한다.")
     void 당첨숫자_중복_x() {
         // given
-        String rawNumbers = "1,2,3,4,5,5";
+        InputStrategy strategy = new TestStrategy("12000", "1,2,3,4,5,5", "7");
+        InputView inputView = new InputView(strategy);
 
         // when & then
-        Assertions.assertThatThrownBy(() -> inputView.getWinningNumbers(rawNumbers))
+        Assertions.assertThatThrownBy(inputView::getWinningNumbers)
                 .hasMessageContaining(WINNING_NUMBER_NOT_DUPLICATE.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -109,10 +114,11 @@ class InputViewTest {
     @DisplayName("[ERROR] 당첨 번호 숫자는 빈 문자열이면 예외가 발생한다.")
     void purchaseㅇ_amount_unit_error() {
         // given
-        String rawNumbers = "1,2,3,4,5,";
+        InputStrategy strategy = new TestStrategy("12000", "1,2,3,4,5,", "7");
+        InputView inputView = new InputView(strategy);
 
         // when & then
-        Assertions.assertThatThrownBy(() -> inputView.getWinningNumbers(rawNumbers))
+        Assertions.assertThatThrownBy(inputView::getWinningNumbers)
                 .hasMessageContaining(WINNING_NUMBER_NOT_BLANK.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -123,24 +129,26 @@ class InputViewTest {
     @DisplayName("[SUCCESS] 보너스 번호는 1~45 범위의 1개의 숫자여야 한다.")
     void 보너스_번호_범위() {
         // given
-        String rawNumber = "7";
-        int expected = 7;
+        InputStrategy strategy = new TestStrategy("12000", "1,2,3,4,5,6", "7");
+        InputView inputView = new InputView(strategy);
 
         // when
-        int winningNumbers = inputView.getBonusNumber(rawNumber);
+        int winningNumbers = inputView.getBonusNumber();
 
         // then
-        Assertions.assertThat(winningNumbers).isEqualTo(expected);
+        Assertions.assertThat(winningNumbers).isEqualTo(7);
     }
 
     @Test
     @DisplayName("[ERROR] 보너스 번호에 숫자가 아닌 문자가 포함되면 예외가 발생한다.")
     void 당첨_숫자_정수_x() {
         // given
-        String rawNumber = "1,";
+        InputStrategy strategy = new TestStrategy("12345", "1,2,3,4,5,6", "7,");
+        InputView inputView = new InputView(strategy);
+
 
         // when & then
-        Assertions.assertThatThrownBy(() -> inputView.getBonusNumber(rawNumber))
+        Assertions.assertThatThrownBy(inputView::getBonusNumber)
                 .hasMessageContaining(WINNING_NUMBER_NOT_INTEGER.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }

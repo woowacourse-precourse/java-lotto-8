@@ -1,22 +1,30 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.strategy.InputStrategy;
 
 import java.util.*;
 
 import static lotto.enums.ErrorMessages.*;
+import static lotto.enums.InfoMessages.*;
 
 public class InputView {
 
-    private static final Long UNIT = 1_000L;
+    public static final Integer UNIT = 1_000;
+    private final InputStrategy strategy;
 
+    public InputView(InputStrategy strategy) {
+        this.strategy = strategy;
+    }
 
     public String readLine() {
         return Console.readLine();
     }
 
 
-    public long getPurchaseAmount(String rawAmount) {
+    public long getPurchaseAmount() {
+        System.out.println(REQUEST_PURCHASE_AMOUNT.getMessage());
+        String rawAmount = strategy.getPurchaseAmount();
         return validateAmountUnit(
                 validateAmountRange(
                         parseLong(rawAmount)
@@ -33,7 +41,7 @@ public class InputView {
     }
 
     private long validateAmountRange(long amount) {
-        if (amount < 0 || amount > 9_223_372_036_854_775_000L) {
+        if (amount < 0 || amount > 2_147_483_647_000L) {
             throw new IllegalArgumentException(PURCHASE_AMOUNT_RANGE_ERROR.getMessage());
         }
         return amount;
@@ -46,7 +54,10 @@ public class InputView {
         return amount;
     }
 
-    public List<Integer> getWinningNumbers(String input) {
+    public List<Integer> getWinningNumbers() {
+        System.out.println(REQUEST_WINNING_NUMBERS.getMessage());
+        String input = strategy.getWinningNumbers();
+
         String[] rawWinningNums = input.split(",", -1);
         validateBlank(rawWinningNums);
         List<Integer> winningNums = validateNumber(rawWinningNums);
@@ -103,7 +114,9 @@ public class InputView {
         return num < 0 || num > 46;
     }
 
-    public int getBonusNumber(String input) {
+    public int getBonusNumber() {
+        System.out.println(REQUEST_BONUS_NUMBER.getMessage());
+        String input = strategy.getBonusNumber();
         Integer bonusNumber = parseInt(input);
         validateRanges(List.of(bonusNumber));
         return bonusNumber;
