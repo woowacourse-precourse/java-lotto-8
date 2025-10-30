@@ -5,21 +5,14 @@ import java.util.List;
 import java.util.Set;
 import lotto.common.exception.ErrorMessage;
 
-public class Lotto {
+public record Lotto(List<Integer> numbers) {
 
     private static final int LOTTO_SIZE = 6;
     private static final int MIN = 1;
     private static final int MAX = 45;
 
-    private final List<Integer> numbers;
-
-    public Lotto(List<Integer> numbers) {
+    public Lotto {
         validate(numbers);
-        this.numbers = numbers;
-    }
-
-    public List<Integer> getNumbers() {
-        return numbers;
     }
 
     private void validate(List<Integer> numbers) {

@@ -51,6 +51,6 @@ class LottoTest {
     @Test
     void 로또_정상_생성() {
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        assertThat(lotto.getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(lotto.numbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
     }
 }

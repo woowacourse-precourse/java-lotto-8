@@ -2,26 +2,13 @@ package lotto.model;
 
 import lotto.common.exception.ErrorMessage;
 
-public class WinLotto {
+public record WinLotto(Lotto winLotto, int bonusNumber) {
 
     private static final int MIN = 1;
     private static final int MAX = 45;
 
-    private final Lotto winLotto;
-    private final int bonusNumber;
-
-    public WinLotto(Lotto winLotto, int bonusNumber) {
+    public WinLotto {
         validate(winLotto, bonusNumber);
-        this.winLotto = winLotto;
-        this.bonusNumber = bonusNumber;
-    }
-
-    public int getBonusNumber() {
-        return bonusNumber;
-    }
-
-    public Lotto getWinLotto() {
-        return winLotto;
     }
 
     private void validate(Lotto winLotto, int bonusNumber) {
@@ -38,7 +25,7 @@ public class WinLotto {
     }
 
     private boolean isDuplicatedWithWinLotto(Lotto winLotto, int bonusNumber) {
-        return winLotto.getNumbers().contains(bonusNumber);
+        return winLotto.numbers().contains(bonusNumber);
     }
 }
 
