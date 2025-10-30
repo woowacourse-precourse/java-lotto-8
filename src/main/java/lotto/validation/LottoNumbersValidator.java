@@ -5,7 +5,6 @@ import lotto.exception.LottoError;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import lotto.exception.LottoError;
 
 public final class LottoNumbersValidator {
     private static final int LOTTO_NUMBER_SIZE = 6;
@@ -24,13 +23,13 @@ public final class LottoNumbersValidator {
 
     private static void validateNumbersNotNull(List<Integer> numbers) {
         if (numbers == null) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_NULL.message());
         }
     }
 
     private static void validateNumbersSizeIsSix(List<Integer> numbers) {
         if (numbers.size() != LOTTO_NUMBER_SIZE) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_SIZE.message());
         }
     }
 
@@ -38,7 +37,7 @@ public final class LottoNumbersValidator {
         boolean hasOutOfRangeNumber = numbers.stream()
                 .anyMatch(number -> number < MIN_NUMBER || number > MAX_NUMBER);
         if (hasOutOfRangeNumber) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_RANGE.message());
         }
     }
 
@@ -46,7 +45,7 @@ public final class LottoNumbersValidator {
         Set<Integer> uniqueNumbers = new HashSet<>();
         for (Integer number : numbers) {
             if (uniqueNumbers.contains(number)) {
-                throw new IllegalArgumentException("");
+                throw new IllegalArgumentException(LottoError.DUPLICATED_LOTTO_NUMBER.message());
             }
             uniqueNumbers.add(number);
         }
