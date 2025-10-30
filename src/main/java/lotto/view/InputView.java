@@ -2,9 +2,8 @@ package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static lotto.enums.ErrorMessages.*;
 
@@ -53,7 +52,15 @@ public class InputView {
         validateBlank(rawWinningNums);
         List<Integer> winningNums = validateNumber(rawWinningNums);
         validateLottoRange(winningNums);
+        validateDuplicate(winningNums);
         return winningNums;
+    }
+
+    private void validateDuplicate(List<Integer> winningNums) {
+        Set<Integer> numbers = new HashSet<>(winningNums);
+        if (numbers.size() != winningNums.size()) {
+            throw new IllegalArgumentException(WINNING_NUMBER_NOT_DUPLICATE.getMessage());
+        }
     }
 
     private void validateBlank(String[] rawWinningNums) {

@@ -4,6 +4,8 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static lotto.enums.ErrorMessages.*;
 
 class InputViewTest {
@@ -75,6 +77,43 @@ class InputViewTest {
         // when & then
         Assertions.assertThatThrownBy(() -> inputView.getPurchaseAmount(rawAmount))
                 .hasMessageContaining(PURCHASE_AMOUNT_NOT_NUMBER.getMessage())
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("[SUCCESS] 당첨 번호는 1~45 범위의 6개의 숫자여야 한다.")
+    void 당첨숫자_6개() {
+        // given
+        String rawNumbers = "1,2,3,4,5,6";
+
+        // when
+        List<Integer> winningNumbers = inputView.getWinningNumbers(rawNumbers);
+
+        // then
+        Assertions.assertThat(winningNumbers.size()).isEqualTo(6);
+    }
+
+    @Test
+    @DisplayName("[ERROR] 당첨 번호 숫자는 중복되지 않는 6개의 숫자여야 한다.")
+    void 당첨숫자_중복_x() {
+        // given
+        String rawNumbers = "1,2,3,4,5,5";
+
+        // when & then
+        Assertions.assertThatThrownBy(() -> inputView.getWinningNumbers(rawNumbers))
+                .hasMessageContaining(WINNING_NUMBER_NOT_DUPLICATE.getMessage())
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("[ERROR] 당첨 번호 숫자는 빈 문자열이면 예외가 발생한다.")
+    void purchaseㅇ_amount_unit_error() {
+        // given
+        String rawNumbers = "1,2,3,4,5,";
+
+        // when & then
+        Assertions.assertThatThrownBy(() -> inputView.getWinningNumbers(rawNumbers))
+                .hasMessageContaining(WINNING_NUMBER_NOT_BLANK.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
