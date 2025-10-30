@@ -2,7 +2,7 @@ package lotto;
 
 public class InputValidator {
 
-    public static void isNullorEmpty(String input) {
+    public static void isNullOrEmpty(String input) {
         if (input == null || input.isEmpty()) {
             throw new IllegalArgumentException("[ERROR] 아무것도 입력되지 않았습니다. 다시 입력해주세요");
         }

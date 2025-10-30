@@ -11,7 +11,7 @@ public class InputView {
             String input = Console.readLine();
 
             try {
-                InputValidator.isNullorEmpty(input);
+                InputValidator.isNullOrEmpty(input);
                 ticketAmount = InputValidator.parseToInt(input);
                 ticketCount = InputValidator.dividedByThousand(ticketAmount);
                 return ticketCount;
