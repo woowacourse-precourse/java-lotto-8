@@ -2,7 +2,6 @@ package lotto.service;
 
 import static lotto.common.constants.ErrorMessage.ERROR_INVALID_PURCHASE;
 import static lotto.common.constants.ErrorMessage.ERROR_PURCHASE_NOT_ZERO;
-import static lotto.common.constants.ErrorMessage.ERROR_PURCHASE_OVERFLOW;
 import static lotto.common.exception.ExceptionFactory.illegalArgumentException;
 
 import lotto.common.util.ProfitCalculator;
