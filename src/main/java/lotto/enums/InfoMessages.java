@@ -18,4 +18,8 @@ public enum InfoMessages {
     public String getMessage() {
         return message;
     }
+
+    public String format(Object... values) {
+        return String.format(this.message, values);
+    }
 }

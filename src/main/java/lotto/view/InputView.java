@@ -55,6 +55,7 @@ public class InputView {
     }
 
     public List<Integer> getWinningNumbers() {
+        System.out.println();
         System.out.println(REQUEST_WINNING_NUMBERS.getMessage());
         String input = strategy.getWinningNumbers();
 
@@ -115,8 +116,10 @@ public class InputView {
     }
 
     public int getBonusNumber() {
+        System.out.println();
         System.out.println(REQUEST_BONUS_NUMBER.getMessage());
         String input = strategy.getBonusNumber();
+
         Integer bonusNumber = parseInt(input);
         validateRanges(List.of(bonusNumber));
         return bonusNumber;
