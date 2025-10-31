@@ -33,15 +33,13 @@ public class LottoService {
     public void countMatchingNumber(int bonusNumber) {
 
         for (List<Integer> randomNumber : randomNumbers) {
-            long value = lotto.countMatchNumbers(randomNumber);
+            long count = lotto.countMatchNumbers(randomNumber);
 
-            if (value < 3) continue;
-
-            if (value == 5) {
-                WinningRank winningRank = WinningRank.findWinningRank(value, isBonus(bonusNumber, randomNumber));
-
-
+            if (count < 3) continue;
+            if (count == 5) {
+                result.addWinning(WinningRank.findWinningRank(count, isBonus(bonusNumber, randomNumber)).name());
             }
+            result.addWinning(WinningRank.findWinningRank(count, false).name());
         }
     }
 

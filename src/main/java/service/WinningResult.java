@@ -10,13 +10,7 @@ public class WinningResult {
     private final Map<String, Integer> winningResult = new HashMap<>();
 
 
-    public void init() {
-        for (WinningRank value : WinningRank.values()) {
-            winningResult.put(value.name(), 0);
-        }
+    public void addWinning(String name) {
+        winningResult.put(name, winningResult.getOrDefault(name, 0) + 1);
     }
-
-
-
-
 }
