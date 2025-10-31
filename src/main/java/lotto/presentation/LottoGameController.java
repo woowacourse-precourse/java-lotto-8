@@ -5,6 +5,7 @@ import lotto.Lotto;
 import lotto.LottoIssuer;
 import lotto.LottoNumber;
 import lotto.Lottos;
+import lotto.MatchedResult;
 import lotto.WinningLottos;
 import lotto.exception.DuplicateBonusNumberException;
 import lotto.exception.InsufficientAmountException;
@@ -25,10 +26,13 @@ public final class LottoGameController {
 
     public void run() {
         PurchaseResult purchaseResult = RepeatProcesser.retryOnInvalidInputAndPrintError(this::buyLottos);
-        OutputView.renderLottos(purchaseResult.lottos());
+        Lottos lottos = purchaseResult.lottos();
+        OutputView.renderLottos(lottos);
         Lotto lotto = RepeatProcesser.retryOnInvalidInputAndPrintError(this::createWinningLotto);
         WinningLottos winningLottos = RepeatProcesser.retryOnInvalidInputAndPrintError(
                 () -> this.createWinningLotto(lotto));
+        MatchedResult matchedResult = lottos.matchAll(winningLottos);
+        OutputView.renderStatistics(matchedResult);
     }
 
     private ProcessResult<PurchaseResult> buyLottos() {

@@ -1,6 +1,8 @@
 package lotto;
 
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 
 public enum Rank {
@@ -31,7 +33,19 @@ public enum Rank {
         }).findFirst();
     }
 
+    public static List<Rank> sortedList() {
+        return Arrays.stream(Rank.values()).sorted((Comparator<Rank>) (o1, o2) -> Integer.compare(o2.rank,o1.rank)).toList();
+    }
+
     public long getPrice() {
         return price;
+    }
+
+    public int getMatchCount() {
+        return matchCount;
+    }
+
+    public int getRank() {
+        return rank;
     }
 }
