@@ -23,10 +23,9 @@ public class LottoWinnerResult {
     private Map<LottoRank, RankCount> resultCalculate(LottoWinnerNumber lottoWinnerNumber, List<Lotto> lottos) {
         HashMap<LottoRank, RankCount> rankMap = getRankMap();
 
-        lottos.stream()
-                .forEach((lotto -> {
-                    rankMap.get(lottoWinnerNumber.getLottoMatchRank(lotto)).add();
-                }));
+        lottos.forEach((lotto -> {
+            rankMap.get(lottoWinnerNumber.getLottoMatchRank(lotto)).add();
+        }));
 
         return rankMap;
     }
@@ -45,10 +44,9 @@ public class LottoWinnerResult {
     }
 
     private double getLottoCount() {
-        double sum = result.values().stream()
+        return result.values().stream()
                 .mapToDouble(RankCount::getCount)
                 .sum();
-        return sum;
     }
 
     private HashMap<LottoRank, RankCount> getRankMap() {
