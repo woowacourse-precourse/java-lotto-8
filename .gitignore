@@ -33,3 +33,15 @@ out/
 
 ### Mac OS ###
 .DS_Store
+
+### Logs ###
+*.log
+
+### Compiled ###
+*.class
+*.jar
+*.war
+*.ear
+
+### Credentials ###
+.env
