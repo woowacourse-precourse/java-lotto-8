@@ -6,6 +6,7 @@ import java.util.List;
 
 public class LottoGenerator {
 
+    private LottoRepository lottoRepository = new LottoRepository();
     private Lotto lotto;
     private List<Integer> numbers;
 
@@ -15,5 +16,6 @@ public class LottoGenerator {
     public void generateLottoNumbers() {
         this.numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
         lotto = new Lotto(numbers);
+        lottoRepository.addLottoList(lotto);
     }
 }
