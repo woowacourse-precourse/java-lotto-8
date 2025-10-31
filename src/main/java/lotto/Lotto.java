@@ -20,5 +20,13 @@ public class Lotto {
         return numbers;
     }
 
+    public Integer checkLotto(Lotto lotto, List<Integer> prizeNumbers) {
+        int matchCount = 0;
+        for(int lottoNumber : lotto.numbers) {
+           if(prizeNumbers.contains(lottoNumber)) matchCount++;
+        }
+        return matchCount;
+    }
+
     // TODO: 추가 기능 구현
 }
