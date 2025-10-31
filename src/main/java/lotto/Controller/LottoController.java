@@ -32,9 +32,10 @@ public class LottoController {
         String bonusNumber = inputView.pickBonusNumbers();
         this.winningNumber = new WinningNumber(winningNumbers, bonusNumber);
 
-        LottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber);
+        LottoResult lottoResult = new LottoResult();
+        LottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, lottoResult);
 
-        outputView.printResult();
+        outputView.printResult(lottoResult);
 
     }
 

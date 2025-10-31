@@ -4,9 +4,7 @@ import static java.lang.Integer.max;
 
 public class LottoChecker {
 
-    private static final LottoResult lottoResult = new LottoResult();
-
-    public static void compareBetweenLottoNumbersAndWinningNumbers(Lottos lottos, WinningNumber winningNumber){
+    public static void compareBetweenLottoNumbersAndWinningNumbers(Lottos lottos, WinningNumber winningNumber, LottoResult lottoResult){
 
         for (Lotto lotto : lottos.getLottos()){
             int matchCount = 0;
