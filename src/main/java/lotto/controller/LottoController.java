@@ -1,0 +1,44 @@
+package lotto.controller;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import lotto.model.Lotto;
+import lotto.model.LottoRank;
+import lotto.service.LottoService;
+import lotto.service.LottoWinService;
+
+public class LottoController {
+    private final LottoService lottoService;
+    private final LottoWinService lottoWinService;
+
+    public LottoController(LottoService lottoService, LottoWinService lottoWinService) {
+        this.lottoService = lottoService;
+        this.lottoWinService = lottoWinService;
+    }
+
+    public void run() {
+        // TODO: 돈 입력
+        int money = 0;
+
+        // 로또 구입
+        List<Lotto> purchasedLottos = lottoService.purchases(money);
+
+        // TODO: 구입한 로또 목록 출력
+
+        // TODO: 당첨, 보너스 번호 입력
+        int bonusNumber = 0;
+        List<Integer> winningNumbers = Collections.emptyList();
+
+        // 로또 당첨 결과 집계
+        Map<LottoRank, Integer> lottoResult = lottoWinService.getWinningResult(
+                bonusNumber, winningNumbers, purchasedLottos);
+
+        // 수익률 집계
+        double rateOfReturn = lottoWinService.rateOfReturn(money, lottoResult);
+
+        // TODO: 당첨 내역 출력
+
+        // TODO: 수익률 출력
+    }
+}
