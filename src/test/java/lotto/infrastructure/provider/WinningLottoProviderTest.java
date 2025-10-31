@@ -28,10 +28,9 @@ class WinningLottoProviderTest {
         winningLottoProvider.save(winningLotto);
 
         // when
-        WinningLotto actual = winningLottoProvider.get();
+        WinningLotto actual = winningLottoProvider.getOrElseThrow();
 
         // then
-        assertThat(actual).isNotNull();
         assertThat(actual).isEqualTo(winningLotto);
     }
 
@@ -45,7 +44,7 @@ class WinningLottoProviderTest {
         winningLottoProvider.save(cover);
 
         // when
-        WinningLotto actual = winningLottoProvider.get();
+        WinningLotto actual = winningLottoProvider.getOrElseThrow();
 
         // then
         assertThat(actual).isNotNull();

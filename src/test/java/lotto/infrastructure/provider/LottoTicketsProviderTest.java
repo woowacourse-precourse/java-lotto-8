@@ -1,5 +1,6 @@
 package lotto.infrastructure.provider;
 
+import lotto.application.exception.ProviderException;
 import lotto.application.port.outbound.Provider;
 import lotto.domain.lotto.Lotto;
 import lotto.domain.lotto.LottoTicket;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTicketsProviderTest {
     private Provider<LottoTickets> lottoTicketsProvider;
@@ -28,10 +30,9 @@ class LottoTicketsProviderTest {
         lottoTicketsProvider.save(lottoTickets);
 
         // when
-        LottoTickets actual = lottoTicketsProvider.get();
+        LottoTickets actual = lottoTicketsProvider.getOrElseThrow();
 
         // then
-        assertThat(actual).isNotNull();
         assertThat(actual).isEqualTo(lottoTickets);
     }
 
@@ -45,10 +46,17 @@ class LottoTicketsProviderTest {
         lottoTicketsProvider.save(cover);
 
         // when
-        LottoTickets actual = lottoTicketsProvider.get();
-        assertThat(actual).isNotNull();
+        LottoTickets actual = lottoTicketsProvider.getOrElseThrow();
 
         // then
         assertThat(actual).isEqualTo(cover);
+    }
+
+    @Test
+    @DisplayName("예외 테스트")
+    void 예외_테스트() {
+        assertThatThrownBy(() -> lottoTicketsProvider.getOrElseThrow())
+                .isInstanceOf(ProviderException.class);
+                
     }
 }

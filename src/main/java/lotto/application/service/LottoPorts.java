@@ -14,7 +14,7 @@ public record LottoPorts(Provider<PurchaseMoney> purchaseMoneyProvider,
     }
 
     public PurchaseMoney getPurchaseMoney() {
-        return purchaseMoneyProvider.get();
+        return purchaseMoneyProvider.getOrElseThrow();
     }
 
     public void saveLottoTickets(LottoTickets lottoTickets) {
@@ -22,7 +22,8 @@ public record LottoPorts(Provider<PurchaseMoney> purchaseMoneyProvider,
     }
 
     public LottoTickets getLottoTickets() {
-        return lottoTicketsProvider.get();
+
+        return lottoTicketsProvider.getOrElseThrow();
     }
 
     public void saveWinningLotto(WinningLotto winningLotto) {
@@ -30,6 +31,7 @@ public record LottoPorts(Provider<PurchaseMoney> purchaseMoneyProvider,
     }
 
     public WinningLotto getWinningLotto() {
-        return winningLottoProvider.get();
+
+        return winningLottoProvider.getOrElseThrow();
     }
 }

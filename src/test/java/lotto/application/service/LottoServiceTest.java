@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -114,8 +115,8 @@ class LottoServiceTest {
         }
 
         @Override
-        public PurchaseMoney get() {
-            return purchaseMoney;
+        public Optional<PurchaseMoney> get() {
+            return Optional.ofNullable(purchaseMoney);
         }
     }
 
@@ -128,8 +129,8 @@ class LottoServiceTest {
         }
 
         @Override
-        public LottoTickets get() {
-            return lottoTickets;
+        public Optional<LottoTickets> get() {
+            return Optional.ofNullable(lottoTickets);
         }
     }
 
@@ -142,8 +143,8 @@ class LottoServiceTest {
         }
 
         @Override
-        public WinningLotto get() {
-            return winningLotto;
+        public Optional<WinningLotto> get() {
+            return Optional.ofNullable(winningLotto);
         }
     }
 

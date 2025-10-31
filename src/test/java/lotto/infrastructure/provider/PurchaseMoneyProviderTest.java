@@ -25,7 +25,7 @@ class PurchaseMoneyProviderTest {
         purchaseMoneyProvider.save(purchaseMoney);
 
         // when
-        PurchaseMoney actual = purchaseMoneyProvider.get();
+        PurchaseMoney actual = purchaseMoneyProvider.getOrElseThrow();
 
         // then
         assertThat(actual).isNotNull();
@@ -43,7 +43,7 @@ class PurchaseMoneyProviderTest {
         purchaseMoneyProvider.save(cover);
 
         // when
-        PurchaseMoney actual = purchaseMoneyProvider.get();
+        PurchaseMoney actual = purchaseMoneyProvider.getOrElseThrow();
 
         // then
         assertThat(actual).isNotNull();
