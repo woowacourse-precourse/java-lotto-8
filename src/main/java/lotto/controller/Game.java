@@ -26,6 +26,12 @@ public class Game {
 
         int tickets = lottoSystem.buy(purchaseAmount);
         output.buyTicket(tickets);
+        List<Lotto> lottoBundle = lottoSystem.makeLotto(tickets);
+
+        List<LottoDto> lottoBundleDto = lottoBundle.stream()
+                .map(LottoDto::fromLotto)
+                .toList();
+
     }
 
     private int savePurchaseAmount() {
