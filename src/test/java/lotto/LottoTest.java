@@ -1,5 +1,6 @@
 package lotto;
 
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -21,5 +22,18 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+
+    @Test
+    @DisplayName("로또 번호와 일치하는 숫자 개수를 반환해야한다.")
+    void 로또_번호와_일치하는_숫자_개수를_반환해야한다() {
+
+        //given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        //when
+        long matchCount = lotto.countMatchNumbers(List.of(10, 11, 3, 4, 5, 6));
+
+        //then
+        Assertions.assertThat(matchCount).isEqualTo(4);
+    }
 }

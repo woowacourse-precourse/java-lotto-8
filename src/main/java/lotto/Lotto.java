@@ -18,11 +18,7 @@ public class Lotto {
     }
 
 
-    private void sortNumbers() {
-        Collections.sort(numbers);
-    }
-
-    private long countMatchNumbers(List<Integer> renderNumber) {
+    public long countMatchNumbers(List<Integer> renderNumber) {
         return numbers.stream()
                 .filter(i -> renderNumber.contains(i))
                 .count();
