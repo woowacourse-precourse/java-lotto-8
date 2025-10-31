@@ -50,7 +50,7 @@ public class LottoInputValidator {
     private int parsePositiveInteger(String input) {
         try {
             int num = Integer.parseUnsignedInt(input);
-            if (num < START) // num == 0
+            if (num < START)
                 throw new IllegalArgumentException(NON_POSITIVE_ERROR.getMessage());
             return num;
         } catch (NumberFormatException e) {
