@@ -1,7 +1,5 @@
 package lotto.interfaces.adapter.outbound;
 
-import lotto.domain.lotto.WinningPlace;
-
 import java.util.Arrays;
 
 public enum WinningPlaceMessage {

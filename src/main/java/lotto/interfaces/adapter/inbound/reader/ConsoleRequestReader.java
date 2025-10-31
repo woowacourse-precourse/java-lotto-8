@@ -1,6 +1,5 @@
 package lotto.interfaces.adapter.inbound.reader;
 
-
 import camp.nextstep.edu.missionutils.Console;
 
 public class ConsoleRequestReader implements RequestReader{
