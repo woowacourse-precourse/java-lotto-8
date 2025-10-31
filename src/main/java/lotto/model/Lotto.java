@@ -3,6 +3,7 @@ package lotto.model;
 import java.util.List;
 
 public class Lotto {
+
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -16,5 +17,11 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    @Override
+    public String toString() {
+        return numbers.stream()
+                .sorted()
+                .toList()
+                .toString();
+    }
 }
