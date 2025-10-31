@@ -1,5 +1,7 @@
 package service;
 
+import java.util.Optional;
+
 public enum WinningRank {
 
 
@@ -21,6 +23,17 @@ public enum WinningRank {
         this.bonus = bonus;
     }
 
+
+    public Optional<WinningRank> findWinningRank(int matchCount, boolean bonus) {
+
+        for (WinningRank value : this.values()) {
+            if (value.getMatchCount() == matchCount && value.getBonus() == bonus) {
+                return Optional.of(value);
+            }
+        }
+        return Optional.ofNullable(null);
+    }
+
     public int getPrice() {
         return price;
     }
@@ -33,5 +46,7 @@ public enum WinningRank {
         return message;
     }
 
-
+    public boolean getBonus() {
+        return bonus;
+    }
 }

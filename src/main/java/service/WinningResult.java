@@ -5,14 +5,18 @@ import java.util.Map;
 
 public class WinningResult {
 
-    private final Map<Integer, Integer> winningResult = new HashMap<>();
+
+    //key : 등수 , value : 개수  //당첨 내역
+    private final Map<String, Integer> winningResult = new HashMap<>();
 
 
     public void init() {
-        for (int i = 1; i <= 5; i++) {
-            winningResult.put(i, 0);
+        for (WinningRank value : WinningRank.values()) {
+            winningResult.put(value.name(), 0);
         }
     }
+
+
 
 
 }
