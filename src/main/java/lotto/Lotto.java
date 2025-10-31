@@ -4,6 +4,7 @@ import java.util.List;
 
 public class Lotto {
     private final List<Integer> numbers;
+    private LottoRepository lottoRepository = new LottoRepository();
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
@@ -20,13 +21,11 @@ public class Lotto {
         return numbers;
     }
 
-    public Integer checkLotto(Lotto lotto, List<Integer> prizeNumbers) {
+    public void checkLotto(Lotto lotto, List<Integer> prizeNumbers) {
         int matchCount = 0;
         for(int lottoNumber : lotto.numbers) {
            if(prizeNumbers.contains(lottoNumber)) matchCount++;
         }
-        return matchCount;
+        lottoRepository.addPrizeNumberList(matchCount);
     }
-
-    // TODO: 추가 기능 구현
 }
