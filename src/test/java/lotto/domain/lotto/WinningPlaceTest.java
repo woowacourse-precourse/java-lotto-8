@@ -103,7 +103,7 @@ class WinningPlaceTest {
     @Test
     @DisplayName("꼴등일 경우 체크")
     void 꼴등일_경우_체크() {
-        assertThat(WinningPlace.LAST_PLACE.isLastPlace()).isTrue();
+        assertThat(WinningPlace.LAST_PLACE.isLast()).isTrue();
     }
 
 

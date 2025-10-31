@@ -5,16 +5,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import java.math.BigDecimal;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
 class PurchaseMoneyTest {
     private static PurchaseMoney createPurchaseMoney(long money) {
-        return new PurchaseMoney(Money.from(BigDecimal.valueOf(money)));
+        return new PurchaseMoney(Money.from(money));
     }
 
     @Test
@@ -22,7 +19,7 @@ class PurchaseMoneyTest {
     void 수익률_계산_테스트() {
         // give
         PurchaseMoney purchaseMoney = createPurchaseMoney(8000);
-        Money profit = Money.from(new BigDecimal(5000));
+        Money profit = Money.from(5000);
         Money zero = Money.zero();
 
         // when
@@ -30,7 +27,7 @@ class PurchaseMoneyTest {
         Money calculateDamage = purchaseMoney.calculateProfit(zero);
 
         // then
-        assertThat(calculateProfit).isEqualTo(Money.from(BigDecimal.valueOf(62.5)));
+        assertThat(calculateProfit).isEqualTo(Money.from(62.5));
         assertThat(calculateDamage).isEqualTo(Money.zero());
     }
     @ParameterizedTest
@@ -62,7 +59,6 @@ class PurchaseMoneyTest {
     @ValueSource(longs = {1000, 4000, 14000})
     void 티켓_가격_단위로_나누어지는_경우_테스트(long n) {
         createPurchaseMoney(n);
-        new PurchaseMoney(Money.from(BigDecimal.valueOf(1000.00)));
     }
 
     @ParameterizedTest

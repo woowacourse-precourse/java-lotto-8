@@ -43,7 +43,7 @@ class PurchaseMoneyServiceTest {
         purchaseMoneyUseCase.registerPurchaseMoney(8000);
 
         // when
-        BigDecimal profit = purchaseMoneyUseCase.calculateProfit(Money.from(BigDecimal.valueOf(5000)));
+        BigDecimal profit = purchaseMoneyUseCase.calculateProfit(Money.from(5000));
 
         // then
         assertThat(profit).isNotNull();

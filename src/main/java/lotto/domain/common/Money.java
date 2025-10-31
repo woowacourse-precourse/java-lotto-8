@@ -12,8 +12,12 @@ public class Money implements Comparable<Money> {
         this.money = money.setScale(SCALE, RoundingMode.HALF_UP);
     }
 
-    public static Money from(BigDecimal money) {
-        return new Money(money);
+    public static Money from(long money) {
+        return new Money(BigDecimal.valueOf(money));
+    }
+
+    public static Money from(double money) {
+        return new Money(BigDecimal.valueOf(money));
     }
 
     public static Money zero() {
@@ -28,6 +32,10 @@ public class Money implements Comparable<Money> {
         return new Money(this.money.multiply(other.money));
     }
 
+    public Money mul(Quantity quantity) {
+        return new Money(this.money.multiply(BigDecimal.valueOf(quantity.value())));
+    }
+
     public Money add(Money other) {
         return new Money(this.money.add(other.money));
     }
@@ -40,10 +48,6 @@ public class Money implements Comparable<Money> {
         return new Money(this.money.remainder(other.money));
     }
 
-    public Money mul(Quantity quantity) {
-        return new Money(this.money.multiply(BigDecimal.valueOf(quantity.value())));
-    }
-
     public boolean lt(Money other) {
         return compareTo(other) < 0;
     }
@@ -51,6 +55,7 @@ public class Money implements Comparable<Money> {
     public BigDecimal value() {
         return money;
     }
+
     public long longValue() {
         return money.longValue();
     }

@@ -9,7 +9,7 @@ public class Quantity {
         this.quantity = quantity;
     }
 
-    public static Quantity from(Long quantity) {
+    public static Quantity from(long quantity) {
         return new Quantity(quantity);
     }
     public static Quantity zero() {

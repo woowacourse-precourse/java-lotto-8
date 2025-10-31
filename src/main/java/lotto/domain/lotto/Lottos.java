@@ -31,7 +31,7 @@ public class Lottos {
     private void initZeroCounts(Map<WinningPlace, Quantity> statistic) {
         List<WinningPlace> winningPlaces = Arrays.stream(WinningPlace.values()).toList();
         winningPlaces.stream()
-                .filter(winningPlace -> !winningPlace.isLastPlace())
+                .filter(winningPlace -> !winningPlace.isLast())
                 .forEach(winningPlace -> statistic.put(winningPlace, Quantity.zero()));
     }
 
@@ -39,7 +39,7 @@ public class Lottos {
         lottoTickets.asList().stream()
                 .map(this::computeMatchCount)
                 .map(WinningPlace::findByMatchedNumber)
-                .filter(winningPlace -> !winningPlace.isLastPlace())
+                .filter(winningPlace -> !winningPlace.isLast())
                 .forEach(winningPlace -> statistic.merge(winningPlace, Quantity.one(), Quantity::add));
     }
 

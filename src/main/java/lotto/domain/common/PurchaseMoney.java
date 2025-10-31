@@ -3,11 +3,9 @@ package lotto.domain.common;
 
 import lotto.interfaces.adapter.outbound.ErrorMessages;
 
-import java.math.BigDecimal;
-
 public class PurchaseMoney {
-    private static final Money FIXED_PROFIT_PERCENTAGE = Money.from(new BigDecimal("100"));
-    private static final Money FIXED_TICKET_PRICE = Money.from(new BigDecimal("1000"));
+    private static final Money FIXED_PROFIT_PERCENTAGE = Money.from(100);
+    private static final Money FIXED_TICKET_PRICE = Money.from(1000);
     private final Money money;
 
     public PurchaseMoney(Money money) {

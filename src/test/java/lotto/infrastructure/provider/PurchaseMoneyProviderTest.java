@@ -7,8 +7,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigDecimal;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 class PurchaseMoneyProviderTest {
@@ -23,7 +21,7 @@ class PurchaseMoneyProviderTest {
     @DisplayName("저장 및 조회 테스트")
     void 저장_및_조회_테스트() {
         // give
-        PurchaseMoney purchaseMoney = new PurchaseMoney(Money.from(BigDecimal.valueOf(10000)));
+        PurchaseMoney purchaseMoney = new PurchaseMoney(Money.from(10_000));
         purchaseMoneyProvider.save(purchaseMoney);
 
         // when
@@ -39,9 +37,9 @@ class PurchaseMoneyProviderTest {
     @DisplayName("중복 저장 및 조회 테스트")
     void 중복_저장_및_조회_테스트() {
         // give
-        PurchaseMoney original = new PurchaseMoney(Money.from(BigDecimal.valueOf(10000)));
+        PurchaseMoney original = new PurchaseMoney(Money.from(10_000));
         purchaseMoneyProvider.save(original);
-        PurchaseMoney cover = new PurchaseMoney(Money.from(BigDecimal.valueOf(10000)));
+        PurchaseMoney cover = new PurchaseMoney(Money.from(10_000));
         purchaseMoneyProvider.save(cover);
 
         // when

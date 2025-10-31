@@ -73,7 +73,7 @@ class LottoServiceTest {
 
         @Override
         public BigDecimal calculateProfit(Money other) {
-            Money money = Money.from(BigDecimal.valueOf(8000));
+            Money money = Money.from(8_000);
             return new PurchaseMoney(money).calculateProfit(other).value();
         }
     }
