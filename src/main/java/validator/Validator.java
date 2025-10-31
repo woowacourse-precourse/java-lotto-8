@@ -2,6 +2,7 @@ package validator;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import constant.Constant;
 
@@ -28,5 +29,11 @@ public class Validator {
         for (int n : nums)
             if (n < MIN || n > MAX)
                 throw new IllegalArgumentException(Constant.ErrorConstants.NUMBER_RANGE_ERROR);
+    }
+    public static void validateBonusNumber(int bonus, Set<Integer> winningNumbers) {
+        if (bonus < MIN || bonus > MAX)
+            throw new IllegalArgumentException(Constant.ErrorConstants.NUMBER_RANGE_ERROR);
+        if (winningNumbers.contains(bonus))
+            throw new IllegalArgumentException(Constant.ErrorConstants.ERROR_DUPLICATE_LOTTO_NUMBER);
     }
 }
