@@ -2,6 +2,7 @@ package lotto;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -21,6 +22,14 @@ public class MatchedResult {
     public long calcPrizeMoney(Rank rank) {
         long count = countRank(rank);
         return count * rank.getPrice();
+    }
+
+    public long totalPrizeMoney() {
+        long price = 0L;
+        for (Rank rank : ranks.keySet()) {
+            price += calcPrizeMoney(rank);
+        }
+        return price;
     }
 
     @Override

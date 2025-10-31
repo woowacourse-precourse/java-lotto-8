@@ -24,4 +24,13 @@ class MatchedResultTest {
 
         assertThat(prizeMoney).isEqualTo(Rank.THIRD.getPrice() * 2);
     }
+
+    @Test
+    void 총_당첨_금액을_계산() {
+        MatchedResult matchedResult = new MatchedResult(List.of(Rank.SECOND, Rank.THIRD, Rank.FOURTH, Rank.THIRD));
+
+        long prizeMoney = matchedResult.totalPrizeMoney();
+
+        assertThat(prizeMoney).isEqualTo(Rank.THIRD.getPrice() * 2 + Rank.SECOND.getPrice() + Rank.FOURTH.getPrice());
+    }
 }
