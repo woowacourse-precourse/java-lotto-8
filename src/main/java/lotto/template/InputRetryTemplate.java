@@ -9,8 +9,8 @@ public class InputRetryTemplate {
         while (true) {
             try {
                 return supplier.get();
-            }catch (IllegalArgumentException e){
-                System.out.println(e.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.print(e.getMessage() + "\n");
             }
         }
     }
