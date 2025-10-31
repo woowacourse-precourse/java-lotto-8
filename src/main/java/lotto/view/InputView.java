@@ -3,6 +3,7 @@ package lotto.view;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class InputView {
 
@@ -23,7 +24,7 @@ public class InputView {
 
         return Arrays.stream(input.split(",")) // TODO: 예외처리 보충하기!
                 .map(Integer::valueOf)
-                .toList();
+                .collect(Collectors.toList());
     }
 
     public int readBonusNumber() {
