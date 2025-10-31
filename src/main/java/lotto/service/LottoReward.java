@@ -57,13 +57,13 @@ public enum LottoReward {
     public static LottoReward findByCount(int count, boolean isBonusReward) {
         if (count == 6)
             return SIX;
-        else if (count == 5 && isBonusReward)
+        if (count == 5 && isBonusReward)
             return FIVE_WITH_BONUS;
-        else if (count == 5)
+        if (count == 5)
             return FIVE;
-        else if (count == 4)
+        if (count == 4)
             return FOUR;
-        else if (count == 3)
+        if (count == 3)
             return THREE;
         return null;
     }
