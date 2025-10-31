@@ -1,6 +1,8 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.Arrays;
+import java.util.List;
 
 public class InputView {
 
@@ -15,13 +17,22 @@ public class InputView {
         return lottoPrice;
     }
 
-    public void validateNotNullOrBlank(String input) {
+    public List<Integer> readPrizeNumbers() {
+        String input = Console.readLine();
+        validateNotNullOrBlank(input);
+
+        return Arrays.stream(input.split(",")) // TODO: 예외처리 보충하기!
+                .map(Integer::valueOf)
+                .toList();
+    }
+
+    private void validateNotNullOrBlank(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 값이 입력되지 않았습니다.");
         }
     }
 
-    public void validateConvertibleToInteger(String input) {
+    private void validateConvertibleToInteger(String input) {
         try {
             Integer.parseInt(input);
         } catch (NumberFormatException e) {
@@ -29,7 +40,7 @@ public class InputView {
         }
     }
 
-    public void validateDivisibleBy1000(int input) {
+    private void validateDivisibleBy1000(int input) {
         if (input % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.");
         }

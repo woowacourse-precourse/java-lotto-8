@@ -27,6 +27,9 @@ public class LottoController {
         outputView.printLottoCount(lottoCount);
         List<Lotto> lottos = purchaseLottos(lottoCount);
         outputView.printLottoNumbers(lottos);
+
+        outputView.queryForPrizeNumbers();
+        List<Integer> prizeNumbers = inputView.readPrizeNumbers();
     }
 
     public List<Lotto> purchaseLottos(int lottoCount) {
