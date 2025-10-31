@@ -13,4 +13,8 @@ public class LottoRepository {
     public void addLottoList(Lotto lotto) {
         this.lottoList.add(lotto);
     }
+
+    public List<Lotto> getLottoList() {
+        return lottoList;
+    }
 }
