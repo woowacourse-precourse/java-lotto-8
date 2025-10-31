@@ -28,7 +28,6 @@ public class LottoGameGenerator {
                 LOTTO_NUMBER_MIN_RANGE.get(),
                 LOTTO_NUMBER_MAX_RANGE.get(),
                 LOTTO_FORMAT_COUNT.get());
-        numbers.sort(Comparator.naturalOrder());
         return new Lotto(numbers);
     }
 }
