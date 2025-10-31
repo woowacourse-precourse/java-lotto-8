@@ -41,7 +41,7 @@ public class OutputView {
         System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + lottoResult.getSecondPrize() + "개");
         System.out.println("6개 일치 (2,000,000,000원) - " + lottoResult.getFirstPrize() + "개");
 
-        System.out.println("총 수익률은 " + lottoResult.caculateProfitRate(lottoPrice) + "%입니다.");
+        System.out.println("총 수익률은 " + lottoResult.calculateProfitRate(lottoPrice) + "%입니다.");
     }
 
 }
