@@ -37,5 +37,35 @@ public class Application {
             lottoList.add(new Lotto(numList));
             System.out.println(numList);
         }
+
+        System.out.println("\n" + "당첨 번호를 입력해 주세요.");
+        String inputWinningNumbers = Console.readLine();
+        List<Integer> winningNumbers = new ArrayList<>();
+        try {
+            for(String winningNumber : inputWinningNumbers.split(" ")) {
+                winningNumbers.add(Integer.parseInt(winningNumber));
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 올바른 숫자를 입력해 주세요.");
+        }
+        if(winningNumbers.size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 정확히 6개여야 합니다.");
+        }
+        System.out.println("\n" + "보너스 번호를 입력해 주세요.");
+        String inputBonusNumber = Console.readLine();
+        int bonusNumber;
+        try {
+            bonusNumber = Integer.parseInt(inputBonusNumber);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 올바른 숫자를 입력해 주세요.");
+        }
+        if(bonusNumber < 1 || bonusNumber > 45) {
+            throw new IllegalArgumentException("[ERROR] 올바른 숫자 (1~45)를 입력해 주세요.");
+        }
+        for(int number : winningNumbers) {
+            if(number == bonusNumber) {
+                throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            }
+        }
     }
 }
