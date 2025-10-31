@@ -5,7 +5,7 @@
 
 - [x]  구매 금액을 입력받는다 (잘못된 입력 시 `IllegalArgumentException` 발생 및 재입력)
 - [x]  당첨 번호 6개를 입력받는다 (잘못된 입력 시 `IllegalArgumentException` 발생 및 재입력)
-- [ ]  보너스 번호를 입력받는다 (잘못된 입력 시 `IllegalArgumentException` 발생 및 재입력)
+- [x]  보너스 번호를 입력받는다 (잘못된 입력 시 `IllegalArgumentException` 발생 및 재입력)
 
 ## 2. 출력 기능
 
