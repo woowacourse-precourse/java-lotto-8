@@ -19,6 +19,10 @@ public class BonusNumber {
         return new BonusNumber(num);
     }
 
+    public int getValue() {
+        return value;
+    }
+
     private static void validateRange(int num) {
         if (num < LottoPolicy.MIN_NUMBER || num > LottoPolicy.MAX_NUMBER) {
             throw new IllegalArgumentException(

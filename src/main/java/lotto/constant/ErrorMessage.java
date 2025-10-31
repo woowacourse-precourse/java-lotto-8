@@ -10,7 +10,9 @@ public enum ErrorMessage {
 
     INVALID_LOTTO_COUNT("로또 번호는 $d개여야 합니다."),
     DUPLICATE_NUMBER("로또 번호는 중복될 수 없습니다"),
-    OUT_OF_RANGE_NUMBER("로또 번호는 %d 이상 %d 이하의 숫자여야 합니다.")
+    OUT_OF_RANGE_NUMBER("로또 번호는 %d 이상 %d 이하의 숫자여야 합니다."),
+
+    DUPLICATE_BONUS_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다.")
     ;
 
     private final String PREFIX = "[ERROR] ";
