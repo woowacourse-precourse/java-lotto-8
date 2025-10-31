@@ -1,8 +1,9 @@
 package lotto.view;
 
 import lotto.domain.lotto.Lotto;
+import lotto.domain.result.LottoWinnerResult;
 
-import java.util.List;
+import java.util.*;
 
 public class OutputView {
 
@@ -12,10 +13,26 @@ public class OutputView {
         System.out.println("\n" + buyLottos.size() + BUY_COUNT_MESSAGE);
 
         buyLottos.forEach(lotto -> {
-            System.out.println(lotto.getNumbers().toString());
+            System.out.println(getSortedNumbers(lotto.getNumbers()));
         });
 
         System.out.println();
     }
 
+    public void printWinnerResult(LottoWinnerResult winnerResult) {
+        System.out.println("\n당첨 통계");
+        System.out.println("---");
+
+        winnerResult.getResult().forEach(((rank, rankCount) -> {
+            System.out.printf(rank.getPrintComment(), rankCount.getCount());
+        }));
+
+        System.out.printf("총 수익률은 %.1f%%입니다.", winnerResult.getAverageReturn());
+    }
+
+    private List<Integer> getSortedNumbers(Set<Integer> numbers) {
+        List<Integer> sortedNumbers = new ArrayList<>(numbers);
+        Collections.sort(sortedNumbers);
+        return List.copyOf(sortedNumbers); // 불변성 보장
+    }
 }
