@@ -1,6 +1,6 @@
 package lotto.domain.lotto;
 
-import static lotto.LogTag.ERROR;
+import static lotto.validate.LogTag.ERROR;
 
 public enum LottoErrorMessage {
 

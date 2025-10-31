@@ -1,6 +1,6 @@
 package lotto.validate.Input;
 
-import static lotto.LogTag.ERROR;
+import static lotto.validate.LogTag.ERROR;
 
 public enum InputErrorMessage {
 
