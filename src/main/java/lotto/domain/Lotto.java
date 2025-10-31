@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 public class Lotto {
     private final List<LottoNumber> numbers;
 
-    public Lotto(List<LottoNumber> numbers) {
+    private Lotto(List<LottoNumber> numbers) {
         validate(numbers);
         this.numbers = numbers;
     }
