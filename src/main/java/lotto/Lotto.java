@@ -26,4 +26,8 @@ public class Lotto {
     public void sort() {
         numbers.sort(Comparator.naturalOrder());
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
 }
