@@ -46,8 +46,21 @@ public class LottoWinService {
     }
 
     public double rateOfReturn(int money, Map<LottoRank, Integer> winningResult) {
-        // TODO: 로또 수익률 계산
-        return 0.0;
+        double sum = 0.0;
+
+        if (winningResult.isEmpty()) {
+            return sum;
+        }
+
+        for (Map.Entry<LottoRank, Integer> rankEntry : winningResult.entrySet()) {
+            int prizeMoney = rankEntry.getKey().getPrize();
+            int count = rankEntry.getValue();
+
+            sum += (double) prizeMoney * count;
+        }
+        double rate = sum / money;
+
+        return Math.round(rate * 10) / 10.0;
     }
 
     private void validateLottoNumbers(int bonusNumber, List<Integer> winningNumbers) {

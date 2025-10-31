@@ -32,4 +32,8 @@ public enum LottoRank {
     public boolean getHasBonus() {
         return this.hasBonus;
     }
+
+    public int getPrize() {
+        return this.prize;
+    }
 }
