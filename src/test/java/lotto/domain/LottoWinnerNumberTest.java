@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static lotto.domain.result.LottoRank.FIFTH;
+import static lotto.domain.result.LottoRank.SECOND;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -31,7 +33,7 @@ class LottoWinnerNumberTest {
 
         Lotto matchNumber = new Lotto(List.of(1, 2, 3, 4, 5, 7));
         assertThat(lottoWinnerNumber.getLottoMatchRank(matchNumber))
-                .isEqualTo(2);
+                .isEqualTo(SECOND);
     }
 
     @DisplayName("메인 번호 3개가 있다면 5를 반환한다.")
@@ -43,7 +45,7 @@ class LottoWinnerNumberTest {
 
         Lotto matchNumber = new Lotto(List.of(1, 2, 3, 43, 44, 45));
         assertThat(lottoWinnerNumber.getLottoMatchRank(matchNumber))
-                .isEqualTo(5);
+                .isEqualTo(FIFTH);
     }
 
 }

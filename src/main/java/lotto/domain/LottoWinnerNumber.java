@@ -2,10 +2,12 @@ package lotto.domain;
 
 import lotto.domain.lotto.Lotto;
 import lotto.domain.lotto.LottoBonusNumber;
+import lotto.domain.result.LottoRank;
 
 import java.util.Set;
 
 import static lotto.domain.lotto.LottoErrorMessage.DUPLICATE_BONUS_NUMBER;
+import static lotto.domain.result.LottoRank.*;
 
 public class LottoWinnerNumber {
 
@@ -25,29 +27,29 @@ public class LottoWinnerNumber {
         }
     }
 
-    public int getLottoMatchRank(Lotto buyLotto) {
+    public LottoRank getLottoMatchRank(Lotto buyLotto) {
 
         int matchCount = mainLottoNumber.matchNumberCount(buyLotto);
         boolean isBonusNumber = bonusNumber.matchBonusNumberCheck(buyLotto.getNumbers());
 
         return calculateRank(matchCount, isBonusNumber);
     }
-    private int calculateRank(int matchCount, boolean bonusCheck) {
+    private LottoRank calculateRank(int matchCount, boolean bonusCheck) {
         if (matchCount == 6) {
-            return 1;
+            return FIRST;
         }
         if (matchCount == 5 && bonusCheck) {
-            return 2;
+            return SECOND;
         }
         if (matchCount == 5) {
-            return 3;
+            return THIRD;
         }
         if (matchCount == 4) {
-            return 4;
+            return FOURTH;
         }
         if (matchCount == 3) {
-            return 5;
+            return FIFTH;
         }
-        return 6;
+        return NONE;
     }
 }
