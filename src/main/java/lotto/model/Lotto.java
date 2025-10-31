@@ -9,11 +9,20 @@ public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        validateLottoSize(numbers);
-        validateNumbersOverlap(numbers);
-        validateMaxNumbers(numbers);
+        validate(numbers);
         this.numbers = numbers;
         Collections.sort(numbers);
+    }
+
+    public List<Integer> getNumbers() {
+        return this.numbers;
+    }
+
+    //예외 총 처리
+    private void validate(List<Integer> numbers) {
+        validateLottoSize(numbers);
+        validateNumbersOverlap(numbers);
+        validateNumbersSize(numbers);
     }
 
     //로또 번호의 갯수가 6개인지 확인
@@ -35,13 +44,16 @@ public class Lotto {
         }
     }
 
-    private void validateMaxNumbers(List<Integer> numbers) {
-        for(Integer number : numbers) {
-            if(number <= 0 || number > 45){
+    //로또 범위 예외
+    private void validateNumbersSize(List<Integer> numbers) {
+        for (Integer number : numbers) {
+            if (number <= 0 || number > 45) {
                 throw new IllegalArgumentException("[ERROR] 로또 번호는 1 ~ 45 사이의 숫자만 입력 가능합니다");
             }
         }
     }
+
+
     @Override
     public String toString() {
         return numbers.toString();

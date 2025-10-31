@@ -34,13 +34,25 @@ public class InputView {
     private List<Integer> setWinNumber(String[] str) {
         List<Integer> list = new ArrayList<>();
         for (String s : str) {
-            try{
+            try {
                 list.add(Integer.parseInt(s));
-            }catch(NumberFormatException e){
+            } catch (NumberFormatException e) {
                 throw new IllegalArgumentException("[ERROR] 숫자만 입력해 주세요");
             }
         }
         return list;
     }
 
+
+    public int inputBonusNumber() {
+
+        try {
+            System.out.println();
+            System.out.println("보너스 번호를 입력해 주세요.");
+            int bonusNumber = Integer.parseInt(Console.readLine());
+            return bonusNumber;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("보너스 번호는 숫자만 입력 가능합니다");
+        }
+    }
 }

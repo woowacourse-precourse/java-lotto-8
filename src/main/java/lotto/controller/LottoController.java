@@ -7,7 +7,9 @@ import lotto.model.WinLottoNumber;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class LottoController {
     private InputView inputView = new InputView();
@@ -17,8 +19,8 @@ public class LottoController {
         Amount amount = setAmount();
         LottoMachine lottoMachine = new LottoMachine(amount);
         outputView.outputIssueLottos(lottoMachine);
-        Lotto lotto = setWinLotto();
-
+        Lotto winLotto = setWinLotto();
+        WinLottoNumber winLottoNumber = new WinLottoNumber(winLotto, setBonusNumber(winLotto));
     }
 
     //구입금액 예외 및 재시작
@@ -36,14 +38,55 @@ public class LottoController {
 
     //당첨 번호 예외 및 재시작
     private Lotto setWinLotto() {
-        try{
+        try {
             Lotto lotto = new Lotto(inputView.inputWinNumber());
 
             return lotto;
-        }catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
 
             return setWinLotto();
+        }
+    }
+
+    //보너스 번호 예외 및 재시작
+    private int setBonusNumber(Lotto winLotto) {
+        Set<Integer> set = new HashSet<>();
+        boolean checkOverlap = false;
+
+        for (Integer num : winLotto.getNumbers()) {
+            set.add(num);
+        }
+
+        try {
+            int BonusNumber = inputView.inputBonusNumber();
+            validateBonusNumberOverlap(winLotto, BonusNumber);
+            validateBonusNumberSize(BonusNumber);
+
+            return BonusNumber;
+        } catch (IllegalArgumentException e) {
+            System.out.println("[ERROR] " + e.getMessage());
+
+            return setBonusNumber(winLotto);
+        }
+    }
+
+    private void validateBonusNumberOverlap(Lotto winLotto, int BonusNumber) {
+        Set<Integer> set = new HashSet<>();
+        boolean checkOverlap = false;
+
+        for (Integer num : winLotto.getNumbers()) {
+            set.add(num);
+        }
+
+        if (set.contains(BonusNumber)) {
+            throw new IllegalArgumentException("보너스 번호가 당첨 번호와 중복 됩니다.");
+        }
+    }
+
+    private void validateBonusNumberSize(int BonusNumber) {
+        if (BonusNumber <= 0 || BonusNumber > 45) {
+            throw new IllegalArgumentException("보너스 번호는 1 ~ 45 사이의 숫자만 입력 가능합니다.");
         }
     }
 }

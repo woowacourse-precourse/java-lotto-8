@@ -6,7 +6,8 @@ import java.util.List;
 public class WinLottoNumber {
     private final Lotto lotto;
     private int bonusNumber;
-    public WinLottoNumber(Lotto lotto,int bonusNumber) {
+
+    public WinLottoNumber(Lotto lotto, int bonusNumber) {
         this.lotto = lotto;
     }
 
