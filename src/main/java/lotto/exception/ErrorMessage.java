@@ -15,7 +15,6 @@ public enum ErrorMessage {
     BONUS_NUMBER_DUPLICATED_WINNING_NUMBER("보너스 숫자는 당첨 숫자와 중복될 수 없습니다."),
 
     //금액 관련
-    INVALID_AMOUNT_FORMAT("올바르지 않은 금액 형식입니다."),
     INVALID_AMOUNT_VALUE("구입 금액은 양수이며 1,000의 배수여야 합니다."),
     ;
 

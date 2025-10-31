@@ -47,7 +47,6 @@ public class Lotto {
 
     public List<String> toStringList() {
         return numbers.stream()
-                      .sorted()
                       .map(String::valueOf)
                       .toList();
     }

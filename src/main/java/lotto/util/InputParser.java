@@ -35,7 +35,7 @@ public class InputParser {
     }
 
     private void validateEmpty(String input) {
-        if (input == null || input.isEmpty()) {
+        if (input == null || input.isEmpty() || input.isBlank()) {
             throw new IllegalArgumentException(ErrorMessage.EMPTY_INPUT.getMessage());
         }
     }

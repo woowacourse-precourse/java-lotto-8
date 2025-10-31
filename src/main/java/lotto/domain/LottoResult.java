@@ -1,11 +1,16 @@
 package lotto.domain;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import lotto.dto.PrizeStatistic;
 
 public class LottoResult {
+
+    private static final Prize[] DISPLAY_ORDER = {
+        Prize.FIFTH, Prize.FOURTH, Prize.THIRD, Prize.SECOND, Prize.FIRST
+    };
 
     private final Map<Prize, Integer> prizeCount;
 
@@ -33,9 +38,9 @@ public class LottoResult {
     }
 
     public List<PrizeStatistic> getPrizeStatistic() {
-        return Prize.getDisplayOrder().stream()
-              .map(prize -> new PrizeStatistic(prize, getCount(prize)))
-              .toList();
+        return Arrays.stream(DISPLAY_ORDER)
+                     .map(prize -> new PrizeStatistic(prize, getCount(prize)))
+                     .toList();
     }
 
     public double calculateProfitRate(PurchaseAmount purchaseAmount) {
@@ -45,7 +50,7 @@ public class LottoResult {
 
     public int calculateTotalPrize() {
         return prizeCount.entrySet().stream()
-                  .mapToInt(entry -> entry.getKey().getPrizeAmount() * entry.getValue())
-                  .sum();
+                         .mapToInt(entry -> entry.getKey().getPrizeAmount() * entry.getValue())
+                         .sum();
     }
 }

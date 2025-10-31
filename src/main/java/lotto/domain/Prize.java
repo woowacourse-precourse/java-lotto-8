@@ -36,10 +36,6 @@ public enum Prize {
                      .orElse(NONE);
     }
 
-    public static List<Prize> getDisplayOrder() {
-        return List.of(FIFTH, FOURTH, THIRD, SECOND, FIRST);
-    }
-
     public String getDescription() {
         return description;
     }
