@@ -1,7 +1,8 @@
 package lotto.domain.common;
 
 
-import lotto.interfaces.adapter.outbound.ErrorMessages;
+import lotto.domain.exception.common.MinimumMoneyException;
+import lotto.domain.exception.common.RemainMoneyException;
 
 public class PurchaseMoney {
     private static final Money FIXED_PROFIT_PERCENTAGE = Money.from(100);
@@ -28,13 +29,13 @@ public class PurchaseMoney {
 
     private void remainValidate(Money money) {
         if (isRemain(money)) {
-            throw new IllegalArgumentException(ErrorMessages.PURCHASE_MONEY_REMAIN_MESSAGE.formatObject());
+            throw new RemainMoneyException(String.valueOf(money.longValue()));
         }
     }
 
     private void minimumMoneyValidate(Money money) {
         if (money.lt(FIXED_TICKET_PRICE)) {
-            throw new IllegalArgumentException(ErrorMessages.PURCHASE_MONEY_MINIMUM_MESSAGE.formatObject());
+            throw new MinimumMoneyException(String.valueOf(money.longValue()));
         }
     }
 }

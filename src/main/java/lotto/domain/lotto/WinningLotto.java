@@ -1,6 +1,7 @@
 package lotto.domain.lotto;
 
-import lotto.interfaces.adapter.outbound.ErrorMessages;
+import lotto.domain.exception.lotto.BonusNumberException;
+import lotto.domain.exception.lotto.DuplicateNumberException;
 
 import java.util.List;
 import java.util.Map;
@@ -34,6 +35,7 @@ public class WinningLotto {
     }
 
     private int calculateMatchesBonusNumber(Lotto other) {
+        requiredBonusNumberException();
         return bonusNumberHelper(other);
     }
 
@@ -41,10 +43,15 @@ public class WinningLotto {
         boolean contains = other.contains(bonusNumber.getNumber());
         return strategy.get(contains).getAsInt();
     }
+    private void requiredBonusNumberException() {
+        if (bonusNumber == null) {
+            throw new BonusNumberException();
+        }
+    }
 
     private void duplicateBonusNumberValidate(BonusNumber bonusNumber) {
         if (lotto.contains(bonusNumber.getNumber())) {
-            throw new IllegalArgumentException(ErrorMessages.BONUS_NUMBER_DUPLICATE_WITH_WINNING_NUMBERS_MESSAGE.formatObject());
+            throw new DuplicateNumberException(lotto.value().toString(), String.valueOf(bonusNumber.getNumber()));
         }
     }
 }

@@ -1,6 +1,6 @@
 package lotto.domain.lotto;
 
-import lotto.interfaces.adapter.outbound.ErrorMessages;
+import lotto.domain.exception.lotto.DuplicateNumberException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -26,8 +26,7 @@ class WinningLottoTest {
     @DisplayName("보너스 번호랑 현재 당첨 번호가 중복일 경우 예외 발생")
     void 보너스_번호_당첨_번호_중복_예외_테스트() {
         assertThatThrownBy(() -> createWinningLotto().with(new BonusNumber(6)))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.BONUS_NUMBER_DUPLICATE_WITH_WINNING_NUMBERS_MESSAGE.formatObject());
+                .isInstanceOf(DuplicateNumberException.class);
 
     }
 

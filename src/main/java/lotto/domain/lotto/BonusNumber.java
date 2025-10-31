@@ -1,6 +1,6 @@
 package lotto.domain.lotto;
 
-import lotto.interfaces.adapter.outbound.ErrorMessages;
+import lotto.domain.exception.lotto.OutOfRangeException;
 
 public class BonusNumber {
     private static final int LOTTO_NUMBER_MIN = 1;
@@ -18,7 +18,7 @@ public class BonusNumber {
 
     private void outOfRangeValidate(int number) {
         if (isOutOfRange(number)) {
-            throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBER_OUT_OF_RANGE.formatObject());
+            throw new OutOfRangeException(String.valueOf(number));
         }
     }
 

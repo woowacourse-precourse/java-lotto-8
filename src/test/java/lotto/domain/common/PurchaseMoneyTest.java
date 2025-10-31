@@ -1,6 +1,7 @@
 package lotto.domain.common;
 
-import lotto.interfaces.adapter.outbound.ErrorMessages;
+import lotto.domain.exception.common.MinimumMoneyException;
+import lotto.domain.exception.common.RemainMoneyException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -50,8 +51,7 @@ class PurchaseMoneyTest {
     @ValueSource(longs = {1234, 4567})
     void 티켓_가격_단위로_나누어지지_않을_경우_예외_테스트(long n) {
         assertThatThrownBy(() -> createPurchaseMoney(n))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.PURCHASE_MONEY_REMAIN_MESSAGE.formatObject());
+                .isInstanceOf(RemainMoneyException.class);
     }
 
     @ParameterizedTest
@@ -66,8 +66,7 @@ class PurchaseMoneyTest {
     @ValueSource(longs = {-1000, 123, 456, 999})
     void 최소_주문_금액_테스트(long n) {
         assertThatThrownBy(() -> createPurchaseMoney(n))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.PURCHASE_MONEY_MINIMUM_MESSAGE.formatObject());
+                .isInstanceOf(MinimumMoneyException.class);
     }
 
 

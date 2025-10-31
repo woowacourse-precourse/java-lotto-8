@@ -1,6 +1,8 @@
 package lotto.domain.lotto;
 
-import lotto.interfaces.adapter.outbound.ErrorMessages;
+import lotto.domain.exception.lotto.DuplicateNumberException;
+import lotto.domain.exception.lotto.NumbersCountException;
+import lotto.domain.exception.lotto.OutOfRangeException;
 
 import java.util.HashSet;
 import java.util.List;
@@ -40,20 +42,20 @@ public class Lotto {
 
     private void rangeWithinValidate(List<Integer> numbers) {
         if (numbers.size() != LOTTO_SIZE) {
-            throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBERS_LENGTH_MESSAGE.formatObject());
+            throw new NumbersCountException(numbers.toString());
         }
     }
 
     private void duplicateNumbersValidate(List<Integer> numbers) {
         int exceptedDuplicateNumbers = new HashSet<>(numbers).size();
         if (exceptedDuplicateNumbers != LOTTO_SIZE) {
-            throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBERS_DUPLICATE_MESSAGE.formatObject());
+            throw new DuplicateNumberException(numbers.toString());
         }
     }
 
     private void outOfRangeValidate(List<Integer> numbers) {
         if (numbers.stream().anyMatch(this::isOutOfRange)) {
-            throw new IllegalArgumentException(ErrorMessages.LOTTO_NUMBER_OUT_OF_RANGE.formatObject());
+            throw new OutOfRangeException(numbers.toString());
         }
     }
 

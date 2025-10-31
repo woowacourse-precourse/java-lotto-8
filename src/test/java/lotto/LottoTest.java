@@ -1,7 +1,9 @@
 package lotto;
 
+import lotto.domain.exception.lotto.DuplicateNumberException;
+import lotto.domain.exception.lotto.NumbersCountException;
+import lotto.domain.exception.lotto.OutOfRangeException;
 import lotto.domain.lotto.Lotto;
-import lotto.interfaces.adapter.outbound.ErrorMessages;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -26,14 +28,14 @@ class LottoTest {
     @Test
     void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6, 7)))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(NumbersCountException.class);
     }
 
     @DisplayName("로또 번호에 중복된 숫자가 있으면 예외가 발생한다.")
     @Test
     void 로또_번호에_중복된_숫자가_있으면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 5)))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(DuplicateNumberException.class);
     }
 
     @DisplayName("해당 하는 번호가 있는지 확인한다")
@@ -56,8 +58,7 @@ class LottoTest {
     @Test
     void 중복된_번호가_있을경우() {
         assertThatThrownBy(() -> createLotto(1, 2, 3, 3, 5, 6))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.LOTTO_NUMBERS_DUPLICATE_MESSAGE.formatObject());
+                .isInstanceOf(DuplicateNumberException.class);
     }
 
     @Test
@@ -93,8 +94,7 @@ class LottoTest {
         // when
         numbers.add(n);
         assertThatThrownBy(() -> new Lotto(numbers))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessages.LOTTO_NUMBER_OUT_OF_RANGE.formatObject());
+                .isInstanceOf(OutOfRangeException.class);
     }
 
 }
