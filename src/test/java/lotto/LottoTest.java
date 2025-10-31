@@ -1,17 +1,22 @@
 package lotto;
 
-import java.util.ArrayList;
 import lotto.domain.Lotto;
+import lotto.domain.generator.RandomNumberGenerator;
+import lotto.domain.generator.NumberGenerator;
+import lotto.domain.generator.ManualNumberGenerator;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
+import java.util.Comparator;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class LottoTest {
+    private static final NumberGenerator dd = new ManualNumberGenerator(List.of(1, 2, 3, 4, 5, 6));
     private static final int LOTTO_NUMBER_MAX = 45;
     private static final int LOTTO_NUMBER_MIN = 1;
     private static final int LOTTO_NUMBER_SIZE = 6;
@@ -37,6 +42,16 @@ class LottoTest {
         // When / Then
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5))).
                 isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("로또 번호가 오름차순이 아니면 예외가 발생한다.")
+    void lottoNumbers_notNumbersSorted_throwsException() {
+        // Given
+        List<Integer> unsorted = List.of(6, 5, 4, 3, 2, 1);
+        // When / Then
+        assertThatThrownBy(() -> new Lotto(unsorted))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -72,5 +87,18 @@ class LottoTest {
         assertThat(lotto.getNumbers())
                 .allSatisfy(number -> assertThat(number)
                         .isBetween(LOTTO_NUMBER_MIN, LOTTO_NUMBER_MAX));
+    }
+
+    @Test
+    @DisplayName("로또 번호는 오름차순으로 정렬되어 저장된다.")
+    void lottoNumbers_numbersSorted_isValid() {
+        // Given
+        List<Integer> sorted = new ArrayList<>(List.of(6, 5, 4, 3, 2, 1));
+        // When
+        Lotto lotto = new Lotto(List.copyOf(sorted));
+        sorted.sort(Comparator.naturalOrder());
+        // Then
+        assertThat(lotto.getNumbers())
+                .containsExactly(sorted.toArray(Integer[]::new));
     }
 }
