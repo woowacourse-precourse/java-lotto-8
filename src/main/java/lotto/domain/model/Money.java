@@ -3,6 +3,9 @@ package lotto.domain.model;
 public final class Money {
     private static final long PRICE_PER_TICKET = 1_000L;
 
+    private static final String MSG_NON_POSITIVE = "구입 금액은 양의 정수여야 합니다.";
+    private static final String MSG_NOT_THOUSAND_UNIT = "구입 금액은 1,000원 단위여야 합니다.";
+
     private final long amount;
 
     private Money(long amount) {
@@ -11,19 +14,19 @@ public final class Money {
 
     public static Money of(long amount) {
         validatePositive(amount);
-        validateUnit(amount);
+        validateThousandUnit(amount);
         return new Money(amount);
     }
 
     private static void validatePositive(long amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException("구입 금액은 양의 정수여야 합니다.");
+            throw new IllegalArgumentException(MSG_NON_POSITIVE);
         }
     }
 
-    private static void validateUnit(long amount) {
+    private static void validateThousandUnit(long amount) {
         if (amount % PRICE_PER_TICKET != 0) {
-            throw new IllegalArgumentException("구입 금액은 1,000원 단위여야 합니다.");
+            throw new IllegalArgumentException(MSG_NOT_THOUSAND_UNIT);
         }
     }
 
