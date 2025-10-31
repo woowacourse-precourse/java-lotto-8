@@ -14,7 +14,7 @@ java-lotto-precourse
     - 1,000원 단위로만 입력 가능
     - 1,000으로 나누어떨어지지 않으면 예외 발생 
 
-    → Commit : ` `
+    → Commit : `Commit: feat(input): 로또 구입 금액 입력 및 검증 로직 추가`
 
 
 - [ ] **2. 로또 자동 발행 기능 구현**
