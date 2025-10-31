@@ -22,6 +22,7 @@ public class Application {
         int bonus=readBonus(winningNumbers);
         ArrayList<Lotto> lottoTickets = new ArrayList<>();
         //롯또 만들기
+        System.out.println(money/1000+"개를 구매했습니다.");
         for (int i=0; i<money/1000;i++){
             Lotto lotto=new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6));
             lotto.printNumbers();
