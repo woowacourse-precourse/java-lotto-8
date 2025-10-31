@@ -24,17 +24,17 @@ public final class LottoGameController {
     }
 
     public void run() {
-        Lottos lottos = RepeatProcesser.retryOnInvalidInputAndPrintError(this::buyLottos);
-        OutputView.renderLottos(lottos);
+        PurchaseResult purchaseResult = RepeatProcesser.retryOnInvalidInputAndPrintError(this::buyLottos);
+        OutputView.renderLottos(purchaseResult.lottos());
         Lotto lotto = RepeatProcesser.retryOnInvalidInputAndPrintError(this::createWinningLotto);
         WinningLottos winningLottos = RepeatProcesser.retryOnInvalidInputAndPrintError(
                 () -> this.createWinningLotto(lotto));
     }
 
-    private ProcessResult<Lottos> buyLottos() {
+    private ProcessResult<PurchaseResult> buyLottos() {
         try {
             int amount = InputView.readAmount();
-            return ProcessResult.success(lottoIssuer.issue(amount));
+            return ProcessResult.success(new PurchaseResult(amount, lottoIssuer.issue(amount)));
         } catch (NotMultipleOfLottoPriceException e) {
             String message = ErrorMessages.NOT_MULTIPLE_OF_LOTTO_PRICE.toMessage(e.getLottoPrice());
             return ProcessResult.error(message);

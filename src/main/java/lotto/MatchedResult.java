@@ -32,6 +32,10 @@ public class MatchedResult {
         return price;
     }
 
+    public double calcProfitRate(int amount) {
+        return totalPrizeMoney() / (double) amount;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {

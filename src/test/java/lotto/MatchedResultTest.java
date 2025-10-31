@@ -31,6 +31,24 @@ class MatchedResultTest {
 
         long prizeMoney = matchedResult.totalPrizeMoney();
 
-        assertThat(prizeMoney).isEqualTo(Rank.THIRD.getPrice() * 2 + Rank.SECOND.getPrice() + Rank.FOURTH.getPrice());
+        assertThat(prizeMoney).isEqualTo(calcSum(List.of(Rank.SECOND, Rank.THIRD, Rank.FOURTH, Rank.THIRD)));
+    }
+
+    @Test
+    void 수익률_계산() {
+        MatchedResult matchedResult = new MatchedResult(List.of(Rank.SECOND, Rank.THIRD, Rank.FOURTH, Rank.THIRD));
+
+        double profitRate = matchedResult.calcProfitRate(1000);
+
+        assertThat(profitRate).isEqualTo(
+                calcSum(List.of(Rank.SECOND, Rank.THIRD, Rank.FOURTH, Rank.THIRD)) / (double) 1000);
+    }
+
+    private long calcSum(List<Rank> ranks) {
+        long sum = 0;
+        for (Rank rank : ranks) {
+            sum += rank.getPrice();
+        }
+        return sum;
     }
 }
