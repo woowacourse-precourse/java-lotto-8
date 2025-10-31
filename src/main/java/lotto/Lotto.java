@@ -33,13 +33,13 @@ public class Lotto {
     }
 
     public float calculationOfYield(int purchaseAmount) {
-        int income = 0;
+        float income = 0;
         income += lottoRepository.getPrizeNumber(3)*5000;
         income += lottoRepository.getPrizeNumber(4)*50000;
         income += lottoRepository.getPrizeNumber(5)*1500000;
         income += lottoRepository.getPrizeNumber(6)*2000000000;
         income += lottoRepository.getPrizeNumber(7)*30000000;
 
-        return income/purchaseAmount*100;
+        return income /purchaseAmount*100;
     }
 }
