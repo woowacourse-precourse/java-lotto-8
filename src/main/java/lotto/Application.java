@@ -15,26 +15,26 @@ import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
-        //돈 입력 받기
         int money= inputMoney();
-        //당첨 번호 입력 받기
+
         List<Integer> winningNumbers= readWinningNumbers();
-        //보너스 번호 입력 받기
+
         int bonus=readBonus(winningNumbers);
+
         ArrayList<Lotto> lottoTickets = new ArrayList<>();
-        //롯또 만들기
         System.out.println(money/1000+"개를 구매했습니다.");
+
         for (int i=0; i<money/1000;i++){
             Lotto lotto=new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6));
             lotto.printNumbers();
             lottoTickets.add(lotto);
         }
-        //당첨 체크-> 그냥 list로 받고-> 나중에 steam으로 count 하자
+
         ArrayList<LottoRank> result= new ArrayList<>();
         for (Lotto lotto:lottoTickets){
             result.add(lotto.checkNumber(winningNumbers,bonus));
         }
-        //당첨 통계
+
         System.out.println("당첨 통계");
         System.out.println("---");
         printWinningDetails(result);
