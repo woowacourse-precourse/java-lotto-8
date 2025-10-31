@@ -32,7 +32,7 @@ public final class LottoGameController {
         WinningLottos winningLottos = RepeatProcesser.retryOnInvalidInputAndPrintError(
                 () -> this.createWinningLotto(lotto));
         MatchedResult matchedResult = lottos.matchAll(winningLottos);
-        OutputView.renderStatistics(matchedResult);
+        OutputView.renderStatistics(matchedResult,matchedResult.calcProfitRate(purchaseResult.amount()));
     }
 
     private ProcessResult<PurchaseResult> buyLottos() {
