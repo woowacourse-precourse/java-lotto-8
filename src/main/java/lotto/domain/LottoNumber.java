@@ -1,0 +1,24 @@
+package lotto.domain;
+
+public class LottoNumber {
+    private final int number;
+
+    private LottoNumber(int number) {
+        validate(number);
+        this.number = number;
+    }
+
+    public static LottoNumber from(int number) {
+        return new LottoNumber(number);
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    private void validate(int number) {
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("숫자는 1부터 45 범위만 가능합니다.");
+        }
+    }
+}

@@ -13,7 +13,7 @@ public class PurchaseAmount {
             long amount = Long.parseLong(input);
             return new PurchaseAmount(amount);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자만 입력할 수 있습니다.",e);
+            throw new IllegalArgumentException("숫자만 입력할 수 있습니다.", e);
         }
     }
 
