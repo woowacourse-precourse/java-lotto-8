@@ -46,7 +46,7 @@ public class InputValidator {
     }
 
     private void validateBuyAmountNumberFormat(String input) {
-        if (BUY_AMOUNT_NUMBER_FORMAT.matcher(input).matches()) {
+        if (BUY_AMOUNT_NUMBER_FORMAT.matcher(input).find()) {
             throw new IllegalArgumentException(INVALID_LOTTO_BUY_AMOUNT.getMessage());
         }
     }
