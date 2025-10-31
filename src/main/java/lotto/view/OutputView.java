@@ -16,7 +16,7 @@ public class OutputView {
         System.out.println("\n" + buyLottos.size() + BUY_COUNT_MESSAGE);
 
         buyLottos.forEach(lotto -> {
-            System.out.println(getSortedNumbers(lotto.getNumbers()));
+            System.out.println(lotto.getNumbers());
         });
 
         System.out.println();
@@ -31,11 +31,5 @@ public class OutputView {
         }));
 
         System.out.printf("총 수익률은 %.1f%%입니다.", winnerResult.getAverageReturn());
-    }
-
-    private List<Integer> getSortedNumbers(Set<Integer> numbers) {
-        List<Integer> sortedNumbers = new ArrayList<>(numbers);
-        Collections.sort(sortedNumbers);
-        return List.copyOf(sortedNumbers); // 불변성 보장
     }
 }

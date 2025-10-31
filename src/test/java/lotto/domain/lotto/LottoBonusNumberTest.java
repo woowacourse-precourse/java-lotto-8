@@ -4,6 +4,7 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Set;
 
 class LottoBonusNumberTest {
@@ -13,7 +14,7 @@ class LottoBonusNumberTest {
     void 로또_번호에_보너스_숫자와_일치하는_숫자가_있으면_ture를_반환한다() {
 
         LottoBonusNumber bonusNumber = new LottoBonusNumber(5);
-        Set<Integer> lottoNumbers = Set.of(1, 2, 3, 4, 5, 6);
+        List<Integer> lottoNumbers = List.of(1, 2, 3, 4, 5, 6);
 
         Assertions.assertThat(bonusNumber.matchBonusNumberCheck(lottoNumbers))
                 .isTrue();

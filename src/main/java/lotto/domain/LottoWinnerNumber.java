@@ -4,7 +4,7 @@ import lotto.domain.lotto.Lotto;
 import lotto.domain.lotto.LottoBonusNumber;
 import lotto.domain.result.LottoRank;
 
-import java.util.Set;
+import java.util.List;
 
 import static lotto.domain.lotto.LottoErrorMessage.DUPLICATE_BONUS_NUMBER;
 import static lotto.domain.result.LottoRank.*;
@@ -21,7 +21,7 @@ public class LottoWinnerNumber {
         this.bonusNumber = bonusNumber;
     }
 
-    private void validate(Set<Integer> mainNumbers, int bonusNumber) {
+    private void validate(List<Integer> mainNumbers, int bonusNumber) {
         if (mainNumbers.contains(bonusNumber)) {
             throw new IllegalArgumentException(DUPLICATE_BONUS_NUMBER.getMessage());
         }

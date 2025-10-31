@@ -1,23 +1,21 @@
 package lotto.domain.lotto;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 import static lotto.domain.lotto.LottoErrorMessage.*;
 import static lotto.domain.lotto.LottoRole.LOTTO_FORMAT_COUNT;
 
 public class Lotto {
 
-    private final Set<Integer> numbers;
+    private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = new HashSet<>(numbers);
+        this.numbers = List.copyOf(new TreeSet<>(numbers));
     }
 
-    public Set<Integer> getNumbers() {
-        return Set.copyOf(numbers);
+    public List<Integer> getNumbers() {
+        return List.copyOf(numbers);
     }
 
     private void validate(List<Integer> numbers) {
