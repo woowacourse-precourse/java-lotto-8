@@ -1,6 +1,5 @@
 package lotto.controller;
 
-import java.util.ArrayList;
 import java.util.List;
 import lotto.model.Lotto;
 import lotto.model.LottoSystem;
@@ -32,6 +31,9 @@ public class Game {
                 .map(LottoDto::fromLotto)
                 .toList();
 
+
+
+        //output.printLottos(dtoLottoBundle);
     }
 
     private int savePurchaseAmount() {
