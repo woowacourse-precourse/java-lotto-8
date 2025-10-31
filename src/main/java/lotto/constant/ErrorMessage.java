@@ -2,8 +2,10 @@ package lotto.constant;
 
 public enum ErrorMessage {
 
-    INPUT_BLANK("입력값이 null이거나 빈 문자열입니다.")
+    INPUT_BLANK("입력값을 비워둘 수 없습니다."),
     ;
+
+    private final String PREFIX = "[ERROR] ";
 
     private final String message;
 
@@ -11,7 +13,7 @@ public enum ErrorMessage {
         this.message = message;
     }
 
-    public String getMessage() {
-        return "[ERROR] " + message;
+    public String getMessage(Object... obj){
+        return PREFIX+ message.formatted(obj);
     }
 }
