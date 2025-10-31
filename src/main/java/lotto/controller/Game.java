@@ -33,7 +33,7 @@ public class Game {
 
 
 
-        //output.printLottos(dtoLottoBundle);
+        output.printLottoBundle(lottoBundleDto);
     }
 
     private int savePurchaseAmount() {

@@ -1,5 +1,8 @@
 package lotto.view;
 
+import java.util.List;
+import lotto.controller.LottoDto;
+
 public class Output {
 
     public void requestPurchaseAmount() {
@@ -14,4 +17,7 @@ public class Output {
         System.out.println(ticket + "개를 구매했습니다.");
     }
 
+    public void printLottoBundle(List<LottoDto> lottoBundleDto) {
+        lottoBundleDto.forEach(lotto -> System.out.println(lotto.numbers()));
+    }
 }
