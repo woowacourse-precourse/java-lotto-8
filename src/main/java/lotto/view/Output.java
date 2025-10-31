@@ -18,6 +18,6 @@ public class Output {
     }
 
     public void printLottoBundle(List<LottoDto> lottoBundleDto) {
-        lottoBundleDto.forEach(lotto -> System.out.println(lotto.numbers()));
+        lottoBundleDto.forEach(lottoDto -> System.out.println(lottoDto.numbers()));
     }
 }
