@@ -1,4 +1,4 @@
-package lotto.constant;
+package lotto.model;
 
 public enum LottoRank {
     FIFTH(3, false, 5_000),
