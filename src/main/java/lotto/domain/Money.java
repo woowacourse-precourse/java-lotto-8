@@ -8,6 +8,10 @@ public record Money(int amount) {
         validate(amount);
     }
 
+    public int calculateLottoCount() {
+        return amount / PRICE_PER_TICKET;
+    }
+
     private void validate(int amount) {
         validatePositive(amount);
         validateThousandUnit(amount);
