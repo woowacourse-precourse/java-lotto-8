@@ -7,6 +7,10 @@ public enum ErrorMessage {
     NOT_NUMBER("숫자여야 합니다."),
 
     INVALID_PURCHASE_AMOUNT("구입 금액은 %d원 단위여야 합니다."),
+
+    INVALID_LOTTO_COUNT("로또 번호는 $d개여야 합니다."),
+    DUPLICATE_NUMBER("로또 번호는 중복될 수 없습니다"),
+    OUT_OF_RANGE_NUMBER("로또 번호는 %d 이상 %d 이하의 숫자여야 합니다.")
     ;
 
     private final String PREFIX = "[ERROR] ";
