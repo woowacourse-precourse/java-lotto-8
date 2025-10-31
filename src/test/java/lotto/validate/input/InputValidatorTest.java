@@ -1,4 +1,4 @@
-package lotto.validate;
+package lotto.validate.input;
 
 import lotto.validate.Input.InputValidator;
 import org.junit.jupiter.api.DisplayName;
