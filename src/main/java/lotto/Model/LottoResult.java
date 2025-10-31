@@ -8,6 +8,12 @@ public class LottoResult {
     private int fourthPrize = 0; // 4개 번호 일치.
     private int fifthPrize = 0; // 3개 번호 일치.
 
+    private final int firstPrizeMoney = 2000000000;
+    private final int secondPrizeMoney = 30000000;
+    private final int thirdPrizeMoney = 1500000;
+    private final int fourthPrizeMoney = 50000;
+    private final int fifthPrizeMoney = 5000;
+
     public void setFirstPrize(){
         firstPrize++;
     }
@@ -46,5 +52,10 @@ public class LottoResult {
 
     public int getFifthPrize(){
         return fifthPrize;
+    }
+
+    public double caculateProfitRate(int lottoPrice){
+        int sumOfPrizeMoney = firstPrize * firstPrizeMoney + secondPrize * secondPrizeMoney + thirdPrize * thirdPrizeMoney + fourthPrize * fourthPrizeMoney + fifthPrize * fifthPrizeMoney;
+        return (double) lottoPrice / sumOfPrizeMoney * 100;
     }
 }

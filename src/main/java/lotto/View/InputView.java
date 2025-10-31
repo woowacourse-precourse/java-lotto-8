@@ -10,7 +10,7 @@ public class InputView {
     private String winningNumbers;
     private String bonusNumber;
 
-    public void getLottoPrice(){
+    public void inputLottoPrice(){
         System.out.println("구입 금액을 입력해 주세요.");
         lottoPrice = Console.readLine();
         System.out.println();
@@ -28,6 +28,10 @@ public class InputView {
 
     public int getLottoCount(){
         return Integer.parseInt(lottoPrice) / UNIT_PRICE;
+    }
+
+    public int getLottoPrice(){
+        return Integer.parseInt(this.lottoPrice);
     }
 
 }

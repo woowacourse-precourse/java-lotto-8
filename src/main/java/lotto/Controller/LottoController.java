@@ -18,7 +18,7 @@ public class LottoController {
 
     public void startLotto(){
 
-        inputView.getLottoPrice();
+        inputView.inputLottoPrice();
         int lottoCount = inputView.getLottoCount();
 
         for (int i=0; i<lottoCount; i++){
@@ -35,7 +35,7 @@ public class LottoController {
         LottoResult lottoResult = new LottoResult();
         LottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, lottoResult);
 
-        outputView.printResult(lottoResult);
+        outputView.printResult(lottoResult, inputView.getLottoPrice());
 
     }
 

@@ -31,7 +31,7 @@ public class OutputView {
         }
     }
 
-    public void printResult(LottoResult lottoResult){
+    public void printResult(LottoResult lottoResult, int lottoPrice){
         System.out.println("당첨 통계");
         System.out.println("---");
 
@@ -40,6 +40,8 @@ public class OutputView {
         System.out.println("5개 일치 (1,500,000원) - " + lottoResult.getThirdPrize() + "개");
         System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + lottoResult.getSecondPrize() + "개");
         System.out.println("6개 일치 (2,000,000,000원) - " + lottoResult.getFirstPrize() + "개");
+
+        System.out.println("총 수익률은 " + lottoResult.caculateProfitRate(lottoPrice) + "%입니다.");
     }
 
 }
