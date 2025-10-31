@@ -10,6 +10,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 class LottoTest {
+    private static final int MAX_LOTTO_NUMBER = 45;
+    private static final int MIN_LOTTO_NUMBER = 1;
+    private static final int LOTTO_NUMBER_SIZE = 6;
 
     // 예외 케이스
     @Test
@@ -28,20 +31,30 @@ class LottoTest {
     @Test
     @DisplayName("로또 번호의 개수가 6개 이하면 예외가 발생한다.")
     void lottoNumbers_lessThanSix_throwsException() {
-        //TODO
+        // When / Then
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5))).
+                isInstanceOf(IllegalArgumentException.class);
     }
 
     // 정상 케이스
     @Test
     @DisplayName("로또 번호는 6개여야 한다.")
     void lottoNumbers_sizeIsSix_isValid() {
-        //TODO
+        // Given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        // When / Then
+        assertThat(lotto.getNumbers().size()).isEqualTo(LOTTO_NUMBER_SIZE);
     }
 
     @Test
     @DisplayName("로또 번호는 1부터 45사이여야 한다.")
     void lottoNumbers_inRangeOneToFortyFive_isValid() {
-        //TODO
+        // Given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        // When
+        boolean isAllInRange = lotto.getNumbers().stream()
+                .allMatch(number -> number >= MIN_LOTTO_NUMBER && number <= MAX_LOTTO_NUMBER);
+        // Then
+        assertThat(isAllInRange).isTrue();
     }
-
 }
