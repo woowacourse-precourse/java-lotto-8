@@ -9,4 +9,9 @@ public class Output {
     public void errorMessage(String message) {
         System.out.println(message);
     }
+
+    public void buyTicket(int ticket) {
+        System.out.println(ticket + "개를 구매했습니다.");
+    }
+
 }

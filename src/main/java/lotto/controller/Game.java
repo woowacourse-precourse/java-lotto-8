@@ -1,5 +1,9 @@
 package lotto.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+import lotto.model.Lotto;
+import lotto.model.LottoSystem;
 import lotto.model.Validator;
 import lotto.view.Input;
 import lotto.view.Output;
@@ -8,17 +12,20 @@ public class Game {
     private final Input input;
     private final Output output;
     private final Validator validator;
+    private final LottoSystem lottoSystem;
 
     public Game() {
         input = new Input();
         output = new Output();
         validator = new Validator();
+        lottoSystem = new LottoSystem();
     }
 
     public void play() {
-
         int purchaseAmount = savePurchaseAmount();
 
+        int tickets = lottoSystem.buy(purchaseAmount);
+        output.buyTicket(tickets);
     }
 
     private int savePurchaseAmount() {
