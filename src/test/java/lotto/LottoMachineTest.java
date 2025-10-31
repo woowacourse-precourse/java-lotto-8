@@ -1,7 +1,10 @@
 package lotto;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -23,5 +26,16 @@ class LottoMachineTest {
     assertThatThrownBy(() -> new LottoMachine(money))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("[ERROR]");
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = { 1000, 20000 })
+  @DisplayName("전달받은 구매 금액에 해당하는 로또 개수만큼 로또를 발행한다")
+  void purchase_lottos_with_generate_count(Integer money) {
+    Integer generateCount = money / LottoMachine.LOTTO_PRICE;
+    LottoMachine lottoMachine = new LottoMachine(money);
+    List<Lotto> lottos = lottoMachine.purchase();
+
+    assertThat(lottos).hasSize(generateCount);
   }
 }
