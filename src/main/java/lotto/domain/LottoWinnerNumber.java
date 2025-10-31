@@ -34,6 +34,7 @@ public class LottoWinnerNumber {
 
         return calculateRank(matchCount, isBonusNumber);
     }
+
     private LottoRank calculateRank(int matchCount, boolean bonusCheck) {
         if (matchCount == 6) {
             return FIRST;

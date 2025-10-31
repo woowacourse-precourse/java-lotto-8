@@ -7,14 +7,13 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
 
 import static lotto.domain.result.LottoRank.*;
 
 public class LottoWinnerResult {
 
     private final Map<LottoRank, RankCount> result;
-    private final double  averageReturn;
+    private final double averageReturn;
 
     public LottoWinnerResult(LottoWinnerNumber lottoWinnerNumber, List<Lotto> lottos) {
         this.result = resultCalculate(lottoWinnerNumber, lottos);
@@ -32,11 +31,11 @@ public class LottoWinnerResult {
         return rankMap;
     }
 
-    private double getAverage(){
+    private double getAverage() {
         return (getSum() / (getLottoCount() * 1000)) * 100;
     }
 
-    private double getSum(){
+    private double getSum() {
         return result.entrySet().stream()
                 .mapToDouble((entry) -> {
                     int prizeMoney = entry.getKey().getPrizeMoney();
@@ -45,7 +44,7 @@ public class LottoWinnerResult {
                 }).sum();
     }
 
-    private double getLottoCount(){
+    private double getLottoCount() {
         double sum = result.values().stream()
                 .mapToDouble(RankCount::getCount)
                 .sum();

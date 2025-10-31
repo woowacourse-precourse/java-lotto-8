@@ -1,8 +1,8 @@
-package validate;
+package lotto.validate;
 
+import lotto.validate.Input.InputValidator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import lotto.validate.Input.InputValidator;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 

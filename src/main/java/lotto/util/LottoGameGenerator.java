@@ -5,7 +5,6 @@ import lotto.domain.amount.BuyAmount;
 import lotto.domain.lotto.Lotto;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import static lotto.domain.lotto.LottoRole.*;

@@ -26,7 +26,7 @@ class LottoWinnerNumberTest {
 
     @DisplayName("메인 번호 5개가 있고 보너스번호 1개가 있다면 2를 반환한다.")
     @Test
-    void 메인_번호_5개가_있고_보너스번호_1개가_있다면_2를_반환한다(){
+    void 메인_번호_5개가_있고_보너스번호_1개가_있다면_2를_반환한다() {
         Lotto winnerNumber = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         LottoBonusNumber bonusNumber = new LottoBonusNumber(7);
         LottoWinnerNumber lottoWinnerNumber = new LottoWinnerNumber(winnerNumber, bonusNumber);
@@ -38,7 +38,7 @@ class LottoWinnerNumberTest {
 
     @DisplayName("메인 번호 3개가 있다면 5를 반환한다.")
     @Test
-    void 메인_번호_3개가_있다면_5를_반환한다(){
+    void 메인_번호_3개가_있다면_5를_반환한다() {
         Lotto winnerNumber = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         LottoBonusNumber bonusNumber = new LottoBonusNumber(7);
         LottoWinnerNumber lottoWinnerNumber = new LottoWinnerNumber(winnerNumber, bonusNumber);

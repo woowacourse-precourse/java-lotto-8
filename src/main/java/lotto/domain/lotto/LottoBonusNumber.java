@@ -23,7 +23,7 @@ public class LottoBonusNumber {
         return bonusNumber;
     }
 
-    public boolean matchBonusNumberCheck(Set<Integer> numbers){
+    public boolean matchBonusNumberCheck(Set<Integer> numbers) {
         return numbers.stream()
                 .anyMatch((number) -> number == bonusNumber);
     }

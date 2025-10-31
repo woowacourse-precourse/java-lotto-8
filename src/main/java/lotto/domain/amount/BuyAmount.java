@@ -1,6 +1,7 @@
 package lotto.domain.amount;
 
-import static lotto.domain.amount.BuyAmountErrorMessage.*;
+import static lotto.domain.amount.BuyAmountErrorMessage.INVALID_LOTTO_BUY_AMOUNT;
+import static lotto.domain.amount.BuyAmountErrorMessage.NOT_DIVIDED_LOTTO_UNIT_PRICE;
 import static lotto.domain.amount.BuyAmountRole.*;
 import static lotto.domain.lotto.LottoRole.LOTTO_UNIT_PRICE;
 

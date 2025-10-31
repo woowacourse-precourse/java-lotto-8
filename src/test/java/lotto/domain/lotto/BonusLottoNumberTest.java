@@ -1,11 +1,9 @@
 package lotto.domain.lotto;
 
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.junit.jupiter.api.Assertions.*;
 
 class BonusLottoNumberTest {
 
@@ -18,5 +16,4 @@ class BonusLottoNumberTest {
         })
                 .isInstanceOf(IllegalArgumentException.class);
     }
-
 }

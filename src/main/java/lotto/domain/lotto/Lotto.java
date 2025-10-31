@@ -1,11 +1,11 @@
 package lotto.domain.lotto;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import static lotto.domain.lotto.LottoErrorMessage.*;
-import static lotto.domain.lotto.LottoRole.*;
+import static lotto.domain.lotto.LottoRole.LOTTO_FORMAT_COUNT;
 
 public class Lotto {
 
@@ -51,7 +51,7 @@ public class Lotto {
         }
     }
 
-    public int matchNumberCount(Lotto buyLotto){
+    public int matchNumberCount(Lotto buyLotto) {
         return (int) buyLotto.getNumbers().stream()
                 .filter(this.numbers::contains)
                 .count();
