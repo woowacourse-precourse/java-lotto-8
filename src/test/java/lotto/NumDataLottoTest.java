@@ -8,7 +8,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
-class RankDataLottoTest {
+class NumDataLottoTest {
 
     private final Lotto validLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
 
@@ -18,7 +18,7 @@ class RankDataLottoTest {
         // 당첨 번호 6개 중 하나인 3을 보너스 번호로 입력
         int duplicateBonus = 3;
 
-        assertThatThrownBy(() -> new RankDataLotto(validLotto, duplicateBonus))
+        assertThatThrownBy(() -> new NumDataLotto(validLotto, duplicateBonus))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
     }
@@ -29,7 +29,7 @@ class RankDataLottoTest {
         // 46은 범위 초과
         int outOfRangeBonus = 46;
 
-        assertThatThrownBy(() -> new RankDataLotto(validLotto, outOfRangeBonus))
+        assertThatThrownBy(() -> new NumDataLotto(validLotto, outOfRangeBonus))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
     }
@@ -40,6 +40,6 @@ class RankDataLottoTest {
         // 당첨 번호(1~6)와 중복되지 않는 7을 보너스 번호로 사용
         int validBonus = 7;
 
-        assertDoesNotThrow(() -> new RankDataLotto(validLotto, validBonus));
+        assertDoesNotThrow(() -> new NumDataLotto(validLotto, validBonus));
     }
 }

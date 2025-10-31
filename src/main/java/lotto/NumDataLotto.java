@@ -2,7 +2,7 @@ package lotto;
 
 import java.util.List;
 
-public class RankDataLotto {
+public class NumDataLotto {
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
     private static final String ERROR_PREFIX = "[ERROR] ";
@@ -10,7 +10,7 @@ public class RankDataLotto {
     private final Lotto winningLotto;
     private final int bonusNumber;
 
-    public RankDataLotto(Lotto winningLotto, int bonusNumber) {
+    public NumDataLotto(Lotto winningLotto, int bonusNumber) {
         validateBonusNumber(winningLotto, bonusNumber);
         this.winningLotto = winningLotto;
         this.bonusNumber = bonusNumber;
