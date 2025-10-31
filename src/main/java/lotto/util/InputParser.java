@@ -7,6 +7,9 @@ public class InputParser {
 
     private static final String SPLIT_DELIMITER = ",";
 
+    private InputParser() {
+    }
+
     public static List<Integer> winnerNumberParse(String input) {
         String[] splitData = input.split(SPLIT_DELIMITER);
 

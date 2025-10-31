@@ -11,6 +11,9 @@ import static lotto.domain.lotto.LottoRole.*;
 
 public class LottoGameGenerator {
 
+    private LottoGameGenerator() {
+    }
+
     public static List<Lotto> getLottoGameList(BuyAmount buyAmount) {
 
         List<Lotto> lottos = new ArrayList<>();

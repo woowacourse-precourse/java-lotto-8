@@ -4,6 +4,9 @@ import java.util.function.Supplier;
 
 public class InputRetryTemplate {
 
+    private InputRetryTemplate() {
+    }
+
     public static <T> T retryInput(Supplier<T> supplier) {
 
         while (true) {
