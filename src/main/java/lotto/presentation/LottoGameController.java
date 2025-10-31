@@ -1,9 +1,12 @@
 package lotto.presentation;
 
 import java.util.List;
+import java.util.Optional;
 import lotto.Lotto;
 import lotto.LottoIssuer;
 import lotto.LottoNumber;
+import lotto.Lottos;
+import lotto.Rank;
 import lotto.WinningLottos;
 import lotto.exception.DuplicateBonusNumberException;
 import lotto.exception.InsufficientAmountException;
@@ -23,14 +26,14 @@ public final class LottoGameController {
     }
 
     public void run() {
-        List<Lotto> lottos = RepeatProcesser.retryOnInvalidInputAndPrintError(this::buyLottos);
+        Lottos lottos = RepeatProcesser.retryOnInvalidInputAndPrintError(this::buyLottos);
         OutputView.renderLottos(lottos);
         Lotto lotto = RepeatProcesser.retryOnInvalidInputAndPrintError(this::createWinningLotto);
         WinningLottos winningLottos = RepeatProcesser.retryOnInvalidInputAndPrintError(
                 () -> this.createWinningLotto(lotto));
     }
 
-    private ProcessResult<List<Lotto>> buyLottos() {
+    private ProcessResult<Lottos> buyLottos() {
         try {
             int amount = InputView.readAmount();
             return ProcessResult.success(lottoIssuer.issue(amount));

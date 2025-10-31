@@ -14,9 +14,9 @@ class LottoFactoryTest {
     void 로또_여러개_생성() {
         LottoFactory lottoFactory = new LottoFactory(new ForwardLottoGenerator(1, 2, 3, 4, 5, 6));
 
-        List<Lotto> lotto = lottoFactory.createAuto(3);
+        Lottos lottos = lottoFactory.createAuto(3);
 
-        assertThat(lotto).isEqualTo(List.of(
+        assertThat(lottos.getLottos()).isEqualTo(List.of(
                 new Lotto(LottoNumberHelper.toLottoNumbers(1, 2, 3, 4, 5, 6)),
                 new Lotto(LottoNumberHelper.toLottoNumbers(1, 2, 3, 4, 5, 6)),
                 new Lotto(LottoNumberHelper.toLottoNumbers(1, 2, 3, 4, 5, 6))

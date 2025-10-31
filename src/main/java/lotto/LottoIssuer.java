@@ -12,7 +12,7 @@ public class LottoIssuer {
         this.lottoFactory = lottoFactory;
     }
 
-    public List<Lotto> issue(int amount) {
+    public Lottos issue(int amount) {
         int count = purchasePolicy.calculatePurchasableCount(amount);
         return lottoFactory.createAuto(count);
     }

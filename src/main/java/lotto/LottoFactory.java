@@ -11,12 +11,12 @@ public class LottoFactory {
         this.generator = generator;
     }
 
-    public List<Lotto> createAuto(int amount) {
+    public Lottos createAuto(int amount) {
         List<Lotto> lottos = new ArrayList<>();
         for(int i = 0; i < amount; i++) {
             lottos.add(createAuto());
         }
-        return lottos;
+        return new Lottos(lottos);
     }
 
     public Lotto createAuto(){

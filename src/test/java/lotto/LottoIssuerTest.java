@@ -17,10 +17,10 @@ public class LottoIssuerTest {
         LottoIssuer lottoIssuer = new LottoIssuer(new LottoPurchasePolicy(1000),
                 new LottoFactory(lottoNumberGenerator));
 
-        List<Lotto> issuedLottos = lottoIssuer.issue(2000);
+        Lottos issuedLottos = lottoIssuer.issue(2000);
 
         List<Lotto> lottos = List.of(create(1, 2, 3, 4, 5, 6), create(2, 3, 4, 5, 6, 7), create(3, 4, 5, 6, 7, 8));
-        assertThat(issuedLottos).isEqualTo(lottos.subList(0, 2));
+        assertThat(issuedLottos.getLottos()).isEqualTo(lottos.subList(0, 2));
     }
 
     private static class CircleLottoNumberGenerator implements LottoNumberGenerator {
