@@ -17,13 +17,14 @@ public final class WinningNumbers {
     private static final String MSG_BONUS_RANGE = "보너스 번호는 1부터 45 사이여야 합니다.";
     private static final String MSG_BONUS_DUP = "보너스 번호는 당첨 번호와 중복될 수 없습니다.";
 
+    // ✅ 인스턴스 필드 추가 금지: numbers, bonus만 유지
     private final List<Integer> numbers; // 정렬된 불변 리스트
     private final int bonus;
 
     public WinningNumbers(List<Integer> numbers, int bonus) {
         requireSize(numbers);
         this.numbers = toValidatedImmutableSorted(numbers);
-        this.bonus = validateBonus(bonus, this.numbers);
+        this.bonus = requireValidBonus(bonus, this.numbers);
     }
 
     private void requireSize(List<Integer> numbers) {
@@ -32,12 +33,14 @@ public final class WinningNumbers {
         }
     }
 
+    /** 전달된 목록을 검증(범위/중복) 후 정렬·불변으로 고정 */
     private List<Integer> toValidatedImmutableSorted(List<Integer> source) {
         List<Integer> copy = new ArrayList<>(source);
         Set<Integer> seen = new HashSet<>();
-
         for (Integer n : copy) {
-            requireInRange(n);
+            if (n == null || isOutOfRange(n)) {
+                throw new IllegalArgumentException(MSG_RANGE);
+            }
             if (!seen.add(n)) {
                 throw new IllegalArgumentException(MSG_DUPLICATE);
             }
@@ -46,23 +49,21 @@ public final class WinningNumbers {
         return List.copyOf(copy);
     }
 
-    private void requireInRange(Integer n) {
-        if (n == null || n < MIN || n > MAX) {
-            throw new IllegalArgumentException(MSG_RANGE);
-        }
-    }
-
-    private int validateBonus(int bonus, List<Integer> sortedNumbers) {
-        if (bonus < MIN || bonus > MAX) {
+    private int requireValidBonus(int bonus, List<Integer> validatedSorted) {
+        if (isOutOfRange(bonus)) {
             throw new IllegalArgumentException(MSG_BONUS_RANGE);
         }
-        if (sortedNumbers.contains(bonus)) {
+        if (validatedSorted.contains(bonus)) {
             throw new IllegalArgumentException(MSG_BONUS_DUP);
         }
         return bonus;
     }
 
-    /** 당첨 6개: 오름차순 정렬된 불변 리스트 뷰 */
+    private boolean isOutOfRange(int n) {
+        return n < MIN || n > MAX;
+    }
+
+    /** 당첨 6개: 오름차순 정렬된 불변 리스트 뷰(외부 수정 불가) */
     public List<Integer> numbersView() {
         return numbers; // List.copyOf로 이미 불변
     }
