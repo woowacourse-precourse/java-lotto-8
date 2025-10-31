@@ -31,7 +31,6 @@ public class LottoMachine {
 
   private Integer calculateGenerateCount() {
     return money / LOTTO_PRICE;
-
   }
 
   private void validateMoney(Integer money) {
