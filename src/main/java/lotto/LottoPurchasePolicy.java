@@ -1,5 +1,8 @@
 package lotto;
 
+import lotto.exception.InsufficientAmountException;
+import lotto.exception.NotMultipleOfLottoPriceException;
+
 public final class LottoPurchasePolicy {
 
     private final int lottoPrice;
@@ -15,10 +18,10 @@ public final class LottoPurchasePolicy {
 
     private void validateAmount(int amount) {
         if (amount % lottoPrice != 0) {
-            throw new IllegalArgumentException("Amount must be a multiple of lottoPrice : " + amount);
+            throw new NotMultipleOfLottoPriceException(lottoPrice);
         }
         if (amount < lottoPrice) {
-            throw new IllegalArgumentException("Amount must be greater than lottoPrice : " + amount);
+            throw new InsufficientAmountException(lottoPrice);
         }
     }
 
