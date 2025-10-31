@@ -21,11 +21,14 @@ public class Lotto {
         return numbers;
     }
 
-    public void checkLotto(Lotto lotto, List<Integer> prizeNumbers) {
+    public void checkLotto(Lotto lotto, List<Integer> prizeNumbers, int bonusNumber) {
         int matchCount = 0;
+        boolean inBonusNumber = false;
         for(int lottoNumber : lotto.numbers) {
            if(prizeNumbers.contains(lottoNumber)) matchCount++;
+           if(bonusNumber == lottoNumber) inBonusNumber = true;
         }
+        if(matchCount == 5 && inBonusNumber) matchCount = 7;
         lottoRepository.addPrizeNumberList(matchCount);
     }
 }

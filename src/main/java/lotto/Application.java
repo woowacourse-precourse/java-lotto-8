@@ -26,7 +26,6 @@ public class Application {
 
         System.out.println("보너스 번호를 입력해주세요.");
         String bonusNumberInput = Console.readLine();
-        prizeNumbers.add(Integer.parseInt(bonusNumberInput));
 
         // 여기다 당첨 통계 출력
 
