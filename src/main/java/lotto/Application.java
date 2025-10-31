@@ -6,6 +6,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -47,18 +48,23 @@ public class Application {
         for (LottoRank lotto:result){
             sum+=lotto.getReward();
         }
-        //당첨 비율
-        double rate= Math.round(sum/money*100)*100;
+        System.out.println(sum);
+        double rate = ((double) sum / (double) money) * 100;
+        rate = Math.round(rate * 10) / 10.0;
         System.out.println("총 수익률은 "+rate+"%입니다.");
     }
     //당첨 통계 출력 함수
     private static void printWinningDetails(ArrayList<LottoRank> result){
-        Map<LottoRank, Long> resultMap= result.stream()
-            .collect(Collectors.groupingBy(
-                    Function.identity(),
-                    Collectors.counting()
-                )
-            );
+
+        Map<LottoRank, Long> resultMap = new EnumMap<>(LottoRank.class);
+        for (LottoRank rank : LottoRank.values()) {
+            resultMap.put(rank, 0L);
+        }
+
+        result.stream()
+            .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+            .forEach(resultMap::put);
+
         List<LottoRank> sortedKeys = new ArrayList<>(resultMap.keySet());
         sortedKeys.sort(
             Comparator
@@ -69,7 +75,7 @@ public class Application {
             if(key.getReward()==0L){
                 continue;
             }
-            System.out.println(key.getDescription()+"-"+resultMap.get(key)+"개");
+            System.out.println(key.getDescription()+" - "+resultMap.get(key)+"개");
         }
     }
     //인풋 받기 함수
