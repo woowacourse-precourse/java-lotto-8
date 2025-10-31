@@ -3,6 +3,7 @@ package lotto;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Application {
@@ -32,8 +33,22 @@ public class Application {
         System.out.println();
         int lottoCount = money / 1000;
 
+        System.out.println(lottoCount + "개를 구매했습니다.");
+        List<Lotto> lottos = new ArrayList<>(List.of());
+        for (int i = 0; i <lottoCount; i++) {
+            Lotto lotto = createLotto();
+            lotto.sort();
+            lottos.add(lotto);
+            System.out.println(lotto.toString());
+        }
 
 
 
+
+    }
+
+
+    private static Lotto createLotto() {
+        return new Lotto(Randoms.pickUniqueNumbersInRange(1,45, 6));
     }
 }
