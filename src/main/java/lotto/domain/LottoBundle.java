@@ -22,7 +22,7 @@ public class LottoBundle {
 
     private static void validateLottoAndBonusNumberNotNull(List<Lotto> lottoBundle) {
         if (lottoBundle == null) {
-            throw new IllegalArgumentException(WinningLottoError.INVALID_LOTTO_NULL.getMessage());
+            throw new IllegalArgumentException(WinningLottoError.LOTTO_NULL_INVALID.getMessage());
         }
     }
 }

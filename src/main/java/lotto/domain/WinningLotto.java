@@ -27,16 +27,16 @@ public class WinningLotto {
 
     private static void validateLottoAndBonusNumberNotNull(Lotto lotto, BonusNumber bonusNumber) {
         if (lotto == null) {
-            throw new IllegalArgumentException(WinningLottoError.INVALID_LOTTO_NULL.getMessage());
+            throw new IllegalArgumentException(WinningLottoError.LOTTO_NULL_INVALID.getMessage());
         }
         if (bonusNumber == null) {
-            throw new IllegalArgumentException(WinningLottoError.INVALID_BONUS_NUMBER_NULL.getMessage());
+            throw new IllegalArgumentException(WinningLottoError.BONUS_NUMBER_NULL_INVALID.getMessage());
         }
     }
 
     private static void validateLottoAndBonusNumberNoDuplication(Lotto lotto, BonusNumber bonusNumber) {
         if (lotto.getNumbers().contains(bonusNumber.getNumber())) {
-            throw new IllegalArgumentException(WinningLottoError.DUPLICATED_LOTTO_AND_BONUS_NUMBER.getMessage());
+            throw new IllegalArgumentException(WinningLottoError.LOTTO_AND_BONUS_NUMBER_DUPLICATED.getMessage());
         }
     }
 }
