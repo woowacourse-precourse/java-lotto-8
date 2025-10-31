@@ -1,4 +1,74 @@
 package lotto.domain.model;
 
-public class WinningNumbers {
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public final class WinningNumbers {
+    private static final int REQUIRED_SIZE = 6;
+    private static final int MIN = 1;
+    private static final int MAX = 45;
+
+    private static final String MSG_SIZE = "당첨 번호는 정확히 6개여야 합니다.";
+    private static final String MSG_RANGE = "당첨 번호는 1부터 45 사이여야 합니다.";
+    private static final String MSG_DUPLICATE = "당첨 번호는 중복될 수 없습니다.";
+    private static final String MSG_BONUS_RANGE = "보너스 번호는 1부터 45 사이여야 합니다.";
+    private static final String MSG_BONUS_DUP = "보너스 번호는 당첨 번호와 중복될 수 없습니다.";
+
+    private final List<Integer> numbers; // 정렬된 불변 리스트
+    private final int bonus;
+
+    public WinningNumbers(List<Integer> numbers, int bonus) {
+        requireSize(numbers);
+        this.numbers = toValidatedImmutableSorted(numbers);
+        this.bonus = validateBonus(bonus, this.numbers);
+    }
+
+    private void requireSize(List<Integer> numbers) {
+        if (numbers.size() != REQUIRED_SIZE) {
+            throw new IllegalArgumentException(MSG_SIZE);
+        }
+    }
+
+    private List<Integer> toValidatedImmutableSorted(List<Integer> source) {
+        List<Integer> copy = new ArrayList<>(source);
+        Set<Integer> seen = new HashSet<>();
+
+        for (Integer n : copy) {
+            requireInRange(n);
+            if (!seen.add(n)) {
+                throw new IllegalArgumentException(MSG_DUPLICATE);
+            }
+        }
+        copy.sort(Comparator.naturalOrder());
+        return List.copyOf(copy);
+    }
+
+    private void requireInRange(Integer n) {
+        if (n == null || n < MIN || n > MAX) {
+            throw new IllegalArgumentException(MSG_RANGE);
+        }
+    }
+
+    private int validateBonus(int bonus, List<Integer> sortedNumbers) {
+        if (bonus < MIN || bonus > MAX) {
+            throw new IllegalArgumentException(MSG_BONUS_RANGE);
+        }
+        if (sortedNumbers.contains(bonus)) {
+            throw new IllegalArgumentException(MSG_BONUS_DUP);
+        }
+        return bonus;
+    }
+
+    /** 당첨 6개: 오름차순 정렬된 불변 리스트 뷰 */
+    public List<Integer> numbersView() {
+        return numbers; // List.copyOf로 이미 불변
+    }
+
+    /** 보너스 번호 */
+    public int bonus() {
+        return bonus;
+    }
 }
