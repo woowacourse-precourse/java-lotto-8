@@ -1,11 +1,21 @@
 package lotto;
 
+import java.util.List;
+
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class LottoMachine {
   private final Integer money;
 
   public LottoMachine(Integer money) {
     validateMoney(money);
     this.money = money;
+  }
+
+  private Lotto generateLotto() {
+    List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+
+    return new Lotto(numbers);
   }
 
   private void validateMoney(Integer money) {
