@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static lotto.io.constant.ErrorMessage.*;
+import static lotto.io.constant.LottoUnit.LOTTO_LENGTH;
 import static lotto.io.constant.LottoUnit.LOTTO_PRICE;
 import static lotto.lottogenerator.LottoNumbersGenerator.END;
 import static lotto.lottogenerator.LottoNumbersGenerator.START;
@@ -26,7 +27,7 @@ public class LottoInputValidator {
                     .map(this::parsePositiveInteger)
                     .peek(LottoInputValidator::checkLottoNumberRange)
                     .collect(Collectors.toSet());
-            if (unorderedLottoNumbers.size() != 6)
+            if (unorderedLottoNumbers.size() != LOTTO_LENGTH.getUnit())
                 throw new IllegalArgumentException(NUMBER_DUPLICATED_ERROR.getMessage());
             return unorderedLottoNumbers;
         } catch (Exception e) {
