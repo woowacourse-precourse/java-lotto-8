@@ -5,6 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LottoSystem {
+    private final NumberStrategy numberStrategy;
+
+    public LottoSystem(NumberStrategy numberStrategy) {
+        this.numberStrategy = numberStrategy;
+    }
 
     public int buy(int purchaseAmount) {
         return purchaseAmount / 1_000;
@@ -14,7 +19,7 @@ public class LottoSystem {
         List<Lotto> myLottos = new ArrayList<>();
 
         for (int i = 0; i < tickets; i++) {
-            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            List<Integer> numbers = numberStrategy.createNumber();
             myLottos.add(new Lotto(numbers));
         }
 

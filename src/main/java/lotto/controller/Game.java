@@ -3,6 +3,7 @@ package lotto.controller;
 import java.util.List;
 import lotto.model.Lotto;
 import lotto.model.LottoSystem;
+import lotto.model.RandomNumber;
 import lotto.model.Validator;
 import lotto.view.Input;
 import lotto.view.Output;
@@ -17,7 +18,7 @@ public class Game {
         input = new Input();
         output = new Output();
         validator = new Validator();
-        lottoSystem = new LottoSystem();
+        lottoSystem = new LottoSystem(new RandomNumber());
     }
 
     public void play() {
