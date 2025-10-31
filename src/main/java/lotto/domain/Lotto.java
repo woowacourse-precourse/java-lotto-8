@@ -2,7 +2,6 @@ package lotto.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<LottoNumber> numbers;
@@ -24,10 +23,8 @@ public class Lotto {
         return new Lotto(numbers);
     }
 
-    public List<Integer> getNumbers() {
-        return numbers.stream()
-                .map(LottoNumber::getNumber)
-                .collect(Collectors.toList());
+    public List<LottoNumber> getNumbers() {
+        return List.copyOf(numbers);
     }
 
     private void validate(List<LottoNumber> numbers) {

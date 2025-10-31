@@ -22,4 +22,8 @@ public class WinningNumber {
             throw new IllegalArgumentException("숫자를 입력해야 합니다.", e);
         }
     }
+
+    public boolean isContains(LottoNumber bonusNumber) {
+        return this.winningNumber.getNumbers().contains(bonusNumber);
+    }
 }
