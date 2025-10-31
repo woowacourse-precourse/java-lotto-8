@@ -4,14 +4,17 @@ import camp.nextstep.edu.missionutils.Randoms;
 import lotto.Lotto;
 
 import java.util.List;
+import java.util.Optional;
 
 public class LottoService {
 
     private List<List<Integer>> randomNumbers;
+    private final WinningResult result;
     private final Lotto lotto;
 
-    public LottoService(Lotto lotto) {
+    public LottoService(Lotto lotto, WinningResult result) {
         this.lotto = lotto;
+        this.result = result;
     }
 
     public List<Integer> makeWinningNumbers() {
@@ -32,7 +35,11 @@ public class LottoService {
         for (List<Integer> randomNumber : randomNumbers) {
             long value = lotto.countMatchNumbers(randomNumber);
 
-            if (value == 5 && isBonus(bonusNumber, randomNumber)) {
+            if (value < 3) continue;
+
+            if (value == 5) {
+                WinningRank winningRank = WinningRank.findWinningRank(value, isBonus(bonusNumber, randomNumber));
+
 
             }
         }
@@ -41,6 +48,9 @@ public class LottoService {
     private boolean isBonus(int bonusNumber, List<Integer> randomNumber) {
         return randomNumber.contains(bonusNumber);
     }
+
+
+
 
 
 }

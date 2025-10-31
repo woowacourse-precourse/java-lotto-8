@@ -24,14 +24,14 @@ public enum WinningRank {
     }
 
 
-    public Optional<WinningRank> findWinningRank(int matchCount, boolean bonus) {
+    public static WinningRank findWinningRank(long matchCount, boolean bonus) {
 
-        for (WinningRank value : this.values()) {
+        for (WinningRank value : values()) {
             if (value.getMatchCount() == matchCount && value.getBonus() == bonus) {
-                return Optional.of(value);
+                return value;
             }
         }
-        return Optional.ofNullable(null);
+        throw new IllegalArgumentException("matchCount와 bonus 에 맞는 WinningRank가 존재하지 않습니다.");
     }
 
     public int getPrice() {
