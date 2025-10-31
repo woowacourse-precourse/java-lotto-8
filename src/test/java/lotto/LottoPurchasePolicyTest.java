@@ -26,4 +26,12 @@ class LottoPurchasePolicyTest {
 
         assertThatIllegalArgumentException().isThrownBy(() -> lottoPurchasePolicy.calculatePurchasableCount(amount));
     }
+
+    @ValueSource(ints = {999,0,-1})
+    @ParameterizedTest
+    void 천원미만_검증(int amount) {
+        LottoPurchasePolicy lottoPurchasePolicy = new LottoPurchasePolicy(1000);
+
+        assertThatIllegalArgumentException().isThrownBy(() -> lottoPurchasePolicy.calculatePurchasableCount(amount));
+    }
 }

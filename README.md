@@ -17,7 +17,7 @@
 ## 3. 구매 금액 검증 기능
 
 - [x]  구매 금액이 1,000원 단위인지 검증한다 (아니면 `IllegalArgumentException`)
-- [ ]  구매 금액이 1,000원 미만인지 검증한다 (이하면 `IllegalArgumentException`)
+- [x]  구매 금액이 1,000원 미만인지 검증한다 (이하면 `IllegalArgumentException`)
 
 ## 4. 당첨 번호 검증 기능
 
