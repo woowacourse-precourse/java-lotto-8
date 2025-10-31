@@ -8,7 +8,18 @@ public final class LottoPurchasePolicy {
         this.lottoPrice = lottoPrice;
     }
 
-    public final int calculatePurchasableCount(int amount) {
+    public int calculatePurchasableCount(int amount) {
+        validateAmount(amount);
+        return calcPurchasableCount(amount);
+    }
+
+    private void validateAmount(int amount) {
+        if(amount % lottoPrice != 0) {
+            throw new IllegalArgumentException("Amount must be a multiple of lottoPrice : " + amount);
+        }
+    }
+
+    private int calcPurchasableCount(int amount) {
         return amount / this.lottoPrice;
     }
 }
