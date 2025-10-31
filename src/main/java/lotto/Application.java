@@ -144,17 +144,19 @@ public class Application {
 
                 // 범위 검사 (1~45)
                 if (bonus < 1 || bonus > 45) {
-                    throw new IllegalArgumentException("[ERROR]보너스 번호는 1~45 사이의 숫자여야 합니다.");
+                    throw new IllegalArgumentException("보너스 번호는 1~45 사이의 숫자여야 합니다.");
                 }
 
                 // 당첨번호와 중복 검사
                 if (winningNumbers.contains(bonus)) {
-                    throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+                    throw new IllegalArgumentException("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
                 }
 
                 return bonus;
-            }catch (IllegalArgumentException e) {
-                System.out.println("[ERROR] 보너스 숫자는 숫자여야 합니다");
+            } catch (NumberFormatException e) {
+                System.out.println("[ERROR] 보너스 번호는 숫자여야 합니다.");
+            } catch (IllegalArgumentException e) {
+                System.out.println("[ERROR] " + e.getMessage());
             }
         }
     }
