@@ -19,15 +19,7 @@
 - [x]  구매 금액이 1,000원 단위인지 검증한다 (아니면 `IllegalArgumentException`)
 - [x]  구매 금액이 1,000원 미만인지 검증한다 (이하면 `IllegalArgumentException`)
 
-## 4. 당첨 번호 검증 기능
-
-- [ ]  당첨 번호가 6개인지 검증한다 (아니면 `IllegalArgumentException`)
-- [ ]  당첨 번호가 1~45 범위인지 검증한다 (벗어나면 `IllegalArgumentException`)
-- [ ]  당첨 번호에 중복이 있는지 검증한다 (있으면 `IllegalArgumentException`)
-- [ ]  입력된 당첨번호가 숫자가 아닌지 검증한다 (아니면 `IllegalArgumentException`)
 ## 5. 보너스 번호 검증 기능
-
-- [ ]  보너스 번호가 1~45 범위인지 검증한다 (벗어나면 `IllegalArgumentException`)
 - [ ]  보너스 번호가 당첨 번호와 중복되는지 검증한다 (중복되면 `IllegalArgumentException`)
 
 ## 6. 로또 발행 기능
