@@ -1,21 +1,26 @@
 package lotto.presentation.view;
 
-import static lotto.util.NumberUtil.toPercentage;
-
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.List;
 import lotto.Lotto;
 import lotto.Lottos;
 import lotto.MatchedResult;
 import lotto.Rank;
 import lotto.util.LottoNumberConvertor;
+import lotto.util.NumberUtil;
 
 public class OutputView {
 
     private static final String BUY_LOTTO_MESSAGE_PATTERN = "%d개를 구매했습니다.\n";
 
     private static final String STATISTICS_TITLE = "당첨 통계";
-    private static final String RANK_STATISTICS_MESSAGE_PATTERN = "%d개 일치 (%,d원) - %d개\n";
-    public static final String PROFIT_RATE_MESSAGE_PATTERN = "총 수익률은 %.2f 입니다.\n";
+    private static final String RANK_STATISTICS_MESSAGE_PATTERN = "%d개 일치%s (%,d원) - %d개\n";
+    private static final String PROFIT_RATE_MESSAGE_PATTERN = "총 수익률은 %s%%입니다.\n";
+    private static final String BONUS_BALL_MESSAGE = ", 보너스 볼 일치";
+    private static final String EMPTY = "";
+
+    private static final DecimalFormat FORMAT = new DecimalFormat("#.#");
 
     private OutputView() {
     }
@@ -37,12 +42,20 @@ public class OutputView {
         renderProfitRate(profitRate);
     }
 
-    private static void renderProfitRate(double profitRate) {
-        System.out.printf(PROFIT_RATE_MESSAGE_PATTERN, toPercentage(profitRate));
+    private static void renderRankStatistics(Rank rank, MatchedResult matchedResult) {
+        System.out.printf(RANK_STATISTICS_MESSAGE_PATTERN, rank.getMatchCount(), getBonusMessage(rank), rank.getPrice(),
+                matchedResult.countRank(rank));
     }
 
-    private static void renderRankStatistics(Rank rank, MatchedResult matchedResult) {
-        System.out.printf(RANK_STATISTICS_MESSAGE_PATTERN, rank.getMatchCount(), rank.getPrice(),
-                matchedResult.countRank(rank));
+    private static String getBonusMessage(Rank rank) {
+        if (rank.isMatchBonus()) {
+            return BONUS_BALL_MESSAGE;
+        }
+        return EMPTY;
+    }
+
+    private static void renderProfitRate(double profitRate) {
+        FORMAT.setRoundingMode(RoundingMode.HALF_UP);
+        System.out.printf(PROFIT_RATE_MESSAGE_PATTERN, FORMAT.format(NumberUtil.toPercentage(profitRate)));
     }
 }
