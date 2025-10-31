@@ -8,13 +8,21 @@ import java.util.List;
 public class Application {
     public static void main(String[] args) {
 
+        LottoRepository lottoRepository = new LottoRepository();
+        LottoGenerator lottoGenerator = new LottoGenerator();
+        Print print = new Print();
+
         System.out.println("구입 금액을 입력해주세요.");
         String purchaseAmountInput = Console.readLine();
         int purchaseAmount = Integer.parseInt(purchaseAmountInput);
 
         System.out.println(purchaseAmount/1000 + "개를 구매했습니다.");
 
-        // 여기다 로또 번호 출력
+        for(int i = 0; i < purchaseAmount/1000; i++) {
+            lottoGenerator.generateLottoNumbers();
+        }
+
+        print.printLottoList();
 
         System.out.println("당첨 번호를 입력해주세요.");
         String prizeNumbersInput = Console.readLine();
@@ -27,8 +35,6 @@ public class Application {
         System.out.println("보너스 번호를 입력해주세요.");
         String bonusNumberInput = Console.readLine();
 
-        // 여기다 당첨 통계 출력
-
-        // 여기다 총 수익률 출력
+        print.printLotteryStatistics();
     }
 }
