@@ -16,7 +16,7 @@ public class LottoService {
     }
 
 
-    public List<Lotto> createLottos(int amount, int bonus) {
+    public List<Lotto> createLottos(int amount) {
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < purchase(amount); i++) {
             lottos.add(createLotto(pickNumbers()));

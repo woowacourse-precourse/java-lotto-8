@@ -1,7 +1,6 @@
 package lotto;
 
 import lotto.model.Lotto;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -13,6 +12,6 @@ class LottoTest {
     void 로또번호_정렬() {
         List<Integer> numbers = List.of(9, 1, 3, 34, 7, 6);
         Lotto lotto = new Lotto(numbers);
-        assertThat(lotto.copyAndSort()).isEqualTo(List.of(1, 3, 6, 7, 9, 34));
+        assertThat(lotto.sort()).isEqualTo(List.of(1, 3, 6, 7, 9, 34));
     }
 }
