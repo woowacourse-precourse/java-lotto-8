@@ -14,7 +14,7 @@ import java.util.Set;
 import static lotto.lottogenerator.LottoNumbersGenerator.END;
 import static lotto.lottogenerator.LottoNumbersGenerator.START;
 
-public class LottoGenerationTest {
+public class LottoNumbersGeneratorTest {
 
     private final LottoNumbersGenerator lottoNumbersGenerator =
             new LottoNumbersGenerator(new MissionUtilsRandomNumberGenerator());
