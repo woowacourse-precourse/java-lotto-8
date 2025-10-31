@@ -2,6 +2,7 @@ package lotto;
 
 import static lotto.util.CollectionUtil.toSet;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -45,5 +46,11 @@ public class Lotto {
         if (numbers.size() != LOTTO_SIZE) {
             throw new InvalidLottoSizeException("lotto size must be " + LOTTO_SIZE);
         }
+    }
+
+    public int countMatches(Lotto lotto) {
+        Set<LottoNumber> intersection = new HashSet<>(this.numbers);
+        intersection.retainAll(lotto.numbers);  // 교집합
+        return intersection.size();
     }
 }

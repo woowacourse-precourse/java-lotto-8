@@ -31,4 +31,12 @@ class LottoTest {
 
         assertThat(lotto.contains(new LottoNumber(number))).isEqualTo(expected);
     }
+
+    @Test
+    void 교집합의_당첨번호_숫자반환(){
+        Lotto lotto1 = TestLottoFactory.create(1, 2, 3, 4, 5, 6);
+        Lotto lotto2 = TestLottoFactory.create(1, 2, 3, 7, 8, 9);
+
+        assertThat(lotto1.countMatches(lotto2)).isEqualTo(3);
+    }
 }
