@@ -1,8 +1,8 @@
 package lotto.input;
 
 import static lotto.constant.ErrorMessage.INPUT_BLANK;
-import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
@@ -19,12 +19,11 @@ public class InputValidatorTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(INPUT_BLANK.getMessage());
     }
-    
+
     @ParameterizedTest
     @ValueSource(strings = {"로또", "1, 2, 3, 4, 5"})
     void 입력이_유효하면_예외가_발생하지_않는다(String input) {
         // act & assert
-        assertThatCode(() -> InputValidator.validateNotBlank(input))
-                .doesNotThrowAnyException();
+        assertDoesNotThrow(() -> InputValidator.validateNotBlank(input));
     }
 }
