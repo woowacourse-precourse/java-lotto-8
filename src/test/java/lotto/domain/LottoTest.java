@@ -1,14 +1,10 @@
-package lotto;
+package lotto.domain;
 
 import java.util.stream.Stream;
-import lotto.domain.Lotto;
-import lotto.domain.LottoNumber;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
     @Test
@@ -24,5 +20,12 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    void 팩토리메서드_generate로_인스턴스를_생성한다() {
+        // when
+        Lotto lotto = Lotto.generate();
+
+        // then
+        assertThat(lotto.getNumbers()).hasSize(6);
+    }
 }
