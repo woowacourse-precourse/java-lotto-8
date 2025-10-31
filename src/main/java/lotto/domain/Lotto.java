@@ -20,6 +20,10 @@ public class Lotto {
         return new Lotto(numbers);
     }
 
+    public static Lotto from(List<LottoNumber> numbers) {
+        return new Lotto(numbers);
+    }
+
     public List<Integer> getNumbers() {
         return numbers.stream()
                 .map(LottoNumber::getNumber)

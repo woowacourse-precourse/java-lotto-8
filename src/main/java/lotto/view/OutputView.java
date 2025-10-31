@@ -2,6 +2,7 @@ package lotto.view;
 
 import java.util.Comparator;
 import java.util.List;
+import lotto.domain.Lotto;
 
 public class OutputView {
 
@@ -19,4 +20,10 @@ public class OutputView {
             System.out.println("]");
         }
     }
+
+    public void printWinningNumbersRequest() {
+        System.out.println();
+        System.out.println("당첨 번호를 입력해 주세요.");
+    }
+
 }
