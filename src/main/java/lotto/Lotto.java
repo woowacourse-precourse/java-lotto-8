@@ -5,6 +5,7 @@ import static lotto.util.CollectionUtil.toSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import lotto.exception.InvalidLottoSizeException;
 
 public class Lotto {
 
@@ -38,7 +39,7 @@ public class Lotto {
 
     private void validate(Set<LottoNumber> numbers) {
         if (numbers.size() != LOTTO_SIZE) {
-            throw new IllegalArgumentException("lotto size must be " + LOTTO_SIZE);
+            throw new InvalidLottoSizeException("lotto size must be " + LOTTO_SIZE);
         }
     }
 }

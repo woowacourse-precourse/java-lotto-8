@@ -1,5 +1,6 @@
 package lotto.util;
 
+import java.util.List;
 import lotto.exception.InvalidNumberInputException;
 
 public class InputParser {
@@ -12,5 +13,9 @@ public class InputParser {
         }catch (NumberFormatException e) {
             throw new InvalidNumberInputException();
         }
+    }
+
+    public static List<Integer> toInts(List<String> input) {
+        return input.stream().map(InputParser::toInt).toList();
     }
 }

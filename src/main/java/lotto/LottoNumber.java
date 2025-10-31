@@ -1,6 +1,7 @@
 package lotto;
 
 import java.util.Objects;
+import lotto.exception.LottoNumberOutOfRangeException;
 
 public class LottoNumber {
 
@@ -34,7 +35,7 @@ public class LottoNumber {
 
     private void validateNumber(int number) {
         if (number < MIN_LOTTO_NUMBER || number > MAX_LOTTO_NUMBER) {
-            throw new IllegalArgumentException("Lotto number out of range");
+            throw new LottoNumberOutOfRangeException("Lotto number out of range");
         }
     }
 }
