@@ -1,5 +1,7 @@
 package lotto.domain.lotto;
 
+import java.util.Set;
+
 import static lotto.domain.lotto.LottoErrorMessage.INVALID_LOTTO_NUMBER_RANGE;
 
 public class LottoBonusNumber {
@@ -19,5 +21,10 @@ public class LottoBonusNumber {
 
     public int getBonusNumber() {
         return bonusNumber;
+    }
+
+    public boolean matchBonusNumberCheck(Set<Integer> numbers){
+        return numbers.stream()
+                .anyMatch((number) -> number == bonusNumber);
     }
 }

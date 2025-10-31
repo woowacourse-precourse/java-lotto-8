@@ -2,32 +2,22 @@ package lotto.domain.lotto;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 import static lotto.domain.lotto.LottoErrorMessage.*;
 import static lotto.domain.lotto.LottoRole.*;
 
 public class Lotto {
 
-    private List<Integer> numbers;
+    private final Set<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = new HashSet<>(numbers);
     }
 
-    public static Lotto getRandomLottoNumber() {
-        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(
-                LOTTO_NUMBER_MIN_RANGE.get(),
-                LOTTO_NUMBER_MAX_RANGE.get(),
-                LOTTO_FORMAT_COUNT.get());
-        numbers.sort(Comparator.naturalOrder());
-        return new Lotto(numbers);
-    }
-
-    public List<Integer> getNumbers() {
-        return List.copyOf(numbers);
+    public Set<Integer> getNumbers() {
+        return Set.copyOf(numbers);
     }
 
     private void validate(List<Integer> numbers) {
@@ -61,5 +51,9 @@ public class Lotto {
         }
     }
 
-
+    public int matchNumberCount(Lotto buyLotto){
+        return (int) buyLotto.getNumbers().stream()
+                .filter(this.numbers::contains)
+                .count();
+    }
 }
