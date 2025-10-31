@@ -10,7 +10,8 @@ public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
 
-        LottoController lottoController = new LottoController(new LottoService(new Lotto(List.of(1, 2, 3, 4, 5, 6)), new WinningResult()));
+        LottoController lottoController = new LottoController(
+                new LottoService(new Lotto(List.of(1, 2, 3, 4, 5, 6)), new WinningResult()));
         lottoController.run();
     }
 }
