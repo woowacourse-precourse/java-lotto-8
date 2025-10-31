@@ -8,7 +8,7 @@ java-lotto-precourse
     → Commit: chore(init): README.md, .gitignore 수정 및 gitmessage 추가
 
 
-- [ ] **1. 로또 구입 금액 입력 및 검증 로직 구현**
+- [x] **1. 로또 구입 금액 입력 및 검증 로직 구현**
 
     - 구입 금액 입력
     - 1,000원 단위로만 입력 가능
@@ -17,13 +17,13 @@ java-lotto-precourse
     → Commit : `Commit: feat(input): 로또 구입 금액 입력 및 검증 로직 추가`
 
 
-- [ ] **2. 로또 자동 발행 기능 구현**
+- [x] **2. 로또 자동 발행 기능 구현**
 
   - 구입 금액당 로또 수량 계산 (1,000원 = 1장)
   - 1~45 범위 중복 없는 6개 번호 생성
   - 번호는 오름차순 정렬
 
-    → Commit: ` `
+    → Commit: `Commit: feat(lotto): 로또 자동 발행 기능 구현`
 
 
 - [ ] **3. 당첨 번호 및 보너스 번호 입력 및 검증 로직 구현**
