@@ -1,0 +1,14 @@
+package lotto.util;
+
+import java.util.List;
+import lotto.LottoNumber;
+
+public class LottoNumberConvertor {
+
+    private LottoNumberConvertor() {
+    }
+
+    public static List<Integer> toInts(List<LottoNumber> numbers) {
+        return numbers.stream().map(LottoNumber::toInt).toList();
+    }
+}

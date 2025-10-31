@@ -6,6 +6,7 @@ import lotto.LottoIssuer;
 import lotto.exception.InsufficientAmountException;
 import lotto.exception.NotMultipleOfLottoPriceException;
 import lotto.presentation.view.InputView;
+import lotto.presentation.view.OutputView;
 
 public final class LottoGameController {
 
@@ -17,6 +18,7 @@ public final class LottoGameController {
 
     public void run() {
         List<Lotto> lottos = RepeatProcesser.retryOnInvalidInputAndPrintError(this::buyLottos);
+        OutputView.renderLottos(lottos);
     }
 
     private ProcessResult<List<Lotto>> buyLottos() {
