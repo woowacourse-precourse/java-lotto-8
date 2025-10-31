@@ -1,9 +1,9 @@
 package lotto.domain;
 
+import lotto.exception.LottoError;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-import lotto.exception.LottoError;
 import java.util.List;
 
 public class Lotto {
@@ -33,20 +33,20 @@ public class Lotto {
 
     private static void validateNumbersNotNull(List<Integer> numbers) {
         if (numbers == null) {
-            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_NULL.message());
+            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_NULL.getMessage());
         }
     }
 
     private static void validateNumbersCollectionValueNotNull(List<Integer> numbers) {
-        Boolean hasNullNumber = numbers.stream().anyMatch(Objects::isNull);
+        boolean hasNullNumber = numbers.stream().anyMatch(Objects::isNull);
         if (hasNullNumber) {
-            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_NULL.message());
+            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_COLLECTION_VALUE_NULL.getMessage());
         }
     }
 
     private static void validateNumbersSizeIsSix(List<Integer> numbers) {
         if (numbers.size() != LOTTO_NUMBER_SIZE) {
-            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_SIZE.message());
+            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_SIZE.getMessage());
         }
     }
 
@@ -54,17 +54,16 @@ public class Lotto {
         boolean hasOutOfRangeNumber = numbers.stream()
                 .anyMatch(number -> number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX);
         if (hasOutOfRangeNumber) {
-            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_RANGE.message());
+            throw new IllegalArgumentException(LottoError.INVALID_LOTTO_RANGE.getMessage());
         }
     }
 
     private static void validateNumbersNotDuplicated(List<Integer> numbers) {
         Set<Integer> uniqueNumbers = new HashSet<>();
         for (Integer number : numbers) {
-            if (uniqueNumbers.contains(number)) {
-                throw new IllegalArgumentException(LottoError.DUPLICATED_LOTTO_NUMBER.message());
+            if (!uniqueNumbers.add(number)) {
+                throw new IllegalArgumentException(LottoError.DUPLICATED_LOTTO_NUMBER.getMessage());
             }
-            uniqueNumbers.add(number);
         }
     }
 }

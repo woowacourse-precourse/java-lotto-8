@@ -7,11 +7,12 @@ import org.junit.jupiter.api.DisplayName;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class LottoTest {
-    private static final int MAX_LOTTO_NUMBER = 45;
-    private static final int MIN_LOTTO_NUMBER = 1;
+    private static final int LOTTO_NUMBER_MAX = 45;
+    private static final int LOTTO_NUMBER_MIN = 1;
     private static final int LOTTO_NUMBER_SIZE = 6;
 
     // 예외 케이스
@@ -43,18 +44,17 @@ class LottoTest {
         // Given
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         // When / Then
-        assertThat(lotto.getNumbers().size()).isEqualTo(LOTTO_NUMBER_SIZE);
+        assertThat(lotto.getNumbers()).hasSize(LOTTO_NUMBER_SIZE);
     }
 
     @Test
     @DisplayName("로또 번호는 1부터 45사이여야 한다.")
     void lottoNumbers_inRangeOneToFortyFive_isValid() {
         // Given
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        // When
-        boolean isAllInRange = lotto.getNumbers().stream()
-                .allMatch(number -> number >= MIN_LOTTO_NUMBER && number <= MAX_LOTTO_NUMBER);
-        // Then
-        assertThat(isAllInRange).isTrue();
+        Lotto lotto = new Lotto(List.of(1, 45, 10, 20, 30, 40));
+        // When / Then
+        assertThat(lotto.getNumbers())
+                .allSatisfy(number -> assertThat(number)
+                        .isBetween(LOTTO_NUMBER_MIN, LOTTO_NUMBER_MAX));
     }
 }

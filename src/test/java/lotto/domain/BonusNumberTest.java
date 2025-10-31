@@ -1,10 +1,12 @@
 package lotto.domain;
 
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class BonusNumberTest {
     private static final int BONUS_NUMBER_MAX = 45;
@@ -35,9 +37,9 @@ public class BonusNumberTest {
     void bonusNumber_inRangeOneToFortyFive_isValid() {
         // Given
         BonusNumber number = new BonusNumber(30);
-        // When
-        Boolean isInRange = number.getNumber() >= BONUS_NUMBER_MIN && number.getNumber() <= BONUS_NUMBER_MAX;
-        // Then
-        assertThat(isInRange).isTrue();
+        // When / Then
+        assertThat(number.getNumber())
+                .isBetween(BONUS_NUMBER_MIN, BONUS_NUMBER_MAX);
+
     }
 }
