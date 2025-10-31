@@ -18,6 +18,11 @@ public class MatchedResult {
         return ranks.getOrDefault(rank,0L);
     }
 
+    public long calcPrizeMoney(Rank rank) {
+        long count = countRank(rank);
+        return count * rank.getPrice();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {
