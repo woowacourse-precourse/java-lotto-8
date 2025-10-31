@@ -20,7 +20,7 @@
 - [x]  구매 금액이 1,000원 미만인지 검증한다 (이하면 `IllegalArgumentException`)
 
 ## 5. 보너스 번호 검증 기능
-- [ ]  보너스 번호가 당첨 번호와 중복되는지 검증한다 (중복되면 `IllegalArgumentException`)
+- [x]  보너스 번호가 당첨 번호와 중복되는지 검증한다 (중복되면 `IllegalArgumentException`)
 
 ## 6. 로또 발행 기능
 

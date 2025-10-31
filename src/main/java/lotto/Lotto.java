@@ -23,6 +23,10 @@ public class Lotto {
         return List.copyOf(this.numbers);
     }
 
+    public boolean contains(LottoNumber bonusNumber) {
+        return this.numbers.contains(bonusNumber);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {
