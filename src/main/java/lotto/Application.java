@@ -1,25 +1,26 @@
 package lotto;
 
-import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
         InputReader reader = new InputReader();
+        LottoPurchase purchase = new LottoPurchase();
+        int purchaseAmount = readPurchaseAmountWithRetry(reader, purchase);
 
-        // 구입 금액 입력 및 저장
-        int purchaseAmount = reader.readPurchaseAmount();
+        System.out.println(purchaseAmount / 1000 + "개를 구매했습니다. (다음 단계 진행 예정)");
+    }
 
-        // 당첨 번호 입력 및 저장
-        List<Integer> winningNumbers = reader.readWinningNumbers();
-
-        // 보너스 번호 입력 및 저장
-        int bonusNumber = reader.readBonusNumber();
-
-        // 출력확인
-        System.out.println("\n===== 출력확인 =====");
-        System.out.println("구입 금액: " + purchaseAmount);
-        System.out.println("당첨 번호: " + winningNumbers);
-        System.out.println("보너스 번호: " + bonusNumber);
-        System.out.println("==============================");
+    private static int readPurchaseAmountWithRetry(InputReader reader, LottoPurchase purchase) {
+        while (true) {
+            try {
+                int amount = reader.readPurchaseAmount();
+                // LottoPurchase에 전달하여 도메인 유효성 검사 (1000원 단위, 양수) 수행
+                purchase.calculateLottoCount(amount);
+                return amount;
+            } catch (IllegalArgumentException e) {
+                // [ERROR] 메시지 출력 후, while 루프에 의해 재입력 요청
+                System.out.println(e.getMessage());
+            }
+        }
     }
 }
