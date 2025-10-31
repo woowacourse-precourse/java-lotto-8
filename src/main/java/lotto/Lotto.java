@@ -1,20 +1,40 @@
 package lotto;
 
+import static lotto.util.CollectionUtil.toSet;
+
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 public class Lotto {
-    private final List<Integer> numbers;
 
-    public Lotto(List<Integer> numbers) {
+    public static final int LOTTO_SIZE = 6;
+
+    private final Set<LottoNumber> numbers;
+
+    public Lotto(List<LottoNumber> input) {
+        Set<LottoNumber> numbers = toSet(input);
         validate(numbers);
         this.numbers = numbers;
     }
 
-    private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) {
+            return false;
         }
+        Lotto lotto = (Lotto) o;
+        return Objects.equals(numbers, lotto.numbers);
     }
 
-    // TODO: 추가 기능 구현
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(numbers);
+    }
+
+    private void validate(Set<LottoNumber> numbers) {
+        if (numbers.size() != LOTTO_SIZE) {
+            throw new IllegalArgumentException("lotto size must be " + LOTTO_SIZE);
+        }
+    }
 }
