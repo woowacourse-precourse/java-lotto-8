@@ -1,20 +1,37 @@
 package lotto.model;
 
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        validate(numbers);
+        validateLottoSize(numbers);
+        validateNumbersOverlap(numbers);
         this.numbers = numbers;
+        Collections.sort(numbers);
     }
 
-    private void validate(List<Integer> numbers) {
+    //로또 번호의 갯수가 6개인지 확인
+    private void validateLottoSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
 
-    // TODO: 추가 기능 구현
+    //로또 번호의 중복이 있는지 확인
+    private void validateNumbersOverlap(List<Integer> numbers) {
+        Set<Integer> set = new HashSet<>();
+        boolean overLapCheck = false;
+        for (int i = 0; i < numbers.size(); i++) {
+            overLapCheck = set.add(numbers.get(i));
+            if (!overLapCheck) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 중복 될 수 없습니다.");
+            }
+        }
+    }
+
 }
