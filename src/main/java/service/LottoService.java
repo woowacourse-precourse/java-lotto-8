@@ -3,14 +3,19 @@ package service;
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.Lotto;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class LottoService {
 
-    private List<List<Integer>> randomNumbers;
+    private List<List<Integer>> randomNumbers = new ArrayList<>();
     private final WinningResult result;
     private final Lotto lotto;
+
+    public void initWinning() {
+        result.init();
+    }
 
     public LottoService(Lotto lotto, WinningResult result) {
         this.lotto = lotto;
@@ -27,6 +32,11 @@ public class LottoService {
         for (int i = 0; i < count; i++) {
             randomNumbers.add(makeWinningNumbers());
         }
+    }
+
+    public void print() {
+        System.out.println(1);
+        result.printResult();
     }
 
 
