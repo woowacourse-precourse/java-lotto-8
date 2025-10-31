@@ -4,6 +4,7 @@ import java.util.List;
 import lotto.Lotto;
 import lotto.LottoIssuer;
 import lotto.exception.InsufficientAmountException;
+import lotto.exception.InvalidNumberInputException;
 import lotto.exception.NotMultipleOfLottoPriceException;
 import lotto.presentation.view.InputView;
 import lotto.presentation.view.OutputView;
@@ -30,6 +31,9 @@ public final class LottoGameController {
             return ProcessResult.error(message);
         } catch (InsufficientAmountException e) {
             String message = ErrorMessages.INSUFFICIENT_AMOUNT.toMessage(e.getLottoPrice());
+            return ProcessResult.error(message);
+        }catch (InvalidNumberInputException e) {
+            String message = ErrorMessages.INVALID_NUMBER_INPUT.toMessage();
             return ProcessResult.error(message);
         }
     }
