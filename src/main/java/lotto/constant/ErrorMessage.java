@@ -3,6 +3,8 @@ package lotto.constant;
 public enum ErrorMessage {
 
     INPUT_BLANK("입력값을 비워둘 수 없습니다."),
+    NOT_POSITIVE_NUMBER("양의 정수여야 합니다."),
+    NOT_NUMBER("숫자여야 합니다."),
     ;
 
     private final String PREFIX = "[ERROR] ";
