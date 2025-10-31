@@ -1,19 +1,27 @@
 package lotto.View;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.Model.LottoValidator;
 
 public class InputView {
 
     private static final int UNIT_PRICE = 1000;
 
     private String lottoPrice;
-    private String winningNumbers;
-    private String bonusNumber;
 
     public void inputLottoPrice(){
-        System.out.println("구입 금액을 입력해 주세요.");
-        lottoPrice = Console.readLine();
-        System.out.println();
+        while (true) {
+            try {
+                System.out.println("구입 금액을 입력해 주세요.");
+                lottoPrice = Console.readLine();
+
+                LottoValidator.validateLottoPrice(lottoPrice);
+                System.out.println();
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     public String pickWinningNumbers(){
