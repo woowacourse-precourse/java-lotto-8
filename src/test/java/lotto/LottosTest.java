@@ -14,8 +14,8 @@ class LottosTest {
         Lottos lottos = new Lottos(
                 List.of(lotto, TestLottoFactory.create(1, 2, 3, 4, 5, 7)));
 
-        MachedResult machedResult = lottos.matchAll(new WinningLottos(lotto, new LottoNumber(7)));
+        MatchedResult matchedResult = lottos.matchAll(new WinningLottos(lotto, new LottoNumber(7)));
 
-        assertThat(machedResult).isEqualTo(new MachedResult(List.of(Rank.FIRST, Rank.SECOND)));
+        assertThat(matchedResult).isEqualTo(new MatchedResult(List.of(Rank.FIRST, Rank.SECOND)));
     }
 }

@@ -1,12 +1,10 @@
 package lotto.presentation;
 
 import java.util.List;
-import java.util.Optional;
 import lotto.Lotto;
 import lotto.LottoIssuer;
 import lotto.LottoNumber;
 import lotto.Lottos;
-import lotto.Rank;
 import lotto.WinningLottos;
 import lotto.exception.DuplicateBonusNumberException;
 import lotto.exception.InsufficientAmountException;

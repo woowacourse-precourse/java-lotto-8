@@ -12,13 +12,13 @@ public class Lottos {
         this.lottos = lottos;
     }
 
-    public MachedResult matchAll(WinningLottos winningLottos) {
+    public MatchedResult matchAll(WinningLottos winningLottos) {
         List<Rank> ranks = new ArrayList<>();
         for (Lotto lotto : lottos) {
             Optional<Rank> match = winningLottos.match(lotto);
             match.ifPresent(ranks::add);
         }
-        return new MachedResult(ranks);
+        return new MatchedResult(ranks);
     }
 
     public List<Lotto> getLottos() {
