@@ -66,4 +66,8 @@ public class PurchaseAmount {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000으로 나누어 떨어져야합니다.");
         }
     }
+
+    public int calculateQuantity() {
+        return amount / PRICE;
+    }
 }
