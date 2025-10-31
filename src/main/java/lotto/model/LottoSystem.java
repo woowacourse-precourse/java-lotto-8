@@ -18,8 +18,6 @@ public class LottoSystem {
         return Stream.generate(numberStrategy::createNumber)
                 .limit(tickets)
                 .map(Lotto::new)
-                .distinct()
-                .sorted()
                 .toList();
     }
 }
