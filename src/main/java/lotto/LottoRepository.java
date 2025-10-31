@@ -26,4 +26,12 @@ public class LottoRepository {
     public List<Integer> getPrizeNumberList() {
         return prizeNumberList;
     }
+
+    public Integer getPrizeNumber(int n) {
+        int nCount = 0;
+        for(int num : prizeNumberList) {
+            if(n == num) nCount++;
+        }
+        return nCount;
+    }
 }
