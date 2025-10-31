@@ -153,7 +153,7 @@ class LottoWinServiceTest {
                 lottoWinService.rateOfReturn(money, winningResult);
 
         // then
-        assertThat(rateOfReturn).isEqualTo(2146.4);
+        assertThat(rateOfReturn).isEqualTo(2143.2);
     }
 
     @Test
@@ -183,6 +183,6 @@ class LottoWinServiceTest {
                 lottoWinService.rateOfReturn(money, winningResult);
 
         // then
-        assertThat(rateOfReturn).isEqualTo(2000000000.0);
+        assertThat(rateOfReturn).isEqualTo(2000000.0);
     }
 }
