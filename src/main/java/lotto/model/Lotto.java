@@ -11,6 +11,7 @@ public class Lotto {
     public Lotto(List<Integer> numbers) {
         validateLottoSize(numbers);
         validateNumbersOverlap(numbers);
+        validateMaxNumbers(numbers);
         this.numbers = numbers;
         Collections.sort(numbers);
     }
@@ -34,6 +35,13 @@ public class Lotto {
         }
     }
 
+    private void validateMaxNumbers(List<Integer> numbers) {
+        for(Integer number : numbers) {
+            if(number <= 0 || number > 45){
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 1 ~ 45 사이의 숫자만 입력 가능합니다");
+            }
+        }
+    }
     @Override
     public String toString() {
         return numbers.toString();
