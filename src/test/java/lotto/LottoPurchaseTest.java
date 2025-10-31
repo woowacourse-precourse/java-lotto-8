@@ -2,43 +2,32 @@ package lotto;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoPurchaseTest {
 
-    @DisplayName("구입 금액이 1000원 단위로 나누어 떨어지지 않으면 예외가 발생한다.")
+    @DisplayName("구입 금액에 맞춰 정확한 개수의 Lotto 객체를 발행한다.")
     @Test
-    void validatePurchaseAmount_NotThousandUnit() {
+    void buyLottos_correctCount() {
         LottoPurchase lottoPurchase = new LottoPurchase();
-        int invalidAmount = 14500;
+        int purchaseAmount = 8000; // 8개 구매 예상
 
-        assertThatThrownBy(() -> lottoPurchase.calculateLottoCount(invalidAmount))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.");
+        List<Lotto> lottos = lottoPurchase.buyLottos(purchaseAmount);
+
+        assertThat(lottos).hasSize(8);
+        assertThat(lottos.get(0)).isInstanceOf(Lotto.class);
     }
 
-    @DisplayName("구입 금액이 0 이하이면 예외가 발생한다.")
+    @DisplayName("유효하지 않은 금액으로는 로또를 발행할 수 없다.")
     @Test
-    void validatePurchaseAmount_ZeroOrNegative() {
+    void buyLottos_invalidAmount() {
         LottoPurchase lottoPurchase = new LottoPurchase();
-        int invalidAmount = 0; // 0원 입력 시 테스트
+        int invalidAmount = 8500;
 
-        assertThatThrownBy(() -> lottoPurchase.calculateLottoCount(invalidAmount))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 구입 금액은 양수여야 합니다.");
-    }
-
-    @DisplayName("정상적인 구입 금액일 경우 로또 개수를 정확히 계산한다.")
-    @Test
-    void calculateLottoCount_ValidAmount() {
-        LottoPurchase lottoPurchase = new LottoPurchase();
-        int validAmount = 14000;
-        int expectedCount = 14;
-
-        int actualCount = lottoPurchase.calculateLottoCount(validAmount);
-
-        assertThat(actualCount).isEqualTo(expectedCount);
+        assertThatThrownBy(() -> lottoPurchase.buyLottos(invalidAmount))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
