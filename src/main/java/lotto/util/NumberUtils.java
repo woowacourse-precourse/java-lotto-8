@@ -7,7 +7,7 @@ public final class NumberUtils {
 
     private NumberUtils() {}
 
-    public static int parse(String str){
+    public static int parsePositiveInt(String str){
         try{
             int number = Integer.parseInt(str.strip());
             if (number <= 0 ){

@@ -14,7 +14,7 @@ public class NumberUtilsTest {
     @ValueSource(strings = {"일", "이  "})
     void 숫자가_아니면_예외가_발생한다(String input) {
         // act & assert
-        assertThatThrownBy(() -> NumberUtils.parse(input))
+        assertThatThrownBy(() -> NumberUtils.parsePositiveInt(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(NOT_NUMBER.getMessage());
     }
@@ -23,7 +23,7 @@ public class NumberUtilsTest {
     @ValueSource(strings = {" 0 ", "-2  ", "-10"})
     void 음수나_0이면_예외가_발생한다(String input) {
         // act & assert
-        assertThatThrownBy(() -> NumberUtils.parse(input))
+        assertThatThrownBy(() -> NumberUtils.parsePositiveInt(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(NOT_POSITIVE_NUMBER.getMessage());
     }
@@ -32,6 +32,6 @@ public class NumberUtilsTest {
     @ValueSource(strings = {" 2 ", "15  "})
     void 양의_정수면_예외가_발생하지_않는다(String input) {
         // act & assert
-        assertDoesNotThrow(() -> NumberUtils.parse(input));
+        assertDoesNotThrow(() -> NumberUtils.parsePositiveInt(input));
     }
 }
