@@ -1,6 +1,7 @@
 package lotto.domain.lotto;
 
-import java.util.*;
+import java.util.List;
+import java.util.TreeSet;
 
 import static lotto.domain.lotto.LottoErrorMessage.*;
 import static lotto.domain.lotto.LottoRole.LOTTO_FORMAT_COUNT;

@@ -3,10 +3,7 @@ package lotto.view;
 import lotto.domain.lotto.Lotto;
 import lotto.domain.result.LottoWinnerResult;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 public class OutputView {
 
