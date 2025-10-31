@@ -41,5 +41,15 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    // 당첨 번호와 일치하는 개수를 반환
+    public int getMatchCount(List<Integer> winningNumbers) {
+        return (int) numbers.stream()
+                .filter(winningNumbers::contains)
+                .count();
+    }
+
+    // 보너스 번호 포함 여부 확인
+    public boolean containsBonusNumber(int bonusNumber) {
+        return numbers.contains(bonusNumber);
+    }
 }
