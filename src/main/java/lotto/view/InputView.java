@@ -5,7 +5,7 @@ import camp.nextstep.edu.missionutils.Console;
 public class InputView {
 
     public int inputAmount() {
-        System.out.println("구입 금액을 입력하시오.");
+        System.out.println("구입 금액을 입력해 주세요.");
         String inputAmount = Console.readLine().trim();
         //검증
         validateAmount(inputAmount);

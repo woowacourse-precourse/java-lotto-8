@@ -15,6 +15,7 @@ public class LottoMachine {
     private Lotto creationLotto() {
         return new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6));
     }
+
     //로또 발행
     public List<Lotto> issueLotto() {
         List<Lotto> lottos = new ArrayList<>();
