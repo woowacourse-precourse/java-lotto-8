@@ -8,7 +8,7 @@ public class Application {
         int ticketCount = InputView.readPurchaseAmount();
 
         //로또 리스트 생성
-        List<Lotto> lottos = Lotto.createRandomLotto(ticketCount);
+        List<Lotto> lottos = Lotto.createRandomLottos(ticketCount);
         OutputView.viewRandomTicket(ticketCount,lottos);
 
         //당첨 번호 입력

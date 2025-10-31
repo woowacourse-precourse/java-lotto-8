@@ -26,8 +26,8 @@ public class Lotto {
         return numbers;
     }
 
-    //랜덤 6개 생성
-    public static List<Lotto> createRandomLotto(int ticketCount){
+    //parameter 개수만큼 랜덤 로또 생성
+    public static List<Lotto> createRandomLottos(int ticketCount){
         List<Lotto> lottos = new ArrayList<>();
 
         for(int i = 0; i < ticketCount; i++){
