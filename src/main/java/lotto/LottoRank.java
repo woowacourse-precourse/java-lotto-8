@@ -21,7 +21,12 @@ enum LottoRank {
     }
 
     public long getReward() { return reward; }
+
     public String getDescription() { return description; }
+
+    public int getMatchCount() { return matchCount; }
+
+    public boolean isBonus() { return bonusMatch; }
 
     public static LottoRank of(long matchCount, boolean bonusMatched) {
         if (matchCount == 6) return FIRST;
