@@ -6,6 +6,7 @@ import java.util.List;
 public class LottoRepository {
 
     private List<Lotto> lottoList = new ArrayList<>();
+    private List<Integer> prizeNumberList = new ArrayList<>();
 
     public LottoRepository() {
     }
@@ -16,5 +17,13 @@ public class LottoRepository {
 
     public List<Lotto> getLottoList() {
         return lottoList;
+    }
+
+    public void addPrizeNumberList(int prizeNumber) {
+        prizeNumberList.add(prizeNumber);
+    }
+
+    public List<Integer> getPrizeNumberList() {
+        return prizeNumberList;
     }
 }
