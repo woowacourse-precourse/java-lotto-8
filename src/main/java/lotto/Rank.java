@@ -31,7 +31,10 @@ public enum Rank {
         if (this == SECOND) {
             return this.matchCount == matchCount && matchBonus;
         }
-        return this.matchCount == matchCount && !matchBonus;
+        if (this == THIRD) {
+            return this.matchCount == matchCount && !matchBonus;
+        }
+        return this.matchCount == matchCount;
     }
 
     public int getPrize() {
