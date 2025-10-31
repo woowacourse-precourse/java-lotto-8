@@ -6,6 +6,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -18,7 +19,7 @@ public class Application {
         //당첨 번호 입력 받기
         List<Integer> winningNumbers= readWinningNumbers();
         //보너스 번호 입력 받기
-        int bonus=readBonus();
+        int bonus=readBonus(winningNumbers);
         ArrayList<Lotto> lottoTickets = new ArrayList<>();
         //롯또 만들기
         for (int i=0; i<money/1000;i++){
@@ -111,20 +112,47 @@ public class Application {
 
     private static List<Integer> parseWinningNumbers(String input) {
         try {
-            return Arrays.stream(input.split(","))
+            List<Integer> numbers = Arrays.stream(input.split(","))
                 .map(String::trim)
                 .map(Integer::parseInt)
                 .collect(Collectors.toCollection(ArrayList::new));
+            if (numbers.size() != 6) {
+                throw new IllegalArgumentException("로또 번호는 6개여야 합니다. (입력 예: 1,2,3,4,5,6)");
+            }
+            // 중복 검증
+            if (new HashSet<>(numbers).size() != 6) {
+                throw new IllegalArgumentException("로또 번호는 중복될 수 없습니다.");
+            }
+
+            // 1~45 범위 검증
+            boolean invalidRange = numbers.stream().anyMatch(n -> n < 1 || n > 45);
+            if (invalidRange) {
+                throw new IllegalArgumentException("로또 번호는 1~45 사이의 숫자여야 합니다.");
+            }
+            return numbers;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자만 입력 가능합니다. (입력 예: 1,2,3,4,5,6)");
+
         }
     }
     //보너스 번호 받기 함수
-    private static int readBonus() {
+    private static int readBonus(List<Integer> winningNumbers) {
         while (true) {
             System.out.println("보너스 번호를 입력해 주세요.");
             try {
-                return Integer.parseInt(readLine());
+                int bonus= Integer.parseInt(readLine());
+
+                // 범위 검사 (1~45)
+                if (bonus < 1 || bonus > 45) {
+                    throw new IllegalArgumentException("[ERROR]보너스 번호는 1~45 사이의 숫자여야 합니다.");
+                }
+
+                // 당첨번호와 중복 검사
+                if (winningNumbers.contains(bonus)) {
+                    throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+                }
+
+                return bonus;
             }catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] 보너스 숫자는 숫자여야 합니다");
             }
