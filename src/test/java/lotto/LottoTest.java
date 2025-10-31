@@ -1,5 +1,6 @@
 package lotto;
 
+import java.util.ArrayList;
 import lotto.domain.Lotto;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -14,6 +15,7 @@ class LottoTest {
     private static final int LOTTO_NUMBER_MAX = 45;
     private static final int LOTTO_NUMBER_MIN = 1;
     private static final int LOTTO_NUMBER_SIZE = 6;
+    private static final int EXTERNAL_MODIFIED_NUMBER = 45;
 
     // 예외 케이스
     @Test
@@ -35,6 +37,20 @@ class LottoTest {
         // When / Then
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5))).
                 isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("로또는 생성 이후 외부 리스트 변경의 영향을 받지 않는다.")
+    void lottoNumbers_modifiedExternally_isNotAffected() {
+        // Given
+        List<Integer> original = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto = new Lotto(original);
+        // When
+        original.add(EXTERNAL_MODIFIED_NUMBER);
+        // Then
+        assertThat(lotto.getNumbers())
+                .hasSize(LOTTO_NUMBER_SIZE)
+                .containsExactly(1, 2, 3, 4, 5, 6);
     }
 
     // 정상 케이스
