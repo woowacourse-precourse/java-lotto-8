@@ -1,10 +1,10 @@
 package lotto.domain;
 
+import lotto.exception.BonusNumberError;
+
 public class BonusNumber {
     private static final int BONUS_NUMBER_MAX = 45;
     private static final int BONUS_NUMBER_MIN = 1;
-    private static final int BONUS_NUMBER_HIGHER_THAN_MAX = 46;
-    private static final int BONUS_NUMBER_LOWER_THAN_MIN = 0;
 
     private final int number;
 
@@ -23,7 +23,7 @@ public class BonusNumber {
 
     private static void validateNumbersRangeOneToFortyFive(int number) {
         if (number < BONUS_NUMBER_MIN || number > BONUS_NUMBER_MAX) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException(BonusNumberError.INVALID_BONUS_NUMBER_RANGE.getMessage());
         }
     }
 }
