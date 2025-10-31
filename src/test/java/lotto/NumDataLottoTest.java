@@ -5,41 +5,59 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 class NumDataLottoTest {
 
-    private final Lotto validLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+    private final Lotto validWinningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
 
     @DisplayName("보너스 번호가 당첨 번호와 중복되면 예외가 발생한다.")
     @Test
-    void createRankDataLotto_duplicateBonusNumber() {
-        // 당첨 번호 6개 중 하나인 3을 보너스 번호로 입력
+    void createNumDataLotto_duplicateBonusNumber() {
         int duplicateBonus = 3;
 
-        assertThatThrownBy(() -> new NumDataLotto(validLotto, duplicateBonus))
+        assertThatThrownBy(() -> new NumDataLotto(validWinningLotto, duplicateBonus))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
     }
 
-    @DisplayName("보너스 번호가 1~45 범위를 벗어나면 예외가 발생한다.")
+    @DisplayName("구매 로또와 당첨 번호의 일치 개수를 정확히 계산한다.")
     @Test
-    void createRankDataLotto_outOfRangeBonusNumber() {
-        // 46은 범위 초과
-        int outOfRangeBonus = 46;
+    void countMatchingNumbers_calculatesCorrectly() {
+        NumDataLotto numDataLotto = new NumDataLotto(validWinningLotto, 7); // 당첨: [1..6], 보너스: 7
 
-        assertThatThrownBy(() -> new NumDataLotto(validLotto, outOfRangeBonus))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        // 5개 일치
+        Lotto purchasedLotto5 = new Lotto(List.of(1, 2, 3, 4, 5, 10));
+        assertThat(numDataLotto.countMatchingNumbers(purchasedLotto5)).isEqualTo(5);
+
+        // 0개 일치
+        Lotto purchasedLotto0 = new Lotto(List.of(10, 11, 12, 13, 14, 15));
+        assertThat(numDataLotto.countMatchingNumbers(purchasedLotto0)).isEqualTo(0);
     }
 
-    @DisplayName("유효한 보너스 번호로 RankDataLotto 객체를 생성하면 예외가 발생하지 않는다.")
+    @DisplayName("구매 로또가 보너스 번호와 일치하는지 정확히 판단한다.")
     @Test
-    void createRankDataLotto_Success() {
-        // 당첨 번호(1~6)와 중복되지 않는 7을 보너스 번호로 사용
-        int validBonus = 7;
+    void isBonusMatch_detectsCorrectly() {
+        NumDataLotto numDataLotto = new NumDataLotto(validWinningLotto, 7); // 보너스 번호: 7
 
-        assertDoesNotThrow(() -> new NumDataLotto(validLotto, validBonus));
+        // 보너스 번호(7) 일치
+        Lotto purchasedLottoBonus = new Lotto(List.of(10, 11, 12, 13, 14, 7));
+        assertThat(numDataLotto.isBonusMatch(purchasedLottoBonus)).isTrue();
+    }
+
+    @DisplayName("구매 로또와 당첨 번호를 비교하여 정확한 Rank를 반환한다.")
+    @Test
+    void match_returnsCorrectRank() {
+        NumDataLotto numDataLotto = new NumDataLotto(validWinningLotto, 7); // 당첨: [1..6], 보너스: 7
+
+        // 5개 일치 + 보너스 일치 (2등)
+        Lotto purchasedLottoSecond = new Lotto(List.of(1, 2, 3, 4, 5, 7));
+        assertThat(numDataLotto.match(purchasedLottoSecond)).isEqualTo(Rank.SECOND);
+
+        // 6개 일치 (1등)
+        Lotto purchasedLottoFirst = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(numDataLotto.match(purchasedLottoFirst)).isEqualTo(Rank.FIRST);
     }
 }

@@ -21,14 +21,12 @@ public class NumDataLotto {
         validateDuplicateWithWinningNumbers(winningLotto, bonusNumber);
     }
 
-    // 보너스 번호가 1~45 범위 내에 있는지 검증
     private void validateRange(int bonusNumber) {
         if (bonusNumber < MIN_NUMBER || bonusNumber > MAX_NUMBER) {
             throw new IllegalArgumentException(ERROR_PREFIX + "보너스 번호는 " + MIN_NUMBER + "부터 " + MAX_NUMBER + " 사이의 숫자여야 합니다.");
         }
     }
 
-    // 보너스 번호가 당첨 번호 6개와 중복되는지 검증
     private void validateDuplicateWithWinningNumbers(Lotto winningLotto, int bonusNumber) {
         List<Integer> numbers = winningLotto.getNumbers();
 
@@ -37,10 +35,42 @@ public class NumDataLotto {
         }
     }
 
-    // TODO: 다음 단계에서 구매 로또와 일치하는 번호 개수를 계산하는 메서드가 추가됩니다.
+    /**
+     * 구매한 로또와 당첨 번호를 비교하여 일치하는 번호의 개수를 반환합니다.
+     */
+    public int countMatchingNumbers(Lotto purchasedLotto) {
+        List<Integer> purchasedNumbers = purchasedLotto.getNumbers();
+        List<Integer> winningNumbers = winningLotto.getNumbers();
 
-    public List<Integer> getWinningNumbers() {
-        return winningLotto.getNumbers();
+        int matchCount = 0;
+        for (int purchasedNumber : purchasedNumbers) {
+            if (winningNumbers.contains(purchasedNumber)) {
+                matchCount++;
+            }
+        }
+        return matchCount;
+    }
+
+    /**
+     * 구매한 로또가 보너스 번호와 일치하는지 여부를 반환합니다.
+     */
+    public boolean isBonusMatch(Lotto purchasedLotto) {
+        List<Integer> purchasedNumbers = purchasedLotto.getNumbers();
+
+        return purchasedNumbers.contains(bonusNumber);
+    }
+
+    // 최종 통계 계산을 위해 Rank Enum과 협력하여 등수를 반환합니다.
+    public Rank match(Lotto purchasedLotto) {
+        int matchCount = countMatchingNumbers(purchasedLotto);
+        boolean isBonusMatch = isBonusMatch(purchasedLotto);
+
+        return Rank.valueOf(matchCount, isBonusMatch);
+    }
+
+    // Getters (Application에서 값 확인용)
+    public Lotto getWinningLotto() {
+        return winningLotto;
     }
 
     public int getBonusNumber() {
