@@ -14,4 +14,8 @@ public class LottoParser {
                 .map(Integer::parseInt)
                 .toList();
     }
+
+    public static int parseBounsNumber(String input) {
+        return Integer.parseInt(input.trim());
+    }
 }
