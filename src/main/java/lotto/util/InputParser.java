@@ -7,7 +7,7 @@ public class InputParser {
 
     private static final String SPLIT_DELIMITER = ",";
 
-    public static List<Integer> winnerNumberParse(String input){
+    public static List<Integer> winnerNumberParse(String input) {
         String[] splitData = input.split(SPLIT_DELIMITER);
 
         return Arrays.stream(splitData)
@@ -16,7 +16,7 @@ public class InputParser {
                 .toList();
     }
 
-    public static int ParseNumber(String input){
+    public static int ParseNumber(String input) {
         return Integer.parseInt(input.trim());
     }
 

@@ -11,6 +11,7 @@ public enum LottoErrorMessage {
     DUPLICATE_BONUS_NUMBER("보너스 번호는 최초 입력 6자리 번호와 중복될수 없습니다\n");
 
     private final String message;
+
     LottoErrorMessage(String message) {
         this.message = message;
     }

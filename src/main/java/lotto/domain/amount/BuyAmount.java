@@ -34,7 +34,7 @@ public class BuyAmount {
         return amount;
     }
 
-    public int buyLottoCount(){
+    public int buyLottoCount() {
         return this.amount / LOTTO_UNIT_PRICE.get();
     }
 }

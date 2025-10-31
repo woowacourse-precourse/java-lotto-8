@@ -15,7 +15,7 @@ class LottoGameGeneratorTest {
 
     @DisplayName("로또 10000원어치를 구매하면 10개가 리스트에 저장된다.")
     @Test
-    void test(){
+    void test() {
 
         List<Lotto> lottoGameList = LottoGameGenerator.getLottoGameList(new BuyAmount(10000));
 

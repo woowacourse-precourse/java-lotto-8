@@ -15,7 +15,7 @@ class InputParserTest {
     @DisplayName("당첨번호 정상 입력시 숫자가 분할되어 리스트에 저장된다.")
     @ParameterizedTest
     @ValueSource(strings = {"1,2,3,4,5,6", "1, 2, 3, 4, 5, 6"})
-    void 당첨번호_정상_입력시_숫자가_분할되어_리스트에_저장된다(String input){
+    void 당첨번호_정상_입력시_숫자가_분할되어_리스트에_저장된다(String input) {
 
         List<Integer> integers = InputParser.winnerNumberParse(input);
 

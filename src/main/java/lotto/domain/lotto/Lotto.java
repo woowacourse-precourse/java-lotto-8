@@ -17,7 +17,7 @@ public class Lotto {
         this.numbers = numbers;
     }
 
-    public static Lotto getRandomLottoNumber(){
+    public static Lotto getRandomLottoNumber() {
         List<Integer> numbers = Randoms.pickUniqueNumbersInRange(
                 LOTTO_NUMBER_MIN_RANGE.get(),
                 LOTTO_NUMBER_MAX_RANGE.get(),

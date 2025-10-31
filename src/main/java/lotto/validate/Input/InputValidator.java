@@ -15,7 +15,7 @@ public class InputValidator {
     private static final Pattern WINNER_NUMBER_FORMAT = Pattern.compile("([1-9][0-9]{3})");
     private static final Pattern BUY_AMOUNT_NUMBER_FORMAT = Pattern.compile("([1-9][0-9]{7})");
 
-    public void buyAmountValidate(String input){
+    public void buyAmountValidate(String input) {
         validateBlank(input);
         validateOnlyNumber(input);
         validateBuyAmountNumberFormat(input);
@@ -27,7 +27,7 @@ public class InputValidator {
         validateNumberOver(input);
     }
 
-    public void bonusNumberValidate(String input){
+    public void bonusNumberValidate(String input) {
         validateBlank(input);
         validateOnlyNumber(input);
         validateBonusNumberNumberFormat(input);
@@ -39,8 +39,8 @@ public class InputValidator {
         }
     }
 
-    private void validateOnlyNumber(String input){
-        if (!INPUT_NUMBER_FORMAT.matcher(input).matches()){
+    private void validateOnlyNumber(String input) {
+        if (!INPUT_NUMBER_FORMAT.matcher(input).matches()) {
             throw new IllegalArgumentException(INVALID_NUMBER_INPUT_FORMAT.getMessage());
         }
     }
@@ -63,8 +63,8 @@ public class InputValidator {
         }
     }
 
-    private void validateNumberOver(String input){
-        if(WINNER_NUMBER_FORMAT.matcher(input).find()){
+    private void validateNumberOver(String input) {
+        if (WINNER_NUMBER_FORMAT.matcher(input).find()) {
             throw new IllegalArgumentException(INVALID_LOTTO_NUMBER_RANGE.getMessage());
         }
     }
