@@ -78,7 +78,7 @@ public class LottoService implements LottoUseCase {
     private WinningStatistic toRow(Map.Entry<WinningPlace, Quantity> entry) {
         WinningPlace winningPlace = entry.getKey();
         Quantity quantity = entry.getValue();
-        return new WinningStatistic(winningPlace.getMessage(), quantity.value(), winningPlace.ordinal());
+        return new WinningStatistic(winningPlace.getCode(), quantity.value(), winningPlace.ordinal());
     }
 
     private BigDecimal calculateProfit(Map<WinningPlace, Quantity> winningPlaceQuantityMap) {

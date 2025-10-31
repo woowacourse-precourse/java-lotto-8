@@ -1,4 +1,4 @@
 package lotto.application.port.inbound.model;
 
-public record WinningStatistic(String message, long quantity, int ordinal) {
+public record WinningStatistic(int code, long quantity, int ordinal) {
 }

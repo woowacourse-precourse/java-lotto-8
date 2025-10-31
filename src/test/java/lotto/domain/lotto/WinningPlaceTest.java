@@ -14,82 +14,82 @@ class WinningPlaceTest {
      */
     @Test
     @DisplayName("1등 테스트")
-    void FIRST_PLACE_TEST() {
+    void FIRST_TEST() {
         // give
         MatchCount matchCount = new MatchCount(6, 6);
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
-        Money money = WinningPlace.FIRST_PLACE.calculateTotalAmount(Quantity.one());
+        Money money = WinningPlace.FIRST.calculateTotalAmount(Quantity.one());
 
         // then
-        assertThat(money).isEqualTo(WinningPlace.FIRST_PLACE.getMoney());
-        assertThat(byMatchedNumber).isEqualTo(WinningPlace.FIRST_PLACE);
+        assertThat(money).isEqualTo(Money.from(2_000_000_000L));
+        assertThat(byMatchedNumber).isEqualTo(WinningPlace.FIRST);
     }
 
     @Test
     @DisplayName("2등 테스트 (보너스 번호 포함)")
-    void SECOND_PLACE_TEST() {
+    void SECOND_TEST() {
         // give
         MatchCount matchCount = new MatchCount(5, 6);
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
-        Money money = WinningPlace.SECOND_PLACE.calculateTotalAmount(Quantity.one());
+        Money money = WinningPlace.SECOND.calculateTotalAmount(Quantity.one());
 
         // then
-        assertThat(money).isEqualTo(WinningPlace.SECOND_PLACE.getMoney());
-        assertThat(byMatchedNumber).isEqualTo(WinningPlace.SECOND_PLACE);
+        assertThat(money).isEqualTo(Money.from(30_000_000));
+        assertThat(byMatchedNumber).isEqualTo(WinningPlace.SECOND);
     }
 
     @Test
     @DisplayName("3등 테스트")
-    void THIRD_PLACE_TEST() {
+    void THIRD_TEST() {
         // give
         MatchCount matchCount = new MatchCount(5, 5);
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
-        Money money = WinningPlace.THIRD_PLACE.calculateTotalAmount(Quantity.one());
+        Money money = WinningPlace.THIRD.calculateTotalAmount(Quantity.one());
 
         // then
-        assertThat(money).isEqualTo(WinningPlace.THIRD_PLACE.getMoney());
-        assertThat(byMatchedNumber).isEqualTo(WinningPlace.THIRD_PLACE);
+        assertThat(money).isEqualTo(Money.from(1_500_000));
+        assertThat(byMatchedNumber).isEqualTo(WinningPlace.THIRD);
     }
 
     @Test
     @DisplayName("4등 테스트")
-    void FOURTH_PLACES_TEST() {
+    void FOURTHS_TEST() {
         // give
         MatchCount matchCount = new MatchCount(4, 4);
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
-        Money money = WinningPlace.FOURTH_PLACE.calculateTotalAmount(Quantity.one());
+        Money money = WinningPlace.FOURTH.calculateTotalAmount(Quantity.one());
 
         // then
-        assertThat(money).isEqualTo(WinningPlace.FOURTH_PLACE.getMoney());
-        assertThat(byMatchedNumber).isEqualTo(WinningPlace.FOURTH_PLACE);
+        assertThat(money).isEqualTo(Money.from(50_000));
+        assertThat(byMatchedNumber).isEqualTo(WinningPlace.FOURTH);
     }
 
     @Test
     @DisplayName("5등 테스트")
-    void FIFTH_PLACE_TEST() {
+    void FIFTH_TEST() {
         // give
         MatchCount matchCount = new MatchCount(3, 3);
 
         // when
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
-        Money money = WinningPlace.FIFTH_PLACE.calculateTotalAmount(Quantity.one());
+        Money money = WinningPlace.FIFTH.calculateTotalAmount(Quantity.one());
 
         // then
-        assertThat(money).isEqualTo(WinningPlace.FIFTH_PLACE.getMoney());
-        assertThat(byMatchedNumber).isEqualTo(WinningPlace.FIFTH_PLACE);
+        assertThat(money).isEqualTo(Money.from(5_000));
+        assertThat(byMatchedNumber).isEqualTo(WinningPlace.FIFTH);
     }
 
     @Test
     @DisplayName("꼴등 테스트")
-    void LAST_PLACE_TEST() {
+    void LAST_TEST() {
         // give
         MatchCount matchCount = new MatchCount(2, 2);
 
@@ -97,15 +97,12 @@ class WinningPlaceTest {
         WinningPlace byMatchedNumber = WinningPlace.findByMatchedNumber(matchCount);
 
         // then
-        assertThat(byMatchedNumber).isEqualTo(WinningPlace.LAST_PLACE);
+        assertThat(byMatchedNumber).isEqualTo(WinningPlace.LAST);
     }
 
     @Test
     @DisplayName("꼴등일 경우 체크")
     void 꼴등일_경우_체크() {
-        assertThat(WinningPlace.LAST_PLACE.isLast()).isTrue();
+        assertThat(WinningPlace.LAST.isLast()).isTrue();
     }
-
-
-
 }

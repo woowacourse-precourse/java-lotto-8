@@ -58,11 +58,11 @@ class LottosTest {
 
         // then
         HashMap<WinningPlace, Quantity> expected = new HashMap<>();
-        expected.put(WinningPlace.FIRST_PLACE, Quantity.one());
-        expected.put(WinningPlace.SECOND_PLACE, Quantity.one());
-        expected.put(WinningPlace.THIRD_PLACE, Quantity.one());
-        expected.put(WinningPlace.FOURTH_PLACE, Quantity.one());
-        expected.put(WinningPlace.FIFTH_PLACE, Quantity.from(2L));
+        expected.put(WinningPlace.FIRST, Quantity.one());
+        expected.put(WinningPlace.SECOND, Quantity.one());
+        expected.put(WinningPlace.THIRD, Quantity.one());
+        expected.put(WinningPlace.FOURTH, Quantity.one());
+        expected.put(WinningPlace.FIFTH, Quantity.from(2L));
 
         assertThat(winningPlaceQuantityMap)
                 .isEqualTo(expected);

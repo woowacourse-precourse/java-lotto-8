@@ -8,6 +8,7 @@ import lotto.application.port.outbound.LottoNumberGenerator;
 import lotto.application.port.outbound.Provider;
 import lotto.domain.common.PurchaseMoney;
 import lotto.domain.lotto.*;
+import lotto.interfaces.adapter.outbound.WinningPlaceMessage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -99,7 +100,7 @@ class LottoServiceTest {
     private static String output(List<WinningStatistic> winningStatistics) {
         return String.join(" ", winningStatistics.stream()
                 .map(winningStatistic ->
-                        winningStatistic.message().concat(" - ")
+                        WinningPlaceMessage.findByCode(winningStatistic.code()).concat(" - ")
                                 .concat(String.valueOf(winningStatistic.quantity()))
                                 .concat("개"))
                 .map(String::trim)

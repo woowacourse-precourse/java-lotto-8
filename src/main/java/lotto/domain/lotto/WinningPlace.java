@@ -7,28 +7,28 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 
 public enum WinningPlace {
-    FIRST_PLACE("6개 일치 (2,000,000,000원)", 6, Money.from(2_000_000_000)),
-    SECOND_PLACE("5개 일치, 보너스 볼 일치 (30,000,000원)", 6, Money.from(30_000_000)) {
+    FIRST(6, 6, Money.from(2_000_000_000)),
+    SECOND(5, 6, Money.from(30_000_000)) {
         @Override
         public boolean matches(int matchCount, int matchedCountWithBonusNumber) {
             return super.matches(matchedCountWithBonusNumber, matchCount);
         }
     },
-    THIRD_PLACE("5개 일치 (1,500,000원)", 5, Money.from(1_500_000)),
-    FOURTH_PLACE("4개 일치 (50,000원)", 4, Money.from(50_000)),
-    FIFTH_PLACE("3개 일치 (5,000원)", 3, Money.from(5_000)),
-    LAST_PLACE(null, 0, null) {
+    THIRD(4, 5, Money.from(1_500_000)),
+    FOURTH(3, 4, Money.from(50_000)),
+    FIFTH(2, 3, Money.from(5_000)),
+    LAST(0, 0, Money.zero()) {
         @Override
         public boolean isLast() {
             return true;
         }
     };
-    private final String message;
+    private final int code;
     private final int matchedCount;
     private final Money money;
 
-    WinningPlace(String message, int matchedCount, Money money) {
-        this.message = message;
+    WinningPlace(int code, int matchedCount, Money money) {
+        this.code = code;
         this.matchedCount = matchedCount;
         this.money = money;
     }
@@ -37,7 +37,7 @@ public enum WinningPlace {
         return Arrays.stream(values())
                 .filter(winningPlace -> winningPlace.matches(matchCount.countMatch(), matchCount.countMatchIncludeBonusNumber()))
                 .findFirst()
-                .orElse(WinningPlace.LAST_PLACE);
+                .orElse(WinningPlace.LAST);
     }
 
     public Money calculateTotalAmount(Quantity quantity) {
@@ -48,15 +48,11 @@ public enum WinningPlace {
         return this.matchedCount == matchCount;
     }
 
+    public int getCode() {
+        return code;
+    }
+
     public boolean isLast() {
         return false;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public Money getMoney() {
-        return money;
     }
 }
