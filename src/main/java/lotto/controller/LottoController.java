@@ -30,6 +30,9 @@ public class LottoController {
 
         outputView.queryForPrizeNumbers();
         List<Integer> prizeNumbers = inputView.readPrizeNumbers();
+
+        outputView.queryForBonusNumber();
+        int bonusNumber = inputView.readBonusNumber();
     }
 
     public List<Lotto> purchaseLottos(int lottoCount) {

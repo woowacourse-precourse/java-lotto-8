@@ -26,6 +26,14 @@ public class InputView {
                 .toList();
     }
 
+    public int readBonusNumber() {
+        String input = Console.readLine();
+        validateNotNullOrBlank(input);
+        validateConvertibleToInteger(input);
+
+        return Integer.parseInt(input);
+    }
+
     private void validateNotNullOrBlank(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 값이 입력되지 않았습니다.");
