@@ -44,11 +44,20 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("로또가 특정 번호를 가지고 있는지 여부")
     @Test
     void contains() {
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         assertThat(lotto.contains(3)).isTrue();
         assertThat(lotto.contains(7)).isFalse();
+    }
+
+    @DisplayName("로또가 다른 로또와 몇개의 번호가 겹치는지 계산")
+    @Test
+    void matchCount() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto2 = new Lotto(List.of(1, 2, 3, 10, 11, 12));
+        assertThat(lotto.matchCount(lotto2)).isEqualTo(3);
     }
 
 }
