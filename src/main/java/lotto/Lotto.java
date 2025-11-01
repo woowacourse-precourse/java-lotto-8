@@ -17,7 +17,12 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+
+        if(new HashSet<>(numbers).size() != numbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 동일한 로또 숫자가 존재합니다.");
+        }
     }
+
 
     public MatchingCount getMatchingCount(List<Integer> winningNumbers, int bonusNumber) {
         Set<Integer> lottoNumber = new HashSet<>(numbers);
