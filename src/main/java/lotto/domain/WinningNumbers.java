@@ -38,4 +38,12 @@ public class WinningNumbers {
             throw new IllegalArgumentException(INVALID_LOTTO_UNIQUE);
         }
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    public boolean contains(Integer number) {
+        return numbers.contains(number);
+    }
 }

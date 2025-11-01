@@ -1,5 +1,6 @@
 package lotto;
 
+import lotto.domain.BonusNumber;
 import lotto.domain.Lottos;
 import lotto.domain.LottosGenerator;
 import lotto.domain.PurchasePrice;
@@ -14,6 +15,7 @@ public class Application {
         PurchasePrice purchasePrice = inputPurchasePrice();
         Lottos lottos = generateLottos(purchasePrice);
         WinningNumbers winningNumbers = inputWinningNumbers();
+        BonusNumber bonusNumber = inputBonusNumber(winningNumbers);
 
     }
 
@@ -27,6 +29,10 @@ public class Application {
 
     private static WinningNumbers inputWinningNumbers() {
         return InputManager.read(new WinningNumbersReader());
+    }
+
+    private static BonusNumber inputBonusNumber(WinningNumbers winningNumbers) {
+        return InputManager.readNotSelectedBonusNumber(winningNumbers);
     }
 
 

@@ -1,6 +1,6 @@
 package lotto.util;
 
-import static lotto.exception.ErrorMessageConstants.INVALID_LOTTO_PRICE_FORMAT;
+import static lotto.exception.ErrorMessageConstants.NOT_INTEGER;
 
 public class IntegerParseUtils {
 
@@ -10,7 +10,7 @@ public class IntegerParseUtils {
         try {
             value = Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(INVALID_LOTTO_PRICE_FORMAT);
+            throw new IllegalArgumentException(NOT_INTEGER);
         }
 
         return value;
