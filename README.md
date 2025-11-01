@@ -198,7 +198,7 @@ N개를 구매했습니다.
 
 - [x]  지정한 장수만큼 로또를 발행한다.
 - [x]  각 장은 중복 없는 6개(1~45)이며 오름차순이다.
-- [ ]  `Randoms.pickUniqueNumbersInRange(1,45,6)`를 사용한다.
+- [x]  `Randoms.pickUniqueNumbersInRange(1,45,6)`를 사용한다.
 
 **테스트)**
 
