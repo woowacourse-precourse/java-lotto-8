@@ -16,8 +16,8 @@ public class ConsoleInputHandler {
 
     private ConsoleInputView consoleInputView;
 
-    public ConsoleInputHandler(ConsoleInputView consoleInputView) {
-        this.consoleInputView = consoleInputView;
+    public ConsoleInputHandler() {
+        this.consoleInputView = new ConsoleInputView();
     }
 
     public PayAmount readPayAmount() {

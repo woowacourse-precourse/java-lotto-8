@@ -1,7 +1,13 @@
 package lotto;
 
+import lotto.controller.LottoController;
+import lotto.model.LottoMachine;
+import lotto.view.ConsoleInputHandler;
+import lotto.view.ConsoleOutputHandler;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        LottoController lottoController = new LottoController(new ConsoleInputHandler(), new ConsoleOutputHandler(), new LottoMachine());
+        lottoController.run();
     }
 }
