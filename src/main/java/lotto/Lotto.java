@@ -52,4 +52,11 @@ public class Lotto {
     public boolean containsBonusNumber(int bonusNumber) {
         return numbers.contains(bonusNumber);
     }
+
+    // 로또 번호를 오름차순으로 정렬하여 반환
+    public List<Integer> getSortedNumbers() {
+        return numbers.stream()
+                .sorted()
+                .toList();
+    }
 }
