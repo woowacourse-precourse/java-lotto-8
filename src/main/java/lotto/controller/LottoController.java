@@ -2,7 +2,9 @@ package lotto.controller;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import lotto.LottoUtil;
 import lotto.service.LottoService;
+import lotto.view.ConsoleInput;
 import lotto.view.ConsoleOutput;
 
 public class LottoController {
@@ -17,17 +19,19 @@ public class LottoController {
     public void run() {
 
         ConsoleOutput.printPurchaseAmount();
-        int price = Integer.parseInt(Console.readLine());
+        int price = ConsoleInput.readPrice();
 
-        int lottoCount = price / 1000;
+        LottoUtil.validateAmount(price);
+        int ticketCount = LottoUtil.purchaseLotto(price);
 
-        lottoService.generateTickets(lottoCount, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
 
+        lottoService.generateTickets(ticketCount, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
 
-        System.out.println("보너스 번호를 입력해 주세요.");
+        ConsoleOutput.printLottoInputNumber();
+        ConsoleOutput.printBonusNumber();
+        int bonusNum = Integer.parseInt(Console.readLine());
         lottoService.initWinning();
 
-        int bonusNum = Integer.parseInt(Console.readLine());
 
         lottoService.evaluateWinningResults(bonusNum);
         lottoService.print();
