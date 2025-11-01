@@ -22,11 +22,15 @@ public class LottoController {
         int cost = inputView.printCost();
 
         lottoService.validateCost(cost);
+
         List<Lotto> lottos= lottoService.generateLottos(cost);
         outputView.printLottos(lottos);
+
         List<Integer> winningNumbers = inputView.inputWinningNumbers();
-        lottoService.validateNumber(winningNumbers);
+        lottoService.validateWinningNumbers(winningNumbers);
+
         int bonusNumber = inputView.inputBonusNumber();
+        lottoService.validateBonusNumber(winningNumbers,bonusNumber);
 
 
     }

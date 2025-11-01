@@ -35,14 +35,26 @@ public class LottoService {
         }
     }
 
+    public void validateNumber(int number) {
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호가 유효한 범위가 아닙니다.");
+        }
+    }
+
     public void validateWinningNumbers(List<Integer> winningNumbers){
         Set<Integer> numbers = new HashSet<>(winningNumbers);
 
         validateNumber(winningNumbers);
-
         if(numbers.size() != winningNumbers.size()){
             throw new IllegalArgumentException("[ERROR] 당첨 번호가 중복되지 않아야합니다.");
         }
 
+    }
+    public void validateBonusNumber(List<Integer> numbers, int number){
+
+        validateNumber(number);
+        if(numbers.contains(number)){
+            throw new IllegalArgumentException("[ERROR] 보너스 번호가 당첨 번호에 중복되지 않아야합니다.");
+        }
     }
 }
