@@ -3,6 +3,7 @@ package lotto;
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -22,15 +23,15 @@ public class Lotto {
         }
     }
 
-    public List<Integer> getNumbers(){
+    public List<Integer> getNumbers() {
         return numbers;
     }
 
-    //parameter 개수만큼 랜덤 로또 생성
-    public static List<Lotto> createRandomLottos(int ticketCount){
+    //랜덤 6개 생성
+    public static List<Lotto> createRandomLottos(int ticketCount) {
         List<Lotto> lottos = new ArrayList<>();
 
-        for(int i = 0; i < ticketCount; i++){
+        for (int i = 0; i < ticketCount; i++) {
             List<Integer> lottoNumbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
             Collections.sort(lottoNumbers);
             Lotto lotto = new Lotto(lottoNumbers);
@@ -39,12 +40,51 @@ public class Lotto {
         return lottos;
     }
 
-    //내가 입력한 값을 바탕으로 lotto 생성
-    public static Lotto createWinningLotto(List<Integer> lottoNumbers){
-        Collections.sort(lottoNumbers);
-        Lotto lotto = new Lotto(lottoNumbers);
+    public static List<Integer> calculateWinningStatistics(List<Lotto> lottos, Lotto winningLotto, Integer bonusLotto) {
+        //winningStatistics index 0번부터 5,4,3,2,1등 티켓 개수
+        List<Integer> winningStatistics = new ArrayList<>(Arrays.asList(0, 0, 0, 0, 0));
+        List<Integer> winningNumbers = winningLotto.getNumbers();
 
-        return lotto;
+        for (Lotto lotto : lottos) {
+            int matchCount = 0;
+            for (int number : lotto.getNumbers()) {
+                if (winningNumbers.contains(number)) {
+                    matchCount++;
+                }
+            }
+
+            int rank = getRank(matchCount, lotto, bonusLotto);
+            if (rank == -1) continue;
+            winningStatistics.set(rank, winningStatistics.get(rank) + 1);
+        }
+
+        return winningStatistics;
     }
+
+    //index 반환
+    private static int getRank(int matchCount, Lotto lotto, int bonusLotto) {
+        if (matchCount == 6) {
+            return 4; // 1등
+        }
+
+        if (matchCount == 5 && lotto.getNumbers().contains(bonusLotto)) {
+            return 3; // 2등
+        }
+
+        if (matchCount == 5) {
+            return 2; // 3등
+        }
+
+        if (matchCount == 4) {
+            return 1; // 4등
+        }
+
+        if (matchCount == 3) {
+            return 0; // 5등
+        }
+
+        return -1;
+    }
+
     // TODO: 추가 기능 구현
 }

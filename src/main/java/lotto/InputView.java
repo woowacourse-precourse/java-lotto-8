@@ -29,7 +29,7 @@ public class InputView {
         int lottoNum;
 
         while(true){
-            System.out.println("당첨 번호를 입력해 주세요");
+            System.out.println("\n당첨 번호를 입력해 주세요.");
             String input = Console.readLine();
 
             try{
@@ -45,6 +45,24 @@ public class InputView {
                 }
                 Lotto lotto = new Lotto(winningLotto);
                 return lotto;
+            }
+            catch(IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static Integer readBonusLotto() {
+        int bonusLotto;
+        while(true){
+            System.out.println("보너스 번호를 입력해 주세요.");
+            String input = Console.readLine();
+
+            try{
+                InputValidator.isNullOrEmpty(input);
+                bonusLotto = InputValidator.parseToInt(input);
+                InputValidator.isOutOfRange(bonusLotto);
+                return bonusLotto;
             }
             catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());

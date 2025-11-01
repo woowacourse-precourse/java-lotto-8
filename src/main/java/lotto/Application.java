@@ -9,10 +9,16 @@ public class Application {
 
         //로또 리스트 생성
         List<Lotto> lottos = Lotto.createRandomLottos(ticketCount);
-        OutputView.viewRandomTicket(ticketCount,lottos);
+        OutputView.viewRandomLottos(ticketCount, lottos);
 
         //당첨 번호 입력
-        Lotto winningLotto =  InputView.readWinningLotto();
+        Lotto winningLotto = InputView.readWinningLotto();
+        //보너스 번호 입력
+        Integer bonusLotto = InputView.readBonusLotto();
+
+        //당첨 통계
+        List<Integer> winningStatistics = Lotto.calculateWinningStatistics(lottos,winningLotto,bonusLotto);
+        OutputView.viewWinningStatistics(ticketCount, winningStatistics);
     }
 
 }
