@@ -10,7 +10,7 @@ public class PurchaseAmount {
         validateStringInput(input);
         long parsedNumber = parseToNumber(input.trim());
         validate(parsedNumber);
-        this.value = (int)parsedNumber;
+        this.value = (int) parsedNumber;
     }
 
     private void validateStringInput(String input) {
@@ -19,8 +19,8 @@ public class PurchaseAmount {
         checkNumberFormat(input);
     }
 
-    private void checkNullInput(String input){
-        if(input == null){
+    private void checkNullInput(String input) {
+        if (input == null) {
             throw new IllegalArgumentException(ExceptionMessages.NULL_INPUT.get());
         }
     }
@@ -43,26 +43,26 @@ public class PurchaseAmount {
         return Long.parseLong(input);
     }
 
-    private void validate(long number){
+    private void validate(long number) {
         checkAtLeastMin(number);
         checkAtMostMax(number);
         checkDivisibleByUnit(number);
     }
 
-    private void checkDivisibleByUnit(long number){
-        if(number% Configs.PURCHASE_AMOUNT_UNIT.get() != 0){
+    private void checkDivisibleByUnit(long number) {
+        if (number % Configs.PURCHASE_AMOUNT_UNIT.get() != 0) {
             throw new IllegalArgumentException(ExceptionMessages.WRONG_PURCHASE_UNIT_INPUT.get());
         }
     }
 
-    private void checkAtLeastMin(long number){
-        if(number < Configs.MINIMUM_PURCHASE_AMOUNT.get()){
+    private void checkAtLeastMin(long number) {
+        if (number < Configs.MINIMUM_PURCHASE_AMOUNT.get()) {
             throw new IllegalArgumentException(ExceptionMessages.LESS_THAN_MINIMUM.get());
         }
     }
 
-    private void checkAtMostMax(long number){
-        if(number > Configs.MAXIMUM_PURCHASE_AMOUNT.get()){
+    private void checkAtMostMax(long number) {
+        if (number > Configs.MAXIMUM_PURCHASE_AMOUNT.get()) {
             throw new IllegalArgumentException(ExceptionMessages.MORE_THAN_MAXIMUM.get());
         }
     }
