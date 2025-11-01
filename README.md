@@ -310,7 +310,8 @@ lotto
 │   │   └─ Rank
 │   └─ service
 │       ├─ LottoMatcher
-│       └─ Statistics
+│       ├─ Statistics
+│       └─ LottoGenerator
 ├─ port
 │   ├─ in
 │   │   └─ InputPort
