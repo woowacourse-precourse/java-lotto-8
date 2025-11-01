@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 class LottoTest {
     @Test
@@ -21,5 +22,13 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test
+    void 로또_객체_생성_시_전달된_인자를_출력한다(){
+        List<Integer> numbers = List.of(1,2,3,4,5,6);
+
+        Lotto lotto = new Lotto(numbers);
+
+        assertThat(lotto.getNumbers()).isEqualTo(numbers);
+    }
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
 }

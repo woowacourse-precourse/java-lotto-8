@@ -83,9 +83,89 @@ public static List<Integer> pickUniqueNumbersInRange(
 5. InputView, OutputView : 입출력 담당 클래스
 6. Parser : 입출력 변환 클래스
 
+클래스 설계 1차로 완성 됬고 문제에서 주어진 Lotto클래스 먼저 확인 해보면
+Lotto 클래스
+```java
+public class Lotto {
+    private final List<Integer> numbers;
 
+    public Lotto(List<Integer> numbers) {
+        validate(numbers);
+        this.numbers = numbers;
+    }
 
+    private void validate(List<Integer> numbers) {
+        if (numbers.size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        }
+    }
 
+    // TODO: 추가 기능 구현
+}
+```
+LottoTest 테스트 코드
+```java
+package lotto;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class LottoTest {
+    @Test
+    void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6, 7)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("로또 번호에 중복된 숫자가 있으면 예외가 발생한다.")
+    @Test
+    void 로또_번호에_중복된_숫자가_있으면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 5)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+}
+```
+테스트 코드를 실행해보면
+![](https://velog.velcdn.com/images/rla405/post/ea1e5106-07f3-4d41-8e47-fe7158a22e16/image.png)
+중복된 숫자가 있으면 예외가 발생한다 테스트는 아직 구현이 안되있다.
+
+중복된 숫자 예외발생은 현재 데이터 형태가 List이므로 중복데이터 안들어가는 Set구조와 크기를 비교해서 다르면 예외발생시키면 된다.
+```java
+Set<Integer> uniqueNumbers = new HashSet<>(numbers);
+if(uniqueNumbers.size() != numbers.size()){
+    throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되면 안됩니다.");
+}
+```
+테스트 코드실행해보면 통과함을 알수있다.
+![](https://velog.velcdn.com/images/rla405/post/0b17f5ab-70c3-45e7-96e4-d052f8945011/image.png)
+
+그다음 Lotto에서 필드인 List<integer> numbers는 private로 선언되있기 떄문에 외부에서 사용하지 못한다.
+그래서 numbers를 사용할수 있는 메소드를 만들어야 한다.<br>
+TDD방식을 연습하기 위해 테스트 코드먼저 작성후에 코드를 구현하는 방식으로 구현할예정, 테스트 결과는 이제 따로 첨부 안하려고 한다.
+
+테스트코드 작성
+```java
+@Test
+void 로또_객체_생성_시_전달된_인자를_출력한다(){
+    List<Integer> numbers = List.of(1,2,3,4,5,6);
+
+    Lotto lotto = new Lotto(numbers);
+
+    assertThat(lotto.getNumbers()).isEqualTo(numbers);
+}
+```
+구현 코드
+```java
+public List<Integer> getNumbers(){
+        return numbers;
+    }
+```
 
 
 
