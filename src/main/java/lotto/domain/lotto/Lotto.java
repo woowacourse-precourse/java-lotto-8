@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.TreeSet;
 
 import static lotto.domain.lotto.LottoErrorMessage.*;
-import static lotto.domain.lotto.LottoRole.LOTTO_FORMAT_COUNT;
+import static lotto.domain.lotto.LottoRole.*;
 
 public class Lotto {
 
@@ -38,21 +38,25 @@ public class Lotto {
     }
 
     private void validateLottoNumber(List<Integer> numbers) {
-        boolean result = numbers.stream()
-                .anyMatch((number) -> number < 1 || number > 45);
-
-        if (result) {
+        if (isNumberRangeOver(numbers)) {
             throw new IllegalArgumentException(INVALID_LOTTO_NUMBER_RANGE.getMessage());
         }
     }
 
     private void validateDuplicateLottoNumber(List<Integer> numbers) {
-        long result = numbers.stream()
-                .distinct()
-                .count();
-
-        if (numbers.size() != result) {
+        if (numbers.size() != distinctNumbers(numbers)) {
             throw new IllegalArgumentException(DUPLICATE_LOTTO_NUMBER.getMessage());
         }
+    }
+
+    private long distinctNumbers(List<Integer> numbers) {
+        return numbers.stream()
+                .distinct()
+                .count();
+    }
+
+    private boolean isNumberRangeOver(List<Integer> numbers) {
+        return numbers.stream()
+                .anyMatch((number) -> number < LOTTO_NUMBER_MIN_RANGE.get() || number > LOTTO_NUMBER_MAX_RANGE.get());
     }
 }
