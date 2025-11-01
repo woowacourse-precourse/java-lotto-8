@@ -36,9 +36,9 @@ public class OutputView {
         printRankStatistics(WinningRank.FIRST, statistics.get(WinningRank.FIRST));
     }
 
-    private void printRankStatistics(WinningRank rank, int count) {
+    private void printRankStatistics(WinningRank rank, int lottoCount) {
         String message = getRankMessage(rank);
-        System.out.println(message + " - " + count + "개");
+        System.out.println(message + " - " + lottoCount + "개");
     }
 
     // 당첨 등수에 따른 출력 메시지 반환

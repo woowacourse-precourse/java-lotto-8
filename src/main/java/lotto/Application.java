@@ -31,8 +31,9 @@ public class Application {
         outputView.printLottos(lottos);
     }
     
-    private static void printGameResult(LottoGame game, OutputView outputView, List<Lotto> lottos, 
-                                      WinningNumbers winningNumbers, int purchaseAmount) {
+    private static void printGameResult(LottoGame game, OutputView outputView, 
+                                      List<Lotto> lottos, WinningNumbers winningNumbers, 
+                                      int purchaseAmount) {
         LottoResult result = game.calculateResult(lottos, winningNumbers);
         double profitRate = game.calculateProfitRate(lottos, winningNumbers, purchaseAmount);
         

@@ -15,14 +15,14 @@ public class LottoResult {
 
     // 각 등수별 당첨 개수 집계
     private Map<WinningRank, Integer> calculateStatistics(List<Lotto> lottos, WinningNumbers winningNumbers) {
-        Map<WinningRank, Integer> rankCounts = initializeStatistics();
+        Map<WinningRank, Integer> rankStatistics = initializeStatistics();
         
         for (Lotto lotto : lottos) {
             WinningRank rank = winningNumbers.calculateRank(lotto);
-            rankCounts.put(rank, rankCounts.get(rank) + 1);
+            rankStatistics.put(rank, rankStatistics.get(rank) + 1);
         }
         
-        return rankCounts;
+        return rankStatistics;
     }
 
     // 통계 맵 초기화
