@@ -41,4 +41,24 @@ public enum WinningRank {
     public int getPrize() {
         return prize;
     }
+
+    // 당첨 통계 출력용 메시지 생성
+    public String getStatisticsMessage() {
+        if (this == FIRST) {
+            return "6개 일치 (2,000,000,000원)";
+        }
+        if (this == SECOND) {
+            return "5개 일치, 보너스 볼 일치 (30,000,000원)";
+        }
+        if (this == THIRD) {
+            return "5개 일치 (1,500,000원)";
+        }
+        if (this == FOURTH) {
+            return "4개 일치 (50,000원)";
+        }
+        if (this == FIFTH) {
+            return "3개 일치 (5,000원)";
+        }
+        return "";
+    }
 }

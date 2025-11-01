@@ -43,42 +43,7 @@ public class OutputView {
 
     // 당첨 등수에 따른 출력 메시지 반환
     private String getRankMessage(WinningRank rank) {
-        if (rank == WinningRank.FIRST) {
-            return getFirstRankMessage();
-        }
-        if (rank == WinningRank.SECOND) {
-            return getSecondRankMessage();
-        }
-        if (rank == WinningRank.THIRD) {
-            return getThirdRankMessage();
-        }
-        if (rank == WinningRank.FOURTH) {
-            return getFourthRankMessage();
-        }
-        if (rank == WinningRank.FIFTH) {
-            return getFifthRankMessage();
-        }
-        return "";
-    }
-    
-    private String getFirstRankMessage() {
-        return "6개 일치 (2,000,000,000원)";
-    }
-    
-    private String getSecondRankMessage() {
-        return "5개 일치, 보너스 볼 일치 (30,000,000원)";
-    }
-    
-    private String getThirdRankMessage() {
-        return "5개 일치 (1,500,000원)";
-    }
-    
-    private String getFourthRankMessage() {
-        return "4개 일치 (50,000원)";
-    }
-    
-    private String getFifthRankMessage() {
-        return "3개 일치 (5,000원)";
+        return rank.getStatisticsMessage();
     }
 
     public void printProfitRate(double profitRate) {

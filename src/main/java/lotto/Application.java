@@ -23,7 +23,10 @@ public class Application {
         printPurchaseResult(outputView, lottos);
         
         WinningNumbers winningNumbers = getWinningNumbers(inputView);
-        printGameResult(game, outputView, lottos, winningNumbers, purchaseAmount);
+        
+        LottoResult result = game.calculateResult(lottos, winningNumbers);
+        double profitRate = game.calculateProfitRate(lottos, winningNumbers, purchaseAmount);
+        printGameResult(outputView, result, profitRate);
     }
     
     private static void printPurchaseResult(OutputView outputView, List<Lotto> lottos) {
@@ -31,12 +34,7 @@ public class Application {
         outputView.printLottos(lottos);
     }
     
-    private static void printGameResult(LottoGame game, OutputView outputView, 
-                                      List<Lotto> lottos, WinningNumbers winningNumbers, 
-                                      int purchaseAmount) {
-        LottoResult result = game.calculateResult(lottos, winningNumbers);
-        double profitRate = game.calculateProfitRate(lottos, winningNumbers, purchaseAmount);
-        
+    private static void printGameResult(OutputView outputView, LottoResult result, double profitRate) {
         outputView.printStatistics(result);
         outputView.printProfitRate(profitRate);
     }

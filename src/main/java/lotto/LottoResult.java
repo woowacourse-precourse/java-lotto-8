@@ -6,6 +6,7 @@ import java.util.Map;
 
 public class LottoResult {
     private static final int PERCENTAGE = 100;
+    private static final double DECIMAL_SCALE = 10.0;
     
     private final Map<WinningRank, Integer> statistics;
 
@@ -60,6 +61,6 @@ public class LottoResult {
         long totalPrize = getTotalPrize();
         double rate = (double) totalPrize / purchaseAmount * PERCENTAGE;
         
-        return Math.round(rate * 10.0) / 10.0;  // 소수점 둘째 자리에서 반올림
+        return Math.round(rate * DECIMAL_SCALE) / DECIMAL_SCALE;  // 소수점 둘째 자리에서 반올림
     }
 }
