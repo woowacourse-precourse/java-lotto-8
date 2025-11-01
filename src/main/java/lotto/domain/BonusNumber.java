@@ -13,6 +13,10 @@ public class BonusNumber {
         this.number = number;
     }
 
+    public BonusNumber(BonusNumber bonusNumber) {
+        this(bonusNumber.getNumber());
+    }
+
     public int getNumber() {
         return number;
     }

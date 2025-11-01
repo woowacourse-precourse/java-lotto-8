@@ -23,6 +23,10 @@ public class Lotto {
         this.numbers = toSortedNumbersInAscendingOrder(numbers);
     }
 
+    public Lotto(Lotto lotto) {
+        this(lotto.getNumbers());
+    }
+
     public List<Integer> getNumbers() {
         return numbers;
     }
