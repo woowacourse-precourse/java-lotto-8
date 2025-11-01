@@ -1,17 +1,14 @@
 package lotto.domain;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 public class LottoFixture {
     public static Lotto createLotto(int... numbers) {
-        List<LottoNumber> lottoNumbers = new ArrayList<>();
-
-        for (int number : numbers) {
-            LottoNumber lottoNumber = new LottoNumber(number);
-            lottoNumbers.add(lottoNumber);
-        }
-
-        return new Lotto(lottoNumbers);
+        return new Lotto(
+                Arrays.stream(numbers)
+                        .mapToObj(LottoNumber::new)
+                        .collect(Collectors.toList())
+        );
     }
 }
