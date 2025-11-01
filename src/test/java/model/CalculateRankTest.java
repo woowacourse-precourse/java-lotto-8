@@ -2,38 +2,40 @@ package model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
+import java.util.stream.Stream;
 import lotto.Lotto;
+import lotto.Rank;
+import lotto.WinningNumbers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 public class CalculateRankTest {
-    @DisplayName("등수 계산 테스트")
-    @ParameterizedTest(name = "[{index}] 매칭 개수:{0}, 보너스 매칭:{1} , 등수={2}")
-    @CsvSource(textBlock = """
-                6, true, 1
-                6, false, 1
-                5, true, 2
-                5, false, 3
-                4, true, 4
-                4, false, 4
-                3, true, 5
-                3, false, 5
-                2, true, 6
-                2, false, 6
-                1, true, 6
-                1, false, 6
-                0, true, 6
-                0, false, 6
-            """)
-    void 등수_계산_테스트(int matchNum, boolean isBonusMatched, int expectedRank) {
-        //given
-        Lotto lotto = new Lotto();
+    static Stream<Arguments> cases() {
+        return Stream.of(
+                Arguments.of(List.of(1,2,3,4,5,6), 7,  Rank.FIRST),
+                Arguments.of(List.of(1,2,3,4,5,7), 6,  Rank.SECOND),
+                Arguments.of(List.of(1,2,3,4,5,7), 8,  Rank.THIRD),
+                Arguments.of(List.of(1,2,3,4,7,8), 9,  Rank.FOURTH),
+                Arguments.of(List.of(1,2,3,7,8,9), 10, Rank.FIFTH),
+                Arguments.of(List.of(1,2,7,8,9,10),11, Rank.NONE)
+        );
+    }
 
-        //when
-        int rank = lotto.calculateRank(matchNum, isBonusMatched);
+    @DisplayName("등수 계산")
+    @ParameterizedTest
+    @MethodSource("cases")
+    void 등수_계산_테스트(List<Integer> nums, int bonus, Rank expectedRank) {
+        // given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningNumbers winningNumbers = new WinningNumbers(nums, bonus);
 
-        //then
-        assertThat(rank).isEqualTo(expectedRank);
+        // when
+        Rank result = lotto.calculateRank(winningNumbers);
+
+        // then
+        assertThat(result).isEqualTo(expectedRank);
     }
 }
