@@ -1,10 +1,9 @@
-package lotto.input;
+package lotto.util;
 
 import static lotto.exception.ErrorMessageConstants.ERROR_MESSAGE_PREFIX;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
-import lotto.util.IntegerParseUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

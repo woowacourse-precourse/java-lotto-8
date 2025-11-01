@@ -11,4 +11,7 @@ public class ErrorMessageConstants {
     public static final String INVALID_LOTTO_SIZE = ERROR_MESSAGE_PREFIX + "로또 번호는 6개여야 합니다.";
     public static final String INVALID_LOTTO_RANGE = ERROR_MESSAGE_PREFIX + "로또 번호는 1~45 사이여야 합니다.";
     public static final String INVALID_LOTTO_UNIQUE = ERROR_MESSAGE_PREFIX + "로또 번호에 중복이 없어야 합니다.";
+
+    public static final String INVALID_WINNING_NUMBERS =
+            ERROR_MESSAGE_PREFIX + "당첨 번호 입력 형식을 다시 확인해 주세요. 1~45의 정수와 ',' 구분자 || ex) 1,2,3,4,5,6";
 }
