@@ -5,7 +5,7 @@ import java.util.HashMap;
 public class LottoProfitCalculator {
     public static double calculateProfitRate(HashMap<LottoRank, Integer> matchResult, int purchaseAmount) {
         int totalReward = calculateTotalReward(matchResult);
-        return (double) totalReward / purchaseAmount;
+        return ((double) totalReward / purchaseAmount) * 100;
     }
 
     private static int calculateTotalReward(HashMap<LottoRank, Integer> matchResult) {
