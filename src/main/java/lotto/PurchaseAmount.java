@@ -25,4 +25,8 @@ public class PurchaseAmount {
             throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 1,000원 단위여야 합니다.");
         }
     }
+
+    public int calculateLottoCount() {
+        return amount / LOTTO_UNIT_PRICE;
+    }
 }
