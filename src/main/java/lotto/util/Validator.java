@@ -31,6 +31,11 @@ public final class Validator {
         numbers.forEach(Validator::validateOnlyDigits);
     }
 
+    public static void validateBonus(String input) {
+        validateEmptyOrNull(input);
+        validateOnlyDigits(input);
+    }
+
     private static void validateEmptyOrNull(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 입력값이 비어있거나 공백입니다.");
