@@ -12,7 +12,8 @@ public final class Validator {
 
     public static void validatePurchaseMoney(String input) {
         validateIsNumeric(input);
-        validateDividedByThousand(input);
+        long money = Long.parseLong(input);
+        validateDividedByThousand(money);
     }
 
     private static void validateIsNumeric(String input) {
@@ -32,8 +33,8 @@ public final class Validator {
         }
     }
 
-    private static void validateDividedByThousand(String input) {
-        if ((Integer.parseInt(input) % LOTTO_PRICE) != 0) {
+    private static void validateDividedByThousand(Long money) {
+        if ((money % LOTTO_PRICE) != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은" + LOTTO_PRICE + "원 단위여야 합니다.");
         }
     }
