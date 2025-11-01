@@ -12,31 +12,49 @@ import java.util.stream.Collectors;
 public class InputView {
 
     public int readLottoPurchaseAmount() {
-        String input = Console.readLine();
-        validateNotNullOrBlank(input);
-        validateConvertibleToInteger(input);
+        while (true) {
+            try {
+                String input = Console.readLine();
+                validateNotNullOrBlank(input);
+                validateConvertibleToInteger(input);
 
-        int lottoPurchaseAmount = Integer.parseInt(input);
-        validateDivisibleBy1000(lottoPurchaseAmount);
+                int lottoPurchaseAmount = Integer.parseInt(input);
+                validateDivisibleBy1000(lottoPurchaseAmount);
 
-        return lottoPurchaseAmount;
+                return lottoPurchaseAmount;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     public List<Integer> readPrizeNumbers() {
-        String input = Console.readLine();
-        validateNotNullOrBlank(input);
+        while (true) {
+            try {
+                String input = Console.readLine();
+                validateNotNullOrBlank(input);
 
-        return Arrays.stream(input.split(",")) // TODO: 예외처리 보충하기!
-                .map(Integer::valueOf)
-                .collect(Collectors.toList());
+                return Arrays.stream(input.split(",")) // TODO: 예외처리 보충하기!
+                        .map(Integer::valueOf)
+                        .collect(Collectors.toList());
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     public int readBonusNumber() {
-        String input = Console.readLine();
-        validateNotNullOrBlank(input);
-        validateConvertibleToInteger(input);
+        while (true) {
+            try {
+                String input = Console.readLine();
+                validateNotNullOrBlank(input);
+                validateConvertibleToInteger(input);
 
-        return Integer.parseInt(input);
+                return Integer.parseInt(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private void validateNotNullOrBlank(String input) {

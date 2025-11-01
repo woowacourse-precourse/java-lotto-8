@@ -12,11 +12,11 @@
 - [x] 당첨내역 통계 출력
 - [x] 수익률 출력
     - [x] 수익률은 소수점 둘째 자리에서 반올림
-- [ ] 예외 처리
-    - [ ] 에러 문구는 "[ERROR]"로 시작
-    - [ ] 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException를 발생시킴
-    - [ ] "[ERROR]"로 시작하는 에러 메시지 출력 후 그 부분부터 다시 입력받기
-    - [ ] IllegalArgumentException, IllegalStateException 등 명확한 에러 유형 사용
+- [x] 예외 처리
+    - [x] 에러 문구는 "[ERROR]"로 시작
+    - [x] 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException를 발생시킴
+    - [x] "[ERROR]"로 시작하는 에러 메시지 출력 후 그 부분부터 다시 입력받기
+    - [x] IllegalArgumentException, IllegalStateException 등 명확한 에러 유형 사용
 
 ## 클래스 설계
 
