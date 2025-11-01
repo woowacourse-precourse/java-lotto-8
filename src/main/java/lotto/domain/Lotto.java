@@ -21,6 +21,12 @@ public class Lotto {
         return numbers.contains(number);
     }
 
+    public int countMatchingNumbers(Lotto other) {
+        return (int) numbers.stream()
+                .filter(other.numbers::contains)
+                .count();
+    }
+
     private void validate(List<Integer> numbers) {
         validateSize(numbers);
         validateDuplicate(numbers);
