@@ -18,6 +18,10 @@ public class WinnerNumber {
         }
     }
 
+    public LottoReward findLottoReward(Lotto lotto) {
+        return LottoReward.findByMatchCount(winnerNumbers.countMatchNumber(lotto));
+    }
+
     public Lotto getWinnerNumbers() {
         return winnerNumbers;
     }

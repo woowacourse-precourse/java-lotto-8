@@ -15,4 +15,10 @@ public class Lottos {
     public List<Lotto> getLottos() {
         return List.copyOf(lottos);
     }
+
+    public List<LottoReward> compareWinnerNumbers(WinnerNumber winnerNumber) {
+        return lottos.stream()
+                .map(winnerNumber::findLottoReward)
+                .toList();
+    }
 }
