@@ -23,6 +23,7 @@ public class LottoController {
 
         // 당첨 번호 입력
         String inputLotto = inputView.inputNumbers();
+        List<Integer> input = lottoNumberParser.parser(inputLotto);
 
         // 보너스 번호 입력
         // 당첨 통계 출력
