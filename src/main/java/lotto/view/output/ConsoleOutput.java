@@ -1,6 +1,4 @@
-package lotto.view;
-
-import lotto.ConsoleMessage;
+package lotto.view.output;
 
 import static lotto.ConsoleMessage.*;
 import static lotto.ConsoleMessage.PURCHASE_PRICE;

@@ -4,8 +4,8 @@ import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.LottoUtil;
 import lotto.service.LottoService;
-import lotto.view.ConsoleInput;
-import lotto.view.ConsoleOutput;
+import lotto.view.PurchaseAmountInput;
+import lotto.view.output.ConsoleOutput;
 
 public class LottoController {
 
@@ -19,7 +19,7 @@ public class LottoController {
     public void run() {
 
         ConsoleOutput.printPurchaseAmount();
-        int price = ConsoleInput.readPrice();
+        int price = PurchaseAmountInput.readPrice();
 
         LottoUtil.validateAmount(price);
         int ticketCount = LottoUtil.purchaseLotto(price);

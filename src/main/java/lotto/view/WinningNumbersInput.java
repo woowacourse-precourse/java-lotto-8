@@ -1,4 +1,9 @@
 package lotto.view;
 
-public class WinningNumbersInput {
+public class WinningNumbersInput implements Input {
+    @Override
+    public void readInput() {
+
+
+    }
 }
