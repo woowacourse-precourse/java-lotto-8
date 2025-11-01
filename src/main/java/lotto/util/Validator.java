@@ -1,11 +1,14 @@
 package lotto.util;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Pattern;
 
 public final class Validator {
 
     private static final long LOTTO_PRICE = 1000L;
     private static final long MAXIMUM_PRICE = 100000L;
+    private static final String WINNING_DELIMITER = ",";
     private static final Pattern NUMERIC_PATTERN = Pattern.compile("^\\d+$");
 
     private Validator() {
@@ -16,6 +19,16 @@ public final class Validator {
         long money = Long.parseLong(input);
         validateNotOverMaximumAmount(money);
         validateDividedByThousand(money);
+    }
+
+    public static void validateWinning(String input) {
+        validateEmptyOrNull(input);
+        validateEndWithDelimiter(input);
+
+        List<String> numbers = Arrays.stream(input.split(WINNING_DELIMITER)).toList();
+        for (String number : numbers) {
+            validateOnlyDigits(number);
+        }
     }
 
     private static void validateIsNumeric(String input) {
@@ -44,6 +57,12 @@ public final class Validator {
     private static void validateDividedByThousand(Long money) {
         if ((money % LOTTO_PRICE) != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 " + LOTTO_PRICE + "원 단위여야 합니다.");
+        }
+    }
+
+    private static void validateEndWithDelimiter(String input) {
+        if (input.endsWith(WINNING_DELIMITER)) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호 형식이 올바르지 않습니다.");
         }
     }
 }
