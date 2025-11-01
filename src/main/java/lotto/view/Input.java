@@ -3,10 +3,18 @@ package lotto.view;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
+import lotto.common.ErrorMessage;
 
 public class Input {
     public static int readPurchaseAmount() {
-        return Integer.parseInt(Console.readLine());
+        try {
+            return Integer.parseInt(Console.readLine());
+        } catch (NumberFormatException e) {
+            String em = ErrorMessage.INVALID_PURCHASE_AMOUNT.getMessage();
+            System.out.println(em);
+            throw new NoSuchElementException(em);
+        }
     }
 
     public static List<Integer> readWinningNumbers() {
