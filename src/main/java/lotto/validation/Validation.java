@@ -22,10 +22,6 @@ public class Validation {
         }
     }
 
-    public static void validatePayAmount(int amount) {
-        validateMultipleNumber(amount, LEAST_PAY_AMOUNT.getNumber());
-    }
-
     public static void validateStringToListInteger(String string) {
         if (string.isBlank()) {
             throw new IllegalArgumentException(STRING_TO_INTEGER_ERROR.getMessage());
@@ -49,8 +45,8 @@ public class Validation {
     }
 
     public static void validateListSize(List<Integer> list) {
-        if (list.size() != LOTTO_LENGTH.getNumber()) {
-            throw new IllegalArgumentException(String.format(LENGTH_ERROR.getMessage(), LOTTO_LENGTH.getNumber()));
+        if (list.size() != LOTTO_LENGTH) {
+            throw new IllegalArgumentException(String.format(LENGTH_ERROR.getMessage(), LOTTO_LENGTH));
         }
     }
 
