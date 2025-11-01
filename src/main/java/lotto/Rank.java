@@ -3,7 +3,6 @@ package lotto;
 import java.util.Arrays;
 
 public enum Rank {
-    // 순서: 일치 개수, 보너스 일치 여부, 당첨 금액 (long 사용)
     FIRST(6, false, 2_000_000_000L),    // 1등: 6개 일치
     SECOND(5, true, 30_000_000L),      // 2등: 5개 + 보너스 일치
     THIRD(5, false, 1_500_000L),       // 3등: 5개 일치
@@ -22,10 +21,10 @@ public enum Rank {
     }
 
     /**
-     * 일치 개수와 보너스 볼 일치 여부를 받아 해당하는 Rank를 반환합니다.
+     * 일치 개수와 보너스 볼 일치 여부를 받아 해당하는 Rank를 반환.
      */
     public static Rank valueOf(int matchCount, boolean isBonusMatched) {
-        // 2개 이하 일치는 무조건 NONE 반환 (else 금지 제약 준수)
+        // 2개 이하 일치는 무조건 NONE 반환
         if (matchCount < 3) {
             return NONE;
         }
