@@ -1,11 +1,13 @@
 package lotto.controller;
 
 import lotto.Lotto;
+import lotto.LottoRank;
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
 import java.util.List;
+import java.util.Map;
 
 public class LottoController {
     InputView inputView = new InputView();
@@ -32,6 +34,9 @@ public class LottoController {
         int bonusNumber = inputView.inputBonusNumber();
         lottoService.validateBonusNumber(winningNumbers,bonusNumber);
 
+        Map<LottoRank, Integer> lottosRanking = lottoService.calculatorLotto(lottos, winningNumbers, bonusNumber);
+        double rate = lottoService.calculateRate(lottosRanking, lottos.size());
+        outputView.printResult(lottosRanking, rate);
 
     }
 }

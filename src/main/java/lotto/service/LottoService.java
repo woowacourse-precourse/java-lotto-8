@@ -2,11 +2,9 @@ package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.Lotto;
+import lotto.LottoRank;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class LottoService {
 
@@ -56,5 +54,32 @@ public class LottoService {
         if(numbers.contains(number)){
             throw new IllegalArgumentException("[ERROR] 보너스 번호가 당첨 번호에 중복되지 않아야합니다.");
         }
+    }
+
+
+
+    public Map<LottoRank, Integer> calculatorLotto(List<Lotto> lottos, List<Integer> winningNumber, int bonusNumber){
+        Map<LottoRank, Integer> resultCount = new HashMap<>();
+
+        for(Lotto lotto : lottos) {
+            int matchLotto = lotto.countMatchingNumbers(winningNumber);
+
+            boolean matchBonusNumber = lotto.matchBonusNumber(bonusNumber);
+
+            LottoRank rank = LottoRank.findByRank(matchLotto, matchBonusNumber);
+            resultCount.put(rank, resultCount.getOrDefault(rank, 0) + 1);
+        }
+        return resultCount;
+    }
+
+    public double calculateRate(Map<LottoRank, Integer> resultCount, int totalLottoCount){
+        int totalReward = 0;
+        for (LottoRank rank : resultCount.keySet()) {
+            totalReward += rank.getReward() * resultCount.get(rank);
+        }
+        int totalCost = totalLottoCount*1000;
+        double rate = ((double) totalReward / totalCost) * 100;
+
+        return rate;
     }
 }
