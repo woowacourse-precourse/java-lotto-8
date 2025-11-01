@@ -12,13 +12,13 @@ public enum LottoRank {
     FIFTH(3, 5_000, false, "3개 일치");
 
     private final int matchCount;
-    private final int money;
+    private final long price;
     private final boolean hasBonus;
     private final String description;
 
     LottoRank(int matchCount, int money, boolean hasBonus, String description) {
         this.matchCount = matchCount;
-        this.money = money;
+        this.price = money;
         this.hasBonus = hasBonus;
         this.description = description;
     }
@@ -33,5 +33,13 @@ public enum LottoRank {
             return Optional.of(SECOND);
         }
         return Optional.of(THIRD);
+    }
+
+    public long getPrice() {
+        return price;
+    }
+
+    public String getDescription() {
+        return description;
     }
 }
