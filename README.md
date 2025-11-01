@@ -323,6 +323,8 @@ lotto
     │   ├─ ConsoleInputAdapter      // InputPort 구현
     │   ├─ ConsoleOutputAdapter     // OutputPort 구현
     │   └─ messages                 // (선택) 뷰용 메시지/포맷 상수
+    ├─ parser
+    │   └─ StringInputParser
     └─ random
         └─ MissionUtilsNumberPicker // NumberPickerPort 구현
 ```
