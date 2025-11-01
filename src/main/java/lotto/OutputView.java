@@ -20,7 +20,7 @@ public class OutputView {
         System.out.println("5개 일치 (1,500,000원) - " + winningStatistics.get(2) + "개");
         System.out.println("5개 + 보너스 볼 일치 (30,000,000원) - " + winningStatistics.get(3) + "개");
         System.out.println("6개 일치 (2,000,000,000원) - " + winningStatistics.get(4) + "개");
-        System.out.println("총 수익률은 " + String.format("%.2f", rateOfReturn) + "%입니다.");
+        System.out.println("총 수익률은 " + String.format("%.1f", rateOfReturn) + "%입니다.");
     }
 
     private static double calculateRateOfReturn(Integer ticketCount, List<Integer> winningStatistics) {
