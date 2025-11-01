@@ -12,7 +12,7 @@ import java.util.List;
 public class LottoBatch {
     private int price;
     private LottoNumberGeneratingStrategy numberGenerator;
-    private List<Lotto> batch;
+    private List<Lotto> batch = new ArrayList<Lotto>();
 
     public LottoBatch(int money) {
         this(money, new LottoNumberGeneratingStrategyImplement());
@@ -20,6 +20,9 @@ public class LottoBatch {
 
     public LottoBatch(int money, LottoNumberGeneratingStrategy numberGenerator) {
         validatePrice(money);
+        for (int i = 0; i < money / 1000; i++) {
+            batch.add(new Lotto(numberGenerator.generate()));
+        }
         this.numberGenerator = numberGenerator;
     }
 
@@ -30,7 +33,12 @@ public class LottoBatch {
     }
 
     public List<Lotto>getBatch() {
-        return Collections.unmodifiableList(this.batch);
+        List<Lotto> batchBuffer = new ArrayList<>();
+        for (Lotto single: this.batch) {
+            batchBuffer.add(new Lotto(single.getNumbers()));
+        }
+
+        return Collections.unmodifiableList(batchBuffer);
     }
 
     public List<List<Integer>> getBatchAsMatrix() {
