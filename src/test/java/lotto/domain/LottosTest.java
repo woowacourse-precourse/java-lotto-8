@@ -21,7 +21,7 @@ public class LottosTest {
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         Lottos lottos = new Lottos(List.of(lotto));
 
-        List<Lotto> lottoList = lottos.getLottoList();
+        List<Lotto> lottoList = lottos.getLottos();
 
         assertThatThrownBy(() -> lottoList.add(new Lotto(List.of(7, 8, 9, 10, 11, 12))))
                 .isInstanceOf(UnsupportedOperationException.class);

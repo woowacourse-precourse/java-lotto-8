@@ -9,7 +9,7 @@ public class Lottos {
         this.lottoList = List.copyOf(lottoList);
     }
 
-    public List<Lotto> getLottoList() {
+    public List<Lotto> getLottos() {
         return lottoList;
     }
 
