@@ -7,7 +7,7 @@ public class NumberGenerator {
     private static final int LAST_NUMBER = 45;
     private static final int PICK_COUNT = 6;
 
-    public Lotto generateRandomNumbers() {
+    public static Lotto generateRandomNumbers() {
         return Lotto.from(Randoms.pickUniqueNumbersInRange(START_NUMBER, LAST_NUMBER, PICK_COUNT));
     }
 }
