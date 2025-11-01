@@ -3,7 +3,7 @@ package lotto.util;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
-import lotto.LottoNumber;
+import lotto.domain.LottoNumber;
 import lotto.helper.LottoNumberHelper;
 import org.junit.jupiter.api.Test;
 

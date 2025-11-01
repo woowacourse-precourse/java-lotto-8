@@ -3,10 +3,10 @@ package lotto.presentation.view;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.List;
-import lotto.Lotto;
-import lotto.Lottos;
-import lotto.MatchedResult;
-import lotto.Rank;
+import lotto.domain.Lotto;
+import lotto.domain.Lottos;
+import lotto.domain.MatchedResult;
+import lotto.domain.Rank;
 import lotto.util.LottoNumberConvertor;
 import lotto.util.NumberUtil;
 

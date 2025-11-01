@@ -1,6 +1,4 @@
-package lotto;
-
-import java.util.List;
+package lotto.domain;
 
 public class LottoIssuer {
 

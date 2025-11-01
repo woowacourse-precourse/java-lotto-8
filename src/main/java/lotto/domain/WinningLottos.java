@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 import java.util.Optional;
 import lotto.exception.DuplicateBonusNumberException;

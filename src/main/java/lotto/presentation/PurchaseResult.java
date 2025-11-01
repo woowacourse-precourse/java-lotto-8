@@ -1,6 +1,6 @@
 package lotto.presentation;
 
-import lotto.Lottos;
+import lotto.domain.Lottos;
 
 public record PurchaseResult(int amount, Lottos lottos) {
 }

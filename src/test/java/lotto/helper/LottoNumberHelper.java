@@ -2,7 +2,7 @@ package lotto.helper;
 
 import java.util.Arrays;
 import java.util.List;
-import lotto.LottoNumber;
+import lotto.domain.LottoNumber;
 
 public class LottoNumberHelper {
 

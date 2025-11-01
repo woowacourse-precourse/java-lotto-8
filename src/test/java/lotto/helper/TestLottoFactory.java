@@ -1,8 +1,8 @@
 package lotto.helper;
 
 import java.util.List;
-import lotto.Lotto;
-import lotto.LottoNumber;
+import lotto.domain.Lotto;
+import lotto.domain.LottoNumber;
 
 public class TestLottoFactory {
     private TestLottoFactory() {

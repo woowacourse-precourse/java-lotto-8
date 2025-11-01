@@ -2,7 +2,7 @@ package lotto.presentation.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
-import lotto.LottoNumber;
+import lotto.domain.LottoNumber;
 import lotto.exception.InvalidNumberInputException;
 import lotto.util.InputParser;
 import lotto.util.LottoNumberConvertor;

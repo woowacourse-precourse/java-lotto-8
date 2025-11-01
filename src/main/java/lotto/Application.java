@@ -1,6 +1,8 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.domain.LottoIssuer;
+import lotto.domain.LottoIssuerFactory;
 import lotto.presentation.LottoGameController;
 
 public class Application {

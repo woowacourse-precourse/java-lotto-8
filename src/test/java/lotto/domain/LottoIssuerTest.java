@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 import static lotto.helper.LottoNumberHelper.toLottoNumbers;
 import static lotto.helper.TestLottoFactory.create;

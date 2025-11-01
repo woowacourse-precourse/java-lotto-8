@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 import lotto.helper.TestLottoFactory;
 import org.junit.jupiter.api.DisplayName;

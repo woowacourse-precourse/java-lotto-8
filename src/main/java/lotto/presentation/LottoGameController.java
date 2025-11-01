@@ -1,12 +1,12 @@
 package lotto.presentation;
 
 import java.util.List;
-import lotto.Lotto;
-import lotto.LottoIssuer;
-import lotto.LottoNumber;
-import lotto.Lottos;
-import lotto.MatchedResult;
-import lotto.WinningLottos;
+import lotto.domain.Lotto;
+import lotto.domain.LottoIssuer;
+import lotto.domain.LottoNumber;
+import lotto.domain.Lottos;
+import lotto.domain.MatchedResult;
+import lotto.domain.WinningLottos;
 import lotto.exception.DuplicateBonusNumberException;
 import lotto.exception.InsufficientAmountException;
 import lotto.exception.InvalidLottoSizeException;

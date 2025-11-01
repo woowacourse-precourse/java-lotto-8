@@ -1,7 +1,7 @@
 package lotto.util;
 
 import java.util.List;
-import lotto.LottoNumber;
+import lotto.domain.LottoNumber;
 
 public class LottoNumberConvertor {
 

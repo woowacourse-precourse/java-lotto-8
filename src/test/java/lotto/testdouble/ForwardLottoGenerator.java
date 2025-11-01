@@ -1,10 +1,9 @@
 package lotto.testdouble;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import lotto.LottoNumber;
-import lotto.LottoNumberGenerator;
+import lotto.domain.LottoNumber;
+import lotto.domain.LottoNumberGenerator;
 
 public class ForwardLottoGenerator implements LottoNumberGenerator {
 
