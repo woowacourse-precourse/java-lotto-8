@@ -12,5 +12,6 @@ public class Application {
             lottos.add(Lotto.makeLotto());
         }
         OutputView.printPurchaseLottos(lottos);
+        Lotto winner = InputView.getWinner();
     }
 }
