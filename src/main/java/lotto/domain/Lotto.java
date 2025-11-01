@@ -45,4 +45,10 @@ public class Lotto {
     public boolean hasNumber(LottoNumber lottoNumber) {
         return numbers.contains(lottoNumber);
     }
+
+    public int countMatchNumber(Lotto winnerNumber) {
+        return (int) numbers.stream()
+                .filter(winnerNumber.numbers::contains)
+                .count();
+    }
 }

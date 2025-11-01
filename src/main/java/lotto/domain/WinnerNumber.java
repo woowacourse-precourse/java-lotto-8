@@ -17,4 +17,12 @@ public class WinnerNumber {
             throw new IllegalArgumentException(DUPLICATED_ERROR);
         }
     }
+
+    public Lotto getWinnerNumbers() {
+        return winnerNumbers;
+    }
+
+    public LottoNumber getBonusNumber() {
+        return bonusNumber;
+    }
 }
