@@ -65,7 +65,7 @@ class LottoTest {
     class BehaviorValidation {
 
         @DisplayName("두 로또 간 일치하는 숫자 개수를 반환한다")
-        @ParameterizedTest(name = "{0} vs {1} → {2}개 일치")
+        @ParameterizedTest(name = "{0} vs {1} -> {2}개 일치")
         @MethodSource("로또_번호_쌍")
         void 일치하는_숫자_개수를_반환한다(List<Integer> lotto1Nums, List<Integer> lotto2Nums, int expectedMatchCount) {
             // arrange
