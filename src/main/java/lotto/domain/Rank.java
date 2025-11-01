@@ -38,6 +38,10 @@ public enum Rank {
                 .orElse(MISS);
     }
 
+    public long getPrizeMoney() {
+        return prizeMoney;
+    }
+
     private static Rank determineSecondOrThird(boolean matchBonus) {
         if(matchBonus) {
             return SECOND;
