@@ -1,19 +1,9 @@
 package lotto.model;
 
-public enum LottoConstants {
-    LOTTO_START_NUMBER(1),
-    LOTTO_LAST_NUMBER(45),
-    LOTTO_PRICE(1000),
-    LOTTO_LENGTH(6),
-    LEAST_PAY_AMOUNT(1000);
-
-    private final Integer number;
-
-    LottoConstants(Integer number) {
-        this.number = number;
-    }
-
-    public Integer getNumber() {
-        return number;
-    }
+public final class LottoConstants {
+    public static final int LOTTO_START_NUMBER = 1;
+    public static final int LOTTO_LAST_NUMBER = 45;
+    public static final int LOTTO_PRICE = 1_000;
+    public static final int LOTTO_LENGTH = 6;
+    public static final int LEAST_PAY_AMOUNT = 1000;
 }

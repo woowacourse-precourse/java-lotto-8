@@ -15,13 +15,13 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        validateNumbersInRange(numbers, LOTTO_START_NUMBER.getNumber(), LOTTO_LAST_NUMBER.getNumber());
+        validateNumbersInRange(numbers, LOTTO_START_NUMBER, LOTTO_LAST_NUMBER);
         validateListSize(numbers);
         validateDuplicate(numbers);
     }
 
-    // TODO: 추가 기능 구현
-    public List<Integer> getNumbers() {
-        return numbers;
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
     }
 }
