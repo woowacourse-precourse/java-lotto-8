@@ -29,10 +29,12 @@ public class OutputView {
     }
 
     public void queryForPrizeNumbers() {
+        System.out.println();
         System.out.println(QUERY_FOR_PRIZE_NUMBERS);
     }
 
     public void queryForBonusNumber() {
+        System.out.println();
         System.out.println(QUERY_FOR_BONUS_NUMBER);
     }
 
@@ -43,10 +45,12 @@ public class OutputView {
     }
 
     public void printLottoCount(int lottoCount) {
+        System.out.println();
         System.out.printf(LOTTO_COUNT_FORMAT, lottoCount);
     }
 
     public void printLottoStatistics(Map<LottoRank, Integer> lottoStatistics) {
+        System.out.println();
         System.out.printf(LOTTO_STATISTICS_MESSAGE);
         System.out.printf(FIFTH_PRIZE_FORMAT, lottoStatistics.getOrDefault(FIFTH_PRIZE, 0));
         System.out.printf(FOURTH_PRIZE_FORMAT, lottoStatistics.getOrDefault(FOURTH_PRIZE, 0));
