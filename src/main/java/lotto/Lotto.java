@@ -1,6 +1,8 @@
 package lotto;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -16,5 +18,10 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public MatchingCount getMatchingCount(List<Integer> winningNumbers, int bonusNumber) {
+        Set<Integer> lottoNumber = new HashSet<>(numbers);
+        Set<Integer> winningNumber = new HashSet<>(winningNumbers);
+        lottoNumber.retainAll(winningNumber);
+        return MatchingCount.from(lottoNumber.size(), numbers.contains(bonusNumber));
+    }
 }
