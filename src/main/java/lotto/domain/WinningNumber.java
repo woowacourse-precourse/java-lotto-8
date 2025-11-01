@@ -2,6 +2,7 @@ package lotto.domain;
 
 import java.util.List;
 import lotto.common.ErrorMessage;
+import lotto.common.LottoConstants;
 
 public class WinningNumber {
     private static final int WINNING_NUMBER_COUNT = 6;
@@ -15,11 +16,18 @@ public class WinningNumber {
 
     private void validate(List<Integer> numbers) {
         validateWinningNumberCount(numbers);
+        validateWinningNumberRange(numbers);
     }
 
     private void validateWinningNumberCount(List<Integer> numbers) {
         if (numbers.size() != WINNING_NUMBER_COUNT) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_WINNING_NUMBER_COUNT.getMessage());
+        }
+    }
+
+    private void validateWinningNumberRange(List<Integer> numbers) {
+        if (numbers.stream().anyMatch(number -> number < LottoConstants.LOTTO_MIN_NUMBER || number > LottoConstants.LOTTO_MAX_NUMBER)) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_WINNING_NUMBER_RANGE.getMessage());
         }
     }
 }
