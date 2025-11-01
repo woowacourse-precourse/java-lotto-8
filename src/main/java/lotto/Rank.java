@@ -21,10 +21,6 @@ public enum Rank {
     public int getPrize() {
         return prize;
     }
-
-    /**
-     * 맞춘 개수와 보너스 일치 여부로 Rank를 반환
-     */
     public static Rank valueOf(int matchCount, boolean matchBonus) {
         for (Rank rank : values()) {
             if (rank.matchCount == matchCount) {
