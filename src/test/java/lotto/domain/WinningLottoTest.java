@@ -8,14 +8,17 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class WinningLottoTest {
+    private static final List<Integer> LOTTO_NUMBERS_VALID = List.of(1, 2, 3, 4, 5, 6);
+    private static final int BONUS_NUMBER_DUPLICATED_WITH_LOTTO_NUMBER = 6;
+    private static final int BONUS_NUMBER_NOT_DUPLICATED_WITH_LOTTO_NUMBER = 7;
 
     // 예외 케이스
     @Test
     @DisplayName("로또 번호와 보너스 번호가 중복되면 예외가 발생한다.")
     void lottoNumberAndBonusNumber_duplicated_throwsException() {
         // Given
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        BonusNumber duplicatedBonusNumber = new BonusNumber(6);
+        Lotto lotto = new Lotto(LOTTO_NUMBERS_VALID);
+        BonusNumber duplicatedBonusNumber = new BonusNumber(BONUS_NUMBER_DUPLICATED_WITH_LOTTO_NUMBER);
         // When / Then
         assertThatThrownBy(() -> new WinningLotto(lotto, duplicatedBonusNumber))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -28,8 +31,8 @@ public class WinningLottoTest {
         // Given
         WinningLotto winningLotto =
                 new WinningLotto(
-                        new Lotto(List.of(1, 2, 3, 4, 5, 6)),
-                        new BonusNumber(7));
+                        new Lotto(LOTTO_NUMBERS_VALID),
+                        new BonusNumber(BONUS_NUMBER_NOT_DUPLICATED_WITH_LOTTO_NUMBER));
         // When / Then
         assertThat(winningLotto.getLotto().getNumbers())
                 .doesNotContain(winningLotto.getBonusNumber().getNumber());

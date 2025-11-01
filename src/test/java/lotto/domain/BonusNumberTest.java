@@ -13,6 +13,7 @@ public class BonusNumberTest {
     private static final int BONUS_NUMBER_MIN = 1;
     private static final int BONUS_NUMBER_HIGHER_THAN_MAX = 46;
     private static final int BONUS_NUMBER_LOWER_THAN_MIN = 0;
+    private static final int BONUS_NUMBER_IN_RANGE_ONE_TO_FORTYFIVE_VALID = 30;
 
     // 예외 케이스
     @Test
@@ -36,7 +37,7 @@ public class BonusNumberTest {
     @DisplayName("보너스 번호는 1부터 45사이여야 한다.")
     void bonusNumber_inRangeOneToFortyFive_isValid() {
         // Given
-        BonusNumber number = new BonusNumber(30);
+        BonusNumber number = new BonusNumber(BONUS_NUMBER_IN_RANGE_ONE_TO_FORTYFIVE_VALID);
         // When / Then
         assertThat(number.getNumber())
                 .isBetween(BONUS_NUMBER_MIN, BONUS_NUMBER_MAX);

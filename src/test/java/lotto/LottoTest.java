@@ -9,18 +9,20 @@ import org.junit.jupiter.api.DisplayName;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Collections;
 import java.util.Comparator;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class LottoTest {
-    private static final NumberGenerator dd = new ManualNumberGenerator(List.of(1, 2, 3, 4, 5, 6));
     private static final int LOTTO_NUMBER_MAX = 45;
     private static final int LOTTO_NUMBER_MIN = 1;
     private static final int LOTTO_NUMBER_SIZE = 6;
     private static final int EXTERNAL_MODIFIED_NUMBER = 45;
+    private static final List<Integer> LOTTO_NUMBERS_SIZE_IS_SIX_VALID = List.of(1, 2, 3, 4, 5, 6);
+    private static final List<Integer> LOTTO_NUMBERS_IN_RANGE_ONE_TO_FORTYFIVE_VALID = List.of(5, 10, 15, 20, 25, 30);
+    private static final List<Integer> LOTTO_NUMBERS_UNSORTED_INPUT_VALID = List.of(5, 45, 10, 40, 20, 35);
+    private static final List<Integer> LOTTO_NUMBERS_SIZE_IS_LESS_THAN_SIX_INVALID = List.of(1, 2, 3, 4, 5);
 
     // 예외 케이스
     @Test
@@ -40,32 +42,22 @@ class LottoTest {
     @DisplayName("로또 번호의 개수가 6개 이하면 예외가 발생한다.")
     void lottoNumbers_lessThanSix_throwsException() {
         // When / Then
-        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5))).
+        assertThatThrownBy(() -> new Lotto(LOTTO_NUMBERS_SIZE_IS_LESS_THAN_SIX_INVALID)).
                 isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    @DisplayName("로또 번호가 오름차순이 아니면 예외가 발생한다.")
-    void lottoNumbers_notNumbersSorted_throwsException() {
-        // Given
-        List<Integer> unsorted = List.of(6, 5, 4, 3, 2, 1);
-        // When / Then
-        assertThatThrownBy(() -> new Lotto(unsorted))
-                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("로또는 생성 이후 외부 리스트 변경의 영향을 받지 않는다.")
     void lottoNumbers_modifiedExternally_isNotAffected() {
         // Given
-        List<Integer> original = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
+        List<Integer> original = new ArrayList<>(LOTTO_NUMBERS_SIZE_IS_SIX_VALID);
         Lotto lotto = new Lotto(original);
         // When
         original.add(EXTERNAL_MODIFIED_NUMBER);
         // Then
         assertThat(lotto.getNumbers())
                 .hasSize(LOTTO_NUMBER_SIZE)
-                .containsExactly(1, 2, 3, 4, 5, 6);
+                .containsExactlyElementsOf(LOTTO_NUMBERS_SIZE_IS_SIX_VALID);
     }
 
     // 정상 케이스
@@ -73,7 +65,7 @@ class LottoTest {
     @DisplayName("로또 번호는 6개여야 한다.")
     void lottoNumbers_sizeIsSix_isValid() {
         // Given
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto = new Lotto(LOTTO_NUMBERS_SIZE_IS_SIX_VALID);
         // When / Then
         assertThat(lotto.getNumbers()).hasSize(LOTTO_NUMBER_SIZE);
     }
@@ -82,7 +74,7 @@ class LottoTest {
     @DisplayName("로또 번호는 1부터 45사이여야 한다.")
     void lottoNumbers_inRangeOneToFortyFive_isValid() {
         // Given
-        Lotto lotto = new Lotto(List.of(1, 45, 10, 20, 30, 40));
+        Lotto lotto = new Lotto(LOTTO_NUMBERS_IN_RANGE_ONE_TO_FORTYFIVE_VALID);
         // When / Then
         assertThat(lotto.getNumbers())
                 .allSatisfy(number -> assertThat(number)
@@ -93,12 +85,12 @@ class LottoTest {
     @DisplayName("로또 번호는 오름차순으로 정렬되어 저장된다.")
     void lottoNumbers_numbersSorted_isValid() {
         // Given
-        List<Integer> sorted = new ArrayList<>(List.of(6, 5, 4, 3, 2, 1));
+        List<Integer> sorted = new ArrayList<>(LOTTO_NUMBERS_UNSORTED_INPUT_VALID);
         // When
         Lotto lotto = new Lotto(List.copyOf(sorted));
         sorted.sort(Comparator.naturalOrder());
         // Then
         assertThat(lotto.getNumbers())
-                .containsExactly(sorted.toArray(Integer[]::new));
+                .containsExactlyElementsOf(sorted);
     }
 }
