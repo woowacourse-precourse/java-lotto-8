@@ -34,7 +34,7 @@ public class InputValidator {
 
     public static void isOutOfRange(Integer lottoNum) {
         if(lottoNum < 1 || lottoNum > 45){
-            throw new IllegalArgumentException("입력 범위가 초과되었습니다. 1~45의 수를 입력해주세요");
+            throw new IllegalArgumentException("[ERROR] 입력 범위가 초과되었습니다. 1~45의 수를 입력해주세요");
         }
     }
 }
