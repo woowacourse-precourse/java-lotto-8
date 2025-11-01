@@ -9,4 +9,9 @@ public class InputView {
         System.out.println(ViewMessages.ENTER_LOTTO_PURCHASE_AMOUNT.get());
         return Console.readLine();
     }
+
+    public String enterLottoWinningNumbers(){
+        System.out.println(ViewMessages.ENTER_LOTTO_WINNING_NUMBERS.get());
+        return Console.readLine();
+    }
 }
