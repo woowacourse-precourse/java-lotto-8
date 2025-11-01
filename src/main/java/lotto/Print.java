@@ -27,6 +27,6 @@ public class Print {
     public void printYield(int purchaseAmount) {
         long income = lottoRepository.totalIncome();
         double yield = purchaseAmount == 0 ? 0.0 : (income * 100.0) / purchaseAmount;
-        System.out.printf("총 수익률은 %.1f%% 입니다.%n", yield);
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", yield);
     }
 }
