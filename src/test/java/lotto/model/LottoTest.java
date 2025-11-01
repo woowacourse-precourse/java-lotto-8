@@ -10,6 +10,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 class LottoTest {
+
     @Test
     void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6, 7)))
@@ -50,6 +51,19 @@ class LottoTest {
 
         // then
         assertThat(matchesCount).isEqualTo(matches);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "3, true",
+            "7, false"
+    })
+    void 보너스_번호_검증_테스트(int bonusNumber, boolean hasBonusNumber) {
+        // given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        // when, then
+        assertThat(lotto.contains(bonusNumber)).isEqualTo(hasBonusNumber);
     }
 
     @Test
