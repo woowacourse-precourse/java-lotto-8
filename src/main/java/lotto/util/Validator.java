@@ -42,32 +42,41 @@ public final class Validator {
 
     private static void validateEmptyOrNull(String input) {
         if (input == null || input.isBlank()) {
-            throw new IllegalArgumentException("[ERROR] 입력값이 비어있거나 공백입니다.");
+            throw new IllegalArgumentException(
+                    ErrorMessages.IS_EMPTY_OR_NULL.getErrorMessage()
+            );
         }
     }
 
     private static void validateOnlyDigits(String input) {
         if (!NUMERIC_PATTERN.matcher(input).matches()) {
-            throw new IllegalArgumentException("[ERROR] 숫자가 아닌 다른 값이 입력되었습니다.");
+            throw new IllegalArgumentException(
+                    ErrorMessages.IS_NOT_DIGITS.getErrorMessage()
+            );
         }
     }
 
     private static void validateOverMinimumNotOverMaximum(Long money) {
-        if (money > MAXIMUM_PRICE || money < MINIMUM_PRICE) {
+        if (money < MINIMUM_PRICE || money > MAXIMUM_PRICE) {
             throw new IllegalArgumentException(
-                    "[ERROR] 구입 금액은 " + MINIMUM_PRICE + "원 이상 " + MAXIMUM_PRICE + "원 이하여야 합니다.");
+                    ErrorMessages.IS_NOT_IN_BOUNDARY.getFormattedErrorMessage(MINIMUM_PRICE, MAXIMUM_PRICE)
+            );
         }
     }
 
     private static void validateDividedByThousand(Long money) {
         if ((money % LOTTO_PRICE) != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 " + LOTTO_PRICE + "원 단위여야 합니다.");
+            throw new IllegalArgumentException(
+                    ErrorMessages.IS_NOT_DIVIDED_BY_THOUSAND.getFormattedErrorMessage(LOTTO_PRICE)
+            );
         }
     }
 
     private static void validateEndWithDelimiter(String input) {
         if (input.endsWith(WINNING_DELIMITER)) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호 형식이 올바르지 않습니다.");
+            throw new IllegalArgumentException(
+                    ErrorMessages.IS_END_WITH_DELIMITER.getErrorMessage()
+            );
         }
     }
 }
