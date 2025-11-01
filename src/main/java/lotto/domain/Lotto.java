@@ -53,4 +53,8 @@ public class Lotto {
         }
         return count;
     }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
 }

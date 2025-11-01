@@ -37,4 +37,13 @@ class LottoTest {
 
         assertThat(matchCount).isEqualTo(3);
     }
+
+    @DisplayName("특정 번호가 포함되어 있는지 확인한다.")
+    @Test
+    void 특정_번호가_포함되어_있는지_확인한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        assertThat(lotto.contains(1)).isTrue();
+        assertThat(lotto.contains(7)).isFalse();
+    }
 }
