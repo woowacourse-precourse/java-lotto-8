@@ -6,6 +6,13 @@ public class PurchaseAmountInput implements Input {
 
     @Override
     public void readInput() {
+        int amount = Integer.parseInt(Console.readLine());
+        validate(amount);
+    }
 
+    private void validate(int amount) {
+        if (amount % 1000 != 0) {
+            throw new IllegalArgumentException("1000원 단위로 구매가능합니다.");
+        }
     }
 }
