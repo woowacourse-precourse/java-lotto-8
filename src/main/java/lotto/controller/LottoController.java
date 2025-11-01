@@ -1,14 +1,10 @@
 package lotto.controller;
 
-import lotto.model.Amount;
-import lotto.model.Lotto;
-import lotto.model.LottoMachine;
-import lotto.model.WinLottoNumber;
+import lotto.model.*;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class LottoController {
@@ -18,9 +14,12 @@ public class LottoController {
     public void run() {
         Amount amount = setAmount();
         LottoMachine lottoMachine = new LottoMachine(amount);
-        outputView.outputIssueLottos(lottoMachine);
+        outputView.outputIssueLottos(lottoMachine.getLottos());
         Lotto winLotto = setWinLotto();
         WinLottoNumber winLottoNumber = new WinLottoNumber(winLotto, setBonusNumber(winLotto));
+        WinLottos winLottos = new WinLottos(winLottoNumber, lottoMachine.getLottos());
+        WinResult winResult = new WinResult(winLottos.getWinResult(), amount.getAmount());
+        outputView.outputResult(winResult);
     }
 
     //구입금액 예외 및 재시작

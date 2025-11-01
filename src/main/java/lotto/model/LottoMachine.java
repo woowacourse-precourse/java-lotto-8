@@ -1,14 +1,20 @@
 package lotto.model;
 
-import java.util.*;
-
 import camp.nextstep.edu.missionutils.Randoms;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LottoMachine {
     private final int issueCount;
+    private List<Lotto> lotto = new ArrayList<>();
+    private Lottos lottos;
+
 
     public LottoMachine(Amount amount) {
         this.issueCount = amount.getIssue();
+        issueLotto();
+        lottos = new Lottos(lotto);
     }
 
     //로또 생성
@@ -17,16 +23,13 @@ public class LottoMachine {
     }
 
     //로또 발행
-    public List<Lotto> issueLotto() {
-        List<Lotto> lottos = new ArrayList<>();
+    public void issueLotto() {
         for (int i = 0; i < issueCount; i++) {
-            lottos.add(creationLotto());
+            lotto.add(creationLotto());
         }
-        return lottos;
     }
 
-    //발행된 로또들
     public Lottos getLottos() {
-        return new Lottos(issueLotto());
+        return lottos;
     }
 }

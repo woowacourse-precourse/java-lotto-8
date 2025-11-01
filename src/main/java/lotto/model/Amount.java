@@ -2,9 +2,11 @@ package lotto.model;
 
 public class Amount {
     private final int lottoCount;
+    private final int amount;
 
     public Amount(int amount) {
         validateMoney(amount);
+        this.amount = amount;
         this.lottoCount = (amount / 1000);
     }
 
@@ -19,5 +21,9 @@ public class Amount {
 
     public int getIssue() {
         return this.lottoCount;
+    }
+
+    public int getAmount() {
+        return this.amount;
     }
 }
