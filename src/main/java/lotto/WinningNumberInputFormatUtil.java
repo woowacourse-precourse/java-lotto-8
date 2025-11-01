@@ -10,10 +10,9 @@ public class WinningNumberInputFormatUtil {
     private static final Integer MIN_THRESHOLD = 1;
     private static final Integer LOTTO_NUMBER_SIZE = 6;
 
-    public static boolean checkValidation(String input) {
+    public static List<Integer> parseLottoNumber(String input) {
         validateNull(input);
-        validateNumber(input);
-        return true;
+        return validateNumber(input);
     }
 
     private static void validateNull(String input) {
@@ -22,13 +21,14 @@ public class WinningNumberInputFormatUtil {
         }
     }
 
-    private static void validateNumber(String input) {
+    private static List<Integer> validateNumber(String input) {
         List<String> lottoNumbers = extractLottoNumbers(input);
         try {
             List<Integer> parsedLottoNumbers = lottoNumbers.stream().map(Integer::parseInt).toList();
             validateDuplication(parsedLottoNumbers);
             validateRange(parsedLottoNumbers);
             validateSize(parsedLottoNumbers.size());
+            return parsedLottoNumbers;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[Error] 로또 번호로 숫자를 입력해주세요.");
         }
