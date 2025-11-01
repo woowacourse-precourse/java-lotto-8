@@ -11,7 +11,7 @@ public class Application {
     private static final int COUNT_OF_WINNING_NUMBERS = 6;
     public static void main(String[] args) {
         // TODO: 프로그램 구현
-        System.out.println("구입금액을 입력해 주세요.");
+        LottoPrinter.printPurchaseAmountPrompt();
         int purchaseAmount = Integer.parseInt(Console.readLine());
         System.out.println();
         int countOfLottos = purchaseAmount / 1000;
@@ -30,5 +30,7 @@ public class Application {
 
         int bonusNumber = Integer.parseInt(Console.readLine());
         winningNumbers.add(bonusNumber);
+
+//        HashMap<Integer, Integer> result = LottoMatcher.match(lottos, winningNumbers);
     }
 }
