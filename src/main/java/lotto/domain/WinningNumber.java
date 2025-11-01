@@ -42,4 +42,8 @@ public class WinningNumber {
     public List<Integer> getNumbers() {
         return Collections.unmodifiableList(numbers);
     }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
 }

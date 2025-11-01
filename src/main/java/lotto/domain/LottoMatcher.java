@@ -13,7 +13,7 @@ public class LottoMatcher {
             List<Integer> numbers = lotto.getNumbers();
             for (int j = 0; j < numbers.size(); j++) {
                 int number = numbers.get(j);
-                if (winningLotto.getWinningNumber().getNumbers().contains(number)) {
+                if (winningLotto.getWinningNumber().contains(number)) {
                     count++;
                 }
             }

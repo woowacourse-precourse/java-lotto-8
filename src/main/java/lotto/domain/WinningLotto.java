@@ -17,4 +17,12 @@ public class WinningLotto {
             throw new IllegalArgumentException(ErrorMessage.DUPLICATED_BONUS_AND_WINNING_NUMBER.getMessage());
         }
     }
+
+    public WinningNumber getWinningNumber() {
+        return winningNumber;
+    }
+
+    public BonusNumber getBonusNumber() {
+        return bonusNumber;
+    }
 }
