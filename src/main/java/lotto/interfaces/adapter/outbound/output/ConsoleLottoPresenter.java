@@ -34,7 +34,7 @@ public class ConsoleLottoPresenter implements LottoOutput {
 
     @Override
     public void askWinningLottoPrompt() {
-        System.out.print(OutputMessages.WINNING_LOTTO_PROMPT.formatObject());
+        System.out.print(OutputMessages.WINNING_NUMBER_PROMPT.formatObject());
     }
 
     @Override

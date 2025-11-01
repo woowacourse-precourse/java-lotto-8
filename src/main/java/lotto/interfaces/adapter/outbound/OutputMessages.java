@@ -6,7 +6,7 @@ public enum OutputMessages {
     PURCHASE_LOTTO_TICKETS_HEADER("%n%d개를 구매했습니다.%n"),
     PURCHASE_LOTTO_TICKETS_BODY("%s%n"),
 
-    WINNING_LOTTO_PROMPT("%n당첨 번호를 입력해 주세요.%n"),
+    WINNING_NUMBER_PROMPT("%n당첨 번호를 입력해 주세요.%n"),
     BONUS_NUMBER_PROMPT("%n보너스 번호를 입력해 주세요.%n"),
 
     WINNING_RESULT_HEADER("%n당첨 통계%n---%n"),
