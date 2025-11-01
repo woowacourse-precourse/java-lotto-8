@@ -1,7 +1,10 @@
 package lotto.controller;
 
+import lotto.Lotto;
 import lotto.service.LottoService;
 import lotto.view.InputView;
+
+import java.util.List;
 
 public class LottoController {
     InputView inputView = new InputView();
@@ -16,6 +19,7 @@ public class LottoController {
         int cost = inputView.printCost();
 
         service.validateCost(cost);
+        List<Lotto> lottos= service.generateLottos(cost);
 
     }
 }
