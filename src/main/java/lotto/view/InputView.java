@@ -9,17 +9,12 @@ import lotto.input.InputValidator;
 public final class InputView {
 
     private static final String PURCHASE_AMOUNT_GUIDE = "구입금액을 입력해 주세요.";
-    private static final String PURCHASED_COUNT_MESSAGE = "%d개를 구매했습니다.";
     private static final String WINNING_NUMBERS_GUIDE = "당첨 번호를 입력해 주세요.";
     private static final String BONUS_NUMBER_GUIDE = "보너스 번호를 입력해 주세요.";
 
     public String requestPurchaseAmount() {
         System.out.println(PURCHASE_AMOUNT_GUIDE);
         return readLine();
-    }
-
-    public void printPurchasedCount(int count) {
-        System.out.printf(PURCHASED_COUNT_MESSAGE + "%n", count);
     }
 
     public String requestWinningNumbers() {
