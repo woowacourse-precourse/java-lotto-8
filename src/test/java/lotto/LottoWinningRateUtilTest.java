@@ -61,8 +61,7 @@ class LottoWinningRateUtilTest {
             );
 
             int bonusNumber = 12;
-            double winMoney = 5000.0;
-            double resultRate = Math.round(winMoney / Double.parseDouble(moneyAmount) * 100) / 100.0;
+            double resultRate = 62.5;
 
             Map<MatchingCount, Integer> matchingSituation = LottoWinningRateUtil.getMatchingSituation(winningNumber, boughtLottos, bonusNumber);
 

@@ -18,8 +18,8 @@ public class LottoWinningRateUtil {
         for (MatchingCount matchingCount : matchingSituation.keySet()) {
             total += matchingCount.getWinningMoney() * matchingSituation.get(matchingCount);
         }
-        double rate = total / moneyAmount;
-        return Math.round(rate * 100);
+        double rate = total / moneyAmount * 1000;
+        return Math.round(rate) / 10.0;
     }
 
     private static void compareNumbers(List<Integer> winningNumber, List<Lotto> boughtLottos, int bonusNumber, Map<MatchingCount, Integer> matchingSituation) {
