@@ -1,0 +1,37 @@
+package lotto.domain;
+
+import java.util.Arrays;
+import java.util.Optional;
+
+public enum LottoRank {
+
+    FIRST(6, 2_000_000_000, false, "6개 일치"),
+    SECOND(5, 30_000_000, true, "5개 일치, 보너스 볼 일치"),
+    THIRD(5, 1_500_000, false, "5개 일치"),
+    FOURTH(4, 50_000, false, "4개 일치"),
+    FIFTH(3, 5_000, false, "3개 일치");
+
+    private final int matchCount;
+    private final int money;
+    private final boolean hasBonus;
+    private final String description;
+
+    LottoRank(int matchCount, int money, boolean hasBonus, String description) {
+        this.matchCount = matchCount;
+        this.money = money;
+        this.hasBonus = hasBonus;
+        this.description = description;
+    }
+
+    public static Optional<LottoRank> findBy(int matchCount, boolean hasBonus) {
+        if (matchCount != 5) {
+            return Arrays.stream(values())
+                    .filter(rank -> rank.matchCount == matchCount)
+                    .findFirst();
+        }
+        if (hasBonus) {
+            return Optional.of(SECOND);
+        }
+        return Optional.of(THIRD);
+    }
+}
