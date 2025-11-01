@@ -5,8 +5,8 @@
   - ✅로또 구입 금액이 1,000원 단위로 나누어 떨어지지 않는 경우 IllegalArgumentException을 발생시킨다.
 - ✅로또 구입 금액을 입력하면 구입 금액에 해당하는 만큼 로또를 발행해야 한다.
 - ✅1개의 로또를 발행할 때 중복되지 않는 6개의 숫자를 뽑는다.
-    - ✅ 로또를 뽑을 때 6개가 아니면 IllegalArgumentException을 발생시킨다.
-    - ⏳로또 번호가 유효한 범위가 아니라면 IllegalArgumentException을 발생시킨다.
+    - ✅로또를 뽑을 때 6개가 아니면 IllegalArgumentException을 발생시킨다.
+    - ✅로또 번호가 유효한 범위가 아니라면 IllegalArgumentException을 발생시킨다.
 - ✅로또 수량 및 번호를 오름차순으로 정렬하여 보여준다.
 - ⏳당첨 번호는 쉼표(,)를 기준으로 구분한다.
 - ⏳당첨 번호와 보너스 번호를 입력받는다.
