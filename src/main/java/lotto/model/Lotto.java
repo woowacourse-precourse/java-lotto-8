@@ -1,5 +1,8 @@
 package lotto.model;
 
+import static lotto.global.StringFormats.ERROR_LOTTO_NUMBERS_NOT_DISTINCT;
+import static lotto.global.StringFormats.ERROR_LOTTO_WRONG_NUMBERS_COUNT;
+
 import java.util.List;
 
 public class Lotto {
@@ -22,8 +25,23 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
+        validateNumbersSize(numbers);
+        validateNumbersNotDuplicate(numbers);
+    }
+
+    private void validateNumbersSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ERROR_LOTTO_WRONG_NUMBERS_COUNT);
+        }
+    }
+
+    private void validateNumbersNotDuplicate(List<Integer> numbers) {
+        long distinctNumbersCount = numbers.stream()
+                .distinct()
+                .count();
+
+        if (numbers.size() != distinctNumbersCount) {
+            throw new IllegalArgumentException(ERROR_LOTTO_NUMBERS_NOT_DISTINCT);
         }
     }
 
