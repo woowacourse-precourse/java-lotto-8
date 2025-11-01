@@ -16,6 +16,7 @@ public class LottoController {
 
         // 복권 번호 출력
         Lottos lottos = new Lottos(count);
+        outputView.printLottos(lottos.getLottos());
 
         // 당첨 번호 입력
         // 보너스 번호 입력
