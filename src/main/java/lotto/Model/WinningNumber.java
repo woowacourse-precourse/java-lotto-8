@@ -1,8 +1,6 @@
 package lotto.Model;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class WinningNumber {
@@ -13,6 +11,7 @@ public class WinningNumber {
 
         validateIsEmpty(winningNumbers);
         validateInputFormat(winningNumbers);
+        validateIsStartOrEndWithComma(winningNumbers);
 
         String[] numbers = winningNumbers.split(",");
         this.winningNumbers = Arrays.stream(numbers)
@@ -22,6 +21,7 @@ public class WinningNumber {
 
         validateWinningNumberCount(this.winningNumbers);
         validateNumberRange(this.winningNumbers);
+        validateDuplicatedNumbers(this.winningNumbers);
 
     }
 
@@ -52,6 +52,20 @@ public class WinningNumber {
             if (number < 1 || number > 45){
                 throw new IllegalArgumentException("[ERROR] 당첨 번호는 1부터 45까지의 숫자여야 합니다.");
             }
+        }
+    }
+
+    private void validateDuplicatedNumbers(List<Integer> numbers){
+        Set<Integer> noDupNumbers = new HashSet<>(numbers);
+
+        if (numbers.size() != noDupNumbers.size()){
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복된 숫자를 입력할 수 없습니다.");
+        }
+    }
+
+    private void validateIsStartOrEndWithComma(String input){
+        if (input.startsWith(",") || input.endsWith(",")){
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자로 시작하고, 숫자로 끝나게 입력해야 합니다.");
         }
     }
 

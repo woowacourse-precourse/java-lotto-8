@@ -41,4 +41,22 @@ class WinningNumberTest {
         assertThatThrownBy(() -> new WinningNumber("1,2,3,100,5,6"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void 당첨번호에_중복된_숫자가_있으면_예외발생(){
+        assertThatThrownBy(() -> new WinningNumber("1,2,3,4,5,5"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 당첨번호가_쉼표로_시작하면_예외발생(){
+        assertThatThrownBy(() -> new WinningNumber(",1,2,3,4,5,6"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 당첨번호가_쉼표로_끝나면_예외발생(){
+        assertThatThrownBy(() -> new WinningNumber("1,2,3,4,5,6,"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
