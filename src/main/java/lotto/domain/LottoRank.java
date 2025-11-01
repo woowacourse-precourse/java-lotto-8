@@ -5,20 +5,20 @@ import java.util.Optional;
 
 public enum LottoRank {
 
-    FIRST(6, 2_000_000_000, false, "6개 일치"),
-    SECOND(5, 30_000_000, true, "5개 일치, 보너스 볼 일치"),
-    THIRD(5, 1_500_000, false, "5개 일치"),
+    FIFTH(3, 5_000, false, "3개 일치"),
     FOURTH(4, 50_000, false, "4개 일치"),
-    FIFTH(3, 5_000, false, "3개 일치");
+    THIRD(5, 1_500_000, false, "5개 일치"),
+    SECOND(5, 30_000_000, true, "5개 일치, 보너스 볼 일치"),
+    FIRST(6, 2_000_000_000, false, "6개 일치");
 
     private final int matchCount;
     private final long price;
     private final boolean hasBonus;
     private final String description;
 
-    LottoRank(int matchCount, int money, boolean hasBonus, String description) {
+    LottoRank(int matchCount, int price, boolean hasBonus, String description) {
         this.matchCount = matchCount;
-        this.price = money;
+        this.price = price;
         this.hasBonus = hasBonus;
         this.description = description;
     }
