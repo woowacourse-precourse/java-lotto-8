@@ -49,7 +49,7 @@ public class InputView {
         return numbers;
     }
 
-    public static Integer readBonusLotto() {
+    public static Integer readBonusLotto(Lotto winningLotto) {
         int bonusLotto;
         while(true){
             System.out.println("보너스 번호를 입력해 주세요.");
@@ -59,6 +59,7 @@ public class InputView {
                 InputValidator.isNullOrEmpty(input);
                 bonusLotto = InputValidator.parseToInt(input);
                 InputValidator.isOutOfRange(bonusLotto);
+                Lotto.validateBonusNotInWinning(winningLotto, bonusLotto);
                 return bonusLotto;
             }
             catch(IllegalArgumentException e){

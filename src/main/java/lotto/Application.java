@@ -14,7 +14,7 @@ public class Application {
         //당첨 번호 입력
         Lotto winningLotto = InputView.readWinningLotto();
         //보너스 번호 입력
-        Integer bonusLotto = InputView.readBonusLotto();
+        Integer bonusLotto = InputView.readBonusLotto(winningLotto);
 
         //당첨 통계
         List<Integer> winningStatistics = Lotto.calculateWinningStatistics(lottos,winningLotto,bonusLotto);
