@@ -4,6 +4,7 @@ import static lotto.global.Constants.LOTTO_PRICE;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 import lotto.global.LottoNumbersGenerator;
 import lotto.model.Lotto;
 import lotto.model.LottoStatistics;
@@ -23,7 +24,7 @@ public class LottoController {
 
     public void run() {
         outputView.queryForLottoPurchase();
-        int lottoPurchaseAmount = inputView.readLottoPurchaseAmount();
+        int lottoPurchaseAmount = readInputWithRetry(inputView::readLottoPurchaseAmount);
         int lottoCount = lottoPurchaseAmount / LOTTO_PRICE;
 
         outputView.printLottoCount(lottoCount);
@@ -31,10 +32,12 @@ public class LottoController {
         outputView.printLottoNumbers(lottos);
 
         outputView.queryForPrizeNumbers();
-        PrizeNumbers prizeNumbers = new PrizeNumbers(inputView.readPrizeNumbers());
+        PrizeNumbers prizeNumbers = new PrizeNumbers(
+                readInputWithRetry(inputView::readPrizeNumbers)
+        );
 
         outputView.queryForBonusNumber();
-        int bonusNumber = inputView.readBonusNumber();
+        int bonusNumber = readInputWithRetry(inputView::readBonusNumber);
         prizeNumbers.addBonusNumber(bonusNumber);
 
         LottoStatistics lottoStatistics = new LottoStatistics(lottos, prizeNumbers);
@@ -52,5 +55,15 @@ public class LottoController {
         }
 
         return lottos;
+    }
+
+    private <T> T readInputWithRetry(Supplier<T> supplier) {
+        while (true) {
+            try {
+                return supplier.get();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 }
