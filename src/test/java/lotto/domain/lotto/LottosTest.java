@@ -4,11 +4,9 @@ import lotto.domain.common.Quantity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -16,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class LottosTest {
 
     private static WinningLotto winningLotto(int bonusNumber) {
-        return WinningLotto.of(List.of(1,2,3,4,5,6), bonusNumber);
+        return WinningLotto.of(List.of(1, 2, 3, 4, 5, 6), bonusNumber);
     }
 
     private static LottoTickets lottoTickets() {
@@ -35,14 +33,9 @@ class LottosTest {
      */
 
     private static List<Lotto> createLotto() {
-        List<List<Integer>> accumulator = new ArrayList<>();
-        accumulator.add(List.of(1, 2, 3, 4, 5, 6));
-        accumulator.add(List.of(1, 2, 3, 4, 5, 7));
-        accumulator.add(List.of(1, 2, 3, 4, 5, 8));
-        accumulator.add(List.of(1, 2, 3, 4, 8, 9));
-        accumulator.add(List.of(1, 2, 3, 8, 9, 10));
-        accumulator.add(List.of(1, 2, 3, 8, 9, 10));
-        return accumulator.stream()
+        return Stream.of(List.of(1, 2, 3, 4, 5, 6), List.of(1, 2, 3, 4, 5, 7),
+                        List.of(1, 2, 3, 4, 5, 8), List.of(1, 2, 3, 4, 8, 9),
+                        List.of(1, 2, 3, 8, 9, 10), List.of(1, 2, 3, 8, 9, 10))
                 .map(Lotto::new)
                 .toList();
     }
@@ -54,18 +47,18 @@ class LottosTest {
         Lottos lottos = new Lottos(lottoTickets(), winningLotto(7));
 
         // when
-        Map<WinningPlace, Quantity> winningPlaceQuantityMap = lottos.winningPlaceStatistics();
+        List<WinningPlaceCount> winningPlaceCounts = lottos.winningPlaceCounts();
 
         // then
-        HashMap<WinningPlace, Quantity> expected = new HashMap<>();
-        expected.put(WinningPlace.FIRST, Quantity.one());
-        expected.put(WinningPlace.SECOND, Quantity.one());
-        expected.put(WinningPlace.THIRD, Quantity.one());
-        expected.put(WinningPlace.FOURTH, Quantity.one());
-        expected.put(WinningPlace.FIFTH, Quantity.from(2L));
+        List<WinningPlaceCount> expected = List.of(new WinningPlaceCount(WinningPlace.FIRST, Quantity.one()),
+                new WinningPlaceCount(WinningPlace.SECOND, Quantity.one()),
+                new WinningPlaceCount(WinningPlace.THIRD, Quantity.one()),
+                new WinningPlaceCount(WinningPlace.FOURTH, Quantity.one()),
+                new WinningPlaceCount(WinningPlace.FIFTH, Quantity.from(2L)));
 
-        assertThat(winningPlaceQuantityMap)
-                .isEqualTo(expected);
+        assertThat(winningPlaceCounts).isEqualTo(expected);
+
+
     }
 
 }

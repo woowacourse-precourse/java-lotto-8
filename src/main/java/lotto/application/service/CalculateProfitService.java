@@ -12,7 +12,6 @@ import lotto.domain.lotto.*;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 public class CalculateProfitService implements CalculateProfitUseCase {
@@ -22,10 +21,10 @@ public class CalculateProfitService implements CalculateProfitUseCase {
         WinningLotto winningLotto = winningLotto(winningLottoRow);
 
         Lottos lottos = new Lottos(lottoTickets, winningLotto);
-        Map<WinningPlace, Quantity> winningPlaceQuantityMap = lottos.winningPlaceStatistics();
+        List<WinningPlaceCount> winningPlaceCounts = lottos.winningPlaceCounts();
 
-        List<WinningStatistic> winningStatistics = toWinningStatistics(winningPlaceQuantityMap);
-        BigDecimal profit = calculateProfit(money, winningPlaceQuantityMap);
+        List<WinningStatistic> winningStatistics = toWinningStatistics(winningPlaceCounts);
+        BigDecimal profit = calculateProfit(money, winningPlaceCounts);
         return new Result(winningStatistics, profit);
     }
 
@@ -41,28 +40,28 @@ public class CalculateProfitService implements CalculateProfitUseCase {
         return WinningLotto.of(winningLottoRow.numbers(), winningLottoRow.bonusNumber());
     }
 
-    private List<WinningStatistic> toWinningStatistics(Map<WinningPlace, Quantity> map) {
-        return map.entrySet().stream()
-                .filter(entry -> !entry.getKey().isLast())
+    private List<WinningStatistic> toWinningStatistics(List<WinningPlaceCount> winningPlaceCounts) {
+        return winningPlaceCounts.stream()
+                .filter(winningPlaceCount -> !winningPlaceCount.isLast())
                 .map(this::toRow)
                 .toList();
     }
 
-    private WinningStatistic toRow(Map.Entry<WinningPlace, Quantity> entry) {
-        WinningPlace winningPlace = entry.getKey();
-        Quantity quantity = entry.getValue();
+    private WinningStatistic toRow(WinningPlaceCount winningPlaceCount) {
+        WinningPlace winningPlace = winningPlaceCount.winningPlace();
+        Quantity quantity = winningPlaceCount.quantity();
         return new WinningStatistic(winningPlace.getCode(), quantity.value(), winningPlace.ordinal());
     }
 
-    private BigDecimal calculateProfit(long money, Map<WinningPlace, Quantity> winningPlaceQuantityMap) {
+    private BigDecimal calculateProfit(long money, List<WinningPlaceCount> winningPlaceCounts) {
         PurchaseMoney purchaseMoney = new PurchaseMoney(Money.from(money));
-        Money totalAmount = winningPlaceQuantityMap.entrySet().stream()
+        Money totalAmount = winningPlaceCounts.stream()
                 .map(this::calculateTotalAmount)
                 .reduce(Money.zero(), Money::add);
         return purchaseMoney.calculateProfit(totalAmount).value();
     }
 
-    private Money calculateTotalAmount(Map.Entry<WinningPlace, Quantity> entry) {
-        return entry.getKey().calculateTotalAmount(entry.getValue());
+    private Money calculateTotalAmount(WinningPlaceCount winningPlaceCount) {
+        return winningPlaceCount.calculateTotalAmount();
     }
 }

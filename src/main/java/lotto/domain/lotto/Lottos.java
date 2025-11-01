@@ -16,11 +16,12 @@ public class Lottos {
         this.winningLotto = winningLotto;
     }
 
-    public Map<WinningPlace, Quantity> winningPlaceStatistics() {
-        // TODO 여기에서 가공을 해서 유스케이스로 보내야함 vo를 만들던가 해야할듯 Map보다는 안정성 있어보임
-        return countByWinningPlace();
+    public List<WinningPlaceCount> winningPlaceCounts() {
+        Map<WinningPlace, Quantity> winningPlaceQuantityMap = countByWinningPlace();
+        return winningPlaceQuantityMap.entrySet().stream()
+                .map(this::toWinningPlaceCount)
+                .toList();
     }
-
     private Map<WinningPlace, Quantity> countByWinningPlace() {
         EnumMap<WinningPlace, Quantity> statistic = new EnumMap<>(WinningPlace.class);
         initZeroCounts(statistic);
@@ -47,6 +48,11 @@ public class Lottos {
         int countMatches = winningLotto.countMatches(lottoTicket.value());
         int countMatchesIncludingBonus = winningLotto.countMatchesIncludeBonusNumber(lottoTicket.value());
         return new MatchCount(countMatches, countMatchesIncludingBonus);
+    }
+
+    private WinningPlaceCount toWinningPlaceCount(Map.Entry<WinningPlace, Quantity> entry) {
+        return new WinningPlaceCount(entry.getKey(), entry.getValue());
+
     }
 
 }
