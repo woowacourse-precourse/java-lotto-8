@@ -1,16 +1,24 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.Arrays;
+import java.util.List;
 
 public class InputView {
 
     public static int getPurchasePrice() {
-        System.out.println("구입금액을 입력해 주세요.");
-        String input = Console.readLine();
+        while(true) {
+            try {
+                System.out.println("구입금액을 입력해 주세요.");
+                String input = Console.readLine();
 
-        validPurchasePrice(input);
+                validPurchasePrice(input);
 
-        return Integer.parseInt(input);
+                return Integer.parseInt(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private static void validPurchasePrice(String purchasePrice) {
