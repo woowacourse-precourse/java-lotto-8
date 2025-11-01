@@ -26,30 +26,28 @@ public class InputView {
     }
 
     public static Lotto readWinningLotto() {
-        int lottoNum;
-
-        while(true){
+        while (true) {
             System.out.println("\n당첨 번호를 입력해 주세요.");
             String input = Console.readLine();
-
-            try{
-                //유효성 검증
-                InputValidator.isNullOrEmpty(input);
-                List<String> stringWinnigLotto = InputValidator.parseWithComma(input);
-
-                List<Integer> winningLotto = new ArrayList<>();
-                for(String str : stringWinnigLotto){
-                    lottoNum = InputValidator.parseToInt(str);
-                    InputValidator.isOutOfRange(lottoNum);
-                    winningLotto.add(lottoNum);
-                }
-                Lotto lotto = new Lotto(winningLotto);
-                return lotto;
-            }
-            catch(IllegalArgumentException e){
+            try {
+                return new Lotto(parseWinningNumbers(input));
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
+    }
+
+    private static List<Integer> parseWinningNumbers(String input) {
+        InputValidator.isNullOrEmpty(input);
+        List<String> tokens = InputValidator.parseWithComma(input);
+
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : tokens) {
+            int num = InputValidator.parseToInt(token);
+            InputValidator.isOutOfRange(num);
+            numbers.add(num);
+        }
+        return numbers;
     }
 
     public static Integer readBonusLotto() {

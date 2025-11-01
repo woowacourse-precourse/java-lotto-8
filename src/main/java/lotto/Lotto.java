@@ -32,7 +32,7 @@ public class Lotto {
         List<Lotto> lottos = new ArrayList<>();
 
         for (int i = 0; i < ticketCount; i++) {
-            List<Integer> lottoNumbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            List<Integer> lottoNumbers = new ArrayList<>(Randoms.pickUniqueNumbersInRange(1, 45, 6));
             Collections.sort(lottoNumbers);
             Lotto lotto = new Lotto(lottoNumbers);
             lottos.add(lotto);
@@ -64,7 +64,8 @@ public class Lotto {
     //index 반환
     private static int getRank(int matchCount, Lotto lotto, int bonusLotto) {
         LottoRank rank = LottoRank.from(matchCount, lotto.getNumbers().contains(bonusLotto));
-        return rank.ordinal() - 1;
+        int index = rank.ordinal() - 1;
+        return index;
     }
 
     // TODO: 추가 기능 구현
