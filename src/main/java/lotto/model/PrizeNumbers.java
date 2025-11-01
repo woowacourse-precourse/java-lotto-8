@@ -1,5 +1,7 @@
 package lotto.model;
 
+import static lotto.global.StringFormats.ERROR_WRONG_BONUS_NUMBER;
+
 import java.util.List;
 
 public class PrizeNumbers {
@@ -27,7 +29,7 @@ public class PrizeNumbers {
 
     private void validateNotDuplicated(int bonusNumber) {
         if (prizes.contains(bonusNumber)) {
-            throw new IllegalArgumentException("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ERROR_WRONG_BONUS_NUMBER);
         }
     }
 }
