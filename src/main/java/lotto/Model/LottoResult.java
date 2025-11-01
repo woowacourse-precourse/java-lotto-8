@@ -61,6 +61,7 @@ public class LottoResult {
                                 + fourthPrize * fourthPrizeMoney
                                 + fifthPrize * fifthPrizeMoney;
         double profitRate = (double) sumOfPrizeMoney / lottoPrice * 100;
+
         return roundProfitRate(profitRate);
     }
 

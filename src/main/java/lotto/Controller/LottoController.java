@@ -24,28 +24,10 @@ public class LottoController {
 
         issueLotto(lottoCount);
 
-        outputView.printInfoOfLotto(lottos);
+        outputView.printLottoCount(lottos);
 
-        while (true) {
-            try {
-                String winningNumbers = inputView.pickWinningNumbers();
-                this.winningNumber = new WinningNumber(winningNumbers);
-                break;
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
-
-        while (true) {
-            try {
-                String bonusNumber = inputView.pickBonusNumber();
-                this.bonusNumber = new BonusNumber(bonusNumber);
-                this.bonusNumber.validateIsDuplicatedWithWinningNumbers(winningNumber.getWinningNumbers());
-                break;
-            } catch (IllegalArgumentException e){
-                System.out.println(e.getMessage());
-            }
-        }
+        generateWinningNumbers();
+        generateBonusNumber();
 
         LottoResult lottoResult = new LottoResult();
         LottoChecker lottoChecker = new LottoChecker();
@@ -59,6 +41,31 @@ public class LottoController {
         for (int i = 0; i < lottoCount; i++) {
             Lotto lotto = new Lotto(NumberGenerator.generateNumbers());
             lottos.addLotto(lotto);
+        }
+    }
+
+    private void generateWinningNumbers(){
+        while (true) {
+            try {
+                String winningNumbers = inputView.pickWinningNumbers();
+                this.winningNumber = new WinningNumber(winningNumbers);
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private void generateBonusNumber(){
+        while (true) {
+            try {
+                String bonusNumber = inputView.pickBonusNumber();
+                this.bonusNumber = new BonusNumber(bonusNumber);
+                this.bonusNumber.validateIsDuplicatedWithWinningNumbers(winningNumber.getWinningNumbers());
+                break;
+            } catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
         }
     }
 

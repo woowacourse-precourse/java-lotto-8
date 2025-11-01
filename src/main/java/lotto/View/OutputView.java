@@ -12,7 +12,7 @@ import static camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange;
 
 public class OutputView {
 
-    public void printInfoOfLotto(Lottos lottos){
+    public void printLottoCount(Lottos lottos){
 
         int lottoCount = lottos.getLottos().size();
 
