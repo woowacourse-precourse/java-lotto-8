@@ -2,6 +2,7 @@ package lotto.view;
 
 import java.text.DecimalFormat;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import lotto.domain.Lotto;
@@ -37,6 +38,7 @@ public class LottoPrinter {
 
         Arrays.stream(LottoRank.values())
                 .filter(rank -> rank != LottoRank.NONE)
+                .sorted(Comparator.reverseOrder())
                 .forEach(rank -> {
                     int count = matchResult.getOrDefault(rank, 0);
                     System.out.println(rank.getMessage() + " - " + count + "개");
