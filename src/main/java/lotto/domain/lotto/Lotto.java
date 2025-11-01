@@ -19,6 +19,12 @@ public class Lotto {
         return List.copyOf(numbers);
     }
 
+    public int matchNumberCount(Lotto buyLotto) {
+        return (int) buyLotto.getNumbers().stream()
+                .filter(this.numbers::contains)
+                .count();
+    }
+
     private void validate(List<Integer> numbers) {
         validateLottoFormat(numbers);
         validateLottoNumber(numbers);
@@ -48,11 +54,5 @@ public class Lotto {
         if (numbers.size() != result) {
             throw new IllegalArgumentException(DUPLICATE_LOTTO_NUMBER.getMessage());
         }
-    }
-
-    public int matchNumberCount(Lotto buyLotto) {
-        return (int) buyLotto.getNumbers().stream()
-                .filter(this.numbers::contains)
-                .count();
     }
 }

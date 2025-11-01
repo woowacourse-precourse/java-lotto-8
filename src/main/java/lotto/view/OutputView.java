@@ -31,6 +31,6 @@ public class OutputView {
             System.out.printf(rank.getPrintComment(), rankCount.getCount());
         }));
 
-        System.out.printf(TOTAL_RETURN_MESSAGE, winnerResult.getAverageReturn());
+        System.out.printf(TOTAL_RETURN_MESSAGE, winnerResult.getAverage());
     }
 }

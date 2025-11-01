@@ -12,11 +12,17 @@ import static lotto.domain.result.LottoRank.*;
 public class LottoWinnerResult {
 
     private final Map<LottoRank, RankCount> result;
-    private final double averageReturn;
 
     public LottoWinnerResult(LottoWinnerNumber lottoWinnerNumber, List<Lotto> lottos) {
         this.result = resultCalculate(lottoWinnerNumber, lottos);
-        this.averageReturn = getAverage();
+    }
+
+    public Map<LottoRank, RankCount> getResult() {
+        return result;
+    }
+
+    public double getAverage() {
+        return (getSum() / (getLottoCount() * 1000)) * 100;
     }
 
     private Map<LottoRank, RankCount> resultCalculate(LottoWinnerNumber lottoWinnerNumber, List<Lotto> lottos) {
@@ -27,10 +33,6 @@ public class LottoWinnerResult {
         }));
 
         return rankMap;
-    }
-
-    private double getAverage() {
-        return (getSum() / (getLottoCount() * 1000)) * 100;
     }
 
     private double getSum() {
@@ -59,11 +61,4 @@ public class LottoWinnerResult {
         return rank;
     }
 
-    public Map<LottoRank, RankCount> getResult() {
-        return result;
-    }
-
-    public double getAverageReturn() {
-        return averageReturn;
-    }
 }

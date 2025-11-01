@@ -14,6 +14,10 @@ public class BuyAmount {
         this.amount = amount;
     }
 
+    public int buyLottoCount() {
+        return this.amount / LOTTO_UNIT_PRICE.get();
+    }
+
     private void validate(int amount) {
         validateBuyAmount(amount);
         validateDivisionAmount(amount);
@@ -29,13 +33,5 @@ public class BuyAmount {
         if (amount % LOTTO_UNIT_PRICE.get() != REMAIN_VALUE.get()) {
             throw new IllegalArgumentException(NOT_DIVIDED_LOTTO_UNIT_PRICE.getMessage());
         }
-    }
-
-    public int getAmount() {
-        return amount;
-    }
-
-    public int buyLottoCount() {
-        return this.amount / LOTTO_UNIT_PRICE.get();
     }
 }

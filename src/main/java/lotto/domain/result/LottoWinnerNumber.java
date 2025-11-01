@@ -20,18 +20,18 @@ public class LottoWinnerNumber {
         this.bonusNumber = bonusNumber;
     }
 
-    private void validate(List<Integer> mainNumbers, int bonusNumber) {
-        if (mainNumbers.contains(bonusNumber)) {
-            throw new IllegalArgumentException(DUPLICATE_BONUS_NUMBER.getMessage());
-        }
-    }
-
     public LottoRank getLottoMatchRank(Lotto buyLotto) {
 
         int matchCount = mainLottoNumber.matchNumberCount(buyLotto);
         boolean isBonusNumber = bonusNumber.matchBonusNumberCheck(buyLotto.getNumbers());
 
         return calculateRank(matchCount, isBonusNumber);
+    }
+
+    private void validate(List<Integer> mainNumbers, int bonusNumber) {
+        if (mainNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException(DUPLICATE_BONUS_NUMBER.getMessage());
+        }
     }
 
     private LottoRank calculateRank(int matchCount, boolean bonusCheck) {

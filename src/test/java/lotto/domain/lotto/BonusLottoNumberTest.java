@@ -13,7 +13,6 @@ class BonusLottoNumberTest {
         assertThatThrownBy(() -> {
             new LottoBonusNumber(50);
             new LottoBonusNumber(-1);
-        })
-                .isInstanceOf(IllegalArgumentException.class);
+        }).isInstanceOf(IllegalArgumentException.class);
     }
 }
