@@ -1,0 +1,22 @@
+package lotto.common;
+
+public enum ErrorMessage {
+    INVALID_LOTTO_COUNT("로또 번호는 6개여야 합니다."),
+    INVALID_LOTTO_RANGE("로또 번호는 1~45 범위의 숫자여야 합니다."),
+    DUPLICATED_LOTTO_NUMBER("로또 번호는 중복될 수 없습니다."),
+
+    INVALID_WINNING_NUMBER_COUNT("당첨 번호는 6개여야 합니다."),
+    ;
+
+    private static final String PREFIX = "[ERROR] ";
+
+    private final String message;
+
+    ErrorMessage(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return String.format("%s%s", PREFIX, message);
+    }
+}
