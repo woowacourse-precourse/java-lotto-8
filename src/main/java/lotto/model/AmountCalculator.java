@@ -1,7 +1,7 @@
 package lotto.model;
 
-public class LottoCount {
+public class AmountCalculator {
     public int calculateLottoCount(int amount) {
-        return amount/1000;
+        return amount / 1000;
     }
 }

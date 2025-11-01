@@ -5,15 +5,18 @@ import lotto.view.*;
 public class LottoController {
     private final InputView inputView = new InputView();
     private final OutputView outputView = new OutputView();
-    private final LottoCount lottoCount = new LottoCount();
+    private final AmountCalculator amountCalculator = new AmountCalculator();
 
     public void run() {
         int amount = inputView.inputAmount();
-        int count = lottoCount.calculateLottoCount(amount);
-        outputView.printLottoCount(count);
+        int count = amountCalculator.calculateLottoCount(amount);
 
         // 구매한 복권 수 출력
+        outputView.printLottoCount(count);
+
         // 복권 번호 출력
+        Lottos lottos = new Lottos(count);
+
         // 당첨 번호 입력
         // 보너스 번호 입력
         // 당첨 통계 출력
