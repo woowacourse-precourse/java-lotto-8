@@ -43,4 +43,8 @@ public class Lotto {
                 .map(LottoNumber::new)
                 .toList();
     }
+
+    public boolean hasNumber(LottoNumber lottoNumber) {
+        return numbers.contains(lottoNumber);
+    }
 }

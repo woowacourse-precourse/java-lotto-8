@@ -5,6 +5,7 @@ import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
 import lotto.domain.PurchasePrice;
+import lotto.domain.WinnerNumber;
 import lotto.util.Splitter;
 
 public class InputView {
@@ -22,7 +23,16 @@ public class InputView {
         return inputPurchasePrice();
     }
 
-    public static Lotto inputWinningNumbers() {
+    public static WinnerNumber inputWinnerNumber() {
+        try {
+            return new WinnerNumber(inputWinningNumbers(), inputBonusNumber());
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return inputWinnerNumber();
+        }
+    }
+
+    private static Lotto inputWinningNumbers() {
         System.out.println(INPUT_WINNING_NUMBER_MESSAGE);
         try {
             List<Integer> numbers = Splitter.convertToNumbers(Console.readLine());
@@ -33,7 +43,7 @@ public class InputView {
         }
     }
 
-    public static LottoNumber inputBonusNumber() {
+    private static LottoNumber inputBonusNumber() {
         System.out.println(INPUT_BONUS_NUMBER_MESSAGE);
         try {
             return new LottoNumber(inputNumberValue());

@@ -13,6 +13,6 @@ public class Application {
         OutputView.printPurchaseCount(purchasePrice.calculateLottoCount());
         Lottos lottos = new Lottos(purchasePrice.calculateLottoCount());
         OutputView.printLottoNumbers(lottos.getLottos());
-        WinnerNumber winnerNumber = new WinnerNumber(InputView.inputWinningNumbers(), InputView.inputBonusNumber());
+        WinnerNumber winnerNumber = InputView.inputWinnerNumber();
     }
 }
