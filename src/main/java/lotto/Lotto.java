@@ -31,7 +31,6 @@ public class Lotto {
         }
     }
 
-
     private void checkNumbersInRange(List<Integer> numbers) {
         for (int number: numbers) {
             if (number < 1 || number > 45) {
@@ -40,4 +39,7 @@ public class Lotto {
         }
     }
 
+    public List<Integer> getNumbers() {
+        return List.copyOf(this.numbers);
+    }
 }
