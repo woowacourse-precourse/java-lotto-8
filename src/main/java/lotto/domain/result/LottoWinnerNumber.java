@@ -1,8 +1,7 @@
-package lotto.domain;
+package lotto.domain.result;
 
 import lotto.domain.lotto.Lotto;
 import lotto.domain.lotto.LottoBonusNumber;
-import lotto.domain.result.LottoRank;
 
 import java.util.List;
 

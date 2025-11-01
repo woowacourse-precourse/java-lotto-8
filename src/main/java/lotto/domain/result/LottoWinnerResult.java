@@ -1,6 +1,5 @@
 package lotto.domain.result;
 
-import lotto.domain.LottoWinnerNumber;
 import lotto.domain.lotto.Lotto;
 
 import java.util.HashMap;

@@ -1,6 +1,6 @@
 package lotto.controller;
 
-import lotto.domain.LottoWinnerNumber;
+import lotto.domain.result.LottoWinnerNumber;
 import lotto.domain.amount.BuyAmount;
 import lotto.domain.lotto.Lotto;
 import lotto.domain.lotto.LottoBonusNumber;
