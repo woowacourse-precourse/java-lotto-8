@@ -10,6 +10,17 @@ public class PurchaseAmount {
     }
 
     private void validateAmount(int amount) {
+        validatePositive(amount);
+        validateUnit(amount);
+    }
+
+    private void validatePositive(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 1원 이상이어야 합니다.");
+        }
+    }
+
+    private void validateUnit(int amount) {
         if (amount % LOTTO_UNIT_PRICE != 0) {
             throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 1,000원 단위여야 합니다.");
         }
