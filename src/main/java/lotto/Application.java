@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMaker;
+import lotto.view.Input;
 import lotto.view.LottoPrinter;
 
 public class Application {
@@ -12,7 +13,7 @@ public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         LottoPrinter.printPurchaseAmountPrompt();
-        int purchaseAmount = Integer.parseInt(Console.readLine());
+        int purchaseAmount = Input.readPurchaseAmount();
         System.out.println();
         int countOfLottos = purchaseAmount / 1000;
         List<Lotto> lottos = new ArrayList<>();
