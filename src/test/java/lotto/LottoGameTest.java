@@ -1,5 +1,7 @@
 package lotto;
 
+import lotto.controller.LottoGame;
+import lotto.model.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

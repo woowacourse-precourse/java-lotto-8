@@ -1,4 +1,7 @@
-package lotto;
+package lotto.controller;
+
+import lotto.model.*;
+import lotto.view.*;
 
 import java.util.List;
 

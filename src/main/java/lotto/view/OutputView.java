@@ -1,4 +1,8 @@
-package lotto;
+package lotto.view;
+
+import lotto.model.Lotto;
+import lotto.model.LottoResult;
+import lotto.model.WinningRank;
 
 import java.util.List;
 import java.util.Map;

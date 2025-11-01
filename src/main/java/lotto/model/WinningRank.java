@@ -1,4 +1,4 @@
-package lotto;
+package lotto.model;
 
 public enum WinningRank {
     FIRST(6, false, 2_000_000_000),    // 1등: 6개 번호 일치
