@@ -25,6 +25,12 @@
             for (int i = 0; i < count; i++) {
                 randomNumbers.add(generateNumber.get());
             }
+            showRandomNumbers();
+        }
+
+        public void showRandomNumbers() {
+            randomNumbers.stream()
+                    .forEach(randomNumbers -> System.out.println(randomNumbers));
         }
 
 
