@@ -36,6 +36,6 @@ public class OutputUtil {
     }
 
     public static void returnRate(double returnRate) {
-        System.out.println("총 수익률은" + returnRate + "%입니다.");
+        System.out.println("총 수익률은 " + returnRate + "%입니다.");
     }
 }
