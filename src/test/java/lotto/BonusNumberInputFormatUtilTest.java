@@ -20,9 +20,10 @@ class BonusNumberInputFormatUtilTest {
         void 올바른_값이_들어오면_true를_반환한다() {
             //given
             String bonusNumber = "14";
+            BonusNumberInputFormatUtil bonusNumberInputFormatUtil = new BonusNumberInputFormatUtil();
 
             //when
-            boolean result = BonusNumberInputFormatUtil.checkValidation(bonusNumber);
+            boolean result = bonusNumberInputFormatUtil.checkValidation(bonusNumber);
 
             //then
             assertThat(result).isTrue();
@@ -31,8 +32,12 @@ class BonusNumberInputFormatUtilTest {
         @ParameterizedTest
         @MethodSource("provideInvalidBonusNumber")
         void 잘못된_값이_들어오면_예외를_반환한다(String input) {
+            //given
+            BonusNumberInputFormatUtil bonusNumberInputFormatUtil = new BonusNumberInputFormatUtil();
+
+
             //expected
-            Assertions.assertThrows(IllegalArgumentException.class, () -> BonusNumberInputFormatUtil.checkValidation(input));
+            Assertions.assertThrows(IllegalArgumentException.class, () -> bonusNumberInputFormatUtil.checkValidation(input));
         }
 
         private static Stream<Arguments> provideInvalidBonusNumber() {
