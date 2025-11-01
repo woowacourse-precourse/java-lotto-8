@@ -20,6 +20,7 @@ public class LottoController {
         PurchaseAmount purchaseAmount = getPurchaseAmount();
         PurchasedLottos purchasedLottos = getPurchasedLottos(purchaseAmount);
         showPurchasedLottos(purchasedLottos);
+        String winningLotto = getWinningLotto();
     }
 
     private PurchaseAmount getPurchaseAmount() {
@@ -42,6 +43,19 @@ public class LottoController {
     private void showPurchasedLottos(PurchasedLottos purchasedLottos) {
         for (Lotto purchasedLotto : purchasedLottos.getPurchasedLottos()) {
             outputView.printPurchasedLotto(purchasedLotto.getNumbers());
+        }
+    }
+
+    private String getWinningLotto() {
+        while (true) {
+            try {
+                outputView.requestWinningNumber();
+                String winningNumber = inputView.inputWinningNumber();
+                return winningNumber;
+            } catch (IllegalArgumentException e) {
+                outputView.printError(e);
+
+            }
         }
 
     }

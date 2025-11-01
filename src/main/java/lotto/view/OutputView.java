@@ -20,4 +20,8 @@ public class OutputView {
         System.out.println(numbers
         );
     }
+
+    public void requestWinningNumber() {
+        System.out.println("\n당첨 번호를 입력해 주세요.");
+    }
 }
