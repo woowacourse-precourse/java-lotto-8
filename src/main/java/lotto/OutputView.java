@@ -28,6 +28,7 @@ public class OutputView {
         
         Map<WinningRank, Integer> statistics = result.getStatistics();
         
+        // 5등부터 1등까지 순서대로 출력
         printRankStatistics(WinningRank.FIFTH, statistics.get(WinningRank.FIFTH));
         printRankStatistics(WinningRank.FOURTH, statistics.get(WinningRank.FOURTH));
         printRankStatistics(WinningRank.THIRD, statistics.get(WinningRank.THIRD));
@@ -40,23 +41,44 @@ public class OutputView {
         System.out.println(message + " - " + count + "개");
     }
 
+    // 당첨 등수에 따른 출력 메시지 반환
     private String getRankMessage(WinningRank rank) {
         if (rank == WinningRank.FIRST) {
-            return "6개 일치 (2,000,000,000원)";
+            return getFirstRankMessage();
         }
         if (rank == WinningRank.SECOND) {
-            return "5개 일치, 보너스 볼 일치 (30,000,000원)";
+            return getSecondRankMessage();
         }
         if (rank == WinningRank.THIRD) {
-            return "5개 일치 (1,500,000원)";
+            return getThirdRankMessage();
         }
         if (rank == WinningRank.FOURTH) {
-            return "4개 일치 (50,000원)";
+            return getFourthRankMessage();
         }
         if (rank == WinningRank.FIFTH) {
-            return "3개 일치 (5,000원)";
+            return getFifthRankMessage();
         }
         return "";
+    }
+    
+    private String getFirstRankMessage() {
+        return "6개 일치 (2,000,000,000원)";
+    }
+    
+    private String getSecondRankMessage() {
+        return "5개 일치, 보너스 볼 일치 (30,000,000원)";
+    }
+    
+    private String getThirdRankMessage() {
+        return "5개 일치 (1,500,000원)";
+    }
+    
+    private String getFourthRankMessage() {
+        return "4개 일치 (50,000원)";
+    }
+    
+    private String getFifthRankMessage() {
+        return "3개 일치 (5,000원)";
     }
 
     public void printProfitRate(double profitRate) {
