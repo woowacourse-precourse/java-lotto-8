@@ -6,6 +6,7 @@ import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoMatcher;
+import lotto.domain.LottoProfitCalculator;
 import lotto.domain.LottoRank;
 import lotto.domain.WinningLotto;
 import lotto.domain.WinningNumber;
@@ -34,5 +35,8 @@ public class Application {
 
         HashMap<LottoRank, Integer> matchResult = LottoMatcher.match(lottos, winningLotto);
         LottoPrinter.printMatchStatistics(matchResult);
+
+        double profitRate = LottoProfitCalculator.calculateProfitRate(matchResult, purchaseAmount);
+        System.out.println(profitRate);
     }
 }

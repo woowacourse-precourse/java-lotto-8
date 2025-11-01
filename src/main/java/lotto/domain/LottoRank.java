@@ -24,6 +24,10 @@ public enum LottoRank {
         return message;
     }
 
+    public int getReward() {
+        return reward;
+    }
+
     public static LottoRank of(int matchCount, boolean bonusMatch) {
         if (matchCount == 6) return FIRST;
         if (matchCount == 5 && bonusMatch) return SECOND;
