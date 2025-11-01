@@ -2,10 +2,13 @@ package lotto.controller;
 import lotto.model.*;
 import lotto.view.*;
 
+import java.util.List;
+
 public class LottoController {
     private final InputView inputView = new InputView();
     private final OutputView outputView = new OutputView();
     private final AmountCalculator amountCalculator = new AmountCalculator();
+    private final LottoNumberParser lottoNumberParser = new LottoNumberParser();
 
     public void run() {
         int amount = inputView.inputAmount();
@@ -19,6 +22,8 @@ public class LottoController {
         outputView.printLottos(lottos.getLottos());
 
         // 당첨 번호 입력
+        String inputLotto = inputView.inputNumbers();
+
         // 보너스 번호 입력
         // 당첨 통계 출력
         // 수익률 출력
