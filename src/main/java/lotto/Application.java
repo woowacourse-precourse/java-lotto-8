@@ -41,45 +41,31 @@ public class Application {
     
     // 올바른 구입 금액을 입력받을 때까지 반복
     private static int getPurchaseAmount(InputView inputView) {
-        while (true) {
-            try {
-                return inputView.readPurchaseAmount();
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
+        return getValidInput(inputView::readPurchaseAmount);
     }
     
     // 올바른 당첨 번호와 보너스 번호를 입력받을 때까지 반복
     private static WinningNumbers getWinningNumbers(InputView inputView) {
+        return getValidInput(() -> {
+            List<Integer> winningNumbers = getValidInput(inputView::readWinningNumbers);
+            int bonusNumber = getValidInput(inputView::readBonusNumber);
+            return new WinningNumbers(winningNumbers, bonusNumber);
+        });
+    }
+    
+    // 유효한 입력을 받을 때까지 반복하는 공통 메서드
+    private static <T> T getValidInput(InputSupplier<T> supplier) {
         while (true) {
             try {
-                List<Integer> winningNumbers = getValidWinningNumbers(inputView);
-                int bonusNumber = getValidBonusNumber(inputView);
-                return new WinningNumbers(winningNumbers, bonusNumber);
+                return supplier.get();
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
     }
     
-    private static List<Integer> getValidWinningNumbers(InputView inputView) {
-        while (true) {
-            try {
-                return inputView.readWinningNumbers();
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
-    }
-    
-    private static int getValidBonusNumber(InputView inputView) {
-        while (true) {
-            try {
-                return inputView.readBonusNumber();
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
+    @FunctionalInterface
+    private interface InputSupplier<T> {
+        T get() throws IllegalArgumentException;
     }
 }
