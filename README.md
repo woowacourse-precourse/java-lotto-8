@@ -73,6 +73,8 @@ public static List<Integer> pickUniqueNumbersInRange(
 
 ### 클래스 만들기
 세분화된 문장을 바탕으로 클래스를 만들어보자<br>
+<details>
+<summary>Lotto클래스 </summary>
 우선 Lotto번호를 저장해둘 Lotto클래스 필요할것 같다. 근데 이 클래스는 문제에서 주어졌기 때문에 우선 고려 X<br>
 그리고 Lotto 발행하는 클래스, 로또번호와 당첨번호를 비교해서 등수를 파악하는 클래스, 수익률 계산하는 클래스, 입,출력클래스, 입출력과 데이터구조를 변환해주는 클래스 일단 6개클래스로 구분해둔다.
 
@@ -166,9 +168,48 @@ public List<Integer> getNumbers(){
         return numbers;
     }
 ```
+</details>
+<br><br>
 
+그다음은 로또발행기를 만들어 보자
+<details>
+<summary>LottoMachine클래스</summary>
+ 
+LottoMachine클래스는 사용자에게 입력받은 금액에 맞춰 로또를 발행하는 클래스다.
 
+즉 금액을 입력하고 로또 묶음을 반환해야되는 기능을 해야되기때문에 입력금액에 맞게 로또묶음이 발행되는지 테스트코드를 먼저 만들어보자
+```java
+@Test
+    void 입력금액에_따라_로또_묶음이_발행된다(){
+        LottoMachine machine = new LottoMachine();
+
+        assertThat(machine.generateLottos(1000)).hasSize(1);
+        assertThat(machine.generateLottos(5000)).hasSize(5);
+    }
+```
+아직 코드를 구현하지 않았기때문에 테스트는 당연히실패 
+이제 코드를 구현해보면 금액을 입력받고 Lotto객체가 저장되는 List를 만들어 반환해야되므로
+```java
+public List<Lotto> genereateLottos(int money){
+    return lottos
+}
+``` 
+메소드 선언하고 내부 로직을만들면
+```java
+int count = money / 1000;
+List<Lotto> lottos = new ArrayList<>();
+for(int i=0; i<count; i++){
+    lottos.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6)));
+}
+```
+이제 코드 작성하고 테스트 해보자.
+![](https://velog.velcdn.com/images/rla405/post/455d9e55-327b-4dfd-988f-4901c5d8ed8c/image.png)
+
+테스트 성공완료
 
 </details>
+
+</details>
+
 
 
