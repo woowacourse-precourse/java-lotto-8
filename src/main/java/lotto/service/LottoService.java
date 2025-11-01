@@ -39,9 +39,17 @@
             Collections.sort(numbers);
         }
 
+        public void calculateEarningRate(int totalPrice) {
+            int winningAmount = result.getWinningAmount();
 
-        public void print() {
+            double rate = winningAmount / (double) totalPrice * 100;
+            System.out.println("총 수익률은 " + String.format("%.1f", rate) + "%입니다.");
+        }
+
+
+        public void print(int totalPrice) {
             result.printResult();
+            calculateEarningRate(totalPrice);
         }
 
 

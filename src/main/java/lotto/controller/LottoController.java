@@ -39,7 +39,7 @@ public class LottoController {
         lottoService.initWinning();
 
         lottoService.evaluateWinningResults(bonusNum, lotto);
-        lottoService.print();
+        lottoService.print(totalPrice);
     }
 
     private Object getInputValue(Input input) {
