@@ -1,6 +1,8 @@
 package lotto;
 
+import java.util.ArrayList;
 import java.util.List;
+import model.MatchManager;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -16,5 +18,16 @@ public class Lotto {
         }
     }
 
+    public Rank calculateRank(WinningNumbers winningNumbers) {
+        int matchCount = MatchManager.countMatches(winningNumbers.numbers(),this.numbers);
+        boolean bonusMatched = MatchManager.bonusMatch(winningNumbers.bonusNumber(),this.numbers);
+        return Rank.of(matchCount,bonusMatched);
+    }
+
+    public long amount(WinningNumbers winningNumbers){
+        Rank rank = calculateRank(winningNumbers);
+        return rank.prize();
+    }
     // TODO: 추가 기능 구현
+
 }
