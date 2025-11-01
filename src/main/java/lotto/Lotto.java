@@ -63,27 +63,8 @@ public class Lotto {
 
     //index 반환
     private static int getRank(int matchCount, Lotto lotto, int bonusLotto) {
-        if (matchCount == 6) {
-            return 4; // 1등
-        }
-
-        if (matchCount == 5 && lotto.getNumbers().contains(bonusLotto)) {
-            return 3; // 2등
-        }
-
-        if (matchCount == 5) {
-            return 2; // 3등
-        }
-
-        if (matchCount == 4) {
-            return 1; // 4등
-        }
-
-        if (matchCount == 3) {
-            return 0; // 5등
-        }
-
-        return -1;
+        LottoRank rank = LottoRank.from(matchCount, lotto.getNumbers().contains(bonusLotto));
+        return rank.ordinal() - 1;
     }
 
     // TODO: 추가 기능 구현

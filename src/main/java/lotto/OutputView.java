@@ -29,7 +29,7 @@ public class OutputView {
                 + 1500000 * winningStatistics.get(2)
                 + 30000000 * winningStatistics.get(3)
                 + 2000000000 * winningStatistics.get(4))
-        ) / (ticketCount * 1000) * 100; // 구입금액 반영
+        ) / (ticketCount * 1000) * 100;
     }
 
 }
