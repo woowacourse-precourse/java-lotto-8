@@ -67,4 +67,7 @@ public class PurchaseAmount {
         }
     }
 
+    public int getValue() {
+        return value;
+    }
 }
