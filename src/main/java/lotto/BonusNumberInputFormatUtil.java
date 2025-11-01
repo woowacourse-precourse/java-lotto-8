@@ -4,25 +4,25 @@ public class BonusNumberInputFormatUtil {
     private static final Integer MAX_THRESHOLD = 45;
     private static final Integer MIN_THRESHOLD = 1;
 
-    public boolean checkValidation(String input) {
+    public static boolean checkValidation(String input) {
         validateNull(input);
         validateType(input);
         return true;
     }
 
-    private void validateRange(int bonusNumber) {
+    private static void validateRange(int bonusNumber) {
         if (bonusNumber < MIN_THRESHOLD || bonusNumber > MAX_THRESHOLD) {
             throw new IllegalArgumentException("[Error] 보너스 번호는 1 - 45 사잇값 이어야 합니다.");
         }
     }
 
-    private void validateNull(String input) {
+    private static void validateNull(String input) {
         if (input == null) {
             throw new IllegalArgumentException("[Error] 보너스 번호를 입력해주세요.");
         }
     }
 
-    private void validateType(String input) {
+    private static void validateType(String input) {
         try {
             int bonusNumber = Integer.parseInt(input);
             validateRange(bonusNumber);

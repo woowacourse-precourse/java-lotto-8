@@ -20,10 +20,9 @@ class AmountInputFormatUtilTest {
         void 올바른_금액을_입력하면_true를_반환한다() {
             //given
             String amount = "2000";
-            AmountInputFormatUtil amountInputFormatUtil = new AmountInputFormatUtil();
 
             //when
-            boolean validationResult = amountInputFormatUtil.checkValidation(amount);
+            boolean validationResult = AmountInputFormatUtil.checkValidation(amount);
 
             //then
             assertThat(validationResult).isTrue();
@@ -32,11 +31,8 @@ class AmountInputFormatUtilTest {
         @ParameterizedTest
         @MethodSource("provideInvalidAmount")
         void 잘못된_금액을_입력하면_예외를_반환한다(String input) {
-            //given
-            AmountInputFormatUtil amountInputFormatUtil = new AmountInputFormatUtil();
-
             //expected
-            Assertions.assertThrows(IllegalArgumentException.class, () -> amountInputFormatUtil.checkValidation(input));
+            Assertions.assertThrows(IllegalArgumentException.class, () -> AmountInputFormatUtil.checkValidation(input));
         }
 
         private static Stream<Arguments> provideInvalidAmount() {
