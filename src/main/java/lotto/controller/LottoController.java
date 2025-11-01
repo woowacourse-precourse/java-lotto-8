@@ -1,11 +1,13 @@
 package lotto.controller;
 
-import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import lotto.Lotto;
 import lotto.LottoUtil;
 import lotto.service.LottoService;
-import lotto.view.PurchaseAmountInput;
+import lotto.view.*;
 import lotto.view.output.ConsoleOutput;
+
+import java.util.List;
 
 public class LottoController {
 
@@ -19,21 +21,26 @@ public class LottoController {
     public void run() {
 
         ConsoleOutput.printPurchaseAmount();
-        int price = PurchaseAmountInput.readPrice();
+        int totalPrice = (Integer) getInputValue(new RetryProxyInput(new PurchaseAmountInput()));
 
-        LottoUtil.validateAmount(price);
-        int ticketCount = LottoUtil.purchaseLotto(price);
+        int ticketCount = LottoUtil.purchaseLotto(totalPrice);
 
 
         lottoService.generateTickets(ticketCount, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
 
         ConsoleOutput.printLottoInputNumber();
+        List<Integer> numbers =  (List<Integer>)getInputValue(new RetryProxyInput(new WinningNumbersInput()));
+        Lotto lotto = new Lotto(numbers);
         ConsoleOutput.printBonusNumber();
-        int bonusNum = Integer.parseInt(Console.readLine());
+        int bonusNum = (Integer) getInputValue(new RetryProxyInput(new BonusNumberInput()));
         lottoService.initWinning();
 
 
         lottoService.evaluateWinningResults(bonusNum);
         lottoService.print();
+    }
+
+    private Object getInputValue(Input input) {
+        return input.readInput();
     }
 }
