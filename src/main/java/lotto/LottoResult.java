@@ -5,6 +5,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+
+
 public class LottoResult {
     private final Map<Rank, Integer> result = new EnumMap<>(Rank.class);
 
@@ -19,5 +21,14 @@ public class LottoResult {
 
     public Map<Rank, Integer> getResult() {
         return Collections.unmodifiableMap(result);
+    }
+
+    public double calculateEarningRate(int money) {
+        double totalPrize = result.entrySet().stream()
+                .mapToDouble(entry -> entry.getKey().getAward() * entry.getValue())
+                .sum();
+
+        double before = (totalPrize / money) * 100;
+        return Math.round(before * 10)/ 10.0;
     }
 }
