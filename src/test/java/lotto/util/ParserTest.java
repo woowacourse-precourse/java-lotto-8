@@ -1,5 +1,6 @@
 package lotto.util;
 
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -12,6 +13,6 @@ public class ParserTest {
     void parse_StringToInteger(String input, int expected) {
         int actual = Parser.parseStringToInt(input);
 
-        assertThat(actual).isEqualTo(expected);
+        Assertions.assertThat(actual).isEqualTo(expected);
     }
 }
