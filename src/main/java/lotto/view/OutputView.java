@@ -20,16 +20,16 @@ public class OutputView {
         System.out.println("당첨 통계");
         System.out.println("---------");
 
-        for (Rank rank : Rank.values()) {
-            if (rank == Rank.NONE) continue; // 꽝은 출력 안 함
-
+        // 순서 고정
+        Rank[] order = {Rank.FIFTH, Rank.FOURTH, Rank.THIRD, Rank.SECOND, Rank.FIRST};
+        for (Rank rank : order) {
             int count = result.getResult().getOrDefault(rank, 0);
             if (rank == Rank.SECOND) {
-                System.out.printf("5개 일치, 보너스 볼 일치 (%d원) - %d개%n",
-                        rank.getAward(), count);
+                System.out.printf("5개 일치, 보너스 볼 일치 (%s원) - %d개%n",
+                        String.format("%,d", rank.getAward()), count);
             } else {
-                System.out.printf("%d개 일치 (%d원) - %d개%n",
-                        rank.getMatch(), rank.getAward(), count);
+                System.out.printf("%d개 일치 (%s원) - %d개%n",
+                        rank.getMatch(), String.format("%,d", rank.getAward()), count);
             }
         }
     }
