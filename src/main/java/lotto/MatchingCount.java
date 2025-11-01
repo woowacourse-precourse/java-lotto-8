@@ -39,6 +39,6 @@ public enum MatchingCount {
         for (MatchingCount matchingCount : values()) {
             if (matchingCount.matchingCount == count) return matchingCount;
         }
-        throw new IllegalArgumentException("[Error] 해당되는 매칭 숫자가 존재하지 않습니다.");
+        throw new IllegalArgumentException("[ERROR] 해당되는 매칭 숫자가 존재하지 않습니다.");
     }
 }

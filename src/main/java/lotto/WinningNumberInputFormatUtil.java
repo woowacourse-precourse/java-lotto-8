@@ -17,7 +17,7 @@ public class WinningNumberInputFormatUtil {
 
     private static void validateNull(String input) {
         if (input == null) {
-            throw new IllegalArgumentException("[Error] 로또 번호를 입력해주세요.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호를 입력해주세요.");
         }
     }
 
@@ -30,7 +30,7 @@ public class WinningNumberInputFormatUtil {
             validateSize(parsedLottoNumbers.size());
             return parsedLottoNumbers;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[Error] 로또 번호로 숫자를 입력해주세요.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호로 숫자를 입력해주세요.");
         }
     }
 
@@ -38,20 +38,20 @@ public class WinningNumberInputFormatUtil {
         int lottoNumberSize = lottoNumbers.size();
         int noDuplicationSize = new HashSet<>(lottoNumbers).size();
         if (lottoNumberSize != noDuplicationSize) {
-            throw new IllegalArgumentException("[Error] 로또 번호는 중복되면 안됩니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되면 안됩니다.");
         }
     }
 
     private static void validateRange(List<Integer> lottoNumbers) {
         List<Integer> sortedLottoNumbers = lottoNumbers.stream().sorted().toList();
         if (sortedLottoNumbers.getFirst() < MIN_THRESHOLD || sortedLottoNumbers.getLast() > MAX_THRESHOLD) {
-            throw new IllegalArgumentException("[Error] 로또 번호는 1 - 45 사잇값 이어야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1 - 45 사잇값 이어야 합니다.");
         }
     }
 
     private static void validateSize(int size) {
         if(size != LOTTO_NUMBER_SIZE) {
-            throw new IllegalArgumentException("[Error] 로또 번호는 6개여야합니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야합니다.");
         }
     }
 
