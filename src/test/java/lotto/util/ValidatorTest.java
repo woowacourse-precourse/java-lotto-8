@@ -39,4 +39,12 @@ public class ValidatorTest {
         Assertions.assertThatThrownBy(() -> Validator.validatePurchaseMoney(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("당첨 번호의 입력 형식이 틀리면 예외를 발생시킨다.")
+    @ParameterizedTest
+    @ValueSource(strings = {"1,2,3,4;5", "1,2,", ".", ","})
+    void validate_invalidCharacterAndPattern(String input) {
+        Assertions.assertThatThrownBy(() -> Validator.validateWinning(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
