@@ -37,7 +37,7 @@ class LottoTest {
         Lotto testLotto = new Lotto(List.of(6,5,4,3,2,1));
 
         assertThat(testLotto.getNumbers())
-                .hasSize(6)
+                .contains(1,2,3,4,5,6)
                 .isSorted();
     }
 }
