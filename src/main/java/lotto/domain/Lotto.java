@@ -7,7 +7,6 @@ import java.util.Set;
 
 public class Lotto {
 
-    private static final int NUMBER_COUNT = 6;
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -34,8 +33,8 @@ public class Lotto {
     }
 
     private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != NUMBER_COUNT) {
-            throw new IllegalArgumentException(String.format("로또 번호는 %d개여야 합니다.", NUMBER_COUNT));
+        if (numbers.size() != LottoConstants.NUMBER_COUNT) {
+            throw new IllegalArgumentException(String.format("로또 번호는 %d개여야 합니다.", LottoConstants.NUMBER_COUNT));
         }
     }
 
