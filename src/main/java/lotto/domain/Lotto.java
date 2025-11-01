@@ -15,6 +15,7 @@ public class Lotto {
     private void validate(List<Integer> numbers) {
         validateLottoCount(numbers);
         validateLottoNumberRange(numbers);
+        validateDuplicatedNumber(numbers);
     }
 
     private void validateLottoCount(List<Integer> numbers) {
@@ -26,6 +27,12 @@ public class Lotto {
     private void validateLottoNumberRange(List<Integer> numbers) {
         if (numbers.stream().anyMatch(number -> number < LottoConstants.LOTTO_MIN_NUMBER || number > LottoConstants.LOTTO_MAX_NUMBER)) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 1~45 범위의 숫자여야 합니다.");
+        }
+    }
+
+    private void validateDuplicatedNumber(List<Integer> numbers) {
+        if (numbers.stream().distinct().count() != LottoConstants.LOTTO_COUNT) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }
     }
 
