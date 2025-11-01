@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import lotto.domain.dto.LottoDto;
+import lotto.domain.dto.LottosDto;
 
 public class Lottos {
     List<Lotto> lottos = new ArrayList<>();
@@ -22,6 +24,14 @@ public class Lottos {
         }
 
         return new WinningResult(ranks);
+    }
+
+    public LottosDto getLottos() {
+        List<LottoDto> lottoDtos = new ArrayList<>();
+        for (Lotto lotto : lottos) {
+            lottoDtos.add(lotto.getNumbers());
+        }
+        return new LottosDto(lottoDtos);
     }
 
     private void addRank(Map<Rank, Integer> ranks, Rank rank) {

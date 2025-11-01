@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lotto.domain.dto.LottoDto;
 
 public class Lotto {
 
@@ -24,6 +25,10 @@ public class Lotto {
         }
 
         return count;
+    }
+
+    public LottoDto getNumbers() {
+        return new LottoDto(List.copyOf(numbers));
     }
 
     private void validate(List<Integer> numbers) {
@@ -58,5 +63,4 @@ public class Lotto {
         Collections.sort(numbers);
         return Collections.unmodifiableList(numbers);
     }
-
 }
