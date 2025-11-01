@@ -40,14 +40,26 @@ public class InputView {
         }
     }
 
+    public static int getBonusNumber(Lotto winner) {
+        while(true) {
+            try{
+                System.out.println("보너스 번호를 입력해 주세요.");
+                String input = Console.readLine().trim();
+
+                validBonusNumber(input, winner);
+
+                return Integer.parseInt(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
     private static void validPurchasePrice(String purchasePrice) {
 
-        int price = 0;
-        try {
-            price = Integer.parseInt(purchasePrice);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 유효한 숫자를 입력해주세요.");
-        }
+        validNumber(purchasePrice);
+
+        int price = Integer.parseInt(purchasePrice);
 
         if (price < 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 음수일 수 없습니다.");
@@ -67,18 +79,35 @@ public class InputView {
         }
 
         for (String numStr : numbers) {
-            numStr = numStr.trim();
+            validNumber(numStr.trim());
 
-            int num;
-            try {
-                num = Integer.parseInt(numStr);
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("[ERROR] 모든 번호는 숫자여야 합니다.");
-            }
+            int num = Integer.parseInt(numStr.trim());
 
             if (num < 1 || num > 45) {
                 throw new IllegalArgumentException("[ERROR] 번호는 1과 45 사이여야 합니다.");
             }
+        }
+    }
+
+    private static void validBonusNumber(String input, Lotto winner) {
+        validNumber(input);
+
+        int num = Integer.parseInt(input);
+
+        if (num < 1 || num > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1과 45 사이여야 합니다.");
+        }
+
+        if (winner.getNumbers().contains(num)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
+
+    private static void validNumber(String input) {
+        try {
+            Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자여야 합니다.");
         }
     }
 }

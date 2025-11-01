@@ -13,5 +13,7 @@ public class Application {
         }
         OutputView.printPurchaseLottos(lottos);
         Lotto winner = InputView.getWinner();
+
+        int bonusNumber = InputView.getBonusNumber(winner);
     }
 }
