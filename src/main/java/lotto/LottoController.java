@@ -32,6 +32,7 @@ public class LottoController {
         outputView.printBonusNumberRequest();
         BonusNumber bonusNumber = BonusNumber.from(inputView.readInput(), winningNumber);
         Result result = Result.of(lottos, winningNumber, bonusNumber);
-
+        outputView.printResult(result.getResult());
+        outputView.printProfitRate(result.getPrize(), purchaseAmount.getAmount());
     }
 }

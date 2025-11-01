@@ -26,4 +26,12 @@ public class Result {
     public Map<Rank, Integer> getResult() {
         return Map.copyOf(winningResult);
     }
+
+    public long getPrize() {
+        long prize = 0;
+        for (Rank rank : winningResult.keySet()) {
+            prize += (long) rank.getPrize() * winningResult.get(rank);
+        }
+        return prize;
+    }
 }
