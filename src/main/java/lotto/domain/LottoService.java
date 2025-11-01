@@ -1,29 +1,35 @@
 package lotto.domain;
 
 import lotto.Lotto;
+import lotto.domain.WinningLotto;
 
 import java.util.List;
 
 public class LottoService {
-    private int totalPrize = 0;
+    public int evaluateResults(List<Lotto> lottos, WinningLotto winningLotto) {
+        Lotto answer = winningLotto.getLotto();
+        int bonus = winningLotto.getBonusNumber();
 
-    public void evaluateResults(List<Lotto> lottos, Lotto answer, int bonus) {
+        int currentTotalPrize = 0;
         for(Lotto lotto: lottos) {
-            int matches = 0;
+            int matches = getMatches(lotto, answer);
             LottoResult result;
-            for(int num : lotto.getNumbers()) {
-                if(answer.getNumbers().contains(num)) {
-                    matches++;
-                }
-            }
+
             boolean hasBonus = lotto.getNumbers().contains(bonus);
             result = LottoResult.findGrade(matches, hasBonus);
             Counter.getInstance().increment(result);
-            totalPrize += result.getPrize();
+            currentTotalPrize += result.getPrize();
         }
+        return currentTotalPrize;
     }
 
-    public int getTotalPrize() {
-        return totalPrize;
+    private int getMatches(Lotto lotto, Lotto answer){
+        int matches = 0;
+        for(int num : lotto.getNumbers()) {
+            if(answer.getNumbers().contains(num)) {
+                matches++;
+            }
+        }
+        return matches;
     }
 }

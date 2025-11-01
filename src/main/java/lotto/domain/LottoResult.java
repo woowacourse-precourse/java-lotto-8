@@ -33,10 +33,21 @@ public enum LottoResult {
     }
 
     public static LottoResult findGrade(int matches, boolean hasBonus) {
-        for(LottoResult result: values()) {
-            if(result.matches == matches && result.hasBonus == hasBonus) return result;
+        if (matches == 6) {
+            return FIRST;
         }
-
+        if (matches == 5 && hasBonus) {
+            return SECOND;
+        }
+        if (matches == 5) {
+            return THIRD;
+        }
+        if (matches == 4) {
+            return FOURTH;
+        }
+        if (matches == 3) {
+            return FIFTH;
+        }
         return ETC;
     }
 }

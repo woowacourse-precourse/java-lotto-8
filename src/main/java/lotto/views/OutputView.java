@@ -29,7 +29,6 @@ public class OutputView {
         for (int i = results.length - 1; i >= 0; i--) {
             LottoResult result = results[i];
             if (result.getMatches() == -1) continue;
-
             int matches = result.getMatches();
             String bonusText = "";
             if(result.getHasBonus()) {
@@ -38,8 +37,7 @@ public class OutputView {
             int prize = result.getPrize();
             int count = counter.getCount(result);
 
-            System.out.printf("%d개 일치%s (%,d원) - %d개%n",
-                    matches, bonusText, prize, count);
+            System.out.printf("%d개 일치%s (%,d원) - %d개%n", matches, bonusText, prize, count);
         }
     }
 

@@ -2,6 +2,7 @@ package lotto.views;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.Lotto;
+import lotto.domain.LottoConfig;
 
 import java.util.Arrays;
 import java.util.List;
@@ -16,8 +17,6 @@ public class InputView {
                 money = parseInput(input);
                 validateMoney(money);
                 break;
-            } catch (NumberFormatException e) {
-                System.out.println("[ERROR] 숫자만 입력 가능합니다.");
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
@@ -26,66 +25,39 @@ public class InputView {
     }
 
     public Lotto readWinningNumbers() {
-        Lotto answer;
         while(true) {
             System.out.println();
             System.out.println("당첨 번호를 입력해 주세요.");
             try {
                 String input = Console.readLine();
-                String[] tokens = splitByComma(input);
-                validateTokens(tokens);
-
-                List<Integer> numbers = Arrays.stream(tokens)
-                        .map(token -> {
-                            int number = parseInput(token);
-                            validateNumber(number);
-                            return number;
-                        })
-                        .collect(java.util.stream.Collectors.toSet()).stream().toList();
-                answer = new Lotto(numbers);
-
-                validateDuplicate(numbers);
-
-                break;
-            } catch(NumberFormatException e) {
-                System.out.println("[ERROR] 숫자만 입력 가능합니다.");
+                return createLottoFromInput(input);
             } catch(IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
-
-        return answer;
     }
 
-    public int readBonusNumber(Lotto answer) {
-        int bonus;
-        while(true) {
-            System.out.println();
-            System.out.println("보너스 번호를 입력해 주세요.");
-            try {
-                String input = Console.readLine();
-                bonus = parseInput(input);
-                validateNumber(bonus);
-                validateBonusNumberDuplicate(answer, bonus);
-                break;
-            } catch(NumberFormatException e) {
-                System.out.println("[ERROR] 숫자만 입력 가능합니다 ");
-            } catch(IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
+    private Lotto createLottoFromInput(String input) {
+        String[] tokens = splitByComma(input);
+        validateTokens(tokens);
 
-        return bonus;
+        List<Integer> numbers = Arrays.stream(tokens)
+                .map(this::parseInput)
+                .toList();
+
+        return new Lotto(numbers);
     }
 
-    public void validateNumber(int number) {
-        if(number >= 46 || number <= 0) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
-        }
+    public int readBonusNumber() {
+        System.out.println();
+        System.out.println("보너스 번호를 입력해 주세요.");
+        return parseInput(Console.readLine());
     }
+
+    
 
     public void validateMoney(int money) {
-        if (money < 1000) {
+        if (money < LottoConfig.LOTTO_PRICE) {
             throw new IllegalArgumentException("[ERROR] 금액이 너무 적습니다.");
         }
     }
@@ -110,23 +82,15 @@ public class InputView {
         for (String token: tokens) {
             String trimmed = token.trim();
 
-            for (char c: trimmed.toCharArray()) {
-                if (c < '0' || c > '9') {
-                    throw new IllegalArgumentException("[ERROR] 로또 번호는 숫자와 콤마(,)만 입력 가능합니다.");
-                }
+            subValidateToken(trimmed.toCharArray());
+        }
+    }
+
+    private void subValidateToken(char[] trimmedArray) {
+        for (char c: trimmedArray) {
+            if (c < '0' || c > '9') {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 숫자와 콤마(,)만 입력 가능합니다.");
             }
-        }
-    }
-
-    public void validateDuplicate(List<Integer> numbers){
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호에 중복된 숫자가 있습니다.");
-        }
-    }
-
-    public void validateBonusNumberDuplicate(Lotto answer, int bonus) {
-        if(answer.getNumbers().contains(bonus)) {
-            throw new IllegalArgumentException("[ERROR] 이미 당첨 번호에 있는 번호입니다.");
         }
     }
 }

@@ -2,6 +2,7 @@ package lotto.utils;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.Lotto;
+import lotto.domain.LottoConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +14,6 @@ public class LottoGenerator {
         List<Lotto> lottos = new ArrayList<>();
         for(int i = 0; i < lottoCount; i++) {
             Lotto lotto = generateSingleLotto();
-            lotto.sort();
             lottos.add(lotto);
         }
 
@@ -21,6 +21,10 @@ public class LottoGenerator {
     }
 
     private static Lotto generateSingleLotto() {
-        return new Lotto(new ArrayList<>(Randoms.pickUniqueNumbersInRange(1,45,6)));
+        return new Lotto(new ArrayList<>(Randoms.pickUniqueNumbersInRange(
+                LottoConfig.MIN_LOTTO_NUMBER,
+                LottoConfig.MAX_LOTTO_NUMBER,
+                LottoConfig.LOTTO_NUMBER_COUNT
+        )));
     }
 }
