@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import lotto.port.NumberGenerator;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +16,7 @@ class PurchasedLottosStatisticsTest {
     void 여러_로또의_등수를_집계한다() {
         NumberGenerator stub = createGeneratorWithVariousTickets();
 
-        PurchasedLottos purchased = PurchasedLottos.buy(3, stub);
+        PurchasedLottos purchased = createPurchasedLottos(3, stub);
 
         WinningLotto winning = new WinningLotto(List.of(1, 2, 3, 4, 5, 6), 7);
 
@@ -39,5 +41,12 @@ class PurchasedLottosStatisticsTest {
         );
         AtomicInteger idx = new AtomicInteger();
         return () -> tickets.get(idx.getAndIncrement());
+    }
+
+    private PurchasedLottos createPurchasedLottos(int count, NumberGenerator generator) {
+        List<Lotto> created = IntStream.range(0, count)
+                .mapToObj(i -> new Lotto(generator.generate()))
+                .collect(Collectors.toList());
+        return new PurchasedLottos(created);
     }
 }
