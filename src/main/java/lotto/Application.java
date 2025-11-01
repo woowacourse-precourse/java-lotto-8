@@ -8,11 +8,14 @@ import lotto.domain.WinningNumbers;
 import lotto.input.InputManager;
 import lotto.input.PurchasePriceReader;
 import lotto.input.WinningNumbersReader;
+import lotto.output.PurchaseCountPrinter;
 
 public class Application {
     public static void main(String[] args) {
 
         PurchasePrice purchasePrice = inputPurchasePrice();
+        printPurchaseCount(purchasePrice);
+
         Lottos lottos = generateLottos(purchasePrice);
         WinningNumbers winningNumbers = inputWinningNumbers();
         BonusNumber bonusNumber = inputBonusNumber(winningNumbers);
@@ -21,6 +24,10 @@ public class Application {
 
     private static PurchasePrice inputPurchasePrice() {
         return InputManager.read(new PurchasePriceReader());
+    }
+
+    private static void printPurchaseCount(PurchasePrice purchasePrice) {
+        PurchaseCountPrinter.print(purchasePrice.calculateLottoCount());
     }
 
     private static Lottos generateLottos(PurchasePrice purchasePrice) {
