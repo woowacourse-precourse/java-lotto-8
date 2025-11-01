@@ -5,20 +5,31 @@ import java.util.List;
 
 public class LottoMatcher {
 
-    public static  HashMap<Integer, Integer> match(List<Lotto> lottos, WinningLotto winningLotto) {
-        HashMap<Integer, Integer> result = new HashMap<>();
+    public static  HashMap<LottoRank, Integer> match(List<Lotto> lottos, WinningLotto winningLotto) {
+        HashMap<LottoRank, Integer> result = new HashMap<>();
         for (int i = 0; i < lottos.size(); i++) {
-            int count = 0;
             Lotto lotto = lottos.get(i);
-            List<Integer> numbers = lotto.getNumbers();
-            for (int j = 0; j < numbers.size(); j++) {
-                int number = numbers.get(j);
-                if (winningLotto.getWinningNumber().contains(number)) {
-                    count++;
-                }
+            int matchCount = countMatchedNumbers(lotto, winningLotto);
+            boolean bonusMatch = false;
+            if (matchCount == 5) {
+                bonusMatch = isBonusMatched(lotto, winningLotto.getBonusNumber().getNumber());
             }
-            result.put(count, result.getOrDefault(count, 0) + 1);
+            result.put(LottoRank.of(matchCount, bonusMatch), result.getOrDefault(matchCount, 0) + 1);
         }
         return result;
+    }
+
+    private static int countMatchedNumbers(Lotto lotto, WinningLotto winningLotto) {
+        int count = 0;
+        for (int number : lotto.getNumbers()) {
+            if (winningLotto.getWinningNumber().contains(number)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static boolean isBonusMatched(Lotto lotto, int bonusNUmber) {
+        return lotto.getNumbers().contains(bonusNUmber);
     }
 }

@@ -6,6 +6,7 @@ import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoMatcher;
+import lotto.domain.LottoRank;
 import lotto.domain.WinningLotto;
 import lotto.domain.WinningNumber;
 import lotto.view.Input;
@@ -31,9 +32,10 @@ public class Application {
 
         WinningLotto winningLotto = new WinningLotto(winningNumber, bonusNumber);
 
-        HashMap<Integer, Integer> matchResult = LottoMatcher.match(lottos, winningLotto);
-        for (Integer matchCount : matchResult.keySet()) {
-            System.out.println(matchCount + "개 일치: " + matchResult.get(matchCount) + "개");
+        HashMap<LottoRank, Integer> matchResult = LottoMatcher.match(lottos, winningLotto);
+        for (LottoRank rank : matchResult.keySet()) {
+            int count = matchResult.get(rank);
+            System.out.println(rank.getMessage() + ": " + count + "개");
         }
     }
 }
