@@ -7,15 +7,15 @@ import java.util.stream.Collectors;
 
 public class InputView {
 
-    public int readLottoPrice() {
+    public int readLottoPurchaseAmount() {
         String input = Console.readLine();
         validateNotNullOrBlank(input);
         validateConvertibleToInteger(input);
 
-        int lottoPrice = Integer.parseInt(input);
-        validateDivisibleBy1000(lottoPrice);
+        int lottoPurchaseAmount = Integer.parseInt(input);
+        validateDivisibleBy1000(lottoPurchaseAmount);
 
-        return lottoPrice;
+        return lottoPurchaseAmount;
     }
 
     public List<Integer> readPrizeNumbers() {

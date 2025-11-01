@@ -22,9 +22,9 @@ public class LottoController {
     }
 
     public void run() {
-        outputView.queryForLottoPrice();
-        int lottoPrice = inputView.readLottoPrice();
-        int lottoCount = lottoPrice / LOTTO_PRICE;
+        outputView.queryForLottoPurchase();
+        int lottoPurchaseAmount = inputView.readLottoPurchaseAmount();
+        int lottoCount = lottoPurchaseAmount / LOTTO_PRICE;
 
         outputView.printLottoCount(lottoCount);
         List<Lotto> lottos = purchaseLottos(lottoCount);
