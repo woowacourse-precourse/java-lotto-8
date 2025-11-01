@@ -37,4 +37,8 @@ public class Lotto {
             throw new IllegalArgumentException(ErrorMessage.DUPLICATE_IS_NOT_ALLOWED.getErrorMessage());
         }
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
 }
