@@ -34,6 +34,10 @@ public class PurchasePrice {
         }
     }
 
+    public int calculateLottoCount() {
+        return value / PRICE_UNIT;
+    }
+
     public int getValue() {
         return value;
     }

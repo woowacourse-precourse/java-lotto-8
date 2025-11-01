@@ -78,4 +78,14 @@ class PurchasePriceTest {
                     .hasMessageContaining(ERROR_MESSAGE_PREFIX);
         }
     }
+
+    @Test
+    @DisplayName("생성된 PurchasePrice로 부터 calculteLottoCount()를 통해 구매 수량을 구할 수 있다.")
+    void calculateLottoCount_test() {
+
+        PurchasePrice purchasePrice = PurchasePrice.of(10_000);
+        int lottoCount = purchasePrice.calculateLottoCount();
+
+        assertThat(lottoCount).isEqualTo(10);
+    }
 }

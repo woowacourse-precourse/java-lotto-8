@@ -20,5 +20,10 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("로또 번호에 LOTTO_NUMBER_MIN ~ LOTTO_NUMBER_MAX 외의 값이 있다면 예외가 발생한다.")
+    @Test
+    void lotto_range_test() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 100)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }

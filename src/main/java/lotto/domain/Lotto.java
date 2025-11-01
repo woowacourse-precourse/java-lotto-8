@@ -1,8 +1,17 @@
 package lotto.domain;
 
+import static lotto.exception.ErrorMessageConstants.INVALID_LOTTO_RANGE;
+import static lotto.exception.ErrorMessageConstants.INVALID_LOTTO_SIZE;
+import static lotto.exception.ErrorMessageConstants.INVALID_LOTTO_UNIQUE;
+
 import java.util.List;
 
 public class Lotto {
+
+    public static final int LOTTO_NUMBER_SIZE = 6;
+    public static final int LOTTO_NUMBER_MIN = 1;
+    public static final int LOTTO_NUMBER_MAX = 45;
+
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -10,11 +19,24 @@ public class Lotto {
         this.numbers = numbers;
     }
 
+    public static Lotto of(List<Integer> numbers) {
+        return new Lotto(numbers);
+    }
+
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers.size() != LOTTO_NUMBER_SIZE) {
+            throw new IllegalArgumentException(INVALID_LOTTO_SIZE);
+        }
+
+        for (Integer number : numbers) {
+            if (number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX) {
+                throw new IllegalArgumentException(INVALID_LOTTO_RANGE);
+            }
+        }
+
+        if (numbers.stream().distinct().count() != numbers.size()) {
+            throw new IllegalArgumentException(INVALID_LOTTO_UNIQUE);
         }
     }
 
-    // TODO: 추가 기능 구현
 }
