@@ -22,8 +22,16 @@ public class WinningResult {
 
         for (String s : winningResult.keySet()) {
             WinningRank winningRank = WinningRank.valueOf(s);
-            System.out.println(winningRank.getMessage() + " : " + winningResult.get(s) + "개");
+            System.out.println(winningRank.getMessage() + winningResult.get(s) + "개");
         }
+    }
+
+    public int getWinningAmount() {
+        return winningResult.keySet()
+                .stream()
+                .filter(i -> winningResult.get(i) != 0)
+                .mapToInt(i -> WinningRank.valueOf(i).getPrice())
+                .sum();
     }
 
     public int totalWinning() {
