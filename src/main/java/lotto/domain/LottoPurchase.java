@@ -6,7 +6,7 @@ public class LottoPurchase {
     private final int count;
 
     public LottoPurchase(int purchaseMoney) {
-        validateMinPrice(purchaseMoney);
+        validate(purchaseMoney);
         this.count = calculatePurchaseCount(purchaseMoney);
     }
 
@@ -14,9 +14,20 @@ public class LottoPurchase {
         return purchaseMoney / LOTTO_PRICE_UNIT;
     }
 
+    private void validate(int purchaseMoney) {
+        validateMinPrice(purchaseMoney);
+        validateUnit(purchaseMoney);
+    }
+
     private void validateMinPrice(int purchaseMoney) {
         if (purchaseMoney < LOTTO_PRICE_UNIT) {
             throw new IllegalArgumentException("[ERROR] 로또 최소 구입 금액은 1000원 입니다.");
+        }
+    }
+
+    private void validateUnit(int purchaseMoney) {
+        if (purchaseMoney % LOTTO_PRICE_UNIT != 0) {
+            throw new IllegalArgumentException("[ERROR] 로또 구매 단위는 1000원 입니다.");
         }
     }
 }
