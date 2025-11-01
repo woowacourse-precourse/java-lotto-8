@@ -42,7 +42,7 @@ public class LottoController {
 
     private void showPurchasedLottos(PurchasedLottos purchasedLottos) {
         for (Lotto purchasedLotto : purchasedLottos.getPurchasedLottos()) {
-            outputView.printPurchasedLotto(purchasedLotto.getNumbers());
+            outputView.printPurchasedLotto(purchasedLotto.getLottoNumbers());
         }
     }
 

@@ -7,11 +7,11 @@ public class Lotto {
     public static final int LOTTO_NUMBER_MIN = 1;
     public static final int LOTTO_NUMBER_MAX = 45;
     public static final int LOTTO_NUMBER_COUNT = 6;
-    private final List<Integer> numbers;
+    private final List<Integer> LottoNumbers;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.LottoNumbers = numbers;
     }
 
     private void validate(List<Integer> numbers) {
@@ -20,8 +20,9 @@ public class Lotto {
         }
     }
 
-    public List<Integer> getNumbers() {
-        return numbers;
+
+    public List<Integer> getLottoNumbers() {
+        return LottoNumbers;
     }
 
 }
