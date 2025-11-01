@@ -48,4 +48,8 @@ public class OutputView {
         double rate = Math.round((double) (prize * 1000) / purchaseAmount) / 10.0;
         System.out.println("총 수익률은 " + rate + "%입니다.");
     }
+
+    public void printExceptionMessage(IllegalArgumentException e) {
+        System.out.println("[ERROR] " + e.getMessage());
+    }
 }

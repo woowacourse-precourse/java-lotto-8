@@ -22,7 +22,7 @@ class RankNumberTest {
     void 당첨번호를_6개_입력하지않으면_예외가_발생한다(String winningNumberInput) {
         assertThatThrownBy(() -> WinningNumber.from(winningNumberInput))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("[ERROR] 로또 번호는 6개여야 합니다.");
+                .hasMessage("로또 번호는 6개여야 합니다.");
     }
 
     @ParameterizedTest
