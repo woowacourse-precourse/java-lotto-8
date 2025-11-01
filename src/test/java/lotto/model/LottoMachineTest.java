@@ -13,6 +13,6 @@ class LottoMachineTest {
     @Test
     void publishLotteries() {
         LottoMachine lottoMachine = new LottoMachine();
-        assertThat(lottoMachine.publishLotteries(3000)).hasSize(3);
+        assertThat(lottoMachine.publishLotteries(new PayAmount(3000))).hasSize(3);
     }
 }
