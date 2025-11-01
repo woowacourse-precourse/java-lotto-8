@@ -31,6 +31,12 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("로또 번호가 중복 되면")
+    void checkIfDuplicate() {
+        assertThatThrownBy(()->new Lotto(List.of(1,1,2,3,4,5)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
     @DisplayName("Lotto 클래스의 getNumbers 함수는 저장된 숫자를 오름차순으로 반환한다.")
     @Test
     void getNumbersTest() {
