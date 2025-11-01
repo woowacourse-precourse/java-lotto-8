@@ -28,4 +28,12 @@ public class Money {
             throw new IllegalArgumentException(INVALID_UNIT);
         }
     }
+
+    public int calculateLottoCount() {
+        return amount / LOTTO_PRICE;
+    }
+
+    public int value() {
+        return amount;
+    }
 }
