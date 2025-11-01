@@ -3,6 +3,7 @@ package lotto.controller;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.service.LottoService;
+import lotto.view.ConsoleOutput;
 
 public class LottoController {
 
@@ -15,7 +16,7 @@ public class LottoController {
 
     public void run() {
 
-        System.out.println("구입금액을 입력해 주세요.");
+        ConsoleOutput.printPurchaseAmount();
         int price = Integer.parseInt(Console.readLine());
 
         int lottoCount = price / 1000;
