@@ -12,14 +12,24 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
+        numbers.forEach(this::validateRange);
+        validateSize(numbers);
+        validateDuplicate(numbers);
+    }
+
+    private void validateRange(int number) {
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1 ~ 45여야 합니다.");
+        }
+    }
+
+    private void validateSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
-        numbers.forEach(number -> {
-            if (number < 1 || number > 45) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 1 ~ 45여야 합니다.");
-            }
-        });
+    }
+
+    private void validateDuplicate(List<Integer> numbers) {
         if (new HashSet<>(numbers).size() != numbers.size()) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않아야 합니다.");
         }
