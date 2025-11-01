@@ -5,12 +5,15 @@ import lotto.application.port.inbound.model.LottoRow;
 import lotto.application.port.inbound.model.Result;
 import lotto.application.port.inbound.model.WinningLottoRow;
 import lotto.application.port.inbound.model.WinningStatistic;
+import lotto.interfaces.adapter.outbound.OutputMessages;
 import lotto.interfaces.adapter.outbound.WinningPlaceMessage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -35,7 +38,12 @@ class CalculateProfitServiceTest {
         List<WinningStatistic> winningStatistics = result.winningStatistics();
 
         // then
-        assertThat(output(winningStatistics))
+        String winningStatisticsBody = winningStatistics.stream()
+                .sorted(Comparator.comparingInt(WinningStatistic::ordinal).reversed())
+                .map(this::formatStatLine)
+                .collect(Collectors.joining(""));
+
+        assertThat(winningStatisticsBody)
                 .contains("3개 일치 (5,000원) - 1개", "4개 일치 (50,000원) - 0개",
                         "5개 일치 (1,500,000원) - 0개", "5개 일치, 보너스 볼 일치 (30,000,000원) - 0개",
                         "6개 일치 (2,000,000,000원) - 0개");
@@ -48,14 +56,9 @@ class CalculateProfitServiceTest {
                 .toList();
     }
 
-    private String output(List<WinningStatistic> winningStatistics) {
-        return String.join(" ", winningStatistics.stream()
-                .map(winningStatistic ->
-                        WinningPlaceMessage.findByCode(winningStatistic.code()).concat(" - ")
-                                .concat(String.valueOf(winningStatistic.quantity()))
-                                .concat("개"))
-                .map(String::trim)
-                .toList());
+    private String formatStatLine(WinningStatistic winningStatistics) {
+        String message = WinningPlaceMessage.findByCode(winningStatistics.code());
+        return OutputMessages.WINNING_RESULT_STATISTICS_BODY.formatObject(message, winningStatistics.quantity());
     }
 
 }

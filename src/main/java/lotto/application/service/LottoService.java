@@ -23,31 +23,31 @@ public class LottoService implements LottoUseCase {
 
     @Override
     public long validatePurchaseMoney(long purchaseMoneyValue) {
-        return 0;
+        return generateTicketUseCase.validatePurchaseMoney(purchaseMoneyValue);
     }
 
     @Override
     public long calculatePurchaseAbleLottoCount(long purchaseMoneyValue) {
-        return 0;
+        return generateTicketUseCase.calculatePurchaseAbleLottoCount(purchaseMoneyValue);
     }
 
     @Override
     public List<LottoRow> createLottoTickets(long purchaseAbleLottoCount) {
-        return List.of();
+        return generateTicketUseCase.createLottoTickets(purchaseAbleLottoCount);
     }
 
     @Override
     public LottoRow validateWinningNumbers(List<Integer> numbers) {
-        return null;
+        return winningLottoUseCase.validateWinningNumbers(numbers);
     }
 
     @Override
     public WinningLottoRow validateBonusAndCompose(LottoRow lottoRow, int bonusNumber) {
-        return null;
+        return winningLottoUseCase.validateBonusAndCompose(lottoRow, bonusNumber);
     }
 
     @Override
     public Result calculateProfitResult(long money, List<LottoRow> lottoRows, WinningLottoRow winningLottoRow) {
-        return null;
+        return calculateProfitUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
     }
 }

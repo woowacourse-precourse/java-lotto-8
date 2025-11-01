@@ -3,150 +3,131 @@ package lotto.application.service;
 import lotto.application.port.inbound.LottoUseCase;
 import lotto.application.port.inbound.model.LottoRow;
 import lotto.application.port.inbound.model.Result;
+import lotto.application.port.inbound.model.WinningLottoRow;
 import lotto.application.port.inbound.model.WinningStatistic;
 import lotto.application.port.outbound.LottoNumberGenerator;
-import lotto.application.port.outbound.Provider;
-import lotto.domain.common.PurchaseMoney;
-import lotto.domain.lotto.*;
+import lotto.interfaces.adapter.inbound.input.LottoInput;
+import lotto.interfaces.adapter.inbound.parse.LottoNumberParser;
+import lotto.interfaces.adapter.inbound.parse.Parser;
+import lotto.interfaces.adapter.outbound.OutputMessages;
 import lotto.interfaces.adapter.outbound.WinningPlaceMessage;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 
 class LottoServiceTest {
+    private static final DecimalFormat decimalFormat = new DecimalFormat("#,##0.0");
     private static final List<Integer> WINNING_NUMBERS = List.of(1, 2, 3, 4, 5, 6);
     private static final int BONUS_NUMBER = 7;
     private static final List<List<Integer>> FIXED_LOTTO_NUMBERS = List.of(
-            List.of(8, 12, 23, 41, 42, 43), List.of(3, 5, 11, 16, 32, 38),
+            List.of(8, 21, 23, 41, 42, 43), List.of(3, 5, 11, 16, 32, 38),
             List.of(7, 11, 16, 35, 36, 44), List.of(1, 8, 11, 31, 41, 42),
             List.of(13, 14, 16, 38, 42, 45), List.of(7, 11, 30, 40, 42, 43),
-            List.of(2, 13, 22, 32, 38, 45), List.of(1, 3, 5, 14, 22, 45));
-    private LottoUseCase lottoUseCase;
-    private FixedLottoGenerator fixedLottoGenerator;
-    private LottoTicketsFactory lottoTicketsFactory;
-    private LottoPorts lottoPorts;
+            List.of(2, 13, 22, 32, 38, 45), List.of(1, 3, 5, 14, 22, 45)
+    );
 
-    @BeforeEach
-    void init() {
-        fixedLottoGenerator = new FixedLottoGenerator(FIXED_LOTTO_NUMBERS);
-        lottoTicketsFactory = new LottoTicketsFactory(fixedLottoGenerator);
-        lottoPorts = new LottoPorts(new MockPurchaseProvider(), new MockLottoTicket(), new MockWinningLottoProvider());
-        lottoUseCase = new LottoService(lottoPorts, lottoTicketsFactory);
-    }
+    private final FixedLottoGenerator fixedLottoGenerator = new FixedLottoGenerator(FIXED_LOTTO_NUMBERS);
+    private final LottoTicketsFactory lottoTicketsFactory = new LottoTicketsFactory(fixedLottoGenerator);
+    private final LottoUseCase lottoUseCase = new LottoService(
+            new RandomGenerateTicketService(lottoTicketsFactory),
+            new WinningLottoService(),
+            new CalculateProfitService()
+    );
 
     @Test
-    @DisplayName("구입 가능 금액 테스트")
-    void 구입_가능_금액_테스트() {
+    @DisplayName("통합 테스트")
+    void 통합_테스트() {
         // give
-        long purchaseAbleLottoCount = lottoUseCase.calculatePurchaseAbleLottoCount(8000);
+        LottoInput mockLottoInput = new MockLottoInput("8000", "1,2,3,4,5,6", "7");
 
-        // when && then
+        // when
+        long money = lottoUseCase.validatePurchaseMoney(mockLottoInput.askPurchaseMoney());
+        long purchaseAbleLottoCount = lottoUseCase.calculatePurchaseAbleLottoCount(money);
+
+        List<LottoRow> lottoRows = lottoUseCase.createLottoTickets(purchaseAbleLottoCount);
+        List<List<Integer>> lottoTickets = lottoRows.stream()
+                .map(LottoRow::numbers)
+                .toList();
+
+        LottoRow lottoRow = lottoUseCase.validateWinningNumbers(mockLottoInput.askNumbers());
+        WinningLottoRow winningLottoRow = lottoUseCase.validateBonusAndCompose(lottoRow, mockLottoInput.askBonusNumber());
+
+        Result result = lottoUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
+
+        // then
+        assertThat(money).isEqualTo(8000);
         assertThat(purchaseAbleLottoCount).isEqualTo(8);
-    }
+        assertThat(lottoTickets).isEqualTo(FIXED_LOTTO_NUMBERS);
 
-    @Test
-    @DisplayName("로또 티켓 생성 테스트")
-    void 로또_티켓_생성_테스트() {
-        // give
-        long purchaseAbleLottoCount = lottoUseCase.calculatePurchaseAbleLottoCount(8000);
+        assertThat(winningLottoRow.numbers()).isEqualTo(WINNING_NUMBERS);
+        assertThat(winningLottoRow.bonusNumber()).isEqualTo(BONUS_NUMBER);
+        assertThat(result.totalAmountPercentage().compareTo(new BigDecimal("62.5")) == 0).isTrue();
 
-        // when
-        List<LottoRow> lottoTickets = lottoUseCase.createLottoTickets(purchaseAbleLottoCount);
-
-        // then
-        assertThat(lottoTickets).isNotNull();
-        assertThat(lottoTickets)
-                .extracting(LottoRow::numbers)
-                .contains(
-                        List.of(8, 12, 23, 41, 42, 43), List.of(3, 5, 11, 16, 32, 38),
-                        List.of(7, 11, 16, 35, 36, 44), List.of(1, 8, 11, 31, 41, 42),
-                        List.of(13, 14, 16, 38, 42, 45), List.of(7, 11, 30, 40, 42, 43),
-                        List.of(2, 13, 22, 32, 38, 45), List.of(1, 3, 5, 14, 22, 45)
+        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.totalAmountPercentage()))
+                .isEqualTo("""
+                        구입금액을 입력해 주세요.
+                        
+                        8개를 구매했습니다.
+                        [8, 21, 23, 41, 42, 43]
+                        [3, 5, 11, 16, 32, 38]
+                        [7, 11, 16, 35, 36, 44]
+                        [1, 8, 11, 31, 41, 42]
+                        [13, 14, 16, 38, 42, 45]
+                        [7, 11, 30, 40, 42, 43]
+                        [2, 13, 22, 32, 38, 45]
+                        [1, 3, 5, 14, 22, 45]
+                        
+                        당첨 번호를 입력해 주세요.
+                        
+                        보너스 번호를 입력해 주세요.
+                        
+                        당첨 통계
+                        ---
+                        3개 일치 (5,000원) - 1개
+                        4개 일치 (50,000원) - 0개
+                        5개 일치 (1,500,000원) - 0개
+                        5개 일치, 보너스 볼 일치 (30,000,000원) - 0개
+                        6개 일치 (2,000,000,000원) - 0개
+                        총 수익률은 62.5%입니다."""
                 );
-
     }
 
-    @Test
-    @DisplayName("최종 결과 테스트")
-    void 최종_결과_테스트() {
-        // give
-        long purchaseAbleLottoCount = lottoUseCase.calculatePurchaseAbleLottoCount(8000);
-        lottoUseCase.createLottoTickets(purchaseAbleLottoCount);
-        lottoUseCase.registerWinningLotto(WINNING_NUMBERS);
-        lottoUseCase.registerBonusNumber(BONUS_NUMBER);
+    private String output(long purchaseAbleLottCount, List<LottoRow> lottoRows, List<WinningStatistic> winningStatistics, BigDecimal totalAmountPercentage) {
+        String ticketsBlock = lottoRows.stream()
+                .map(LottoRow::numbers)
+                .map(OutputMessages.PURCHASE_LOTTO_TICKETS_BODY::formatObject)
+                .collect(Collectors.joining(""));
 
-
-        // when
-        Result compute = lottoUseCase.compute();
-        BigDecimal profit = compute.totalAmountPercentage();
-        List<WinningStatistic> winningStatistics = compute.winningStatistics();
-
-
-        // then
-        assertThat(compute).isNotNull();
-        assertThat(output(winningStatistics)).contains("3개 일치 (5,000원) - 1개", "4개 일치 (50,000원) - 0개",
-                "5개 일치 (1,500,000원) - 0개", "5개 일치, 보너스 볼 일치 (30,000,000원) - 0개",
-                "6개 일치 (2,000,000,000원) - 0개");
-        assertThat(profit.compareTo(new BigDecimal("62.5")) == 0).isTrue();
+        String winningStatisticsBody = winningStatistics.stream()
+                .sorted(Comparator.comparingInt(WinningStatistic::ordinal).reversed())
+                .map(this::formatStatLine)
+                .collect(Collectors.joining(""));
+        return StringJoiner(purchaseAbleLottCount, totalAmountPercentage, ticketsBlock, winningStatisticsBody);
     }
 
-    private static String output(List<WinningStatistic> winningStatistics) {
-        return String.join(" ", winningStatistics.stream()
-                .map(winningStatistic ->
-                        WinningPlaceMessage.findByCode(winningStatistic.code()).concat(" - ")
-                                .concat(String.valueOf(winningStatistic.quantity()))
-                                .concat("개"))
-                .map(String::trim)
-                .toList());
+    private String StringJoiner(long purchaseAbleLottCount, BigDecimal totalAmountPercentage, String ticketsBlock, String winningStatisticsBody) {
+        return String.join("",
+                OutputMessages.PURCHASE_MONEY_PROMPT.formatObject(),
+                OutputMessages.PURCHASE_LOTTO_TICKETS_HEADER.formatObject(purchaseAbleLottCount),
+                ticketsBlock,
+                OutputMessages.WINNING_NUMBER_PROMPT.formatObject(),
+                OutputMessages.BONUS_NUMBER_PROMPT.formatObject(),
+                OutputMessages.WINNING_RESULT_HEADER.formatObject(),
+                winningStatisticsBody,
+                OutputMessages.WINNING_RESULT_PROFIT_BODY.formatObject(decimalFormat.format(totalAmountPercentage)));
     }
 
-    private static final class MockPurchaseProvider implements Provider<PurchaseMoney> {
-        private PurchaseMoney purchaseMoney;
-
-        @Override
-        public void save(PurchaseMoney purchaseMoney) {
-            this.purchaseMoney = purchaseMoney;
-        }
-
-        @Override
-        public Optional<PurchaseMoney> get() {
-            return Optional.ofNullable(purchaseMoney);
-        }
-    }
-
-    private static final class MockLottoTicket implements Provider<LottoTickets> {
-        private LottoTickets lottoTickets;
-
-        @Override
-        public void save(LottoTickets lottoTickets) {
-            this.lottoTickets = lottoTickets;
-        }
-
-        @Override
-        public Optional<LottoTickets> get() {
-            return Optional.ofNullable(lottoTickets);
-        }
-    }
-
-    private static final class MockWinningLottoProvider implements Provider<WinningLotto> {
-        private WinningLotto winningLotto;
-
-        @Override
-        public void save(WinningLotto winningLotto) {
-            this.winningLotto = winningLotto;
-        }
-
-        @Override
-        public Optional<WinningLotto> get() {
-            return Optional.ofNullable(winningLotto);
-        }
+    private String formatStatLine(WinningStatistic winningStatistics) {
+        String message = WinningPlaceMessage.findByCode(winningStatistics.code());
+        return OutputMessages.WINNING_RESULT_STATISTICS_BODY.formatObject(message, winningStatistics.quantity());
     }
 
     private static final class FixedLottoGenerator implements LottoNumberGenerator {
@@ -163,6 +144,34 @@ class LottoServiceTest {
         @Override
         public List<Integer> generate() {
             return fixedNumbers.get((index++) % size);
+        }
+    }
+
+    private static final class MockLottoInput implements LottoInput {
+        private final Parser<List<Integer>> parser = new LottoNumberParser();
+        private final String money;
+        private final String winningNumbers;
+        private final String bonusNumber;
+
+        public MockLottoInput(String money, String winningNumbers, String bonusNumber) {
+            this.money = money;
+            this.winningNumbers = winningNumbers;
+            this.bonusNumber = bonusNumber;
+        }
+
+        @Override
+        public List<Integer> askNumbers() {
+            return parser.parse(winningNumbers);
+        }
+
+        @Override
+        public long askPurchaseMoney() {
+            return Long.parseLong(money);
+        }
+
+        @Override
+        public int askBonusNumber() {
+            return Integer.parseInt(bonusNumber);
         }
     }
 }
