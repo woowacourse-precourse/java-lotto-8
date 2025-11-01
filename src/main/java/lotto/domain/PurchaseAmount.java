@@ -19,8 +19,12 @@ public class PurchaseAmount {
         return new PurchaseAmount(num);
     }
 
+    public int getTicketCount() {
+        return value / LOTTO_PRICE;
+    }
+
     private static void validateAmount(int value) {
-        if (value % LOTTO_PRICE != 0){
+        if (value % LOTTO_PRICE != 0) {
             throw new IllegalArgumentException(INVALID_PURCHASE_AMOUNT.getMessage(LOTTO_PRICE));
         }
     }
