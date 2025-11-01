@@ -1,5 +1,9 @@
 package lotto.view;
 
+import static lotto.global.StringFormats.ERROR_INPUT_NULL_OR_BLANK;
+import static lotto.global.StringFormats.ERROR_NOT_CONVERTIBLE_TO_INTEGER;
+import static lotto.global.StringFormats.ERROR_PURCHASE_AMOUNT_NOT_DIVISIBLE;
+
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
@@ -37,7 +41,7 @@ public class InputView {
 
     private void validateNotNullOrBlank(String input) {
         if (input == null || input.isBlank()) {
-            throw new IllegalArgumentException("[ERROR] 값이 입력되지 않았습니다.");
+            throw new IllegalArgumentException(ERROR_INPUT_NULL_OR_BLANK);
         }
     }
 
@@ -45,13 +49,13 @@ public class InputView {
         try {
             Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자를 입력해야 합니다.");
+            throw new IllegalArgumentException(ERROR_NOT_CONVERTIBLE_TO_INTEGER);
         }
     }
 
     private void validateDivisibleBy1000(int input) {
         if (input % 1000 != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.");
+            throw new IllegalArgumentException(ERROR_PURCHASE_AMOUNT_NOT_DIVISIBLE);
         }
     }
 }
