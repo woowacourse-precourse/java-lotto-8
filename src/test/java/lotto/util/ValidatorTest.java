@@ -14,6 +14,10 @@ public class ValidatorTest {
     void validate_input_emptyOrNull(String input) {
         Assertions.assertThatThrownBy(() -> Validator.validatePurchaseMoney(input))
                 .isInstanceOf(IllegalArgumentException.class);
+        Assertions.assertThatThrownBy(() -> Validator.validateWinning(input))
+                .isInstanceOf(IllegalArgumentException.class);
+        Assertions.assertThatThrownBy(() -> Validator.validateBonus(input))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @DisplayName("숫자가 아닌 다른 값을 입력할 경우 예외를 발생시킨다.")
@@ -21,6 +25,10 @@ public class ValidatorTest {
     @ValueSource(strings = {",300", "?", "5000/", "\n"})
     void validate_invalidPattern(String input) {
         Assertions.assertThatThrownBy(() -> Validator.validatePurchaseMoney(input))
+                .isInstanceOf(IllegalArgumentException.class);
+        Assertions.assertThatThrownBy(() -> Validator.validateWinning(input))
+                .isInstanceOf(IllegalArgumentException.class);
+        Assertions.assertThatThrownBy(() -> Validator.validateBonus(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
