@@ -28,11 +28,11 @@ class LottoTest {
     void 로또_번호가_범위를_벗어나면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Lotto.ErrorMessages.INVALID_NUMBER_RANGE);
+                .hasMessage(ErrorMessages.INVALID_NUMBER_RANGE);
 
         assertThatThrownBy(() -> new Lotto(List.of(0, 2, 3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Lotto.ErrorMessages.INVALID_NUMBER_RANGE);
+                .hasMessage(ErrorMessages.INVALID_NUMBER_RANGE);
     }
 
     @DisplayName("로또 번호는 생성 시 오름차순으로 정렬되어 저장된다.")
@@ -57,6 +57,6 @@ class LottoTest {
     void 로또_번호의_개수가_6개_미만이면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Lotto.ErrorMessages.INVALID_LOTTO_SIZE);
+                .hasMessage(ErrorMessages.INVALID_LOTTO_SIZE);
     }
 }
