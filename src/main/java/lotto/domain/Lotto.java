@@ -32,10 +32,8 @@ public class Lotto {
         }
     }
 
-    public List<Integer> getNumbers() {
-        return numbers.stream()
-                .map(LottoNumber::getNumber)
-                .toList();
+    public List<LottoNumber> getNumbers() {
+        return List.copyOf(numbers);
     }
 
     private static List<LottoNumber> convertToLottoNumbers(List<Integer> numbers) {
