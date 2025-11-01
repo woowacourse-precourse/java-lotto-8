@@ -8,6 +8,7 @@ import lotto.domain.WinningNumbers;
 import lotto.input.InputManager;
 import lotto.input.PurchasePriceReader;
 import lotto.input.WinningNumbersReader;
+import lotto.output.LottosPrinter;
 import lotto.output.PurchaseCountPrinter;
 
 public class Application {
@@ -17,6 +18,8 @@ public class Application {
         printPurchaseCount(purchasePrice);
 
         Lottos lottos = generateLottos(purchasePrice);
+        printLottos(lottos);
+
         WinningNumbers winningNumbers = inputWinningNumbers();
         BonusNumber bonusNumber = inputBonusNumber(winningNumbers);
 
@@ -32,6 +35,10 @@ public class Application {
 
     private static Lottos generateLottos(PurchasePrice purchasePrice) {
         return LottosGenerator.generate(purchasePrice);
+    }
+
+    private static void printLottos(Lottos lottos) {
+        LottosPrinter.print(lottos);
     }
 
     private static WinningNumbers inputWinningNumbers() {

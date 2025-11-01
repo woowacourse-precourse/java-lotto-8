@@ -5,6 +5,7 @@ import static lotto.exception.ErrorMessageConstants.INVALID_LOTTO_SIZE;
 import static lotto.exception.ErrorMessageConstants.INVALID_LOTTO_UNIQUE;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Lotto {
 
@@ -39,4 +40,10 @@ public class Lotto {
         }
     }
 
+    public String toString() {
+
+        return "[" + numbers.stream()
+                .map(String::valueOf)
+                .collect(Collectors.joining(", ")) + "]";
+    }
 }

@@ -17,4 +17,8 @@ public class Lottos {
         return values.size();
     }
 
+    public List<Lotto> getValues() {
+        return values;
+    }
+
 }
