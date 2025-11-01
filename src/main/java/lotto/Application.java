@@ -7,14 +7,14 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import lotto.adapter.RandomNumberGenerator;
+import lotto.adapter.ResultFormatter;
 import lotto.application.LottoGenerator;
-import lotto.domain.Lotto;
-import lotto.domain.LottoRank;
-import lotto.domain.Money;
-import lotto.domain.PurchasedLottos;
-import lotto.domain.PurchasedLottosStatistics;
-import lotto.domain.ResultFormatter;
-import lotto.domain.WinningLotto;
+import lotto.domain.aggregate.PurchasedLottos;
+import lotto.domain.aggregate.PurchasedLottosStatistics;
+import lotto.domain.entity.Lotto;
+import lotto.domain.rule.LottoRank;
+import lotto.domain.vo.Money;
+import lotto.domain.vo.WinningLotto;
 import lotto.exception.CustomException;
 
 public class Application {

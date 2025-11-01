@@ -2,6 +2,7 @@ package lotto.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import lotto.domain.rule.LottoRank;
 import org.junit.jupiter.api.Test;
 
 class LottoRankTest {

@@ -1,4 +1,4 @@
-package lotto.domain;
+package lotto.domain.rule;
 
 public enum LottoRank {
     FIRST(6, false, 2_000_000_000L),

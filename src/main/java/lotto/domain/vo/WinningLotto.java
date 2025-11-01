@@ -1,9 +1,10 @@
-package lotto.domain;
+package lotto.domain.vo;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import lotto.domain.entity.Lotto;
 import lotto.exception.ErrorCode;
 import lotto.exception.InvalidInputException;
 

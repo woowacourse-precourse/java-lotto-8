@@ -1,7 +1,7 @@
 package lotto.application;
 
 import java.util.List;
-import lotto.domain.Lotto;
+import lotto.domain.entity.Lotto;
 import lotto.port.NumberGenerator;
 
 public class LottoGenerator {

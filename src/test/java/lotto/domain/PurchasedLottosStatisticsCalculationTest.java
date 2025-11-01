@@ -3,6 +3,9 @@ package lotto.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.Map;
+import lotto.domain.aggregate.PurchasedLottosStatistics;
+import lotto.domain.rule.LottoRank;
+import lotto.domain.vo.Money;
 import org.junit.jupiter.api.Test;
 
 class PurchasedLottosStatisticsCalculationTest {

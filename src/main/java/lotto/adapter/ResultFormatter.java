@@ -1,6 +1,7 @@
-package lotto.domain;
+package lotto.adapter;
 
 import java.text.DecimalFormat;
+import lotto.domain.rule.LottoRank;
 
 public class ResultFormatter {
     private static final DecimalFormat ONE_DECIMAL = new DecimalFormat("0.0");

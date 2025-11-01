@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import lotto.domain.aggregate.PurchasedLottos;
+import lotto.domain.entity.Lotto;
 import lotto.port.NumberGenerator;
 import org.junit.jupiter.api.Test;
 

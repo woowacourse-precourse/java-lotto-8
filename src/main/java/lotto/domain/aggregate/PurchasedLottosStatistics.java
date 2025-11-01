@@ -1,7 +1,9 @@
-package lotto.domain;
+package lotto.domain.aggregate;
 
 import java.util.Map;
 import java.util.Objects;
+import lotto.domain.rule.LottoRank;
+import lotto.domain.vo.Money;
 
 public class PurchasedLottosStatistics {
     private final Map<LottoRank, Integer> counts;

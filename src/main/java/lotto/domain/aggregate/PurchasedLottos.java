@@ -1,10 +1,13 @@
-package lotto.domain;
+package lotto.domain.aggregate;
 
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import lotto.domain.entity.Lotto;
+import lotto.domain.rule.LottoRank;
+import lotto.domain.vo.WinningLotto;
 
 public class PurchasedLottos {
     private final List<Lotto> lottos;
