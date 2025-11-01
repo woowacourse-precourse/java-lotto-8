@@ -46,7 +46,6 @@ public class LottoPrinter {
     }
 
     public static void printProfitRate(double profitRate) {
-        DecimalFormat df = new DecimalFormat("##.##");
-        System.out.println("총 수익률은 " + df.format(profitRate) + "%입니다.");
+        System.out.println(String.format("총 수익률은 %.1f%%입니다.", profitRate));
     }
 }
