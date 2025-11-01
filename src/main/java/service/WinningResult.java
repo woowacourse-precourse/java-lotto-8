@@ -24,4 +24,14 @@ public class WinningResult {
             System.out.println(s + " : " + winningResult.get(s));
         }
     }
+
+    public int totalWinning() {
+        return winningResult.values().stream()
+                .mapToInt(i -> i)
+                .sum();
+    }
+
+    public Integer getWinningCount(String winningRank) {
+        return winningResult.get(winningRank);
+    }
 }
