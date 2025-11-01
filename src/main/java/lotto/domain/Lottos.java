@@ -1,9 +1,9 @@
 package lotto.domain;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
-import lotto.domain.dto.WinningResult;
+import java.util.Map;
 
 public class Lottos {
     List<Lotto> lottos = new ArrayList<>();
@@ -14,7 +14,7 @@ public class Lottos {
     }
 
     public WinningResult determineRanks(WinningNumbers winningNumbers) {
-        HashMap<Rank, Integer> ranks = new HashMap<>();
+        Map<Rank, Integer> ranks = new EnumMap<>(Rank.class);
 
         for (Lotto lotto : lottos) {
             Rank rank = winningNumbers.determineRank(lotto);
@@ -24,7 +24,7 @@ public class Lottos {
         return new WinningResult(ranks);
     }
 
-    private void addRank(HashMap<Rank, Integer> ranks, Rank rank) {
+    private void addRank(Map<Rank, Integer> ranks, Rank rank) {
         Integer count = ranks.get(rank);
 
         if (count == null) {
