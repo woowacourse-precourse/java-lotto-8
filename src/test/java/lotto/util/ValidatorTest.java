@@ -19,7 +19,7 @@ public class ValidatorTest {
     @DisplayName("숫자가 아닌 다른 값을 입력할 경우 예외를 발생시킨다.")
     @ParameterizedTest
     @ValueSource(strings = {",300", "?", "5000/", "\n"})
-    void validate_invalid_format(String input) {
+    void validate_invalidPattern(String input) {
         Assertions.assertThatThrownBy(() -> Validator.validatePurchaseMoney(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
