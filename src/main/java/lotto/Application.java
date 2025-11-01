@@ -1,9 +1,10 @@
 package lotto;
 
-import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
+import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.WinningNumber;
 import lotto.view.Input;
 import lotto.view.LottoPrinter;
 
@@ -20,11 +21,10 @@ public class Application {
         System.out.println();
 
         LottoPrinter.printWinningNumberPrompt();
-        List<Integer> winningNumbers = Input.readWinningNumbers();
+        WinningNumber winningNumber = new WinningNumber(Input.readWinningNumbers());
 
         LottoPrinter.printBonusNumberPrompt();
-        int bonusNumber = Input.readBonusNumber();
-        winningNumbers.add(bonusNumber);
+        BonusNumber bonusNumber = new BonusNumber(Input.readBonusNumber());
 
 //        HashMap<Integer, Integer> result = LottoMatcher.match(lottos, winningNumbers);
     }
