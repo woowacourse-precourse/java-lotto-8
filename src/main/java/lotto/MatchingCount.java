@@ -26,6 +26,10 @@ public enum MatchingCount {
         return explain;
     }
 
+    public int getMatchingCount() {
+        return matchingCount;
+    }
+
     public int getWinningMoney() {
         return winningMoney;
     }
