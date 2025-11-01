@@ -24,7 +24,5 @@ class WinningLottoServiceTest {
         // then
         assertThat(winningLottoRow.numbers()).isEqualTo(FIXED_NUMBERS);
         assertThat(winningLottoRow.bonusNumber()).isEqualTo(BONUS_NUMBER);
-
-
     }
 }

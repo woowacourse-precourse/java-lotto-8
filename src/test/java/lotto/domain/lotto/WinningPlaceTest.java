@@ -4,13 +4,14 @@ import lotto.domain.common.Money;
 import lotto.domain.common.Quantity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 import static org.assertj.core.api.Assertions.*;
 
 class WinningPlaceTest {
 
     /**
-     *  matchCount(보너스 번호 제외 매칭 카운트, 보너스 번호 포함 매칭 카운트)
-     *  boolean 으로도 충분히 구별 가능할거 같은데 왜 안그랬냐고 하면 할말이 없습니다 그런 질문은 사양합니다!
+     * matchCount(보너스 번호 제외 매칭 카운트, 보너스 번호 포함 매칭 카운트)
+     * boolean 으로도 충분히 구별 가능할거 같은데 왜 안그랬냐고 하면 할말이 없습니다 그런 질문은 사양합니다!
      */
     @Test
     @DisplayName("1등 테스트")

@@ -17,5 +17,6 @@ public interface LottoOutput {
     void askBonusNumberPrompt();
 
     void resultDisplay(Result result);
+
     void exceptionDisplay(String message);
 }

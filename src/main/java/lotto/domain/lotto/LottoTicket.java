@@ -6,6 +6,7 @@ public class LottoTicket {
     public LottoTicket(Lotto lotto) {
         this.lotto = lotto;
     }
+
     public Lotto value() {
         return lotto;
     }

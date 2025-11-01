@@ -55,6 +55,7 @@ public class ConsoleLottoPresenter implements LottoOutput {
         System.out.print(OutputMessages.WINNING_RESULT_PROFIT_BODY.formatObject(profit));
 
     }
+
     @Override
     public void exceptionDisplay(String message) {
         System.out.println(ERROR_DEFAULT_MESSAGE.concat(message));

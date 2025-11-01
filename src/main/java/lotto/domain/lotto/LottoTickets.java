@@ -8,6 +8,7 @@ public class LottoTickets {
     public LottoTickets(List<LottoTicket> lottoTickets) {
         this.lottoTickets = lottoTickets;
     }
+
     public List<LottoTicket> asList() {
         return List.copyOf(lottoTickets);
     }

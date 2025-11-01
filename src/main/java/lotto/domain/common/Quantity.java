@@ -12,12 +12,15 @@ public class Quantity {
     public static Quantity from(long quantity) {
         return new Quantity(quantity);
     }
+
     public static Quantity zero() {
         return new Quantity(0L);
     }
+
     public static Quantity one() {
         return new Quantity(1L);
     }
+
     public Quantity add(Quantity other) {
         return new Quantity(this.quantity + other.quantity);
     }

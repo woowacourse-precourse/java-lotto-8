@@ -74,8 +74,5 @@ class WinningLottoTest {
         assertThat(threeMatch).isEqualTo(4);
         assertThat(twoMatch).isEqualTo(3);
         assertThat(oneMatch).isEqualTo(2);
-
-
     }
-
 }

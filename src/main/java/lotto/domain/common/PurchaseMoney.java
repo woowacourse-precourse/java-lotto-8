@@ -1,6 +1,5 @@
 package lotto.domain.common;
 
-
 import lotto.domain.exception.common.MinimumMoneyException;
 import lotto.domain.exception.common.RemainMoneyException;
 

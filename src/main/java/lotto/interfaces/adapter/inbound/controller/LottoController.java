@@ -41,7 +41,8 @@ public class LottoController {
         return retryExecutor.get(() -> {
             lottoOutput.askPurchaseMoneyPrompt();
             long purchaseMoneyValue = lottoInput.askPurchaseMoney();
-            return lottoUseCase.validatePurchaseMoney(purchaseMoneyValue);}, lottoOutput::exceptionDisplay);
+            return lottoUseCase.validatePurchaseMoney(purchaseMoneyValue);
+        }, lottoOutput::exceptionDisplay);
     }
 
     private List<LottoRow> generateLottoTickets(long purchaseAbleLottoCount) {
@@ -53,13 +54,15 @@ public class LottoController {
         return retryExecutor.get(() -> {
             lottoOutput.askWinningLottoPrompt();
             List<Integer> numbers = lottoInput.askNumbers();
-            return lottoUseCase.validateWinningNumbers(numbers);}, lottoOutput::exceptionDisplay);
+            return lottoUseCase.validateWinningNumbers(numbers);
+        }, lottoOutput::exceptionDisplay);
     }
 
     private WinningLottoRow validateBonusAndCompose(LottoRow winningNumbers) {
         return retryExecutor.get(() -> {
             lottoOutput.askBonusNumberPrompt();
             int bonusNumber = lottoInput.askBonusNumber();
-            return lottoUseCase.validateBonusAndCompose(winningNumbers, bonusNumber);}, lottoOutput::exceptionDisplay);
+            return lottoUseCase.validateBonusAndCompose(winningNumbers, bonusNumber);
+        }, lottoOutput::exceptionDisplay);
     }
 }

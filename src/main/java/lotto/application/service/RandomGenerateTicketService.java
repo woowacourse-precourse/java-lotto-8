@@ -37,6 +37,7 @@ public class RandomGenerateTicketService implements GenerateTicketUseCase {
                 .map(this::toRow)
                 .toList();
     }
+
     private LottoRow toRow(Lotto lotto) {
         return new LottoRow(lotto.value());
     }

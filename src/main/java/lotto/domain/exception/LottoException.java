@@ -1,6 +1,6 @@
 package lotto.domain.exception;
 
-public class LottoException extends IllegalArgumentException{
+public class LottoException extends IllegalArgumentException {
     public LottoException(String message) {
         super(message);
     }

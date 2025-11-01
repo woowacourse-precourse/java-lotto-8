@@ -4,6 +4,7 @@ import lotto.application.port.outbound.LottoNumberGenerator;
 import lotto.domain.lotto.Lotto;
 import lotto.domain.lotto.LottoTicket;
 import lotto.domain.lotto.LottoTickets;
+
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 

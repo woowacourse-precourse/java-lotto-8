@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -31,6 +32,7 @@ class PurchaseMoneyTest {
         assertThat(calculateProfit).isEqualTo(Money.from(62.5));
         assertThat(calculateDamage).isEqualTo(Money.zero());
     }
+
     @ParameterizedTest
     @DisplayName("구입 가능 티켓 개수")
     @ValueSource(longs = {1000, 5000, 10000})
@@ -68,6 +70,4 @@ class PurchaseMoneyTest {
         assertThatThrownBy(() -> createPurchaseMoney(n))
                 .isInstanceOf(MinimumMoneyException.class);
     }
-
-
 }

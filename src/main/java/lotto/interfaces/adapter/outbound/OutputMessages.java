@@ -17,6 +17,7 @@ public enum OutputMessages {
     OutputMessages(String message) {
         this.message = message;
     }
+
     public String formatObject(Object... obj) {
         return this.message.formatted(obj);
     }

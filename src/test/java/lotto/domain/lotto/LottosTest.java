@@ -57,8 +57,6 @@ class LottosTest {
                 new WinningPlaceCount(WinningPlace.FIFTH, Quantity.from(2L)));
 
         assertThat(winningPlaceCounts).isEqualTo(expected);
-
-
     }
 
 }

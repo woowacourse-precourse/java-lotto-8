@@ -22,6 +22,7 @@ public class Lottos {
                 .map(this::toWinningPlaceCount)
                 .toList();
     }
+
     private Map<WinningPlace, Quantity> countByWinningPlace() {
         EnumMap<WinningPlace, Quantity> statistic = new EnumMap<>(WinningPlace.class);
         initZeroCounts(statistic);

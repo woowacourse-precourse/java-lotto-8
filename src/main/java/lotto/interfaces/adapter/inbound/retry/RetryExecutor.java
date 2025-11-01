@@ -9,7 +9,7 @@ public class RetryExecutor {
             try {
                 return supplier.get();
 
-            }catch (IllegalArgumentException illegalArgumentException) {
+            } catch (IllegalArgumentException illegalArgumentException) {
                 consumer.accept(illegalArgumentException.getMessage());
             }
         }
