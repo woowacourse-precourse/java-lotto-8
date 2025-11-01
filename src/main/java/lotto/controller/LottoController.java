@@ -10,21 +10,22 @@ import java.util.List;
 public class LottoController {
     InputView inputView = new InputView();
     OutputView outputView = new OutputView();
-    LottoService service = new LottoService();
+    LottoService lottoService = new LottoService();
 
     public LottoController(InputView inputView, OutputView outputView, LottoService service) {
         this.inputView = inputView;
         this.outputView = outputView;
-        this.service = service;
+        this.lottoService = service;
     }
 
     public void start(){
         int cost = inputView.printCost();
 
-        service.validateCost(cost);
-        List<Lotto> lottos= service.generateLottos(cost);
+        lottoService.validateCost(cost);
+        List<Lotto> lottos= lottoService.generateLottos(cost);
         outputView.printLottos(lottos);
-        String[] winningNumbers = inputView.inputWinningNumbers();
+        List<Integer> winningNumbers = inputView.inputWinningNumbers();
+        lottoService.validateNumber(winningNumbers);
         int bonusNumber = inputView.inputBonusNumber();
 
 

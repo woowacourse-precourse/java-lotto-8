@@ -2,6 +2,7 @@ package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class InputView {
@@ -13,12 +14,18 @@ public class InputView {
         return Integer.parseInt(input);
     }
 
-    public String[] inputWinningNumbers(){
+    public List<Integer> inputWinningNumbers(){
         System.out.println("당첨 번호를 입력해 주세요.");
         String input = Console.readLine();
-        String[] inputNumbers = input.split(",");
+        String[] inputNumbers = input.trim().split(",");
+
+        List<Integer> Numbers = new ArrayList<>();
+        for(String number : inputNumbers){
+            Numbers.add(Integer.parseInt(number));
+        }
+
         System.out.println();
-        return inputNumbers;
+        return Numbers;
     }
 
     public int inputBonusNumber(){
