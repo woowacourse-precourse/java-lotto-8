@@ -14,11 +14,11 @@ public class LottoGenerateService {
         this.generator = generator;
     }
 
-    public LottoBundle generateLottos(int count) {
-        List<Lotto> lottos = new ArrayList<>();
+    public LottoBundle generateLottoBundle(int count) {
+        List<Lotto> lottoBundle = new ArrayList<>();
         for (int i = 0; i < count; i++) {
-            lottos.add(new Lotto(generator.generate()));
+            lottoBundle.add(new Lotto(generator.generate()));
         }
-        return new LottoBundle(lottos);
+        return new LottoBundle(lottoBundle);
     }
 }
