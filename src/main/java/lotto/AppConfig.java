@@ -1,19 +1,20 @@
 package lotto;
 
-import lotto.Controller.LottoController;
-import lotto.View.InputView;
-import lotto.View.OutputView;
+import lotto.controller.LottoController;
+import lotto.view.InputView;
+import lotto.view.OutputView;
 
 public class AppConfig {
 
-    public LottoController lottoController(){
-        return new LottoController(inputview(),outputview());
+    public LottoController lottoController() {
+        return new LottoController(inputview(), outputview());
     }
 
-    public InputView inputview(){
+    public InputView inputview() {
         return new InputView();
     }
-    public OutputView outputview(){
+
+    public OutputView outputview() {
         return new OutputView();
     }
 }
