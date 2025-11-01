@@ -1,23 +1,45 @@
 package lotto.domain;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private static final int LOTTO_SIZE = 6;
-    private final List<Integer> numbers;
 
-    public Lotto(List<Integer> numbers) {
-        validate(numbers);
-        this.numbers = numbers;
+    private final List<LottoNumber> numbers;
+
+    public Lotto(List<LottoNumber> lottoNumbers) {
+        validateSize(lottoNumbers);
+        validateDuplicated(lottoNumbers);
+        this.numbers = lottoNumbers;
     }
 
-    private void validate(List<Integer> numbers) {
+    public static Lotto from(List<Integer> numbers) {
+        return new Lotto(convertToLottoNumbers(numbers));
+    }
+
+    private void validateSize(List<LottoNumber> numbers) {
         if (numbers.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
 
-    public List<Integer> getNumbers() {
+    private void validateDuplicated(List<LottoNumber> numbers) {
+        Set<LottoNumber> nonDuplicatedNumbers = new HashSet<>(numbers);
+        if (numbers.size() != nonDuplicatedNumbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 중복되는 번호는 입력할 수 없습니다.");
+        }
+    }
+
+    public List<LottoNumber> getNumbers() {
         return List.copyOf(numbers);
+    }
+
+    private static List<LottoNumber> convertToLottoNumbers(List<Integer> numbers) {
+        return numbers.stream()
+                .map(LottoNumber::new)
+                .toList();
     }
 }
