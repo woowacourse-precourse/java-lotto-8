@@ -1,7 +1,18 @@
 package lotto;
 
+import lotto.controller.LottoController;
+import lotto.domain.Money;
+import lotto.view.InputView;
+import lotto.view.OutputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        InputView inputView = new InputView();
+        OutputView outputView = new OutputView();
+        LottoController controller = new LottoController(inputView, outputView);
+
+        Money money = controller.inputPurchaseAmount();
+
+        System.out.println("구입 금액: " + money); //임시 출력
     }
 }
