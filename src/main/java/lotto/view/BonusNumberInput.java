@@ -4,10 +4,12 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class BonusNumberInput implements Input {
 
+
     @Override
-    public void readInput() {
+    public Integer readInput() {
         int bonusNumber = Integer.parseInt(Console.readLine());
         validateInput(bonusNumber);
+        return bonusNumber;
     }
 
     public void validateInput(int bonusNumber) {

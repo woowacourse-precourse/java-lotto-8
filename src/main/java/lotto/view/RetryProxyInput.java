@@ -9,12 +9,11 @@ public class RetryProxyInput implements Input{
     }
 
     @Override
-    public void readInput() {
+    public Object readInput() {
 
         while (true) {
             try {
-                target.readInput();
-                return;
+                return target.readInput();
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR]" + e.getMessage());
             }

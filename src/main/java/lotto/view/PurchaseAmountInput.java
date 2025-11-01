@@ -5,9 +5,10 @@ import camp.nextstep.edu.missionutils.Console;
 public class PurchaseAmountInput implements Input {
 
     @Override
-    public void readInput() {
+    public Integer readInput() {
         int amount = Integer.parseInt(Console.readLine());
         validate(amount);
+        return amount;
     }
 
     private void validate(int amount) {
