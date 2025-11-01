@@ -21,5 +21,23 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("로또 번호가 1보다 작거나 45 보다 크면 예외가 발생한다.")
+    @Test
+    void checkIfNumbersAreInRange() {
+        assertThatThrownBy(() -> new Lotto(List.of(1,2,3,4,5,100)))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThatThrownBy(() -> new Lotto(List.of(-1,2,3,4,5,6)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("Lotto 클래스의 getNumbers 함수는 저장된 숫자를 오름차순으로 반환한다.")
+    @Test
+    void getNumbersTest() {
+        Lotto testLotto = new Lotto(List.of(6,5,4,3,2,1));
+
+        assertThat(testLotto.getNumbers())
+                .hasSize(6)
+                .isSorted();
+    }
 }
