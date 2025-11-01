@@ -47,6 +47,6 @@ public class OutputView {
                 LottoRank.MATCH_1.getReward(),
                 lottoRanking.getOrDefault(LottoRank.MATCH_1, 0));
 
-        System.out.printf("총 수익률은 %f%%입니다.%n", rate);
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", rate);
     }
 }
