@@ -1,9 +1,9 @@
 package lotto.controller;
 
-import lotto.domain.result.LottoWinnerNumber;
 import lotto.domain.amount.BuyAmount;
 import lotto.domain.lotto.Lotto;
 import lotto.domain.lotto.LottoBonusNumber;
+import lotto.domain.result.LottoWinnerNumber;
 import lotto.domain.result.LottoWinnerResult;
 import lotto.template.InputRetryTemplate;
 import lotto.util.InputParser;
