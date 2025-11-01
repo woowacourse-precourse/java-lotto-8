@@ -31,7 +31,7 @@ public class ConsoleLottoInput implements LottoInput {
         return parseOrThrow(() -> Integer.parseInt(reader.prompt()));
     }
 
-    private static <T> T parseOrThrow(Supplier<T> supplier) {
+    private <T> T parseOrThrow(Supplier<T> supplier) {
         try {
             return supplier.get();
         } catch (NumberFormatException e) {
