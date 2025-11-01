@@ -2,6 +2,7 @@ package lotto.domain;
 
 import lotto.util.Configs;
 import lotto.util.ExceptionMessages;
+import lotto.util.InputValidator;
 
 public class PurchaseAmount {
     private final int value;
@@ -14,29 +15,7 @@ public class PurchaseAmount {
     }
 
     private void validateStringInput(String input) {
-        checkNullInput(input);
-        checkBlankInput(input);
-        checkNumberFormat(input);
-    }
-
-    private void checkNullInput(String input) {
-        if (input == null) {
-            throw new IllegalArgumentException(ExceptionMessages.NULL_INPUT.get());
-        }
-    }
-
-    private void checkBlankInput(String input) {
-        if (input.isBlank()) {
-            throw new IllegalArgumentException(ExceptionMessages.BLANK_INPUT.get());
-        }
-    }
-
-    private void checkNumberFormat(String input) {
-        try {
-            Long.parseLong(input);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ExceptionMessages.NON_NUMERIC_INPUT.get());
-        }
+        InputValidator.validateNumeric(input);
     }
 
     private long parseToNumber(String input) {
