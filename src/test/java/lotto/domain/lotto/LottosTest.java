@@ -15,8 +15,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class LottosTest {
 
-    private static WinningLotto winningLotto() {
-        return WinningLotto.of(List.of(1,2,3,4,5,6)).with(new BonusNumber(7));
+    private static WinningLotto winningLotto(int bonusNumber) {
+        return WinningLotto.of(List.of(1,2,3,4,5,6), bonusNumber);
     }
 
     private static LottoTickets lottoTickets() {
@@ -51,7 +51,7 @@ class LottosTest {
     @DisplayName("당첨순위 및 당첨_갯수_테스트")
     void 당첨순위_및_당첨_갯수_테스트() {
         // give
-        Lottos lottos = new Lottos(lottoTickets(), winningLotto());
+        Lottos lottos = new Lottos(lottoTickets(), winningLotto(7));
 
         // when
         Map<WinningPlace, Quantity> winningPlaceQuantityMap = lottos.winningPlaceStatistics();

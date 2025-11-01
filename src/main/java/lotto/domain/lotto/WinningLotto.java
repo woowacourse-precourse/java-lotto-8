@@ -1,6 +1,5 @@
 package lotto.domain.lotto;
 
-import lotto.domain.exception.lotto.BonusNumberException;
 import lotto.domain.exception.lotto.DuplicateNumberException;
 
 import java.util.List;
@@ -17,13 +16,10 @@ public class WinningLotto {
         this.bonusNumber = bonusNumber;
     }
 
-    public static WinningLotto of(List<Integer> numbers) {
-        return new WinningLotto(new Lotto(numbers), null);
-    }
-
-    public WinningLotto with(BonusNumber bonusNumber) {
-        duplicateBonusNumberValidate(bonusNumber);
-        return new WinningLotto(this.lotto, bonusNumber);
+    public static WinningLotto of(List<Integer> numbers, int bonusNumber) {
+        Lotto lotto = new Lotto(numbers);
+        validateBonusNotDuplicated(lotto, bonusNumber);
+        return new WinningLotto(lotto, new BonusNumber(bonusNumber));
     }
 
     public int countMatches(Lotto other) {
@@ -35,7 +31,6 @@ public class WinningLotto {
     }
 
     private int calculateMatchesBonusNumber(Lotto other) {
-        requiredBonusNumberException();
         return bonusNumberHelper(other);
     }
 
@@ -43,15 +38,10 @@ public class WinningLotto {
         boolean contains = other.contains(bonusNumber.getNumber());
         return strategy.get(contains).getAsInt();
     }
-    private void requiredBonusNumberException() {
-        if (bonusNumber == null) {
-            throw new BonusNumberException();
-        }
-    }
 
-    private void duplicateBonusNumberValidate(BonusNumber bonusNumber) {
-        if (lotto.contains(bonusNumber.getNumber())) {
-            throw new DuplicateNumberException(lotto.value().toString(), String.valueOf(bonusNumber.getNumber()));
+    private static void validateBonusNotDuplicated(Lotto lotto, int bonusNumber) {
+        if (lotto.contains(bonusNumber)) {
+            throw new DuplicateNumberException(lotto.value().toString(), String.valueOf(bonusNumber));
         }
     }
 }

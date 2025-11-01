@@ -13,8 +13,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
 class WinningLottoTest {
-    private static WinningLotto createWinningLotto() {
-        return WinningLotto.of(List.of(1, 2, 3, 4, 5, 6));
+    private static WinningLotto createWinningLotto(int bonusNumber) {
+        return WinningLotto.of(List.of(1, 2, 3, 4, 5, 6), bonusNumber);
     }
 
     private static Lotto createLotto(int... args) {
@@ -25,7 +25,7 @@ class WinningLottoTest {
     @Test
     @DisplayName("보너스 번호랑 현재 당첨 번호가 중복일 경우 예외 발생")
     void 보너스_번호_당첨_번호_중복_예외_테스트() {
-        assertThatThrownBy(() -> createWinningLotto().with(new BonusNumber(6)))
+        assertThatThrownBy(() -> createWinningLotto(6))
                 .isInstanceOf(DuplicateNumberException.class);
 
     }
@@ -34,7 +34,7 @@ class WinningLottoTest {
     @DisplayName("당첨 번호 매칭 테스트 코드")
     void 당첨_번호_매칭_테스트_코드() {
         // give
-        WinningLotto winningLotto = createWinningLotto();
+        WinningLotto winningLotto = createWinningLotto(7);
 
         // when
         int allMatch = winningLotto.countMatches(createLotto(1, 2, 3, 4, 5, 6));
@@ -57,7 +57,7 @@ class WinningLottoTest {
     @DisplayName("보너스 번호 매칭 테스트")
     void 보너스_번호_매칭_테스트() {
         // give
-        WinningLotto winningLotto = createWinningLotto().with(new BonusNumber(7));
+        WinningLotto winningLotto = createWinningLotto(7);
 
         // when
         int allMatch = winningLotto.countMatchesIncludeBonusNumber(createLotto(1, 2, 3, 4, 5, 6));
