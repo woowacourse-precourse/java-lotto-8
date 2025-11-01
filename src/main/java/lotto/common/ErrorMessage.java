@@ -13,6 +13,8 @@ public enum ErrorMessage {
     DUPLICATED_BONUS_AND_WINNING_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다."),
 
     INVALID_PURCHASE_AMOUNT("구입금액을 올바르게 입력해주세요."),
+    INVALID_WINNING_NUMBER_FORMAT("당첨 번호를 올바르게 입력해주세요."),
+    INVALID_BONUS_NUMBER_FORMAT("보너스 번호를 올바르게 입력해주세요."),
     ;
 
     private static final String PREFIX = "[ERROR] ";
