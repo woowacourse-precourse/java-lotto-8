@@ -17,6 +17,7 @@ public class BonusNumberReader implements InputReader<BonusNumber> {
     }
 
     private void printInputMessage() {
+        System.out.println();
         System.out.println("보너스 번호를 입력해 주세요.");
     }
 
