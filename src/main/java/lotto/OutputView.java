@@ -1,6 +1,7 @@
 package lotto;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class OutputView {
@@ -18,5 +19,15 @@ public class OutputView {
             output.append('\n');
         }
         System.out.println(output);
+    }
+
+    public static void printLottosResult(Map<Rank, Integer> results) {
+        System.out.println("당첨 통계");
+        System.out.println("---");
+        for (Rank rank : Rank.values()) {
+            int count = results.getOrDefault(rank, 0);
+            System.out.printf("%d개 일치 (%s원) - %d개%n", rank.getMatchCount(), String.format("%,d", rank.getPrize()),
+                    count);
+        }
     }
 }

@@ -30,6 +30,7 @@ public class InputView {
                 validWinnerNumbers(input);
 
                 List<Integer> winnerNumbers = Arrays.stream(input.split(","))
+                        .map(String::trim)
                         .map(Integer::parseInt)
                         .toList();
 
