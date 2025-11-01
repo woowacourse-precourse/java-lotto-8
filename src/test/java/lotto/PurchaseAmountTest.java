@@ -15,12 +15,12 @@ class PurchaseAmountTest {
     @DisplayName("구입 금액을 입력하면 로또 개수를 계산한다")
     void 구입_금액으로_로또_개수를_계산한다() {
         PurchaseAmount purchaseAmount = new PurchaseAmount(8000);
-        
+
         int lottoCount = purchaseAmount.getLottoCount();
-        
+
         assertThat(lottoCount).isEqualTo(8);
     }
-    
+
     @DisplayName("구입 금액이 1,000원 단위가 아니면 예외가 발생한다")
     @ParameterizedTest
     @ValueSource(ints = {999, 1001, 1500, 2500})
@@ -29,7 +29,7 @@ class PurchaseAmountTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR]");
     }
-    
+
     @DisplayName("구입 금액이 0원 이하이면 예외가 발생한다")
     @ParameterizedTest
     @ValueSource(ints = {0, -1000, -5000})
@@ -38,7 +38,7 @@ class PurchaseAmountTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR]");
     }
-    
+
     @Test
     @DisplayName("올바른 구입 금액으로 객체를 생성한다")
     void 올바른_구입_금액으로_객체를_생성한다() {

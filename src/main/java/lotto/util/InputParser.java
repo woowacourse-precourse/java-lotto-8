@@ -20,13 +20,13 @@ public class InputParser {
     // 당첨 번호 파싱
     public static List<Integer> parseWinningNumbers(String input) {
         validateWinningNumbersInput(input);
-        
+
         try {
             List<Integer> numbers = Arrays.stream(input.split(DELIMITER))
                     .map(String::trim)
                     .map(Integer::parseInt)
                     .collect(Collectors.toList());
-            
+
             validateWinningNumbersSize(numbers);
             return numbers;
         } catch (NumberFormatException e) {
@@ -38,7 +38,7 @@ public class InputParser {
         if (input == null || input.trim().isEmpty()) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호를 입력해야 합니다.");
         }
-        
+
         if (input.contains(",,") || input.startsWith(",") || input.endsWith(",")) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호 형식이 올바르지 않습니다.");
         }

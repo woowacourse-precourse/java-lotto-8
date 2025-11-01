@@ -3,7 +3,7 @@ package lotto.model;
 public class PurchaseAmount {
     private static final int LOTTO_PRICE = 1000;
     private static final int MIN_AMOUNT = 1000;
-    
+
     private final int amount;
 
     public PurchaseAmount(int amount) {

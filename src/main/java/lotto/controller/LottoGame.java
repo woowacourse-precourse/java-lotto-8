@@ -7,7 +7,7 @@ import java.util.List;
 
 public class LottoGame {
     private static final int LOTTO_PRICE = 1000;
-    
+
     private final LottoGenerator lottoGenerator;
 
     public LottoGame() {
@@ -18,7 +18,7 @@ public class LottoGame {
     public List<Lotto> purchaseLottos(int amount) {
         PurchaseAmount purchaseAmount = new PurchaseAmount(amount);
         int lottoCount = purchaseAmount.getLottoCount();
-        
+
         return lottoGenerator.generate(lottoCount);
     }
 

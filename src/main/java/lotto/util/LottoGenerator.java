@@ -14,11 +14,11 @@ public class LottoGenerator {
     // 요청한 개수만큼 로또를 생성
     public List<Lotto> generate(int count) {
         List<Lotto> lottos = new ArrayList<>();
-        
+
         for (int i = 0; i < count; i++) {
             lottos.add(generateSingleLotto());
         }
-        
+
         return lottos;
     }
 

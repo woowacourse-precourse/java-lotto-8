@@ -29,9 +29,9 @@ public class OutputView {
         System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---");
-        
+
         Map<WinningRank, Integer> statistics = result.getStatistics();
-        
+
         // 5등부터 1등까지 순서대로 출력
         printRankStatistics(WinningRank.FIFTH, statistics.get(WinningRank.FIFTH));
         printRankStatistics(WinningRank.FOURTH, statistics.get(WinningRank.FOURTH));

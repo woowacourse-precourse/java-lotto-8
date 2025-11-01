@@ -4,7 +4,7 @@ import java.util.List;
 
 public class WinningNumbers {
     private static final int WINNING_NUMBERS_SIZE = 6;
-    
+
     private final List<Integer> winningNumbers;
     private final int bonusNumber;
 
@@ -55,7 +55,7 @@ public class WinningNumbers {
     public WinningRank calculateRank(Lotto lotto) {
         int matchCount = lotto.getMatchCount(winningNumbers);
         boolean bonusMatch = lotto.containsBonusNumber(bonusNumber);
-        
+
         return WinningRank.valueOf(matchCount, bonusMatch);
     }
 }
