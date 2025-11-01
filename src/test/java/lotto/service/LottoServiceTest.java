@@ -1,11 +1,14 @@
 package lotto.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import lotto.domain.PurchaseAmount;
 import lotto.dto.LottoDto;
+import lotto.util.ExceptionMessages;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -42,4 +45,27 @@ public class LottoServiceTest {
         assertThat(numbers).hasSize(6);
         assertThat(numbers).doesNotHaveDuplicates();
     }
+
+    @DisplayName("당첨 번호 예외 입력 처리 확인")
+    @Nested
+    class winningNumberTest {
+
+        @DisplayName("콤마 기준으로 나눴을 때 숫자가 아닌 경우")
+        @Test
+        void commaSeparatedNumbers() {
+            assertThatThrownBy(() -> {
+                lottoService.enterWinningNumber("4,10,2,5,1,,7");
+            }).isInstanceOf(IllegalArgumentException.class);
+        }
+
+        @DisplayName("로또 범위 내 숫자가 아닌 경우")
+        @Test
+        void nonLottoNumber() {
+            assertThatThrownBy(() -> {
+                lottoService.enterWinningNumber("1,3,5,7,9,100");
+            }).isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining(ExceptionMessages.MORE_THAN_MAXIMUM_LOTTO_NUMBER.get());
+        }
+    }
+
 }
