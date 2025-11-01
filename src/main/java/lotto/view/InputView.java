@@ -13,24 +13,42 @@ public class InputView {
     }
 
     public static int inputMoney() {
-        System.out.println("구입금액을 입력해 주세요.");
-        String input = Console.readLine();
-        validateMoney(input);
-        return Integer.parseInt(input);
+        while (true) {
+            try {
+                System.out.println("구입금액을 입력해 주세요.");
+                String input = Console.readLine();
+                validateMoney(input);
+                return Integer.parseInt(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     public static List<Integer> inputWinningNumbers() {
-        System.out.println("당첨 번호를 입력해 주세요.");
-        String input = Console.readLine();
-        validateWinningNumbers(input);
-        return parseNumbers(input);
+        while (true) {
+            try {
+                System.out.println("당첨 번호를 입력해 주세요.");
+                String input = Console.readLine();
+                validateWinningNumbers(input);
+                return parseNumbers(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     public static int inputBonusNumber() {
-        System.out.println("보너스 번호를 입력해 주세요.");
-        String input = Console.readLine();
-        validateBonusNumber(input);
-        return Integer.parseInt(input);
+        while (true) {
+            try {
+                System.out.println("보너스 번호를 입력해 주세요.");
+                String input = Console.readLine();
+                validateBonusNumber(input);
+                return Integer.parseInt(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     // ========== 문자열 숫자 변환 ==========
