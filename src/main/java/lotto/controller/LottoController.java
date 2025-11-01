@@ -3,8 +3,10 @@ package lotto.controller;
 import java.util.function.Supplier;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.LottoNumber;
 import lotto.domain.Money;
 import lotto.domain.PurchasedLottos;
+import lotto.domain.WinningLotto;
 import lotto.util.LottoParser;
 import lotto.view.input.InputView;
 import lotto.view.output.OutputView;
@@ -27,6 +29,7 @@ public class LottoController {
         outputView.printPurchasedLottos(lottos);
 
         Lotto winningNumbers = getWinningNumbers();
+        WinningLotto winningLotto = getWinningLotto(winningNumbers);
 
     }
 
@@ -41,6 +44,14 @@ public class LottoController {
         return retryUntilValid(() -> {
             String rawNumbers = inputView.readWinningNumbers();
             return LottoParser.parse(rawNumbers);
+        });
+    }
+
+    private WinningLotto getWinningLotto(Lotto winningNumbers) {
+        return retryUntilValid(() -> {
+            int number = inputView.readBonusNumber();
+            LottoNumber bonusNumber = new LottoNumber(number);
+            return new WinningLotto(winningNumbers, bonusNumber);
         });
     }
 

@@ -5,4 +5,6 @@ public interface InputView {
     int readPurchaseAmount();
 
     String readWinningNumbers();
+
+    int readBonusNumber();
 }

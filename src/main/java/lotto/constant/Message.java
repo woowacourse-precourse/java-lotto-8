@@ -12,6 +12,7 @@ public final class Message {
 
         public static final String PURCHASE_AMOUNT = "구입금액을 입력해 주세요.";
         public static final String WINNING_NUMBERS = "당첨 번호를 입력해 주세요.";
+        public static final String BONUS_NUMBER = "보너스 번호를 입력해 주세요.";
 
         private Input() {
         }
@@ -84,5 +85,12 @@ public final class Message {
             }
         }
 
+        public static final class WinningLotto {
+
+            public static final String DUPLICATE_BONUS_NUMBER = "보너스 번호는 당첨 번호와 중복될 수 없습니다.";
+
+            private WinningLotto() {
+            }
+        }
     }
 }

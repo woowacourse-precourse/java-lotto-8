@@ -1,6 +1,7 @@
 package lotto.view.input;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
+import static lotto.constant.Message.Input.BONUS_NUMBER;
 import static lotto.constant.Message.Input.PURCHASE_AMOUNT;
 import static lotto.constant.Message.Input.WINNING_NUMBERS;
 
@@ -18,6 +19,12 @@ public class ConsoleInputView implements InputView {
     @Override
     public String readWinningNumbers() {
         return readInput(WINNING_NUMBERS);
+    }
+
+    @Override
+    public int readBonusNumber() {
+        String input = readInput(BONUS_NUMBER);
+        return NumberUtil.parseInt(input);
     }
 
     private String readInput(String message) {
