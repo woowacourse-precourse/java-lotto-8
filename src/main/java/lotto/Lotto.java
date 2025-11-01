@@ -53,4 +53,12 @@ public class Lotto {
         }
     }
 
+    public boolean contains(int bonus) {
+        for (Integer number : numbers) {
+            if (number == bonus) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
