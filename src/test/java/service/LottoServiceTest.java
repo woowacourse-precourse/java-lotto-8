@@ -10,6 +10,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -32,10 +33,11 @@ class LottoServiceTest {
         //given
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         WinningResult winningResult = new WinningResult();
-        LottoService lottoService = new LottoService(lotto, winningResult);
+        LottoService lottoService = new LottoService(winningResult);
 
         //when
-        lottoService.generateTickets(expected, () -> numbers);
+        lottoService.initWinning();
+        lottoService.generateTickets(expected, () -> new LinkedList<>(numbers));
         lottoService.evaluateWinningResults(1, lotto);
 
         //then
@@ -51,10 +53,10 @@ class LottoServiceTest {
         //given
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         WinningResult winningResult = new WinningResult();
-        LottoService lottoService = new LottoService(lotto, winningResult);
+        LottoService lottoService = new LottoService(winningResult);
 
         //when
-        lottoService.generateTickets(1, () -> List.of(2,3,4,5,6,7));
+        lottoService.generateTickets(1, () -> new LinkedList<>(List.of(2,3,4,5,6,7)));
         lottoService.evaluateWinningResults(2, lotto);
 
         //then
