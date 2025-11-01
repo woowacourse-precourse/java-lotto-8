@@ -22,5 +22,8 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    // 불변성 유지를 위해 복사본 반환
+    public List<Integer> getNumbers() {
+        return List.copyOf(numbers);
+    }
 }
