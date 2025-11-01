@@ -13,15 +13,18 @@ public class InputView {
         return Integer.parseInt(input);
     }
 
-    public void inputWinningNumbers(){
-        System.out.println("당첨 번호를 입력해 주세요");
-        String inputNumbers = Console.readLine();
+    public String[] inputWinningNumbers(){
+        System.out.println("당첨 번호를 입력해 주세요.");
+        String input = Console.readLine();
+        String[] inputNumbers = input.split(",");
         System.out.println();
+        return inputNumbers;
     }
 
-    public void inputBonusNumber(){
+    public int inputBonusNumber(){
         System.out.println("보너스 번호를 입력해 주세요.");
         String inputBonus = Console.readLine();
         System.out.println();
+        return Integer.parseInt(inputBonus);
     }
 }

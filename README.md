@@ -8,7 +8,7 @@
     - ✅로또를 뽑을 때 6개가 아니면 IllegalArgumentException을 발생시킨다.
     - ✅로또 번호가 유효한 범위가 아니라면 IllegalArgumentException을 발생시킨다.
 - ✅로또 수량 및 번호를 오름차순으로 정렬하여 보여준다.
-- ⏳당첨 번호는 쉼표(,)를 기준으로 구분한다.
+- ✅당첨 번호는 쉼표(,)를 기준으로 구분한다.
 - ✅당첨 번호와 보너스 번호를 입력받는다.
   - ⏳당첨 번호가 유효한 범위가 아니라면 IllegalArgumentException을 발생시킨다.
   - ⏳보너스 번호가 유효한 범위가 아니라면 IllegalArgumentException을 발생시킨다.

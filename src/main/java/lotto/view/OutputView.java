@@ -15,6 +15,7 @@ public class OutputView {
             Collections.sort(lotto.getNumbers());
             System.out.println(lotto.getNumbers());
         }
+        System.out.println();
     }
 
 
