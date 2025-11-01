@@ -20,12 +20,11 @@ public class Lotto {
         return numbers;
     }
 
-    public Rank checkLotto(Lotto lotto, List<Integer> prizeNumbers, int bonusNumber) {
+    public Rank checkLotto(List<Integer> prizeNumbers, int bonusNumber) {
         int matchCount = 0;
-        boolean inBonusNumber = false;
-        for(int lottoNumber : lotto.numbers) {
+        boolean inBonusNumber = numbers.contains(bonusNumber);
+        for(int lottoNumber : numbers) {
            if(prizeNumbers.contains(lottoNumber)) matchCount++;
-           if(bonusNumber == lottoNumber) inBonusNumber = true;
         }
         return Rank.of(matchCount, inBonusNumber);
     }

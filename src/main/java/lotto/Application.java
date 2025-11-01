@@ -9,8 +9,8 @@ public class Application {
     public static void main(String[] args) {
 
         LottoRepository lottoRepository = new LottoRepository();
-        LottoGenerator lottoGenerator = new LottoGenerator();
-        Print print = new Print();
+        LottoGenerator lottoGenerator = new LottoGenerator(lottoRepository);
+        Print print = new Print(lottoRepository);
 
         System.out.println("구입 금액을 입력해주세요.");
         String purchaseAmountInput = Console.readLine();
@@ -34,7 +34,14 @@ public class Application {
 
         System.out.println("보너스 번호를 입력해주세요.");
         String bonusNumberInput = Console.readLine();
+        int bonusNumber = Integer.parseInt(bonusNumberInput);
+
+        for(Lotto lotto : lottoRepository.getLottoList()) {
+            Rank rank = lotto.checkLotto(prizeNumbers, bonusNumber);
+            lottoRepository.addResult(rank);
+        }
 
         print.printLotteryStatistics();
+        print.printYield(purchaseAmount);
     }
 }
