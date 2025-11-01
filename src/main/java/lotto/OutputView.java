@@ -26,8 +26,17 @@ public class OutputView {
         System.out.println("---");
         for (Rank rank : Rank.values()) {
             int count = results.getOrDefault(rank, 0);
+            if (rank == Rank.SECOND) {
+                System.out.printf("%d개 일치, 보너스 볼 일치 (%s원) - %d개%n", rank.getMatchCount(), String.format("%,d", rank.getPrize()),
+                        count);
+                continue;
+            }
             System.out.printf("%d개 일치 (%s원) - %d개%n", rank.getMatchCount(), String.format("%,d", rank.getPrize()),
                     count);
         }
+    }
+
+    public static void printYield(double yield) {
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", yield);
     }
 }

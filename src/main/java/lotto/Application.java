@@ -22,5 +22,6 @@ public class Application {
 
         Map<Rank, Integer> results = lottoService.getResult(lottos, winner, bonusNumber);
         OutputView.printLottosResult(results);
+        OutputView.printYield(lottoService.calculateYield(results, lottoPrice));
     }
 }

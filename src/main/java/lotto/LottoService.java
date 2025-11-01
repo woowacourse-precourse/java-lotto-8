@@ -7,7 +7,6 @@ import java.util.Map;
 public class LottoService {
 
     public Map<Rank, Integer> getResult(List<Lotto> lottos, Lotto winner, int bonusNumber) {
-
         Map<Rank, Integer> resultMap = new HashMap<>();
         for (Rank rank : Rank.values()) {
             resultMap.put(rank, 0);
@@ -28,6 +27,14 @@ public class LottoService {
             if (rank != null) resultMap.put(rank, resultMap.get(rank) + 1);
         }
         return resultMap;
+    }
+
+    public double calculateYield(Map<Rank, Integer> results, int purchasePrice) {
+        long totalPrize = 0;
+        for (Rank rank : Rank.values()) {
+            totalPrize += (long)results.get(rank) * rank.getPrize();
+        }
+        return ((double)totalPrize / purchasePrice) * 100.0;
     }
 
     private Rank determineRank(int matchCount, boolean hasBonus) {
