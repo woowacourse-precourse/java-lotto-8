@@ -1,6 +1,6 @@
 package lotto;
 
-import static lotto.LottoInputFormatUtil.DIVIDE_SCALE_POINT;
+import static lotto.AmountInputFormatUtil.DIVIDE_SCALE_POINT;
 
 public class LottoPurchaseCalculator {
 

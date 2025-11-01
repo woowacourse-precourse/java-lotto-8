@@ -1,6 +1,6 @@
 package lotto;
 
-public class LottoInputFormatUtil {
+public class AmountInputFormatUtil {
     public static final int DIVIDE_SCALE_POINT = 1000;
 
     public static boolean checkValidation(String input) {
@@ -29,5 +29,5 @@ public class LottoInputFormatUtil {
             throw new IllegalArgumentException("[Error] 로또 구입 금액은 1000원 단위로 나누어 떨어져야합니다.");
         }
     }
-    
+
 }
