@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import lotto.domain.Lotto;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.PurchasedLottos;
 import lotto.view.InputView;
@@ -17,7 +18,8 @@ public class LottoController {
 
     public void run() {
         PurchaseAmount purchaseAmount = getPurchaseAmount();
-        PurchasedLottos purchasedLottos = purchaseLottos(purchaseAmount);
+        PurchasedLottos purchasedLottos = getPurchasedLottos(purchaseAmount);
+        showPurchasedLottos(purchasedLottos);
     }
 
     private PurchaseAmount getPurchaseAmount() {
@@ -32,8 +34,16 @@ public class LottoController {
         }
     }
 
-    private PurchasedLottos purchaseLottos(PurchaseAmount purchaseAmount) {
+    private PurchasedLottos getPurchasedLottos(PurchaseAmount purchaseAmount) {
+        outputView.printLottoCount(purchaseAmount.getLottoCount());
         return new PurchasedLottos(purchaseAmount);
+    }
+
+    private void showPurchasedLottos(PurchasedLottos purchasedLottos) {
+        for (Lotto purchasedLotto : purchasedLottos.getPurchasedLottos()) {
+            outputView.printPurchasedLotto(purchasedLotto.getNumbers());
+        }
+
     }
 
 }
