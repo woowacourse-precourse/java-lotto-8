@@ -21,6 +21,9 @@ public class Lotto {
         }
     }
 
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
     private void hasNoDuplicate(List<Integer> numbers) {
         Set<Integer> unique = new HashSet<>();
 
@@ -38,9 +41,7 @@ public class Lotto {
         }
     }
 
-    public List<Integer> getNumbers() {
-        return numbers;
-    }
+
 
     //랜덤 6개 생성
     public static List<Lotto> createRandomLottos(int ticketCount) {

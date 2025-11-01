@@ -12,7 +12,7 @@ class LottoRankTest {
 
     @DisplayName("matchCount와 bonus에 따른 예상결과 확인")
     @ParameterizedTest
-    @CsvSource({
+    @CsvSource(value = {
             "6, false, FIRST",
             "5, true, SECOND",
             "5, false, THIRD",
