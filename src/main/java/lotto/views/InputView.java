@@ -4,6 +4,8 @@ import camp.nextstep.edu.missionutils.Console;
 import lotto.Lotto;
 
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class InputView {
     public int readMoney() {
@@ -33,7 +35,16 @@ public class InputView {
             try {
                 String input = Console.readLine();
                 String[] splitInput = input.split(",");
-                answer = new Lotto(Arrays.stream(splitInput).map(this::judgingValidNumber).toList());
+
+                List<Integer> numbers = Arrays.stream(splitInput)
+                        .map(this::judgingValidNumber)
+                        .collect(java.util.stream.Collectors.toSet()).stream().toList();
+                answer = new Lotto(numbers);
+
+                if (numbers.size() != 6) {
+                    throw new IllegalArgumentException("[ERROR] 로또 번호에 중복된 숫자가 있습니다.");
+                }
+
                 break;
             } catch(NumberFormatException e) {
                 System.out.println("[ERROR] 숫자만 입력 가능합니다 ");
