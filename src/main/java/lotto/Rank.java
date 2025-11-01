@@ -21,6 +21,15 @@ public enum Rank {
     public int getPrize() {
         return prize;
     }
+
+    public int getMatchCount() {  // <- 여기 추가
+        return matchCount;
+    }
+
+    public boolean isMatchBonus() { // <- 필요하면 추가
+        return matchBonus;
+    }
+
     public static Rank valueOf(int matchCount, boolean matchBonus) {
         for (Rank rank : values()) {
             if (rank.matchCount == matchCount) {

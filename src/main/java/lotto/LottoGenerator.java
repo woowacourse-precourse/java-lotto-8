@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LottoGenerator {
-    public List<Lotto> LottoGenerator(int count){
+    public List<Lotto> generateLottos(int count) {
         List<Lotto> lottos = new ArrayList<>();
-        for(int i=0; i<count; i++){
-           List<Integer> numbers= Randoms.pickUniqueNumbersInRange(1, 45, 6);
-           lottos.add(new Lotto(numbers));
+        for (int i = 0; i < count; i++) {
+            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            lottos.add(new Lotto(numbers));
         }
         return lottos;
     }

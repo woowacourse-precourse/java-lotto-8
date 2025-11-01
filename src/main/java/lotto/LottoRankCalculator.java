@@ -12,17 +12,11 @@ public class LottoRankCalculator {
         this.bonusNumber = bonusNumber;
     }
 
-    /**
-     * 한 장의 로또 번호를 받아 등수를 계산
-     */
     public Rank calculateRank(List<Integer> lottoNumbers) {
         int matchCount = 0;
         for (int num : lottoNumbers) {
-            if (winningNumbers.contains(num)) {
-                matchCount++;
-            }
+            if (winningNumbers.contains(num)) matchCount++;
         }
-
         boolean bonusMatch = lottoNumbers.contains(bonusNumber);
         return Rank.valueOf(matchCount, bonusMatch);
     }

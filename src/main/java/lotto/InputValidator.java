@@ -6,7 +6,7 @@ import java.util.Set;
 
 public class InputValidator {
 
-    public static void checkNumeric(String s) {
+    public static void checkNumericSingle(String s) {
         if (!s.matches("\\d+")) throw new IllegalArgumentException("[ERROR] 숫자만 입력해야 합니다");
     }
 
