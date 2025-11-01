@@ -33,4 +33,16 @@ public enum Rank {
         }
         return NONE;
     }
+
+    public int getMatchCount() {
+        return matchCount;
+    }
+
+    public boolean isRequireBonus() {
+        return requireBonus;
+    }
+
+    public int getReward() {
+        return reward;
+    }
 }
