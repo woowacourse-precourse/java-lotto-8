@@ -30,7 +30,7 @@ class LottoTest {
     void lottoNumberCountLessThanSixTest() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorCode.INVALID_LOTTO_NUMBER_COUNT.message());
+                .hasMessage(ErrorCode.INVALID_LOTTO_NUMBER_COUNT.getMessage());
     }
 
     @DisplayName("로또 번호의 범위가 벗어나면 예외 발생")
@@ -48,6 +48,6 @@ class LottoTest {
         // when & then
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorCode.INVALID_LOTTO_NUMBER_COUNT.message());
+                .hasMessage(ErrorCode.INVALID_LOTTO_NUMBER_COUNT.getMessage());
     }
 }
