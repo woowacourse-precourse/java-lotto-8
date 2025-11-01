@@ -46,6 +46,6 @@ public class OutputView {
     }
 
     public void printTotalProfitRate(double totalProfitRate) {
-        System.out.printf("총 수익률은 %.1f입니다.", totalProfitRate);
+        System.out.printf("총 수익률은 %.1f%%입니다.", totalProfitRate);
     }
 }
