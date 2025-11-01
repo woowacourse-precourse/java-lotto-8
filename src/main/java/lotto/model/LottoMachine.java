@@ -10,11 +10,11 @@ import static lotto.model.LottoConstants.*;
 
 public class LottoMachine {
 
-    private int calculateNumberOfLotteries(int payAmount) {
-        return payAmount/LOTTO_PRICE;
+    private int calculateNumberOfLotteries(PayAmount payAmount) {
+        return payAmount.value()/LOTTO_PRICE;
     }
 
-    public List<Lotto> publishLotteries(int payAmount) {
+    public List<Lotto> publishLotteries(PayAmount payAmount) {
         int count = calculateNumberOfLotteries(payAmount);
         List<Lotto> all_lottos = new ArrayList<>();
         for (int i = 0; i < count; i++) {
