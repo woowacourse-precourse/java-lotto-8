@@ -1,6 +1,5 @@
     package service;
 
-    import camp.nextstep.edu.missionutils.Randoms;
     import lotto.Lotto;
     import java.util.ArrayList;
     import java.util.List;
@@ -16,21 +15,15 @@
             result.init();
         }
 
+
         public LottoService(Lotto lotto, WinningResult result) {
             this.lotto = lotto;
             this.result = result;
         }
 
-        public List<Integer> makeWinningNumbers(Supplier<List<Integer>> numberGenerator) {
-            return numberGenerator.get();
-        }
-
-
-        public void makeAllNumbers(int count) {
+        public void generateTickets(int count, Supplier<List<Integer>> generateNumber) {
             for (int i = 0; i < count; i++) {
-                randomNumbers.add(makeWinningNumbers(
-                        () -> Randoms.pickUniqueNumbersInRange(1, 45, 6))
-                );
+                randomNumbers.add(generateNumber.get());
             }
         }
 
@@ -41,7 +34,7 @@
         }
 
 
-        public void countMatchingNumber(int bonusNumber) {
+        public void evaluateWinningResults(int bonusNumber) {
 
             for (List<Integer> randomNumber : randomNumbers) {
                 long count = lotto.countMatchNumbers(randomNumber);
@@ -49,6 +42,7 @@
                 if (count < 3) continue;
                 if (count == 5) {
                     result.addWinning(WinningRank.findWinningRank(count, isBonus(bonusNumber, randomNumber)).name());
+                    continue;
                 }
                 result.addWinning(WinningRank.findWinningRank(count, false).name());
             }

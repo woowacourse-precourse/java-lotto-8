@@ -1,6 +1,7 @@
 package controller;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 import service.LottoService;
 
 public class LottoController {
@@ -19,7 +20,7 @@ public class LottoController {
 
         int lottoCount = price / 1000;
 
-        lottoService.makeAllNumbers(lottoCount);
+        lottoService.generateTickets(lottoCount, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
 
 
         System.out.println("보너스 번호를 입력해 주세요.");
@@ -27,7 +28,7 @@ public class LottoController {
 
         int bonusNum = Integer.parseInt(Console.readLine());
 
-        lottoService.countMatchingNumber(bonusNum);
+        lottoService.evaluateWinningResults(bonusNum);
         lottoService.print();
     }
 }
