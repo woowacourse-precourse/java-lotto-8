@@ -21,6 +21,7 @@ public class Lotto {
     private void validate(List<Integer> numbers) {
         validateLottoNumberCount(numbers);
         validateDuplicateNumbers(numbers);
+        validateNumberRange(numbers);
     }
 
     private void validateLottoNumberCount(List<Integer> numbers){
@@ -33,6 +34,14 @@ public class Lotto {
         Set<Integer> noDuplicatedNumbers = new HashSet<>(numbers);
         if (noDuplicatedNumbers.size() != numbers.size()){
             throw new IllegalArgumentException("[ERROR] 로또 번호에 중복된 숫자가 있습니다.");
+        }
+    }
+
+    private void validateNumberRange(List<Integer> numbers){
+        for (int number : numbers){
+            if (number < 1 || number > 45){
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45까지여야 합니다.");
+            }
         }
     }
 

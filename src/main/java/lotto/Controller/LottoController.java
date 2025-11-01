@@ -11,6 +11,7 @@ public class LottoController {
 
     private Lottos lottos = new Lottos();
     private WinningNumber winningNumber;
+    private BonusNumber bonusNumber;
 
     public LottoController(InputView inputView){
         this.inputView = inputView;
@@ -21,22 +22,42 @@ public class LottoController {
         inputView.inputLottoPrice();
         int lottoCount = inputView.getLottoCount();
 
-        for (int i=0; i<lottoCount; i++){
-            Lotto lotto = new Lotto(NumberGenerator.generateNumbers());
-            lottos.addLotto(lotto);
-        }
+        issueLotto(lottoCount);
 
         outputView.printInfoOfLotto(lottos);
 
-        String winningNumbers = inputView.pickWinningNumbers();
-        String bonusNumber = inputView.pickBonusNumbers();
-        this.winningNumber = new WinningNumber(winningNumbers, bonusNumber);
+        while (true) {
+            try {
+                String winningNumbers = inputView.pickWinningNumbers();
+                this.winningNumber = new WinningNumber(winningNumbers);
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        while (true) {
+            try {
+                String bonusNumber = inputView.pickBonusNumber();
+                this.bonusNumber = new BonusNumber(bonusNumber);
+                break;
+            } catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
 
         LottoResult lottoResult = new LottoResult();
         LottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, lottoResult);
 
         outputView.printResult(lottoResult, inputView.getLottoPrice());
 
+    }
+
+    private void issueLotto(int lottoCount) {
+        for (int i = 0; i < lottoCount; i++) {
+            Lotto lotto = new Lotto(NumberGenerator.generateNumbers());
+            lottos.addLotto(lotto);
+        }
     }
 
 }

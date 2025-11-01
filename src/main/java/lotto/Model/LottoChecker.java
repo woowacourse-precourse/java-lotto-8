@@ -15,9 +15,9 @@ public class LottoChecker {
                 if (lotto.getNumbers().contains(winningNumber.getWinningNumbers().get(i))){
                     matchCount++;
                 }
-                if (lotto.getNumbers().contains(winningNumber.getBonusNumber())){
-                    bonusMatch = true;
-                }
+//                if (lotto.getNumbers().contains(winningNumber.getBonusNumber())){
+//                    bonusMatch = true;
+//                }
             }
 
             if (matchCount == 6){
