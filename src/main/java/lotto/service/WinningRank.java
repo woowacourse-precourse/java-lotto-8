@@ -1,6 +1,4 @@
-package service;
-
-import java.util.Optional;
+package lotto.service;
 
 public enum WinningRank {
 

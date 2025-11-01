@@ -1,4 +1,4 @@
-package service;
+package lotto.service;
 
 import java.util.HashMap;
 import java.util.Map;

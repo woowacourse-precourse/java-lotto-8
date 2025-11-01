@@ -1,8 +1,8 @@
 package lotto;
 
-import controller.LottoController;
-import service.LottoService;
-import service.WinningResult;
+import lotto.controller.LottoController;
+import lotto.service.LottoService;
+import lotto.service.WinningResult;
 
 import java.util.List;
 

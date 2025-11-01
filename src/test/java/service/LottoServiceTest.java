@@ -1,6 +1,8 @@
 package service;
 
 import lotto.Lotto;
+import lotto.service.LottoService;
+import lotto.service.WinningResult;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

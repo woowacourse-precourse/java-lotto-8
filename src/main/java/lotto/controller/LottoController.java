@@ -1,8 +1,8 @@
-package controller;
+package lotto.controller;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
-import service.LottoService;
+import lotto.service.LottoService;
 
 public class LottoController {
 

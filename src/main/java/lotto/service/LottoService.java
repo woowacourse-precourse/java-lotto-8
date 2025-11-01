@@ -1,4 +1,4 @@
-    package service;
+    package lotto.service;
 
     import lotto.Lotto;
     import java.util.ArrayList;
