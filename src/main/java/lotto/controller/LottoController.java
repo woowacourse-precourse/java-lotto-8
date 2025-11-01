@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import lotto.global.LottoNumbersGenerator;
 import lotto.model.Lotto;
+import lotto.model.LottoStatistics;
 import lotto.model.PrizeNumbers;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -35,6 +36,10 @@ public class LottoController {
         outputView.queryForBonusNumber();
         int bonusNumber = inputView.readBonusNumber();
         prizeNumbers.addBonusNumber(bonusNumber);
+
+        LottoStatistics lottoStatistics = new LottoStatistics(lottos, prizeNumbers);
+        lottoStatistics.calculate();
+        outputView.printLottoStatistics(lottoStatistics.getStatistics());
     }
 
     public List<Lotto> purchaseLottos(int lottoCount) {
