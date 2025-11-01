@@ -1,8 +1,5 @@
 package lotto.domain;
 
-import lotto.Lotto;
-import lotto.domain.WinningLotto;
-
 import java.util.List;
 
 public class LottoService {

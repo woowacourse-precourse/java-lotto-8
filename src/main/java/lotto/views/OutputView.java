@@ -1,6 +1,6 @@
 package lotto.views;
 
-import lotto.Lotto;
+import lotto.domain.Lotto;
 import lotto.domain.Counter;
 import lotto.domain.LottoResult;
 import lotto.utils.ProfitCalculator;

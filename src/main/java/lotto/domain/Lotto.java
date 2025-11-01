@@ -1,8 +1,5 @@
-package lotto;
+package lotto.domain;
 
-import lotto.domain.LottoConfig;
-
-import java.util.Comparator;
 import java.util.List;
 
 public class Lotto {
