@@ -22,6 +22,10 @@ public enum Rank {
         return award;
     }
 
+    public int getMatch() {
+        return match;
+    }
+
     public static Rank findBy(int match, boolean bonusMatch) {
         if (match == 6) return FIRST;
         if (match == 5 && bonusMatch) return SECOND;
