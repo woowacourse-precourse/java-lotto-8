@@ -10,9 +10,22 @@ public class ConsoleOutputView implements OutputView {
 
     @Override
     public void printPurchasedLottos(PurchasedLottos purchasedLottos) {
+        printPurchasedLottoCount(purchasedLottos);
+        printLottoNumbers(purchasedLottos);
+        printLineBreak();
+    }
+
+    private void printPurchasedLottoCount(PurchasedLottos purchasedLottos) {
         System.out.printf(PURCHASE_MESSAGE_FORMAT, purchasedLottos.size());
+    }
+
+    private void printLottoNumbers(PurchasedLottos purchasedLottos) {
         purchasedLottos.getLottos()
                 .forEach(lotto -> System.out.println(LottoFormatter.format(lotto)));
+    }
+
+    private void printLineBreak() {
+        System.out.println();
     }
 
     @Override

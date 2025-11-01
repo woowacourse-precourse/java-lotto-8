@@ -5,14 +5,21 @@ public final class Message {
     private Message() {
     }
 
+    /**
+     * 입력 관련 메시지
+     */
     public static final class Input {
 
         public static final String PURCHASE_AMOUNT = "구입금액을 입력해 주세요.";
+        public static final String WINNING_NUMBERS = "당첨 번호를 입력해 주세요.";
 
         private Input() {
         }
     }
 
+    /**
+     * 출력 관련 메시지
+     */
     public static final class Output {
 
         public static final String PURCHASE_MESSAGE_FORMAT = "\n%d개를 구매했습니다.\n";
@@ -21,6 +28,9 @@ public final class Message {
         }
     }
 
+    /**
+     * 에러 메시지
+     */
     public static final class Error {
 
         public static final String ERROR_PREFIX = "[ERROR] ";
@@ -31,9 +41,16 @@ public final class Message {
         public static final class InputValidator {
 
             public static final String EMPTY_INPUT = "입력값이 비어 있습니다.";
-            public static final String NOT_INTEGER = "정수만 입력 가능합니다.";
 
             private InputValidator() {
+            }
+        }
+
+        public static final class NumberUtil {
+
+            public static final String NOT_INTEGER = "정수만 입력 가능합니다.";
+
+            private NumberUtil() {
             }
         }
 

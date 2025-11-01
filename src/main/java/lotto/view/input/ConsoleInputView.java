@@ -2,16 +2,28 @@ package lotto.view.input;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
 import static lotto.constant.Message.Input.PURCHASE_AMOUNT;
+import static lotto.constant.Message.Input.WINNING_NUMBERS;
 
+import lotto.util.NumberUtil;
 import lotto.validator.InputValidator;
 
 public class ConsoleInputView implements InputView {
 
     @Override
     public int readPurchaseAmount() {
-        System.out.println(PURCHASE_AMOUNT);
+        String input = readInput(PURCHASE_AMOUNT);
+        return NumberUtil.parseInt(input);
+    }
+
+    @Override
+    public String readWinningNumbers() {
+        return readInput(WINNING_NUMBERS);
+    }
+
+    private String readInput(String message) {
+        System.out.println(message);
         String input = readLine().trim();
-        InputValidator.validateIsInteger(input);
-        return Integer.parseInt(input);
+        InputValidator.validateNotEmpty(input);
+        return input;
     }
 }
