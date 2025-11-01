@@ -24,6 +24,14 @@ public class ValidatorTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("구입금액이 100,000원을 초과하면 예외를 발생시킨다.")
+    @ParameterizedTest
+    @ValueSource(strings = {"1000000", "1e20"})
+    void validate_notOverMaximumAmount(String input) {
+        Assertions.assertThatThrownBy(() -> Validator.validatePurchaseMoney(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
     @DisplayName("구입금액이 1,000 단위가 아니면 예외를 발생시킨다.")
     @ParameterizedTest()
     @ValueSource(strings = {"300", "1001", "4500"})

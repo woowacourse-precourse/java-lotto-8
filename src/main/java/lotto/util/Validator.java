@@ -5,6 +5,7 @@ import java.util.regex.Pattern;
 public final class Validator {
 
     private static final long LOTTO_PRICE = 1000L;
+    private static final long MAXIMUM_PRICE = 100000L;
     private static final Pattern NUMERIC_PATTERN = Pattern.compile("^\\d+$");
 
     private Validator() {
@@ -13,6 +14,7 @@ public final class Validator {
     public static void validatePurchaseMoney(String input) {
         validateIsNumeric(input);
         long money = Long.parseLong(input);
+        validateNotOverMaximumAmount(money);
         validateDividedByThousand(money);
     }
 
@@ -33,9 +35,15 @@ public final class Validator {
         }
     }
 
+    private static void validateNotOverMaximumAmount(Long money) {
+        if (money > MAXIMUM_PRICE) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 " + MAXIMUM_PRICE + "원을 초과할 수 없습니다.");
+        }
+    }
+
     private static void validateDividedByThousand(Long money) {
         if ((money % LOTTO_PRICE) != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은" + LOTTO_PRICE + "원 단위여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 " + LOTTO_PRICE + "원 단위여야 합니다.");
         }
     }
 }
