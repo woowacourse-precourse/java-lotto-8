@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import java.util.List;
+
 public class BonusNumber {
     private final LottoNumber bonusNumber;
 
@@ -18,8 +20,12 @@ public class BonusNumber {
     }
 
     private void validateUnique(LottoNumber bonusNumber, WinningNumber winningNumber) {
-        if (winningNumber.isContains(bonusNumber)) {
+        if (winningNumber.contains(bonusNumber)) {
             throw new IllegalArgumentException("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
+    }
+
+    public boolean isBonusMatched(List<LottoNumber> numbers) {
+        return numbers.contains(bonusNumber);
     }
 }

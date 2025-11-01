@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class WinningNumberTest {
+class RankNumberTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"1,2,3,4,5,6", "3,6,12,14,16,33"})

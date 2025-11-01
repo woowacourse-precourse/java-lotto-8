@@ -23,7 +23,13 @@ public class WinningNumber {
         }
     }
 
-    public boolean isContains(LottoNumber bonusNumber) {
+    public boolean contains(LottoNumber bonusNumber) {
         return this.winningNumber.getNumbers().contains(bonusNumber);
+    }
+
+    public int countMatches(List<LottoNumber> numbers) {
+        return (int) numbers.stream()
+                .filter(number -> winningNumber.getNumbers().contains(number))
+                .count();
     }
 }

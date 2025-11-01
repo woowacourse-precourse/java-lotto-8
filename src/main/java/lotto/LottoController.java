@@ -7,6 +7,7 @@ import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
 import lotto.domain.PurchaseAmount;
+import lotto.domain.Result;
 import lotto.domain.WinningNumber;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -30,5 +31,7 @@ public class LottoController {
         WinningNumber winningNumber = WinningNumber.from(inputView.readInput());
         outputView.printBonusNumberRequest();
         BonusNumber bonusNumber = BonusNumber.from(inputView.readInput(), winningNumber);
+        Result result = Result.of(lottos, winningNumber, bonusNumber);
+
     }
 }
