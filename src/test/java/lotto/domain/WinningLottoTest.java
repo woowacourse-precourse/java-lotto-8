@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class WinningLottoTest {
@@ -34,5 +35,41 @@ class WinningLottoTest {
 
         assertThatThrownBy(() -> new WinningLotto(lotto, 6))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("6개 일치하면 1등을 반환한다.")
+    @Test
+    void 여섯개_일치하면_1등을_반환한다() {
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningLotto winning = new WinningLotto(winningLotto, 7);
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        Rank rank = winning.match(lotto);
+
+        assertThat(rank).isEqualTo(Rank.FIRST);
+    }
+
+    @DisplayName("5개 일치하고 보너스가 일치하면 2등을 반환한다.")
+    @Test
+    void 다섯개_일치하고_보너스가_일치하면_2등을_반환한다() {
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningLotto winning = new WinningLotto(winningLotto, 7);
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 7));
+
+        Rank rank = winning.match(lotto);
+
+        assertThat(rank).isEqualTo(Rank.SECOND);
+    }
+
+    @DisplayName("5개 일치하고 보너스가 불일치하면 3등을 반환한다.")
+    @Test
+    void 다섯개_일치하고_보너스가_불일치하면_3등을_반환한다() {
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningLotto winning = new WinningLotto(winningLotto, 7);
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 8));
+
+        Rank rank = winning.match(lotto);
+
+        assertThat(rank).isEqualTo(Rank.THIRD);
     }
 }

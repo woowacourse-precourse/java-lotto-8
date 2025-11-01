@@ -31,4 +31,11 @@ public class WinningLotto {
             throw new IllegalArgumentException(ERROR_DUPLICATE_BONUS_NUMBER);
         }
     }
+
+    public Rank match(Lotto lotto) {
+        int matchCount = lotto.countMatch(winningLotto.getNumbers());
+        boolean bonusMatch = lotto.contains(bonusNumber);
+
+        return Rank.valueOf(matchCount, bonusMatch);
+    }
 }
