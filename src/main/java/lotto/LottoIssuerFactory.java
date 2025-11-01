@@ -1,7 +1,5 @@
 package lotto;
 
-import java.util.List;
-
 public class LottoIssuerFactory {
     private LottoIssuerFactory() {
     }
@@ -13,7 +11,7 @@ public class LottoIssuerFactory {
     }
 
     private static LottoPurchasePolicy createLottoPurchasePolicy() {
-        return new LottoPurchasePolicy(1000);
+        return LottoPurchasePolicy.defaultPolicy();
     }
 
     private static LottoFactory createLottoFactory() {

@@ -14,13 +14,13 @@ public class OutputView {
 
     private static final String BUY_LOTTO_MESSAGE_PATTERN = "%d개를 구매했습니다.\n";
 
-    private static final String STATISTICS_TITLE = "당첨 통계";
+    private static final String STATISTICS_TITLE = "당첨 통계\n---";
     private static final String RANK_STATISTICS_MESSAGE_PATTERN = "%d개 일치%s (%,d원) - %d개\n";
     private static final String PROFIT_RATE_MESSAGE_PATTERN = "총 수익률은 %s%%입니다.\n";
     private static final String BONUS_BALL_MESSAGE = ", 보너스 볼 일치";
     private static final String EMPTY = "";
 
-    private static final DecimalFormat FORMAT = new DecimalFormat("#.#");
+    private static final DecimalFormat FORMAT = new DecimalFormat("#.0");
 
     private OutputView() {
     }

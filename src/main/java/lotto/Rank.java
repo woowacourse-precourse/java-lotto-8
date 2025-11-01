@@ -24,17 +24,15 @@ public enum Rank {
         this.price = price;
     }
 
-    public static Optional<Rank> find(int matchCount,boolean matchBonus){
-        return Arrays.stream(Rank.values()).filter(r->r.matchCount == matchCount).filter(r->{
-            if(r.matchBonus){
-                return matchBonus;
-            }
-            return true;
-        }).findFirst();
+    public static Optional<Rank> find(int matchCount, boolean matchBonus) {
+        return Arrays.stream(Rank.values())
+                .filter(rank -> rank.matchCount == matchCount)
+                .filter(rank -> !rank.matchBonus || matchBonus)
+                .findFirst();
     }
 
     public static List<Rank> sortedList() {
-        return Arrays.stream(Rank.values()).sorted((Comparator<Rank>) (o1, o2) -> Integer.compare(o2.rank,o1.rank)).toList();
+        return Arrays.stream(Rank.values()).sorted((o1, o2) -> Integer.compare(o2.rank,o1.rank)).toList();
     }
 
     public long getPrice() {

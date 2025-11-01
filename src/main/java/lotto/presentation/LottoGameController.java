@@ -70,7 +70,7 @@ public final class LottoGameController {
 
     private ProcessResult<WinningLottos> createWinningLotto(Lotto winningLotto) {
         try {
-            int bounderNumber = InputView.readBounderNumber();
+            int bounderNumber = InputView.readBonusNumber();
             return ProcessResult.success(new WinningLottos(winningLotto, new LottoNumber(bounderNumber)));
         } catch (LottoNumberOutOfRangeException e) {
             String message = ErrorMessages.LOTTO_NUMBER_OUT_RANGE.toMessage(LottoNumber.MIN_LOTTO_NUMBER,

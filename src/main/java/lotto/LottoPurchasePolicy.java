@@ -5,6 +5,8 @@ import lotto.exception.NotMultipleOfLottoPriceException;
 
 public final class LottoPurchasePolicy {
 
+    private static final int DEFAULT_LOTTO_PRICE = 1000;
+
     private final int lottoPrice;
 
     public LottoPurchasePolicy(int lottoPrice) {
@@ -14,6 +16,10 @@ public final class LottoPurchasePolicy {
     public int calculatePurchasableCount(int amount) {
         validateAmount(amount);
         return calcPurchasableCount(amount);
+    }
+
+    public static LottoPurchasePolicy defaultPolicy() {
+        return new LottoPurchasePolicy(DEFAULT_LOTTO_PRICE);
     }
 
     private void validateAmount(int amount) {
