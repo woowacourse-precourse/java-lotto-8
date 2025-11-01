@@ -28,9 +28,7 @@ public final class Validator {
         validateEndWithDelimiter(input);
 
         List<String> numbers = Arrays.stream(input.split(WINNING_DELIMITER)).toList();
-        for (String number : numbers) {
-            validateOnlyDigits(number);
-        }
+        numbers.forEach(Validator::validateOnlyDigits);
     }
 
     private static void validateEmptyOrNull(String input) {
