@@ -36,14 +36,11 @@ class RandomGenerateTicketServiceTest {
         List<LottoRow> lottoRows = generateTicketUseCase.createLottoTickets(purchaseAbleLottoCount);
 
         // then
-
         List<List<Integer>> lottoTickets = lottoRows.stream()
                 .map(LottoRow::numbers)
                 .toList();
 
         assertThat(lottoTickets).isEqualTo(FIXED_LOTTO_NUMBERS);
-
-
     }
 
 

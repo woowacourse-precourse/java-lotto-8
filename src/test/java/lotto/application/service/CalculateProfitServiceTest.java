@@ -6,7 +6,6 @@ import lotto.application.port.inbound.model.Result;
 import lotto.application.port.inbound.model.WinningLottoRow;
 import lotto.application.port.inbound.model.WinningStatistic;
 import lotto.interfaces.adapter.outbound.WinningPlaceMessage;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -21,12 +20,7 @@ class CalculateProfitServiceTest {
             List.of(7, 11, 16, 35, 36, 44), List.of(1, 8, 11, 31, 41, 42),
             List.of(13, 14, 16, 38, 42, 45), List.of(7, 11, 30, 40, 42, 43),
             List.of(2, 13, 22, 32, 38, 45), List.of(1, 3, 5, 14, 22, 45));
-    private CalculateProfitUseCase calculateProfitUseCase;
-
-    @BeforeEach
-    void init() {
-        calculateProfitUseCase = new CalculateProfitService();
-    }
+    private final CalculateProfitUseCase calculateProfitUseCase = new CalculateProfitService();
 
     @Test
     @DisplayName("당첨 통계 및 수익률 테스트")
@@ -39,8 +33,8 @@ class CalculateProfitServiceTest {
         // when
         Result result = calculateProfitUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
         List<WinningStatistic> winningStatistics = result.winningStatistics();
-        // then
 
+        // then
         assertThat(output(winningStatistics))
                 .contains("3개 일치 (5,000원) - 1개", "4개 일치 (50,000원) - 0개",
                         "5개 일치 (1,500,000원) - 0개", "5개 일치, 보너스 볼 일치 (30,000,000원) - 0개",
