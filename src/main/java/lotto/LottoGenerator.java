@@ -7,17 +7,17 @@ import java.util.List;
 
 public class LottoGenerator {
 
-    private LottoRepository lottoRepository = new LottoRepository();
-    private Lotto lotto;
-    private List<Integer> numbers;
+    private LottoRepository lottoRepository;
 
-    public LottoGenerator() {
+    public LottoGenerator(LottoRepository lottoRepository) {
+        this.lottoRepository = lottoRepository;
     }
 
-    public void generateLottoNumbers() {
-        this.numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
-        Collections.sort(numbers);
-        lotto = new Lotto(numbers);
+    public Lotto generateLottoNumbers() {
+        List<Integer> nums = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+        Collections.sort(nums);
+        Lotto lotto = new Lotto(nums);
         lottoRepository.addLottoList(lotto);
+        return lotto;
     }
 }
