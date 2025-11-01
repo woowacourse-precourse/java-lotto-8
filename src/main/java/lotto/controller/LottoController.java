@@ -32,16 +32,13 @@ public class LottoController {
 
         ConsoleOutput.printLottoInputNumber();
         List<Integer> numbers =  (List<Integer>)getInputValue(AppConfig.winningNumber());
-
+        Lotto lotto = new Lotto(numbers);
 
         ConsoleOutput.printBonusNumber();
         int bonusNum = (Integer) getInputValue(AppConfig.bonusNumber());
         lottoService.initWinning();
 
-        AppConfig appConfig = new AppConfig(numbers);
-
-
-        lottoService.evaluateWinningResults(bonusNum);
+        lottoService.evaluateWinningResults(bonusNum, lotto);
         lottoService.print();
     }
 

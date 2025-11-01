@@ -10,15 +10,13 @@
 
         private List<List<Integer>> randomNumbers = new ArrayList<>();
         private final WinningResult result;
-        private final Lotto lotto;
 
         public void initWinning() {
             result.init();
         }
 
 
-        public LottoService(Lotto lotto, WinningResult result) {
-            this.lotto = lotto;
+        public LottoService(WinningResult result) {
             this.result = result;
         }
 
@@ -48,7 +46,7 @@
         }
 
 
-        public void evaluateWinningResults(int bonusNumber) {
+        public void evaluateWinningResults(int bonusNumber, Lotto lotto) {
 
             for (List<Integer> randomNumber : randomNumbers) {
                 long count = lotto.countMatchNumbers(randomNumber);

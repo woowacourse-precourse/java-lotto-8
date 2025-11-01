@@ -10,18 +10,16 @@ import java.util.List;
 
 public class AppConfig {
 
-    private static LottoController lottoController;
+    private LottoController lottoController;
 
-    public AppConfig(List<Integer> numbers) {
-
-        Lotto lotto = new Lotto(numbers);
+    public AppConfig() {
         WinningResult winningResult = new WinningResult();
-        LottoService lottoService = new LottoService(lotto, winningResult);
+        LottoService lottoService = new LottoService(winningResult);
         lottoController = new LottoController(lottoService);
 
     }
 
-    public static LottoController getLottoController() {
+    public LottoController getLottoController() {
         return lottoController;
     }
 

@@ -21,7 +21,8 @@ public class WinningResult {
     public void printResult() {
 
         for (String s : winningResult.keySet()) {
-            System.out.println(s + " : " + winningResult.get(s));
+            WinningRank winningRank = WinningRank.valueOf(s);
+            System.out.println(winningRank.getMessage() + " : " + winningResult.get(s) + "개");
         }
     }
 

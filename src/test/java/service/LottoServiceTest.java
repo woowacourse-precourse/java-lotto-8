@@ -36,7 +36,7 @@ class LottoServiceTest {
 
         //when
         lottoService.generateTickets(expected, () -> numbers);
-        lottoService.evaluateWinningResults(1);
+        lottoService.evaluateWinningResults(1, lotto);
 
         //then
         Assertions.assertThat(winningResult.getWinningCount(winningRank)).isEqualTo(expected);
@@ -55,7 +55,7 @@ class LottoServiceTest {
 
         //when
         lottoService.generateTickets(1, () -> List.of(2,3,4,5,6,7));
-        lottoService.evaluateWinningResults(2);
+        lottoService.evaluateWinningResults(2, lotto);
 
         //then
         Assertions.assertThat(winningResult.getWinningCount("FIVE_BONUS_MATCH")).isEqualTo(1);
