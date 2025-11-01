@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -28,5 +29,9 @@ public class Lotto {
         if (new HashSet<>(numbers).size() != numbers.size()) {
             throw new InvalidInputException(ErrorCode.INVALID_LOTTO_DUPLICATE);
         }
+    }
+
+    public List<Integer> numbers() {
+        return Collections.unmodifiableList(numbers);
     }
 }
