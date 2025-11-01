@@ -5,33 +5,29 @@ public class purchasePrice {
 
     private final int purchasePrice;
 
-    public purchasePrice(int purchaseMoney) {
-        validate(purchaseMoney);
-        this.purchasePrice = calculatePurchaseCount(purchaseMoney);
+    public purchasePrice(int purchasePrice) {
+        validate(purchasePrice);
+        this.purchasePrice = purchasePrice;
     }
 
-    private int calculatePurchaseCount(int purchaseMoney) {
-        return purchaseMoney / LOTTO_PRICE_UNIT;
+    private void validate(int purchasePrice) {
+        validateMinPrice(purchasePrice);
+        validateUnit(purchasePrice);
     }
 
-    private void validate(int purchaseMoney) {
-        validateMinPrice(purchaseMoney);
-        validateUnit(purchaseMoney);
-    }
-
-    private void validateMinPrice(int purchaseMoney) {
-        if (purchaseMoney < LOTTO_PRICE_UNIT) {
+    private void validateMinPrice(int purchasePrice) {
+        if (purchasePrice < LOTTO_PRICE_UNIT) {
             throw new IllegalArgumentException("[ERROR] 로또 최소 구입 금액은 1000원 입니다.");
         }
     }
 
-    private void validateUnit(int purchaseMoney) {
-        if (purchaseMoney % LOTTO_PRICE_UNIT != 0) {
+    private void validateUnit(int purchasePrice) {
+        if (purchasePrice % LOTTO_PRICE_UNIT != 0) {
             throw new IllegalArgumentException("[ERROR] 로또 구매 단위는 1000원 입니다.");
         }
     }
 
-    public int getPurchasePrice() {
-        return purchasePrice;
+    public int calculateLottoCount() {
+        return purchasePrice / LOTTO_PRICE_UNIT;
     }
 }

@@ -11,7 +11,7 @@ class LottoPurchaseTest {
     @Test
     void 로또_구입_객체_생성() {
         purchasePrice lottoPurchase = new purchasePrice(14000);
-        assertThat(lottoPurchase.getPurchasePrice()).isEqualTo(14);
+        assertThat(lottoPurchase.calculateLottoCount()).isEqualTo(14);
     }
 
     @ParameterizedTest
