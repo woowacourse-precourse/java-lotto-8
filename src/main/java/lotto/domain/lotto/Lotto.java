@@ -14,9 +14,9 @@ public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        rangeWithinValidate(numbers);
-        duplicateNumbersValidate(numbers);
-        outOfRangeValidate(numbers);
+        validateRangeWithin(numbers);
+        validateNumbersDuplicated(numbers);
+        validateOutOfRange(numbers);
         this.numbers = sorted(numbers);
     }
 
@@ -40,20 +40,20 @@ public class Lotto {
                 .toList();
     }
 
-    private void rangeWithinValidate(List<Integer> numbers) {
+    private void validateRangeWithin(List<Integer> numbers) {
         if (numbers.size() != LOTTO_SIZE) {
             throw new NumbersCountException(numbers.toString());
         }
     }
 
-    private void duplicateNumbersValidate(List<Integer> numbers) {
+    private void validateNumbersDuplicated(List<Integer> numbers) {
         int exceptedDuplicateNumbers = new HashSet<>(numbers).size();
         if (exceptedDuplicateNumbers != LOTTO_SIZE) {
             throw new DuplicateNumberException(numbers.toString());
         }
     }
 
-    private void outOfRangeValidate(List<Integer> numbers) {
+    private void validateOutOfRange(List<Integer> numbers) {
         if (numbers.stream().anyMatch(this::isOutOfRange)) {
             throw new OutOfRangeException(numbers.toString());
         }

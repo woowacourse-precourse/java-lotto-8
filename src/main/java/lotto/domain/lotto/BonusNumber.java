@@ -8,7 +8,7 @@ public class BonusNumber {
     private final int number;
 
     public BonusNumber(int number) {
-        outOfRangeValidate(number);
+        validateOutOfRange(number);
         this.number = number;
     }
 
@@ -16,7 +16,7 @@ public class BonusNumber {
         return number;
     }
 
-    private void outOfRangeValidate(int number) {
+    private void validateOutOfRange(int number) {
         if (isOutOfRange(number)) {
             throw new OutOfRangeException(String.valueOf(number));
         }

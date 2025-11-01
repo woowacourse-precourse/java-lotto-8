@@ -10,8 +10,8 @@ public class PurchaseMoney {
     private final Money money;
 
     public PurchaseMoney(Money money) {
-        minimumMoneyValidate(money);
-        remainValidate(money);
+        validateMinimumMoney(money);
+        validateRemainMoney(money);
         this.money = money;
     }
 
@@ -27,13 +27,13 @@ public class PurchaseMoney {
         return !money.mod(FIXED_TICKET_PRICE).equals(Money.zero());
     }
 
-    private void remainValidate(Money money) {
+    private void validateRemainMoney(Money money) {
         if (isRemain(money)) {
             throw new RemainMoneyException(String.valueOf(money.longValue()));
         }
     }
 
-    private void minimumMoneyValidate(Money money) {
+    private void validateMinimumMoney(Money money) {
         if (money.lt(FIXED_TICKET_PRICE)) {
             throw new MinimumMoneyException(String.valueOf(money.longValue()));
         }
