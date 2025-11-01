@@ -23,7 +23,7 @@ public class Application {
         List<Integer> winningNumbers = Input.readWinningNumbers();
 
         LottoPrinter.printBonusNumberPrompt();
-        int bonusNumber = Integer.parseInt(Console.readLine());
+        int bonusNumber = Input.readBonusNumber();
         winningNumbers.add(bonusNumber);
 
 //        HashMap<Integer, Integer> result = LottoMatcher.match(lottos, winningNumbers);
