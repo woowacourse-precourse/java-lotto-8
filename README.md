@@ -416,6 +416,76 @@ public Map<String, Integer> getRankCount(List<Lotto> lottos, int bonusNumber, Li
     }
 ```
 
+이제 당첨 금액 계산 및 수익률 분석 클래스를 작성하면 된다.
+테스트 코드
+```java
+package lotto;
+
+import org.junit.jupiter.api.Test;
+import java.util.Map;
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class ProfitAnalyzerTest {
+
+    @Test
+    void 당첨개수에따라_총당첨금을_반환한다(){
+
+        ProfitAnalyzer analyzer = new ProfitAnalyzer();
+        Map<String, Integer> rankCount = Map.of("1", 1, "2", 1, "3", 1, "4", 1, "5", 1, "꽝", 1);
+
+        assertThat(analyzer.calculateProfit(rankCount)).isEqualTo(2031555000);
+    }
+
+    @Test
+    void 총당첨금과_구입금액을_이용해_수익률을_반환한다(){
+        ProfitAnalyzer analyzer = new ProfitAnalyzer();
+        Map<String, Integer> rankCount = Map.of("1", 1, "2", 1, "3", 1, "4", 1, "5", 1, "꽝", 1);
+
+        assertThat(analyzer.getProfitRate(rankCount, 10000)).isEqualTo(20315550);
+    }
+}
+
+```
+
+코드구현
+```java
+package lotto;
+
+import java.util.Map;
+
+public class ProfitAnalyzer {
+
+    private static final int FIRST_PRIZE = 2000000000;
+    private static final int SECOND_PRIZE = 30000000;
+    private static final int THIRD_PRIZE = 1500000;
+    private static final int FOURTH_PRIZE = 50000;
+    private static final int FIFTH_PRIZE = 5000;
+
+
+    public double getProfitRate(Map<String, Integer> rankCount, int money){
+        double profitRate = 0;
+
+        profitRate = (double) calculateProfit(rankCount) / money * 100;
+
+        return Math.round(profitRate * 100) / 100;
+    }
+
+    public long calculateProfit(Map<String, Integer> rankCount){
+        long totalPrize = 0;
+
+        totalPrize += rankCount.get("1") * FIRST_PRIZE;
+        totalPrize += rankCount.get("2") * SECOND_PRIZE;
+        totalPrize += rankCount.get("3") * THIRD_PRIZE;
+        totalPrize += rankCount.get("4") * FOURTH_PRIZE;
+        totalPrize += rankCount.get("5") * FIFTH_PRIZE;
+
+        return totalPrize;
+    }
+}
+
+```
+
+
 </details>
 
 
