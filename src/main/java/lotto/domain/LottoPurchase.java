@@ -30,4 +30,8 @@ public class LottoPurchase {
             throw new IllegalArgumentException("[ERROR] 로또 구매 단위는 1000원 입니다.");
         }
     }
+
+    public int getCount() {
+        return count;
+    }
 }
