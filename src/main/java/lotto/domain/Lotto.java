@@ -27,6 +27,24 @@ public class Lotto {
         return numbers;
     }
 
+    boolean isMatchedNumbersWith(int number) {
+        return numbers.contains(number);
+    }
+
+    boolean isMatchedNumbersWith(BonusNumber bonusNumber) {
+        return isMatchedNumbersWith(bonusNumber.getNumber());
+    }
+
+    public int countMatchedNumbersWith(List<Integer> otherNumbers) {
+        return (int) numbers.stream()
+                .filter(otherNumbers::contains)
+                .count();
+    }
+
+    public int countMatchedNumbersWith(Lotto otherLotto) {
+        return countMatchedNumbersWith(otherLotto.getNumbers());
+    }
+
     private List<Integer> toSortedNumbersInAscendingOrder(List<Integer> numbers) {
         List<Integer> sorted = new ArrayList<>(numbers);
         sorted.sort(Comparator.naturalOrder());
@@ -40,19 +58,19 @@ public class Lotto {
         validateNumbersNotDuplicated(numbers);
     }
 
-    private static void validateNumbersNotNull(List<Integer> numbers) {
+    private void validateNumbersNotNull(List<Integer> numbers) {
         if (numbers == null) {
             throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_NULL_INVALID.getMessage());
         }
     }
 
-    private static void validateNumbersSizeIsSix(List<Integer> numbers) {
+    private void validateNumbersSizeIsSix(List<Integer> numbers) {
         if (numbers.size() != LOTTO_NUMBER_SIZE) {
             throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_SIZE_INVALID.getMessage());
         }
     }
 
-    private static void validateNumbersRangeOneToFortyFive(List<Integer> numbers) {
+    private void validateNumbersRangeOneToFortyFive(List<Integer> numbers) {
         boolean hasOutOfRangeNumber = numbers.stream()
                 .anyMatch(number -> number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX);
         if (hasOutOfRangeNumber) {
@@ -60,7 +78,7 @@ public class Lotto {
         }
     }
 
-    private static void validateNumbersNotDuplicated(List<Integer> numbers) {
+    private void validateNumbersNotDuplicated(List<Integer> numbers) {
         Set<Integer> uniqueNumbers = new HashSet<>();
         for (Integer number : numbers) {
             if (!uniqueNumbers.add(number)) {

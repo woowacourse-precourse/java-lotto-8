@@ -20,12 +20,19 @@ public class WinningLotto {
         return bonusNumber;
     }
 
+    public Rank calculateRank(Lotto otherLotto) {
+        return Rank.from(
+                otherLotto.countMatchedNumbersWith(lotto),
+                otherLotto.isMatchedNumbersWith(bonusNumber)
+        );
+    }
+
     private void validate(Lotto lotto, BonusNumber bonusNumber) {
         validateLottoAndBonusNumberNotNull(lotto, bonusNumber);
         validateLottoAndBonusNumberNoDuplication(lotto, bonusNumber);
     }
 
-    private static void validateLottoAndBonusNumberNotNull(Lotto lotto, BonusNumber bonusNumber) {
+    private void validateLottoAndBonusNumberNotNull(Lotto lotto, BonusNumber bonusNumber) {
         if (lotto == null) {
             throw new IllegalArgumentException(WinningLottoError.LOTTO_NULL_INVALID.getMessage());
         }
@@ -34,7 +41,7 @@ public class WinningLotto {
         }
     }
 
-    private static void validateLottoAndBonusNumberNoDuplication(Lotto lotto, BonusNumber bonusNumber) {
+    private void validateLottoAndBonusNumberNoDuplication(Lotto lotto, BonusNumber bonusNumber) {
         if (lotto.getNumbers().contains(bonusNumber.getNumber())) {
             throw new IllegalArgumentException(WinningLottoError.LOTTO_AND_BONUS_NUMBER_DUPLICATED.getMessage());
         }
