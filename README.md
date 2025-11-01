@@ -289,6 +289,132 @@ Lotto클래스는 완료했고 LottoMachine은 로직만 완성한 상태니까 
     }
 ```
 여기까지 LottoMachine 완성 이제 WinningChecker로 넘어가자
+WinnigChecker클래스는 LottoList와 당첨번호를 입력받아서 로또의 등수를 넘겨주는 클래스다
+출력형식보면 당첨통계만 필요하니까 그냥 등수만 담은 배열만 넘기면 되지 않나? 각 로또가 몇등인지 판단은 할필요없고 그냥 등수가 몇개인지를 반환하면 될듯하다.
+
+입력받은 로또번호와 당첨번호에따라 등수를 판단하고 등수가 몇개인지 반환한다.
+우선 등수판단부터 테스트코드 작성하자
+
+```java
+package lotto;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class WinningCheckerTest {
+
+    @Test
+    void 번호가_6개_일치하면_1등을_반환한다() {
+        WinningChecker checker = new WinningChecker();
+        Lotto lotto = new Lotto(List.of(1,2,3,4,5,6));
+        List<Integer> winningNumbers = List.of(1,2,3,4,5,6);
+        int bonusNumber = 7;
+
+        assertThat(checker.judgeRank(lotto, bonusNumber, winningNumbers)).isEqualTo("1");
+
+    }
+
+    @Test
+    void 번호가_5개_일치하고_보너스_번호가_있으면_2등을_반환한다() {
+        WinningChecker checker = new WinningChecker();
+        Lotto lotto = new Lotto(List.of(1,2,3,4,5,7));
+        List<Integer> winningNumbers = List.of(1,2,3,4,5,6);
+        int bonusNumber = 7;
+
+        assertThat(checker.judgeRank(lotto, bonusNumber, winningNumbers)).isEqualTo("2");
+    }
+
+    @Test
+    void 번호가_5개_일치하면_3등을_반환한다() {
+        WinningChecker checker = new WinningChecker();
+        Lotto lotto = new Lotto(List.of(1,2,3,4,5,8));
+        List<Integer> winningNumbers = List.of(1,2,3,4,5,6);
+        int bonusNumber = 7;
+
+        assertThat(checker.judgeRank(lotto, bonusNumber, winningNumbers)).isEqualTo("3");
+    }
+
+    @Test
+    void 번호가_4개_일치하면_4등을_반환한다() {
+        WinningChecker checker = new WinningChecker();
+        List<Integer> winningNumbers = List.of(1,2,3,4,8,9);
+        int bonusNumber = 7;
+
+        assertThat(checker.judgeRank(lotto, bonusNumber, winningNumbers)).isEqualTo("4");
+    }
+
+    @Test
+    void 번호가_3개_일치하면_5등을_반환한다() {
+        WinningChecker checker = new WinningChecker();
+        List<Integer> winningNumbers = List.of(1,2,3,8,9,10);
+        int bonusNumber = 7;
+
+        assertThat(checker.judgeRank(lotto, bonusNumber, winningNumbers)).isEqualTo("5");
+    }
+
+    @Test
+    void 번호가_2개_이하면_꽝을_반환한다() {
+        WinningChecker checker = new WinningChecker();
+        List<Integer> winningNumbers = List.of(1,2,8,9,10,11);
+        int bonusNumber = 7;
+
+        assertThat(checker.judgeRank(lotto, bonusNumber, winningNumbers)).isEqualTo("꽝");
+    }
+}
+
+```
+코드 만들어보면
+```java
+public String judgeRank(Lotto lotto, int bonusNumber, List<Integer> winningNumber){
+
+        List<Integer> temp = new ArrayList<>(lotto.getNumbers());
+
+        temp.retainAll(winningNumber);
+
+        int matchCount = temp.size();
+
+        if(matchCount == 6){
+            return "1";
+        }
+        if(matchCount == 5){
+            if(lotto.getNumbers().contains(bonusNumber)){
+                return "2";
+            }
+            return "3";
+        }
+        if(matchCount == 4){
+            return "4";
+        }
+        if(matchCount == 3){
+            return "5";
+        }
+        return "꽝";
+    }
+}
+```
+![](https://velog.velcdn.com/images/rla405/post/166b47fa-12f6-4db4-b19b-986d7331d495/image.png)
+
+테스트 성공
+
+이제 return값에 맞춰서 등수의 개수를 올려주면 된다.
+```java
+public Map<String, Integer> getRankCount(List<Lotto> lottos, int bonusNumber, List<Integer> winningNumber){
+        Map<String, Integer> result = new HashMap<>();
+
+        for(Lotto lotto : lottos){
+            String rank = judgeRank(lotto,  bonusNumber, winningNumber);
+            result.put(rank, result.getOrDefault(rank, 0) + 1);
+        }
+
+        return result;
+    }
+```
 
 </details>
 
