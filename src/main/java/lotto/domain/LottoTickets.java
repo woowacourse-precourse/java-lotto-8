@@ -13,4 +13,8 @@ public class LottoTickets {
     public int size() {
         return tickets.size();
     }
+
+    public List<Lotto> getTickets() {
+        return Collections.unmodifiableList(tickets);
+    }
 }
