@@ -23,4 +23,8 @@ public class LottoResult {
         }
         return sum / payAmount.value() * 100;
     }
+
+    public Integer getValue(Prize prize) {
+        return lottoResult.get(prize);
+    }
 }
