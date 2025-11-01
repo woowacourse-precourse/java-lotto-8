@@ -9,7 +9,8 @@ import lotto.view.OutputView;
 
 public class LottoController {
     private final LottoService lottoService = new LottoService();
-    public void runLotto(){
+
+    public void runLotto() {
         // ===== 금액 입력 =====
         int inputMoney = InputView.inputMoney();
         Lottos lottos = lottoService.createLottos(inputMoney);

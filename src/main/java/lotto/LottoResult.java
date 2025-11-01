@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 
-
 public class LottoResult {
     private final Map<Rank, Integer> result = new EnumMap<>(Rank.class);
 
@@ -29,6 +28,6 @@ public class LottoResult {
                 .sum();
 
         double before = (totalPrize / money) * 100;
-        return Math.round(before * 10)/ 10.0;
+        return Math.round(before * 10) / 10.0;
     }
 }

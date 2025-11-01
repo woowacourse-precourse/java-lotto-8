@@ -11,11 +11,11 @@ import java.util.stream.IntStream;
 public class LottoService {
     private static final int LOTTO_PRICE = 1000;
 
-    public Lottos createLottos(int money){
-        int count = money/LOTTO_PRICE;
+    public Lottos createLottos(int money) {
+        int count = money / LOTTO_PRICE;
 
         List<Lotto> tickets = IntStream.range(0, count)
-                .mapToObj(i-> new Lotto(LottoGenerator.generate()))
+                .mapToObj(i -> new Lotto(LottoGenerator.generate()))
                 .collect(Collectors.toList());
 
         return new Lottos(tickets);
