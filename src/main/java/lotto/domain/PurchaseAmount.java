@@ -23,6 +23,10 @@ public class PurchaseAmount {
         return value / LOTTO_PRICE;
     }
 
+    public int getValue() {
+        return value;
+    }
+
     private static void validateAmount(int value) {
         if (value % LOTTO_PRICE != 0) {
             throw new IllegalArgumentException(INVALID_PURCHASE_AMOUNT.getMessage(LOTTO_PRICE));

@@ -19,6 +19,10 @@ public class Lotto {
                 .toList();
     }
 
+    public List<Integer> getNumbers() {
+        return List.copyOf(numbers);
+    }
+
     public boolean contain(int number) {
         return numbers.contains(number);
     }
