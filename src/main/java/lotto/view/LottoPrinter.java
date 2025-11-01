@@ -1,5 +1,6 @@
 package lotto.view;
 
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -40,5 +41,10 @@ public class LottoPrinter {
                     int count = matchResult.getOrDefault(rank, 0);
                     System.out.println(rank.getMessage() + " - " + count + "개");
                 });
+    }
+
+    public static void printProfitRate(double profitRate) {
+        DecimalFormat df = new DecimalFormat("##.##");
+        System.out.println("총 수익률은 " + df.format(profitRate) + "%입니다.");
     }
 }

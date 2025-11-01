@@ -37,6 +37,6 @@ public class Application {
         LottoPrinter.printMatchStatistics(matchResult);
 
         double profitRate = LottoProfitCalculator.calculateProfitRate(matchResult, purchaseAmount);
-        System.out.println(profitRate);
+        LottoPrinter.printProfitRate(profitRate);
     }
 }
