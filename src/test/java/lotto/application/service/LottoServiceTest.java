@@ -69,7 +69,7 @@ class LottoServiceTest {
 
         assertThat(winningLottoRow.numbers()).isEqualTo(WINNING_NUMBERS);
         assertThat(winningLottoRow.bonusNumber()).isEqualTo(BONUS_NUMBER);
-        assertThat(result.totalAmountPercentage().compareTo(new BigDecimal("62.5")) == 0).isTrue();
+        assertThat(result.totalAmountPercentage().compareTo(BigDecimal.valueOf(62.5)) == 0).isTrue();
 
         assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.totalAmountPercentage()))
                 .isEqualTo("""
@@ -99,6 +99,95 @@ class LottoServiceTest {
                         총 수익률은 62.5%입니다."""
                 );
     }
+    @Test
+    @DisplayName("통합 테스트 2등")
+    void 통합_테스트_2등() {
+        // give
+        LottoInput mockLottoInput = new MockLottoInput("8000", "1,3,5,14,22,43", "45");
+
+        // when
+        long money = lottoUseCase.validatePurchaseMoney(mockLottoInput.askPurchaseMoney());
+        long purchaseAbleLottoCount = lottoUseCase.calculatePurchaseAbleLottoCount(money);
+        List<LottoRow> lottoRows = lottoUseCase.createLottoTickets(purchaseAbleLottoCount);
+        LottoRow lottoRow = lottoUseCase.validateWinningNumbers(mockLottoInput.askNumbers());
+        WinningLottoRow winningLottoRow = lottoUseCase.validateBonusAndCompose(lottoRow, mockLottoInput.askBonusNumber());
+        Result result = lottoUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
+
+        // then
+        assertThat(result.totalAmountPercentage().compareTo(BigDecimal.valueOf(375_000)) == 0).isTrue();
+        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.totalAmountPercentage()))
+                .isEqualTo("""
+                        구입금액을 입력해 주세요.
+                        
+                        8개를 구매했습니다.
+                        [8, 21, 23, 41, 42, 43]
+                        [3, 5, 11, 16, 32, 38]
+                        [7, 11, 16, 35, 36, 44]
+                        [1, 8, 11, 31, 41, 42]
+                        [13, 14, 16, 38, 42, 45]
+                        [7, 11, 30, 40, 42, 43]
+                        [2, 13, 22, 32, 38, 45]
+                        [1, 3, 5, 14, 22, 45]
+                        
+                        당첨 번호를 입력해 주세요.
+                        
+                        보너스 번호를 입력해 주세요.
+                        
+                        당첨 통계
+                        ---
+                        3개 일치 (5,000원) - 0개
+                        4개 일치 (50,000원) - 0개
+                        5개 일치 (1,500,000원) - 0개
+                        5개 일치, 보너스 볼 일치 (30,000,000원) - 1개
+                        6개 일치 (2,000,000,000원) - 0개
+                        총 수익률은 375,000.0%입니다."""
+                );
+    }
+    @Test
+    @DisplayName("통합 테스트 3등")
+    void 통합_테스트_3등() {
+        // give
+        LottoInput mockLottoInput = new MockLottoInput("8000", "1,3,5,14,22,43", "42");
+
+        // when
+        long money = lottoUseCase.validatePurchaseMoney(mockLottoInput.askPurchaseMoney());
+        long purchaseAbleLottoCount = lottoUseCase.calculatePurchaseAbleLottoCount(money);
+        List<LottoRow> lottoRows = lottoUseCase.createLottoTickets(purchaseAbleLottoCount);
+        LottoRow lottoRow = lottoUseCase.validateWinningNumbers(mockLottoInput.askNumbers());
+        WinningLottoRow winningLottoRow = lottoUseCase.validateBonusAndCompose(lottoRow, mockLottoInput.askBonusNumber());
+        Result result = lottoUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
+
+        // then
+        assertThat(result.totalAmountPercentage().compareTo(BigDecimal.valueOf(18_750)) == 0).isTrue();
+        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.totalAmountPercentage()))
+                .isEqualTo("""
+                        구입금액을 입력해 주세요.
+                        
+                        8개를 구매했습니다.
+                        [8, 21, 23, 41, 42, 43]
+                        [3, 5, 11, 16, 32, 38]
+                        [7, 11, 16, 35, 36, 44]
+                        [1, 8, 11, 31, 41, 42]
+                        [13, 14, 16, 38, 42, 45]
+                        [7, 11, 30, 40, 42, 43]
+                        [2, 13, 22, 32, 38, 45]
+                        [1, 3, 5, 14, 22, 45]
+                        
+                        당첨 번호를 입력해 주세요.
+                        
+                        보너스 번호를 입력해 주세요.
+                        
+                        당첨 통계
+                        ---
+                        3개 일치 (5,000원) - 0개
+                        4개 일치 (50,000원) - 0개
+                        5개 일치 (1,500,000원) - 1개
+                        5개 일치, 보너스 볼 일치 (30,000,000원) - 0개
+                        6개 일치 (2,000,000,000원) - 0개
+                        총 수익률은 18,750.0%입니다."""
+                );
+    }
+
 
     private String output(long purchaseAbleLottCount, List<LottoRow> lottoRows, List<WinningStatistic> winningStatistics, BigDecimal totalAmountPercentage) {
         String ticketsBlock = lottoRows.stream()
