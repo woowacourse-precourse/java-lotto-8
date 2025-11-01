@@ -1,5 +1,10 @@
 package lotto.domain;
 
+import static lotto.domain.LottoRank.FIFTH;
+import static lotto.domain.LottoRank.FIRST;
+import static lotto.domain.LottoRank.FOURTH;
+import static lotto.domain.LottoRank.SECOND;
+import static lotto.domain.LottoRank.THIRD;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.EnumMap;
@@ -15,7 +20,7 @@ public class LottoResultsTest {
     @BeforeEach
     void setUp() {
         results = new LottoResults(
-                List.of(LottoRank.FIRST, LottoRank.FIRST, LottoRank.SECOND, LottoRank.FOURTH, LottoRank.FIRST));
+                List.of(FIRST, FIRST, SECOND, FOURTH, FIRST));
     }
 
     @DisplayName("등수별 당첨 횟수를 집계한다")
@@ -25,11 +30,11 @@ public class LottoResultsTest {
         EnumMap<LottoRank, Integer> countByRank = results.countByRank();
 
         // assert
-        assertThat(countByRank.get(LottoRank.FIRST)).isEqualTo(3);
-        assertThat(countByRank.get(LottoRank.SECOND)).isEqualTo(1);
-        assertThat(countByRank.get(LottoRank.THIRD)).isEqualTo(0);
-        assertThat(countByRank.get(LottoRank.FOURTH)).isEqualTo(1);
-        assertThat(countByRank.get(LottoRank.FIFTH)).isEqualTo(0);
+        assertThat(countByRank)
+                .containsEntry(FIRST, 3)
+                .containsEntry(SECOND, 1)
+                .containsEntry(FOURTH, 1)
+                .doesNotContainKeys(THIRD, FIFTH);
     }
 
     @DisplayName("총 상금액을 계산한다")

@@ -12,9 +12,9 @@ public class LottoResults {
     }
 
     public EnumMap<LottoRank, Integer> countByRank() {
-        EnumMap<LottoRank, Integer> results = initRankCountMap();
+        EnumMap<LottoRank, Integer> results = new EnumMap<>(LottoRank.class);
         for (LottoRank rank : lottoRanks) {
-            results.put(rank, results.get(rank) + 1);
+            results.put(rank, results.getOrDefault(rank, 0) + 1);
         }
         return results;
     }
@@ -23,13 +23,5 @@ public class LottoResults {
         return lottoRanks.stream()
                 .mapToLong(LottoRank::getPrice)
                 .sum();
-    }
-
-    private EnumMap<LottoRank, Integer> initRankCountMap() {
-        EnumMap<LottoRank, Integer> results = new EnumMap<>(LottoRank.class);
-        for (LottoRank rank : LottoRank.values()) {
-            results.put(rank, 0);
-        }
-        return results;
     }
 }
