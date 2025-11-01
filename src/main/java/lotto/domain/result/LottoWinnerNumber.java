@@ -38,11 +38,8 @@ public class LottoWinnerNumber {
         if (matchCount == 6) {
             return FIRST;
         }
-        if (matchCount == 5 && bonusCheck) {
-            return SECOND;
-        }
-        if (matchCount == 5) {
-            return THIRD;
+        if (matchCount == 5){
+            splitRankByBonus(matchCount, bonusCheck);
         }
         if (matchCount == 4) {
             return FOURTH;
@@ -51,5 +48,12 @@ public class LottoWinnerNumber {
             return FIFTH;
         }
         return NONE;
+    }
+
+    public LottoRank splitRankByBonus(int matchCount, boolean bonusCheck){
+        if (matchCount == 5 && bonusCheck) {
+            return SECOND;
+        }
+        return THIRD;
     }
 }
