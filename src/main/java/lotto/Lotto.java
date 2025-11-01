@@ -3,11 +3,9 @@ package lotto;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lotto.domain.LottoPolicy;
 
 public class Lotto {
-    private static final int LOTTO_SIZE = 6;
-    private static final int MIN_NUMBER = 1;
-    private static final int MAX_NUMBER = 45;
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -29,7 +27,7 @@ public class Lotto {
 
     private boolean hasOutOfRange(List<Integer> numbers) {
         for (Integer number : numbers) {
-            if (number < MIN_NUMBER || MAX_NUMBER < number) {
+            if (number < LottoPolicy.MIN_NUMBER || LottoPolicy.MAX_NUMBER < number) {
                 return true;
             }
         }
@@ -48,7 +46,7 @@ public class Lotto {
     }
 
     private void validateNumberCount(List<Integer> numbers) {
-        if (numbers.size() != LOTTO_SIZE) {
+        if (numbers.size() != LottoPolicy.LOTTO_SIZE) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }

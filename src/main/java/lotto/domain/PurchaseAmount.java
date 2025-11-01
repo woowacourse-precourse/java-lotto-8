@@ -1,7 +1,6 @@
 package lotto.domain;
 
 public class PurchaseAmount {
-    private static final int PRICE = 1000;
     private final int amount;
 
     private PurchaseAmount(int amount) {
@@ -61,13 +60,13 @@ public class PurchaseAmount {
     }
 
     private static void validateDivisibleByPrice(int value) {
-        int remainder = value % PRICE;
+        int remainder = value % LottoPolicy.TICKET_PRICE;
         if (remainder != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000으로 나누어 떨어져야합니다.");
         }
     }
 
     public int calculateQuantity() {
-        return amount / PRICE;
+        return amount / LottoPolicy.TICKET_PRICE;
     }
 }

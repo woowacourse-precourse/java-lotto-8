@@ -19,7 +19,7 @@ public class WinningNumbers {
     }
 
     private static void validateBonusNumber(int bonus) {
-        if (bonus < 1 || 45 < bonus) {
+        if (bonus < LottoPolicy.MIN_NUMBER || LottoPolicy.MAX_NUMBER < bonus) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
