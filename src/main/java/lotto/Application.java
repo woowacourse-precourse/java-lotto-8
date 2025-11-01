@@ -33,9 +33,6 @@ public class Application {
         WinningLotto winningLotto = new WinningLotto(winningNumber, bonusNumber);
 
         HashMap<LottoRank, Integer> matchResult = LottoMatcher.match(lottos, winningLotto);
-        for (LottoRank rank : matchResult.keySet()) {
-            int count = matchResult.get(rank);
-            System.out.println(rank.getMessage() + ": " + count + "개");
-        }
+        LottoPrinter.printMatchStatistics(matchResult);
     }
 }
