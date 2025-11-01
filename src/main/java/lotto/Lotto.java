@@ -3,6 +3,7 @@ package lotto;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -23,5 +24,9 @@ public class Lotto {
         Set<Integer> winningNumber = new HashSet<>(winningNumbers);
         lottoNumber.retainAll(winningNumber);
         return MatchingCount.from(lottoNumber.size(), numbers.contains(bonusNumber));
+    }
+
+    public String getLottoNumbers() {
+        return numbers.stream().map(Object::toString).collect(Collectors.joining(", "));
     }
 }
