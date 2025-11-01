@@ -15,6 +15,7 @@
 4. ProfitAnalyzer : 수익률 분석 클래스
 5. InputView, OutputView : 입출력 담당 클래스
 6. Parser : 입출력 변환 클래스
+7. LottoController : 전체 흐름 제어
 
 
 
@@ -267,6 +268,27 @@ public class LottoController {
 
 이것을 기반으로 다시 시작해보자
 Lotto클래스는 완료했고 LottoMachine은 로직만 완성한 상태니까 이제 LottoMachine 클래스 예외처리를 설계하고 구현해보자
+
+금액이 1000원단위로 입력 안되었을때 가능한 수량만큼만 구매해도되고 ERROR처리해도 될것같은데 ERROR처리로 가자 먼저 TESTCODE작성 
+
+```java
+@Test
+    void 입력이_1000원_단위가_아니면_예외를_발생한다(){
+        LottoMachine machine = new LottoMachine();
+
+        assertThatThrownBy(() -> machine.generateLottos(1500))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+```
+코드 구현
+```java
+    private void validate(int money) {
+        if(money % 1000 != 0){
+            throw new IllegalArgumentException("[ERROR] 금액은 1000원 단위로 입력해야 합니다..");
+        }
+    }
+```
+여기까지 LottoMachine 완성 이제 WinningChecker로 넘어가자
 
 </details>
 

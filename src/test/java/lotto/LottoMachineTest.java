@@ -19,5 +19,11 @@ public class LottoMachineTest {
         assertThat(machine.generateLottos(5000)).hasSize(5);
     }
 
-    @
+    @Test
+    void 입력이_1000원_단위가_아니면_예외를_발생한다(){
+        LottoMachine machine = new LottoMachine();
+
+        assertThatThrownBy(() -> machine.generateLottos(1500))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
