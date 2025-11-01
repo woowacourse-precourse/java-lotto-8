@@ -44,7 +44,7 @@ public class LottoController {
             String buyAmount = inputView.read(InputView.READ_BUY_AMOUNT_MESSAGE);
             inputValidator.buyAmountValidate(buyAmount);
 
-            return new BuyAmount(InputParser.ParseNumber(buyAmount));
+            return new BuyAmount(InputParser.parseNumber(buyAmount));
         });
     }
 
@@ -75,7 +75,7 @@ public class LottoController {
             String bonusNumber = inputView.read(InputView.READ_BONUS_LOTTO_NUMBER_MESSAGE);
             inputValidator.bonusNumberValidate(bonusNumber);
 
-            return new LottoBonusNumber(InputParser.ParseNumber(bonusNumber));
+            return new LottoBonusNumber(InputParser.parseNumber(bonusNumber));
         });
     }
 }

@@ -11,15 +11,12 @@ public class InputParser {
     }
 
     public static List<Integer> winnerNumberParse(String input) {
-        String[] splitData = input.split(SPLIT_DELIMITER);
-
-        return Arrays.stream(splitData)
-                .map(String::trim)
-                .map(Integer::parseInt)
+        return Arrays.stream(input.split(SPLIT_DELIMITER))
+                .map(InputParser::parseNumber)
                 .toList();
     }
 
-    public static int ParseNumber(String input) {
+    public static int parseNumber(String input) {
         return Integer.parseInt(input.trim());
     }
 
