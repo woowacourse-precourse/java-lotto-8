@@ -1,11 +1,11 @@
 package lotto.domain;
 
-public class purchasePrice {
+public class PurchasePrice {
     private static final int LOTTO_PRICE_UNIT = 1000;
 
     private final int purchasePrice;
 
-    public purchasePrice(int purchasePrice) {
+    public PurchasePrice(int purchasePrice) {
         validate(purchasePrice);
         this.purchasePrice = purchasePrice;
     }
