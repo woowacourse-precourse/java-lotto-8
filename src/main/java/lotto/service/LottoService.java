@@ -2,6 +2,7 @@
 
     import lotto.Lotto;
     import java.util.ArrayList;
+    import java.util.Collections;
     import java.util.List;
     import java.util.function.Supplier;
 
@@ -30,7 +31,14 @@
 
         public void showRandomNumbers() {
             randomNumbers.stream()
-                    .forEach(randomNumbers -> System.out.println(randomNumbers));
+                    .forEach(randomNumbers -> {
+                        sortRandomNumbers(randomNumbers);
+                        System.out.println(randomNumbers);
+                    });
+        }
+
+        public void sortRandomNumbers(List<Integer> numbers) {
+            Collections.sort(numbers);
         }
 
 
