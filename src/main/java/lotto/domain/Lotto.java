@@ -1,8 +1,10 @@
 package lotto.domain;
 
-import java.util.ArrayList;
-import java.util.Comparator;
+
 import lotto.exception.LottoError;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -18,32 +20,29 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = List.copyOf(numbers);
+        this.numbers = toSortedNumbersInAscendingOrder(numbers);
     }
 
     public List<Integer> getNumbers() {
         return numbers;
     }
 
+    private List<Integer> toSortedNumbersInAscendingOrder(List<Integer> numbers) {
+        List<Integer> sorted = new ArrayList<>(numbers);
+        sorted.sort(Comparator.naturalOrder());
+        return List.copyOf(sorted);
+    }
+
     private void validate(List<Integer> numbers) {
         validateNumbersNotNull(numbers);
-        validateNumbersCollectionValueNotNull(numbers);
         validateNumbersSizeIsSix(numbers);
         validateNumbersRangeOneToFortyFive(numbers);
         validateNumbersNotDuplicated(numbers);
-        validateNumbersInNaturalOrder(numbers);
     }
 
     private static void validateNumbersNotNull(List<Integer> numbers) {
         if (numbers == null) {
             throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_NULL_INVALID.getMessage());
-        }
-    }
-
-    private static void validateNumbersCollectionValueNotNull(List<Integer> numbers) {
-        boolean hasNullNumber = numbers.stream().anyMatch(Objects::isNull);
-        if (hasNullNumber) {
-            throw new IllegalArgumentException(LottoError.LOTTO_COLLECTION_VALUE_NULL_INVALID.getMessage());
         }
     }
 
@@ -67,14 +66,6 @@ public class Lotto {
             if (!uniqueNumbers.add(number)) {
                 throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_DUPLICATED.getMessage());
             }
-        }
-    }
-
-    private static void validateNumbersInNaturalOrder(List<Integer> numbers) {
-        List<Integer> sorted = new ArrayList<>(numbers);
-        sorted.sort(Comparator.naturalOrder());
-        if (!numbers.equals(sorted)) {
-            throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_NOT_IN_NATURAL_ORDER.getMessage());
         }
     }
 }
