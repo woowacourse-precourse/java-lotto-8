@@ -26,4 +26,16 @@ public class Lotto {
     public List<Integer> getNumbers() {
         return List.copyOf(numbers);
     }
+
+    // 일치하는 숫자 수 반환
+    public int countMatch(Lotto winningLotto) {
+        return (int) this.numbers.stream()
+                .filter(winningLotto.numbers::contains)
+                .count();
+    }
+
+    // 보너스 숫자 포함하는지 여부 T/F 반환
+    public boolean contains(int bonusNumber) {
+        return this.numbers.contains(bonusNumber);
+    }
 }
