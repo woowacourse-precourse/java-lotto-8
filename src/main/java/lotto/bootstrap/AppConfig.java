@@ -1,19 +1,15 @@
 package lotto.bootstrap;
 
+import lotto.application.port.inbound.CalculateProfitUseCase;
+import lotto.application.port.inbound.GenerateTicketUseCase;
 import lotto.application.port.inbound.LottoUseCase;
+import lotto.application.port.inbound.WinningLottoUseCase;
 import lotto.application.port.outbound.LottoNumberGenerator;
-import lotto.application.service.LottoPorts;
-import lotto.application.port.outbound.Provider;
 import lotto.application.service.*;
-import lotto.domain.common.PurchaseMoney;
-import lotto.domain.lotto.LottoTickets;
-import lotto.domain.lotto.WinningLotto;
-import lotto.infrastructure.provider.LottoTicketsProvider;
-import lotto.infrastructure.provider.PurchaseMoneyProvider;
-import lotto.infrastructure.provider.WinningLottoProvider;
 import lotto.infrastructure.random.RandomLottoNumberGenerator;
 import lotto.interfaces.adapter.inbound.controller.LottoController;
 import lotto.interfaces.adapter.inbound.input.ConsoleLottoInput;
+import lotto.interfaces.adapter.inbound.input.LottoInput;
 import lotto.interfaces.adapter.inbound.parse.LottoNumberParser;
 import lotto.interfaces.adapter.inbound.parse.Parser;
 import lotto.interfaces.adapter.inbound.reader.ConsoleRequestReader;
@@ -25,34 +21,32 @@ import lotto.interfaces.adapter.outbound.output.LottoOutput;
 import java.util.List;
 
 public class AppConfig {
-    // Provider
-    private final Provider<PurchaseMoney> purchaseMoneyProvider = new PurchaseMoneyProvider();
-    private final Provider<LottoTickets> lottoTicketsProvider = new LottoTicketsProvider();
-    private final Provider<WinningLotto> winningLottoProvider = new WinningLottoProvider();
-
     // Random
     private final LottoNumberGenerator lottoNumberGenerator = new RandomLottoNumberGenerator();
 
     // Factor
     private final LottoTicketsFactory lottoTicketsFactory = new LottoTicketsFactory(lottoNumberGenerator);
 
-    // Service
-    private final LottoPorts lottoPorts = new LottoPorts(purchaseMoneyProvider, lottoTicketsProvider, winningLottoProvider);
-
     // UseCase
-    private final LottoUseCase lottoUseCase = new LottoService(lottoPorts, lottoTicketsFactory);
+    private final GenerateTicketUseCase generateTicketUseCase = new RandomGenerateTicketService(lottoTicketsFactory);
+    private final WinningLottoUseCase winningLottoUseCase = new WinningLottoService();
+    private final CalculateProfitUseCase calculateProfitUseCase = new CalculateProfitService();
+    private final LottoUseCase lottoUseCase = new LottoService(generateTicketUseCase, winningLottoUseCase, calculateProfitUseCase);
 
     // Input
     private final RequestReader reader = new ConsoleRequestReader();
     private final Parser<List<Integer>> lottoNumberParser = new LottoNumberParser();
-    private final ConsoleLottoInput consoleLottoInput = new ConsoleLottoInput(reader, lottoNumberParser);
+    private final LottoInput lottoInput = new ConsoleLottoInput(reader, lottoNumberParser);
+
+    // Retry
+    private final RetryExecutor retryExecutor = new RetryExecutor();
 
     // Output
     private final LottoOutput lottoOutput = new ConsoleLottoPresenter();
 
     // Controller
     public LottoController controller() {
-        return new LottoController(lottoUseCase, consoleLottoInput, lottoOutput, new RetryExecutor());
+        return new LottoController(lottoUseCase, lottoInput, lottoOutput, retryExecutor);
     }
 
 
