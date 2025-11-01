@@ -44,8 +44,8 @@ public class LottoTicketsTest {
         expectedWinningResults.put(Rank.FIRST, 1L);
 
 
-        Map<Rank, Long> winningResults = tickets.calculateWinningResults(winning);
+        LottoResult winningResults = tickets.calculateWinningResults(winning);
 
-        assertThat(winningResults).isEqualTo(expectedWinningResults);
+        assertThat(winningResults.getWinningResults()).isEqualTo(expectedWinningResults);
     }
 }

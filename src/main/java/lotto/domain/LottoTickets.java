@@ -20,7 +20,7 @@ public class LottoTickets {
         return tickets.size();
     }
 
-    public Map<Rank, Long> calculateWinningResults(WinningLotto winning) {
+    public LottoResult calculateWinningResults(WinningLotto winning) {
         Map<Rank, Long> winningResults = new EnumMap<>(Rank.class);
         Arrays.stream(Rank.values())
                 .forEach(rank -> winningResults.put(rank, 0L));
@@ -33,7 +33,7 @@ public class LottoTickets {
                 ));
 
         winningResults.putAll(actualCounts);
-        return Collections.unmodifiableMap(winningResults);
+        return new LottoResult(winningResults);
     }
 
     public List<Lotto> getTickets() {
