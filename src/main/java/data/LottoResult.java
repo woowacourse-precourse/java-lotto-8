@@ -12,13 +12,14 @@ public enum LottoResult {
     int matchCount;
     int neededBonusMatchCount;
     int prizeMoney;
+
     LottoResult(int matchCount, int neededBonusMatchCount, int prizeMoney) {
         this.matchCount= matchCount;
         this.neededBonusMatchCount= neededBonusMatchCount;
         this.prizeMoney= prizeMoney;
     }
 
-    LottoResult getResult(int matchCount, int bonusMatchCount, int prizeMoney) {
+    public static LottoResult getResult(int matchCount, int bonusMatchCount) {
         if (matchCount == LottoResult.FIRST_PLACE.matchCount && bonusMatchCount >= LottoResult.FIRST_PLACE.neededBonusMatchCount)
             return FIRST_PLACE;
         if (matchCount == LottoResult.SECOND_PLACE.matchCount && bonusMatchCount >= LottoResult.SECOND_PLACE.neededBonusMatchCount)
