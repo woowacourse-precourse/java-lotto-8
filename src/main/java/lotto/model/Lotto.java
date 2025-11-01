@@ -20,8 +20,13 @@ public class Lotto {
         validateDuplicate(numbers);
     }
 
+    public Integer matchCount(Lotto lotto) {
+        return (int) numbers.stream()
+                .filter(lotto::contains)
+                .count();
+    }
 
-    public boolean contains(int number) {
+    public boolean contains(Integer number) {
         return numbers.contains(number);
     }
 }
