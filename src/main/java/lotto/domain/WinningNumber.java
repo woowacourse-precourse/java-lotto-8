@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.Collections;
 import java.util.List;
 import lotto.common.ErrorMessage;
 import lotto.common.LottoConstants;
@@ -36,5 +37,9 @@ public class WinningNumber {
         if (numbers.stream().distinct().count() != WINNING_NUMBER_COUNT) {
             throw new IllegalArgumentException(ErrorMessage.DUPLICATED_LOTTO_NUMBER.getMessage());
         }
+    }
+
+    public List<Integer> getNumbers() {
+        return Collections.unmodifiableList(numbers);
     }
 }
