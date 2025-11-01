@@ -21,7 +21,7 @@ public class Application {
         LottoPrinter.printPurchasedLottos(lottos);
         System.out.println();
 
-        System.out.println("당첨 번호를 입력해 주세요.");
+        LottoPrinter.printWinningNumberPrompt();
         List<Integer> winningNumbers = new ArrayList<>();
         String[] input = Console.readLine().split(",");
         for (int i = 0; i < COUNT_OF_WINNING_NUMBERS; i++) {
