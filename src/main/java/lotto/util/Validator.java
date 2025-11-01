@@ -15,7 +15,9 @@ public final class Validator {
     }
 
     public static void validatePurchaseMoney(String input) {
-        validateIsNumeric(input);
+        validateEmptyOrNull(input);
+        validateOnlyDigits(input);
+
         long money = Long.parseLong(input);
         validateNotOverMaximumAmount(money);
         validateDividedByThousand(money);
@@ -29,11 +31,6 @@ public final class Validator {
         for (String number : numbers) {
             validateOnlyDigits(number);
         }
-    }
-
-    private static void validateIsNumeric(String input) {
-        validateEmptyOrNull(input);
-        validateOnlyDigits(input);
     }
 
     private static void validateEmptyOrNull(String input) {
