@@ -10,14 +10,14 @@ import org.junit.jupiter.params.provider.ValueSource;
 class LottoPurchaseTest {
     @Test
     void 로또_구입_객체_생성() {
-        LottoPurchase lottoPurchase = new LottoPurchase(14000);
-        assertThat(lottoPurchase.getCount()).isEqualTo(14);
+        purchasePrice lottoPurchase = new purchasePrice(14000);
+        assertThat(lottoPurchase.getPurchasePrice()).isEqualTo(14);
     }
 
     @ParameterizedTest
     @ValueSource(ints = {900, 1500})
     void 로또_구입_금액_검증(int price) {
-        assertThatThrownBy(() -> new LottoPurchase(price))
+        assertThatThrownBy(() -> new purchasePrice(price))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

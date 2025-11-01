@@ -1,13 +1,13 @@
 package lotto.domain;
 
-public class LottoPurchase {
+public class purchasePrice {
     private static final int LOTTO_PRICE_UNIT = 1000;
 
-    private final int count;
+    private final int purchasePrice;
 
-    public LottoPurchase(int purchaseMoney) {
+    public purchasePrice(int purchaseMoney) {
         validate(purchaseMoney);
-        this.count = calculatePurchaseCount(purchaseMoney);
+        this.purchasePrice = calculatePurchaseCount(purchaseMoney);
     }
 
     private int calculatePurchaseCount(int purchaseMoney) {
@@ -31,7 +31,7 @@ public class LottoPurchase {
         }
     }
 
-    public int getCount() {
-        return count;
+    public int getPurchasePrice() {
+        return purchasePrice;
     }
 }

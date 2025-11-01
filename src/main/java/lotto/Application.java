@@ -1,7 +1,11 @@
 package lotto;
 
+import lotto.domain.purchasePrice;
+import lotto.view.InputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        purchasePrice lottoPurchase = new purchasePrice(InputView.inputPurchasePrice());
+        System.out.println(lottoPurchase.getPurchasePrice());
     }
 }
