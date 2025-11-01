@@ -10,8 +10,8 @@ public enum LottoReward {
     private final int matchCount;
     private final int prizeMoney;
 
-    LottoReward(int rank, int prizeMoney) {
-        this.matchCount = rank;
+    LottoReward(int matchCount, int prizeMoney) {
+        this.matchCount = matchCount;
         this.prizeMoney = prizeMoney;
     }
 }
