@@ -110,3 +110,46 @@
 
 - [ ] 등수별 당첨 개수 반환
   - 특정 Rank의 당첨 개수 반환
+
+## 4. 컨트롤러 기능
+
+### 4.1 LottoController
+- [ ] 구입 금액 입력 처리
+  - InputView로 입력 받기
+  - 문자열을 정수로 파싱
+  - 1,000원 단위 검증 (아니면 IllegalArgumentException)
+  - 예외 발생 시 에러 출력 후 재입력
+
+- [ ] 로또 발행
+  - 검증된 구입 금액으로 Lottos 생성
+  - OutputView로 구매 내역 출력
+
+- [ ] 당첨 번호 입력 처리
+  - InputView로 입력 받기
+  - 쉼표(,)로 문자열 분리
+  - 각 문자열을 정수로 변환
+  - List<Integer> 생성
+  - 예외 발생 시 에러 출력 후 재입력
+
+- [ ] 보너스 번호 입력 처리
+  - InputView로 입력 받기
+  - 문자열을 정수로 파싱
+  - 예외 발생 시 에러 출력 후 재입력
+
+- [ ] 당첨 로또 생성
+  - 당첨 번호로 Lotto 생성
+  - Lotto와 보너스 번호로 WinningLotto 생성
+  - 예외 발생 시 에러 출력 후 재입력
+
+- [ ] 당첨 결과 계산 및 출력
+  - Lottos와 WinningLotto로 LottoResult 생성
+  - OutputView로 당첨 통계 출력
+  - OutputView로 수익률 출력
+
+- [ ] 게임 전체 흐름 제어
+  - 위 기능들을 순서대로 실행
+
+## 5. 예외 처리
+- [ ] 모든 예외는 IllegalArgumentException으로 발생
+- [ ] 에러 메시지는 "[ERROR]"로 시작
+- [ ] 예외 발생 시 해당 부분부터 재입력
