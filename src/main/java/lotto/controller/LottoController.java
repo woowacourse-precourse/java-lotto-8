@@ -40,6 +40,7 @@ public class LottoController {
         LottoStatistics lottoStatistics = new LottoStatistics(lottos, prizeNumbers);
         lottoStatistics.calculate();
         outputView.printLottoStatistics(lottoStatistics.getStatistics());
+        outputView.printTotalProfitRate(lottoStatistics.getTotalProfitRate());
     }
 
     public List<Lotto> purchaseLottos(int lottoCount) {

@@ -44,4 +44,8 @@ public class OutputView {
         System.out.printf("5개 일치, 보너스 볼 일치 (30,000,000원) - %d개%n", lottoStatistics.getOrDefault(SECOND_PRIZE, 0));
         System.out.printf("6개 일치 (2,000,000,000원) - %d개%n", lottoStatistics.getOrDefault(FIRST_PRIZE, 0));
     }
+
+    public void printTotalProfitRate(double totalProfitRate) {
+        System.out.printf("총 수익률은 %.1f입니다.", totalProfitRate);
+    }
 }

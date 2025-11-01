@@ -1,5 +1,7 @@
 package lotto.model;
 
+import static lotto.global.Constants.LOTTO_PRICE;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,5 +30,24 @@ public class LottoStatistics {
 
     public Map<LottoRank, Integer> getStatistics() {
         return statistics;
+    }
+
+    public double getTotalProfitRate() {
+        long totalReturn = getTotalPrizes();
+        long totalInvestment = (long) lottos.size() * LOTTO_PRICE;
+
+        return ((double) totalReturn / totalInvestment) * 100;
+    }
+
+    private long getTotalPrizes() {
+        long total = 0;
+        for (var pair : statistics.entrySet()) {
+            LottoRank lottoRank = pair.getKey();
+            int count = pair.getValue();
+
+            total += (long) lottoRank.getPrize() * count;
+        }
+
+        return total;
     }
 }

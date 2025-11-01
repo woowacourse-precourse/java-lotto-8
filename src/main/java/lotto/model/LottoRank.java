@@ -28,4 +28,8 @@ public enum LottoRank {
                 .findAny()
                 .orElse(NONE);
     }
+
+    public int getPrize() {
+        return this.prize;
+    }
 }
