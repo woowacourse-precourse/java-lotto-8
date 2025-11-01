@@ -4,14 +4,18 @@ import java.util.regex.Pattern;
 
 public final class Validator {
 
-    private static final String NUMERIC_PATTERN = "^\\d+$";
+    private static final Pattern NUMERIC_PATTERN = Pattern.compile("^\\d+$");
 
     private Validator() {
     }
 
     public static void validatePurchaseMoney(String input) {
+        validateIsNumeric(input);
+    }
+
+    private static void validateIsNumeric(String input) {
         validateEmptyOrNull(input);
-        validateValidPattern(input);
+        validateOnlyDigits(input);
     }
 
     private static void validateEmptyOrNull(String input) {
@@ -20,8 +24,8 @@ public final class Validator {
         }
     }
 
-    private static void validateValidPattern(String input) {
-        if (!Pattern.matches(NUMERIC_PATTERN, input)) {
+    private static void validateOnlyDigits(String input) {
+        if (!NUMERIC_PATTERN.matcher(input).matches()) {
             throw new IllegalArgumentException("[ERROR] 숫자가 아닌 다른 값이 입력되었습니다.");
         }
     }
