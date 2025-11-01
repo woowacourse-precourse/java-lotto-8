@@ -1,12 +1,15 @@
 package lotto.service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.LottoNumber;
 import lotto.domain.PurchaseAmount;
 import lotto.dto.LottoDto;
 import lotto.util.Configs;
+import lotto.util.InputValidator;
 
 public class LottoService {
 
@@ -25,4 +28,22 @@ public class LottoService {
         return issuedLottoDto;
     }
 
+    public LottoDto enterWinningNumber(String input) {
+        InputValidator.validateCommaSeparatedNumbers(input);
+        List<Integer> lottoNumbers = parseToLottoNumbers(input);
+        Lotto lotto = new Lotto(lottoNumbers);
+        return lotto.toDto();
+    }
+
+    private List<Integer> parseToLottoNumbers(String input) {
+        try {
+            return Arrays.stream(input.split(","))
+                    .map(String::trim)
+                    .map(LottoNumber::new)
+                    .map(LottoNumber::getNumber).toList();
+        } catch (IllegalArgumentException e) {
+            throw e;
+        }
+    }
 }
+

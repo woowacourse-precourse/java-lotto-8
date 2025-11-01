@@ -1,14 +1,29 @@
 package lotto.domain;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import lotto.dto.LottoDto;
+import lotto.util.ExceptionMessages;
 
 public class Lotto {
     private final List<Integer> numbers;
 
     private void validate(List<Integer> numbers) {
+        checkNumbersSize(numbers);
+        checkUniqueNumbers(numbers);
+    }
+
+    private void checkNumbersSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ExceptionMessages.WRONG_LOTTO_NUMBERS_SIZE.get());
+        }
+    }
+
+    private void checkUniqueNumbers(List<Integer> numbers) {
+        Set<Integer> set = new HashSet<>(numbers);
+        if (set.size() != numbers.size()) {
+            throw new IllegalArgumentException(ExceptionMessages.DUPLICATED_NUMBERS.get());
         }
     }
 
