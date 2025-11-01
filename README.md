@@ -3,74 +3,117 @@
 ## 기능 요구 사항
 
 ### Domain
-
-| 기능            | 세부설명                                                                                                                                                                    |
-|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Lotto         | - 로또 번호 저장                                                                                                                                                              |
-| WinningLotto  | -당첨 번호를 입력 받는다, 그 후에는 BonusNumber도 입력받는다<br>-자동구매 번호가 일치 하는 만큼 정수를 반환한다<br>-자동구매 번호가 보너스 번호랑 일치하는 만큼 반환한다 0이나 1을 반환(전략패턴사용)<br>-보너스 번호 + 당첨 번호 매칭 한값을 반환한다(2등 조건 때문에 이렇게 설정함) |
-| LottoTicket   | - 자동 번호 로또                                                                                                                                                              |
-| LottoTickets  | - 자동 번호 로또 일급 컬렉션(래퍼클래스)                                                                                                                                                |
-| Lottos        | -LottoTickets 과 WinningLotto 를 받아 비즈니스 로직을 실행함                                                                                                                          |
-| BonusNumber   | - 보너스 번호를 입력받는다                                                                                                                                                         |
-| Money         | - 금액에 관한 로직을 수행한다                                                                                                                                                       |
-| PurcahseMoney | - 로또 구입 금액<br>-수익률을 계산후 반환한다                                                                                                                                            |
-| Quantity      | -수량                                                                                                                                                                     |
-| WinningPlace  | - 전략 패턴을 사용하여 해당 값에 맞는 순위를 반환한다<br>-만약 꼴등이라면 꼴등값은 무효로 처리한다<br>-당첨금액 로직 추가                                                                                               |
-|MatchCount| -튜플 기능<br>-보너스 번호제외 매칭 카운트, 보너스번호포함 매칭카운트                                                                                                                               |
+| 구성요소       | 내용                                          |
+|---------------|---------------------------------------------|
+| `Lotto`       | -로또 번호 6개 보유, 번호 매칭 기능                      |
+| `WinningLotto`| -당첨 번호 + 보너스 번호 보유<br>-일반매칭/보너스포함 매칭 카운트 제공 |
+| `LottoTicket` | -구매한 단일 로또                                  |
+| `LottoTickets`| -구매한 로또의 일급 컬렉션(래퍼 클래스)                     |
+| `Lottos`      | -`LottoTickets`와 `WinningLotto`로 당첨 통계 계산   |
+| `BonusNumber` | -보너스 번호 값 객체                                |
+| `Money`       | -금액 값 객체 (연산/포맷/스케일)                        |
+| `PurchaseMoney` | -구입 금액; 구매 가능 매수 및 수익률 계산                   |
+| `Quantity`    | -수량 값 객체                                    |
+| `WinningPlace`| -매칭 결과로 등수 판정<br>-**(상금 × 개수) 합계 계산**       |
+| `MatchCount`  | - 튜플(일반매칭 수, 보너스포함 매칭 수)                    |
 
 ### DTO
-| 기능            | 세부설명                                                |
-|-|-
-|LottoRow|-로또의 번호를 전달하는 모델
-|WinningStatistic| -당첨 통계를 전달하는 모델
-|Result|- 당첨 통계 목록과 총 수익률을 전달하는 모델
+| 구성요소               | 내용                    |
+|--------------------|-----------------------|
+| `LottoRow`         | -로또 번호 리스트 전달용        |
+| `WinningLottoRow`  | -당첨 번호 + 보너스 번호 전달용   |
+| `WinningStatistic` | -등수별 당첨 개수 전달용        |
+| `Result`           | -당첨 통계 목록 + 총 수익률 전달용 |
 
 
-### InfraStructure
-| 기능                         | 세부설명                                                   |
-|----------------------------|--------------------------------------------------------
-| RandomLottoNumberGenerator | -1~ 45 번호에서 6개의 중복되지 않는 정수형 리스트를 반환한다                  |
-| PurchaseMoneyProvider      | - 구입금액을 저장 및 조회한다  (단일 저장 이다), 없을 경우 ProviderException |
-| LottoTicketsProvider       | - 로또 티켓을 저장 및 조회한다 (단일 저장 이다), 없을 경우 ProviderException                          |
-| WinningLottoProvider       | - 우승 로또를 저장 및 조회한다 (단일 저장 이다), 없을 경우 ProviderException                          |
 
+### Infrastructure
 
+| 구성요소                       | 내용                                                                               |
+|--------------------------------|----------------------------------------------------------------------------------|
+| `RandomLottoNumberGenerator`   | -1~45 범위의 중복 없는 정수 6개 생성<br>-Randoms.pickUniqueNumbersInRange(1, 45, 6)(외부라이브러리) |       
 
 ### 입력 예외 상황
 
-- 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시키고, "[ERROR]"로 시작하는 에러 메시지를 출력 후 그 부분부터 입력을 다시 받는다. 
-
-* IllegalArgumentException
-  * LottoException
-    * LottoException extends 을 상속해서 사용함  
+- 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시키고, `[ERROR]`로 시작하는 `에러 메시지를 출력 후 그 부분부터 입력을 다시 받는다`. 
+- 예외 상황 시 에러 문구를 출력해야 한다. 단, 에러 문구는 `[ERROR]` 로 시작해야 한다.
+- **입력 검증 위치**: `도메인 계층`, `정수형 변환은 포현 계층`
+* `IllegalArgumentException`
+  * input
+    * `IllegalArgumentException` (정수 아님) 
+  * `LottoException`
     * Lotto
-      * NumberCountException
-      * DuplicateNumberException
-      * OutOfRangeException
+      * `NumberCountException` (번호가 6개가 아님)
+      * `DuplicateNumberException`(번호에 중복이 있음)
+      * `OutOfRangeException`(번호가 1~45범위가 아님)
   
     * Common
-      * RemainMoneyException
-      * MinimumMoneyException
-
-* IllegalStateException
-  * application
-    * ProviderException
-  * lotto
-    * BonusNumberException
-
-
-
+      * `RemainMoneyException`(1,000단위 아님)
+      * `MinimumMoneyException`(1,000원 미만)
 
 | 기능             | 세부설명                                                                                                                                               |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| input          | -정수가 아닌 값이 들어올 경우 예외 발생(IllegalArgumentException)                                                                                                  
-| Lotto          | -6개 번호가 들어오지 않을 경우 예외 발생(NumberCountException)<br> -중복된 번호가 들어 올 경우 예외 발생(DuplicateNumberException)<br>-숫자가1~45범위가 아닐경우 예외 발생(OutOfRangeException) 
-| BonusNumber    | -숫자가1~45범위가 아닐경우 예외 발생(OutOfRageException)                                                                                                         |
-| PurchaseMoney  | -구입금액이 1,000원 단위로 나누어 떨어지지 않을경우 예외 발생(RemainMoneyException)<br>-최소 금액 1000원 미만으로 입력 할 경우 예외 발생(MinimumMoneyException)                              |
-| WinningLotto   | -보너스 번호가 WinningLotto에 있는 번호랑 중복일 경우 예외 발생(DuplicateNumberException)                                                                               |
+| `input`          | -정수가 아닌 값이 들어올 경우 예외 발생`IllegalArgumentException`                                                                                                  |
+| `Lotto`          | -6개 번호가 들어오지 않을 경우 예외 발생`NumberCountException`<br> -중복된 번호가 들어 올 경우 예외 발생`DuplicateNumberException`<br>-숫자가1~45범위가 아닐경우 예외 발생`OutOfRangeException`| 
+| `BonusNumber`    | -숫자가1~45범위가 아닐경우 예외 발생`OutOfRangeException`                                                                                                        |
+| `PurchaseMoney`  | -구입금액이 1,000원 단위로 나누어 떨어지지 않을경우 예외 발생`RemainMoneyException`<br>-최소 금액 1000원 미만으로 입력 할 경우 예외 발생`MinimumMoneyException`                              |
+| `WinningLotto`   | -보너스 번호가 WinningLotto에 있는 번호랑 중복일 경우 예외 발생`DuplicateNumberException`<br> -`Lotto 예외 포함`                                                            |
+
+### 테스트 
+* #### Domain
+| 구성요소       | 내용                                       |
+|---------------|------------------------------------------|
+| `Lotto`       | -예외 테스트, 매칭 테스트                          |
+| `WinningLotto`| -예외 테스트, 매칭 테스트 + 보너스 번호                 |
+| `Lottos`      | -당첨 통계 테스트                               |
+| `BonusNumber` | -예외 테스트                                  |
+| `Money`       | - 연산 유틸 테스트                              |
+| `PurchaseMoney` | -예외 테스트, 수익률 계산 테스트, 구입 가능한 티켓 개수 반환 테스트 |
+| `WinningPlace`| -등수 및 (상금 + 합계) 계산 테스트                   |
+* #### Application
+| 구성요소                           | 내용                   |
+|--------------------------------|----------------------|
+| `CalculateProfitServcie`       | -당첨 통계 및 수익률 테스트     |
+| `RandomGenerateTicketsService` | -구입 금액에 따른 티켓 반환 테스트 |
+| `WinningLottoService`          | -당첨 번호 반환 테스트        |
+| `LottoService`              | -통합 테스트(기본, 2등, 3등)  |
+* #### Interfaces
+| 구성요소                | 내용              |
+|---------------------|-----------------|
+| `ConsoleLottoInput` | -입력 생성 및 예외 테스트 |
+| `LottoNumberParser` | -정수 파싱 테스트      |
+
+### 출력
+* 발행한 로또 `수량` 및 `로또 번호`를 출력한다.  
+  * `로또 번호`는 `오름차순으로 정렬`하여 보여준다.
+```java
+8개를 구매했습니다.
+[8, 21, 23, 41, 42, 43]
+[3, 5, 11, 16, 32, 38]
+[7, 11, 16, 35, 36, 44]
+[1, 8, 11, 31, 41, 42]
+[13, 14, 16, 38, 42, 45]
+[7, 11, 30, 40, 42, 43]
+[2, 13, 22, 32, 38, 45]
+[1, 3, 5, 14, 22, 45]
+```
+
+* 당첨 내역을 출력한다.
+  * `당첨 내역`은 `오름차 순으로 정렬`한다
+```java
+3개 일치 (5,000원) - 1개
+4개 일치 (50,000원) - 0개
+5개 일치 (1,500,000원) - 0개
+5개 일치, 보너스 볼 일치 (30,000,000원) - 0개
+6개 일치 (2,000,000,000원) - 0개
+```
+`수익률`은 `소수점 둘째 자리에서 반올림`한다.  
+(ex. 100.0%, 51.5%, 1,000,000.0%)
+```java
+총 수익률은 62.5%입니다.
+```
 
 ## 실행 결과
-
 ```java
 구입금액을 입력해 주세요.
 8000
