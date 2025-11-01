@@ -13,10 +13,11 @@ public class LottoController {
     }
 
     public void run() {
-        int purchaseAmount = retryUntilValid(inputView::readPurchaseAmount);
-        Money money = new Money(purchaseAmount);
+        Money money = retryUntilValid(() -> {
+            int purchaseAmount = inputView.readPurchaseAmount();
+            return new Money(purchaseAmount);
+        });
 
-        // TODO: 추가 기능 구현에 따른 코드 작성
     }
 
     private <T> T retryUntilValid(Supplier<T> inputSupplier) {

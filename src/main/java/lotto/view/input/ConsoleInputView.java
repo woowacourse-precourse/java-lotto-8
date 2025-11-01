@@ -5,8 +5,9 @@ import static lotto.constant.Message.Input.PURCHASE_AMOUNT;
 
 import lotto.validator.InputValidator;
 
-public class ConsoleInputView {
+public class ConsoleInputView implements InputView {
 
+    @Override
     public int readPurchaseAmount() {
         System.out.println(PURCHASE_AMOUNT);
         String input = readLine().trim();
