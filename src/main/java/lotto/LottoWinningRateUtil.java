@@ -19,7 +19,7 @@ public class LottoWinningRateUtil {
             total += matchingCount.getWinningMoney() * matchingSituation.get(matchingCount);
         }
         double rate = total / moneyAmount;
-        return Math.round(rate * 100) / 100.0;
+        return Math.round(rate * 100);
     }
 
     private static void compareNumbers(List<Integer> winningNumber, List<Lotto> boughtLottos, int bonusNumber, Map<MatchingCount, Integer> matchingSituation) {
