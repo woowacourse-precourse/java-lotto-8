@@ -97,7 +97,7 @@ public class LottoGameController {
 
     private String[] splitByComma(String input) {
         if(!input.contains(",")) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 콤마(,)로 정확히 구분된 6개의 숫자여야 합니다.");
+            throw new IllegalArgumentException(String.format("[ERROR] 로또 번호는 콤마(,)로 정확히 구분된 %d개의 숫자여야 합니다.", LottoConfig.LOTTO_NUMBER_COUNT));
         }
         return input.split(",");
     }

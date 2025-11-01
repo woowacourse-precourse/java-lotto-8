@@ -3,11 +3,11 @@ package lotto.domain;
 import java.util.function.Supplier;
 
 public enum LottoResult {
-    FIRST(6, false, () -> 2000000000),
-    SECOND(5, true, () -> 30000000),
-    THIRD(5, false, () -> 1500000),
-    FOURTH(4, false, () -> 50000),
-    FIFTH(3, false, () -> 5000),
+    FIRST(6, false, () -> LottoConfig.FIRST_PRIZE),
+    SECOND(5, true, () -> LottoConfig.SECOND_PRIZE),
+    THIRD(5, false, () -> LottoConfig.THIRD_PRIZE),
+    FOURTH(4, false, () -> LottoConfig.FOURTH_PRIZE),
+    FIFTH(3, false, () -> LottoConfig.FIFTH_PRIZE),
     ETC(-1, false, () -> 0);
 
     private final int matches;
