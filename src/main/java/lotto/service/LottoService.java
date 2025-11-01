@@ -22,7 +22,7 @@
 
         public void generateTickets(int count, Supplier<List<Integer>> generateNumber) {
             for (int i = 0; i < count; i++) {
-                randomNumbers.add(generateNumber.get());
+                randomNumbers.add(new ArrayList<>(generateNumber.get()));
             }
             showRandomNumbers();
         }
@@ -41,7 +41,6 @@
 
 
         public void print() {
-            System.out.println(1);
             result.printResult();
         }
 

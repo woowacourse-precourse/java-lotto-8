@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 public class WinningNumbersInput implements Input {
 
-    private static final String LOTTO_INPUT = "[^[1-45](,[1-45]){5}$]";
+    private static final String LOTTO_INPUT = "^\\d+(,\\d+){5}$";
 
     @Override
     public List<Integer>  readInput() {
@@ -27,6 +27,11 @@ public class WinningNumbersInput implements Input {
     public List<Integer> split(String input) {
         return Arrays.stream(input.split(","))
                 .map(i -> Integer.parseInt(i))
+                .peek(i -> {
+                    if (i < 1 || i > 45) {
+                        throw new IllegalArgumentException("당첨 번호는 1부터 45까지만 입력가능합니다");
+                    }
+                })
                 .toList();
     }
 }
