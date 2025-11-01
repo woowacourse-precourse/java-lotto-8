@@ -27,7 +27,10 @@ public final class Validator {
         validateEmptyOrNull(input);
         validateEndWithDelimiter(input);
 
-        List<String> numbers = Arrays.stream(input.split(WINNING_DELIMITER)).toList();
+        List<String> numbers = Arrays.stream(input.split(WINNING_DELIMITER))
+                .map(String::trim)
+                .toList();
+
         numbers.forEach(Validator::validateOnlyDigits);
     }
 
