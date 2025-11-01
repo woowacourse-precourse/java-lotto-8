@@ -17,6 +17,18 @@ public class Lotto {
         return Collections.unmodifiableList(numbers);
     }
 
+    public int countMatches(Lotto lotto) {
+        List<LottoNumber> lottoNumbers = lotto.getNumbers();
+
+        return (int) this.numbers.stream()
+                .filter(lottoNumbers::contains)
+                .count();
+    }
+
+    public boolean contains(LottoNumber number) {
+        return this.numbers.contains(number);
+    }
+
     private void validate(List<LottoNumber> numbers) {
         validateLottoSize(numbers);
         validateNoDuplicate(numbers);
