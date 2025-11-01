@@ -42,7 +42,7 @@ public class WinningNumber {
     }
 
     private void validateInputFormat(String input){
-        if (!input.matches("^[1-9,]+$")){
+        if (!input.matches("^[0-9,]+$")){
             throw new IllegalArgumentException("[ERROR] 당첨 번호에는 숫자와 쉼표 외에 다른 문자를 입력할 수 없습니다.");
         }
     }

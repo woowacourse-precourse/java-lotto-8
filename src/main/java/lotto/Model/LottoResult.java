@@ -55,7 +55,11 @@ public class LottoResult {
     }
 
     public String calculateProfitRate(int lottoPrice){
-        int sumOfPrizeMoney = firstPrize * firstPrizeMoney + secondPrize * secondPrizeMoney + thirdPrize * thirdPrizeMoney + fourthPrize * fourthPrizeMoney + fifthPrize * fifthPrizeMoney;
+        int sumOfPrizeMoney = firstPrize * firstPrizeMoney
+                                + secondPrize * secondPrizeMoney
+                                + thirdPrize * thirdPrizeMoney
+                                + fourthPrize * fourthPrizeMoney
+                                + fifthPrize * fifthPrizeMoney;
         double profitRate = (double) sumOfPrizeMoney / lottoPrice * 100;
         return roundProfitRate(profitRate);
     }

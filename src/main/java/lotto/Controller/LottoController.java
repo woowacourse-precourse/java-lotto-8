@@ -40,6 +40,7 @@ public class LottoController {
             try {
                 String bonusNumber = inputView.pickBonusNumber();
                 this.bonusNumber = new BonusNumber(bonusNumber);
+                this.bonusNumber.validateIsDuplicatedWithWinningNumbers(winningNumber.getWinningNumbers());
                 break;
             } catch (IllegalArgumentException e){
                 System.out.println(e.getMessage());
@@ -47,7 +48,8 @@ public class LottoController {
         }
 
         LottoResult lottoResult = new LottoResult();
-        LottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, lottoResult);
+        LottoChecker lottoChecker = new LottoChecker();
+        lottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, bonusNumber, lottoResult);
 
         outputView.printResult(lottoResult, inputView.getLottoPrice());
 

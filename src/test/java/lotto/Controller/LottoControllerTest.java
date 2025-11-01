@@ -7,6 +7,4 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 public class LottoControllerTest {
 
-
-
 }

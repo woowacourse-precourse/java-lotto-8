@@ -1,5 +1,7 @@
 package lotto.Model;
 
+import java.util.List;
+
 public class BonusNumber {
 
     private int bonusNumber;
@@ -10,7 +12,11 @@ public class BonusNumber {
 
         this.bonusNumber = Integer.parseInt(bonusNumber);
 
-        validateNumberRange(this.bonusNumber);
+        validateNumberRange();
+    }
+
+    public int getBonusNumber(){
+        return this.bonusNumber;
     }
 
     private void validateIsEmpty(String number){
@@ -25,9 +31,15 @@ public class BonusNumber {
         }
     }
 
-    private void validateNumberRange(int number){
-        if (number < 1 || number > 45){
+    private void validateNumberRange(){
+        if (this.bonusNumber < 1 || this.bonusNumber > 45){
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45까지의 숫자만 입력해야 합니다.");
+        }
+    }
+
+    public void validateIsDuplicatedWithWinningNumbers(List<Integer> winningNumbers){
+        if (winningNumbers.contains(this.bonusNumber)){
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 
