@@ -4,7 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.Lotto;
-import lotto.domain.LottoMaker;
+import lotto.domain.LottoMachine;
 import lotto.view.Input;
 import lotto.view.LottoPrinter;
 
@@ -15,12 +15,11 @@ public class Application {
         LottoPrinter.printPurchaseAmountPrompt();
         int purchaseAmount = Input.readPurchaseAmount();
         System.out.println();
-        int countOfLottos = purchaseAmount / 1000;
-        List<Lotto> lottos = new ArrayList<>();
-        for (int i = 0; i < countOfLottos; i++) {
-            lottos.add(LottoMaker.makeLotto());
-        }
+
+        LottoMachine lottoMachine = new LottoMachine();
+        List<Lotto> lottos = lottoMachine.buy(purchaseAmount);
         LottoPrinter.printPurchasedLottos(lottos);
+        System.out.println();
 
         System.out.println("당첨 번호를 입력해 주세요.");
         List<Integer> winningNumbers = new ArrayList<>();
