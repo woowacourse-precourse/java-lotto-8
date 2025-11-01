@@ -24,6 +24,8 @@ public class LottoController {
         service.validateCost(cost);
         List<Lotto> lottos= service.generateLottos(cost);
         outputView.printLottos(lottos);
+        inputView.inputWinningNumbers();
+        inputView.inputBonusNumber();
 
     }
 }
