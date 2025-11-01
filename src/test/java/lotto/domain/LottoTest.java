@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 class LottoTest {
     @Test
@@ -45,5 +45,14 @@ class LottoTest {
 
         assertThat(lotto.contains(1)).isTrue();
         assertThat(lotto.contains(7)).isFalse();
+    }
+
+
+    @DisplayName("로또 번호를 오름차순으로 정렬하여 반환한다.")
+    @Test
+    void 로또_번호를_오름차순으로_정렬하여_반환한다() {
+        Lotto lotto = new Lotto(List.of(6, 3, 1, 5, 2, 4));
+
+        assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
     }
 }
