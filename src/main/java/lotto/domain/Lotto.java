@@ -43,4 +43,14 @@ public class Lotto {
             throw new IllegalArgumentException(ERROR_DUPLICATE_NUMBER);
         }
     }
+
+    public int countMatch(List<Integer> winningNumbers) {
+        int count = 0;
+        for (int number : numbers) {
+            if (winningNumbers.contains(number)) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
