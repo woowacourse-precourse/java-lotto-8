@@ -7,8 +7,8 @@ import java.util.regex.Pattern;
 public final class Validator {
 
     private static final long LOTTO_PRICE = 1000L;
-    private static final long MINIMUM_PRICE = 1L;
-    private static final long MAXIMUM_PRICE = 100000L;
+    private static final long MINIMUM_PRICE_BOUNDARY = 1L;
+    private static final long MAXIMUM_PRICE_BOUNDARY = 100000L;
     private static final String WINNING_DELIMITER = ",";
     private static final Pattern NUMERIC_PATTERN = Pattern.compile("^\\d+$");
 
@@ -20,7 +20,7 @@ public final class Validator {
         validateOnlyDigits(input);
 
         long money = Long.parseLong(input);
-        validateOverMinimumNotOverMaximum(money);
+        validateIsInBoundary(money);
         validateDividedByThousand(money);
     }
 
@@ -56,10 +56,11 @@ public final class Validator {
         }
     }
 
-    private static void validateOverMinimumNotOverMaximum(Long money) {
-        if (money < MINIMUM_PRICE || money > MAXIMUM_PRICE) {
+    private static void validateIsInBoundary(Long money) {
+        if (money < MINIMUM_PRICE_BOUNDARY || money > MAXIMUM_PRICE_BOUNDARY) {
             throw new IllegalArgumentException(
-                    ErrorMessages.IS_NOT_IN_BOUNDARY.getFormattedErrorMessage(MINIMUM_PRICE, MAXIMUM_PRICE)
+                    ErrorMessages.IS_NOT_IN_BOUNDARY.getFormattedErrorMessage(MINIMUM_PRICE_BOUNDARY,
+                            MAXIMUM_PRICE_BOUNDARY)
             );
         }
     }
