@@ -1,0 +1,33 @@
+package lotto.validator;
+
+import static lotto.constants.LottoConstant.LOTTO_NUMBER_COUNT;
+import static lotto.constants.LottoConstant.MAXIMUM_NUMBER;
+import static lotto.constants.LottoConstant.MINIMUM_NUMBER;
+import static lotto.exception.LottoErrorMessage.DUPLICATED_LOTTO_NUMBER;
+import static lotto.exception.LottoErrorMessage.INVALID_LOTTO_SIZE;
+import static lotto.exception.LottoErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE;
+
+import java.util.List;
+
+public class LottoValidator {
+    public static void validateRangeOfLottoNumber(int input) {
+        if (input > MAXIMUM_NUMBER || input < MINIMUM_NUMBER) {
+            throw new IllegalArgumentException(LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
+        }
+    }
+
+    public static void validateLottoCount(int size) {
+        if (size != LOTTO_NUMBER_COUNT) {
+            throw new IllegalArgumentException(INVALID_LOTTO_SIZE.getMessage());
+        }
+    }
+
+    public static void validateDuplicatedLottoNumber(List<Integer> lottoNumbers) {
+        int distinctSize = (int) lottoNumbers.stream()
+                .distinct()
+                .count();
+        if (distinctSize != LOTTO_NUMBER_COUNT) {
+            throw new IllegalArgumentException(DUPLICATED_LOTTO_NUMBER.getMessage());
+        }
+    }
+}
