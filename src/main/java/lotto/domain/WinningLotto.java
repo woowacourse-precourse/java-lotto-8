@@ -15,6 +15,12 @@ public class WinningLotto {
         this.bonus = bonus;
     }
 
+    public Rank match(Lotto userLotto) {
+        int matchCount = userLotto.countMatch(winning);
+        boolean matchBonus = userLotto.contains(bonus);
+        return Rank.valueOf(matchCount, matchBonus);
+    }
+
 
     private void validate(Lotto winning, int bonus) {
         validateBonusDuplicates(winning, bonus);
