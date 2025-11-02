@@ -1,6 +1,8 @@
 package lotto;
 
 import lotto.domain.BonusNumber;
+import lotto.domain.LottoResult;
+import lotto.domain.LottoResultCalculator;
 import lotto.domain.Lottos;
 import lotto.domain.LottosGenerator;
 import lotto.domain.PurchasePrice;
@@ -23,6 +25,8 @@ public class Application {
         WinningNumbers winningNumbers = inputWinningNumbers();
         BonusNumber bonusNumber = inputBonusNumber(winningNumbers);
 
+        LottoResult lottoResult = calculateLottoResult(lottos, winningNumbers, bonusNumber);
+        System.out.println(lottoResult);
     }
 
     private static PurchasePrice inputPurchasePrice() {
@@ -49,5 +53,9 @@ public class Application {
         return InputManager.readNotSelectedBonusNumber(winningNumbers);
     }
 
+    private static LottoResult calculateLottoResult(Lottos lottos, WinningNumbers winningNumbers,
+                                                    BonusNumber bonusNumber) {
 
+        return new LottoResultCalculator().calculate(lottos, winningNumbers, bonusNumber);
+    }
 }
