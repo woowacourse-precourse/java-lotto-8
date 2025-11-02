@@ -1,6 +1,6 @@
 package lotto.Service;
 
-public class validateInput {
+public class ValidateInput {
     protected static void validateNumber(String money){
         if (!money.matches("[0-9]+")){
             throw new IllegalArgumentException("숫자가 아닌 문자가 포함되어 있습니다.");

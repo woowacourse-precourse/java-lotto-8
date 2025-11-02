@@ -2,7 +2,7 @@ package lotto.Controller;
 
 import static lotto.Lotto.getLottoNumber;
 
-public class printController {
+public class PrintController {
 
     public static void printMoney(){
         int lottoMoney = getLottoNumber();

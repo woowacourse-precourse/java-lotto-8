@@ -1,6 +1,6 @@
 package lotto.Service;
 
-public class totalvalidate extends validateInput {
+public class Totalvalidate extends ValidateInput {
     public static Integer totalValidateMoney(String money){
         validateNumber(money);
         validateNull(money);

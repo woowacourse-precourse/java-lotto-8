@@ -1,12 +1,12 @@
 package lotto.Controller;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
-import static lotto.Controller.printController.printLottoMoney;
-import static lotto.Controller.printController.printMoney;
+import static lotto.Controller.PrintController.printLottoMoney;
+import static lotto.Controller.PrintController.printMoney;
 import static lotto.Lotto.setLottoNumber;
-import static lotto.Service.totalvalidate.totalValidateMoney;
+import static lotto.Service.Totalvalidate.totalValidateMoney;
 
-public class inputController {
+public class InputController {
 
     public static void inputMoney() {
         while (true) {
