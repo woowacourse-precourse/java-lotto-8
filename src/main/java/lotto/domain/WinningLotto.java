@@ -4,7 +4,7 @@ import java.util.List;
 
 public class WinningLotto {
 
-    private final Lotto winningNumbers; // Lotto 클래스 재활용
+    private final Lotto winningNumbers;
     private final int bonusNumber;
 
     public WinningLotto(Lotto winningNumbers, int bonusNumber) {
@@ -25,8 +25,23 @@ public class WinningLotto {
         }
     }
 
-    // TODO: 당첨 여부 비교 메서드 추가 필요
+    public Rank calculateRank(Lotto lotto) {
+        List<Integer> userNumbers = lotto.getNumbers();
+        List<Integer> winningNumList = winningNumbers.getNumbers();
 
+        // 1. 일치하는 번호 개수 계산
+        int matchCount = (int) userNumbers.stream()
+                .filter(winningNumList::contains)
+                .count();
+
+        // 2. 보너스 번호 일치 여부 계산
+        boolean bonusMatch = userNumbers.contains(bonusNumber);
+
+        // 3. Rank Enum을 통해 등수 반환
+        return Rank.valueOf(matchCount, bonusMatch);
+    }
+
+    // --- Getter 메서드 ---
     public Lotto getWinningNumbers() {
         return winningNumbers;
     }
