@@ -18,4 +18,12 @@ class WinnerNumberTest {
         assertThatThrownBy(() -> new WinnerNumber(Lotto.from(List.of(1, 2, 3, 4, 5, 6)), new LottoNumber(6)))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void 당첨_정보_비교() {
+        Lotto lotto = Lotto.from(List.of(1, 2, 3, 4, 5, 6));
+        WinnerNumber winnerNumber = new WinnerNumber(Lotto.from(List.of(1, 2, 3, 4, 5, 6)), new LottoNumber(7));
+
+        assertThat(winnerNumber.findLottoReward(lotto)).isEqualTo(LottoReward.FIRST);
+    }
 }
