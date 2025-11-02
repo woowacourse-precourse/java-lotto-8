@@ -2,6 +2,7 @@ package lotto.controller;
 
 import lotto.domain.Lotto;
 import lotto.domain.Lottos;
+import lotto.domain.WinningLotto;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -20,8 +21,7 @@ public class LottoController {
     public void run() {
         int purchaseAmount = inputPurchaseAmount();
         Lottos lottos = issueLottos(purchaseAmount);
-        Lotto winningLotto = inputWinningNumbers();
-        int bonusNumber = inputBonusNumber();
+        WinningLotto winningLotto = createWinningLotto();
     }
 
     private int inputPurchaseAmount() {
@@ -62,15 +62,21 @@ public class LottoController {
         return lottos;
     }
 
-    private Lotto inputWinningNumbers() {
+    private WinningLotto createWinningLotto() {
         while (true) {
             try {
-                String input = InputView.readWinningNumbers();
-                return parseWinningNumbers(input);
+                Lotto lotto = inputWinningNumbers();
+                int bonusNumber = inputBonusNumber();
+                return new WinningLotto(lotto, bonusNumber);
             } catch (IllegalArgumentException e) {
                 OutputView.printError(e.getMessage());
             }
         }
+    }
+
+    private Lotto inputWinningNumbers() {
+        String input = InputView.readWinningNumbers();
+        return parseWinningNumbers(input);
     }
 
     private Lotto parseWinningNumbers(String input) {
@@ -96,14 +102,8 @@ public class LottoController {
     }
 
     private int inputBonusNumber() {
-        while (true) {
-            try {
-                String input = InputView.readBonusNumber();
-                return parseBonusNumber(input);
-            } catch (IllegalArgumentException e) {
-                OutputView.printError(e.getMessage());
-            }
-        }
+        String input = InputView.readBonusNumber();
+        return parseBonusNumber(input);
     }
 
     private int parseBonusNumber(String input) {
