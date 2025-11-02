@@ -237,7 +237,7 @@ class LottoServiceTest {
     }
 
     private static final class MockLottoInput implements LottoInput {
-        private final Parser<List<Integer>> parser = new LottoNumberParser();
+        private final Parser<List<String>> parser = new LottoNumberParser();
         private final String money;
         private final String winningNumbers;
         private final String bonusNumber;
@@ -250,7 +250,9 @@ class LottoServiceTest {
 
         @Override
         public List<Integer> askNumbers() {
-            return parser.parse(winningNumbers);
+            return parser.parse(winningNumbers).stream()
+                    .map(Integer::parseInt)
+                    .toList();
         }
 
         @Override

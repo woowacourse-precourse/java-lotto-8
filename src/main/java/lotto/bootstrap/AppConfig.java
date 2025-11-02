@@ -35,7 +35,7 @@ public class AppConfig {
 
     // Input
     private final RequestReader reader = new ConsoleRequestReader();
-    private final Parser<List<Integer>> lottoNumberParser = new LottoNumberParser();
+    private final Parser<List<String>> lottoNumberParser = new LottoNumberParser();
     private final LottoInput lottoInput = new ConsoleLottoInput(reader, lottoNumberParser);
 
     // Retry

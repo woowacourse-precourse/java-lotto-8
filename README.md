@@ -40,17 +40,19 @@
 - 예외 상황 시 에러 문구를 출력해야 한다. 단, 에러 문구는 `[ERROR]` 로 시작해야 한다.
 - **입력 검증 위치**: `도메인 계층`, `정수형 변환은 포현 계층`
 * `IllegalArgumentException`
-  * input
-    * `IllegalArgumentException` (정수 아님) 
-  * `LottoException`
-    * Lotto
-      * `NumberCountException` (번호가 6개가 아님)
-      * `DuplicateNumberException`(번호에 중복이 있음)
-      * `OutOfRangeException`(번호가 1~45범위가 아님)
   
-    * Common
-      * `RemainMoneyException`(1,000단위 아님)
-      * `MinimumMoneyException`(1,000원 미만)
+    * `InputException`
+      * `IntegerNumberException` (정수 아님)
+      * `NumberOutOfRangeException`(해당 숫자 범위 아님)
+    * `LottoException`
+      * Lotto
+        * `NumberCountException` (번호가 6개가 아님)
+        * `DuplicateNumberException`(번호에 중복이 있음)
+        * `OutOfRangeException`(번호가 1~45범위가 아님)
+  
+      * Common
+        * `RemainMoneyException`(1,000단위 아님)
+        * `MinimumMoneyException`(1,000원 미만)
 
 | 기능             | 세부설명                                                                                                                                               |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|

@@ -1,16 +1,19 @@
 package lotto.interfaces.adapter.inbound.input;
 
+import lotto.interfaces.adapter.inbound.exception.IntegerNumberException;
+import lotto.interfaces.adapter.inbound.exception.NumberOutOfRangeException;
 import lotto.interfaces.adapter.inbound.parse.Parser;
 import lotto.interfaces.adapter.inbound.reader.RequestReader;
 
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 public class ConsoleLottoInput implements LottoInput {
+    private static final Pattern INTEGER_NUMBER_REGEX = Pattern.compile("\\d+");
     private final RequestReader reader;
-    private final Parser<List<Integer>> lottoNumberParser;
+    private final Parser<List<String>> lottoNumberParser;
 
-    public ConsoleLottoInput(RequestReader reader, Parser<List<Integer>> lottoNumberParser) {
+    public ConsoleLottoInput(RequestReader reader, Parser<List<String>> lottoNumberParser) {
         this.reader = reader;
         this.lottoNumberParser = lottoNumberParser;
     }
@@ -18,24 +21,50 @@ public class ConsoleLottoInput implements LottoInput {
     @Override
     public List<Integer> askNumbers() {
         String prompt = reader.prompt();
-        return parseOrThrow(() -> lottoNumberParser.parse(prompt));
+        List<String> parse = lottoNumberParser.parse(prompt);
+        parse.forEach(this::validateIntegerNumber);
+        return parse.stream()
+                .map(this::parseIntOrThrow)
+                .toList();
     }
 
     @Override
     public long askPurchaseMoney() {
-        return parseOrThrow(() -> Long.parseLong(reader.prompt()));
+        String prompt = reader.prompt();
+        validateIntegerNumber(prompt);
+        return parseLongOrThrow(prompt);
     }
 
     @Override
     public int askBonusNumber() {
-        return parseOrThrow(() -> Integer.parseInt(reader.prompt()));
+        String prompt = reader.prompt();
+        validateIntegerNumber(prompt);
+        return parseIntOrThrow(prompt);
     }
 
-    private <T> T parseOrThrow(Supplier<T> supplier) {
+    private void validateIntegerNumber(String prompt) {
+        if (!isIntegerNumber(prompt)) {
+            throw new IntegerNumberException(prompt);
+        }
+    }
+
+    private boolean isIntegerNumber(String prompt) {
+        return INTEGER_NUMBER_REGEX.matcher(prompt).matches();
+    }
+
+    private int parseIntOrThrow(String prompt) {
         try {
-            return supplier.get();
-        } catch (NumberFormatException e) { // 이미 NumberFormatException 으로 캐치했는데 다시 예외를 커스텀 할 필요는 없어보임
-            throw new IllegalArgumentException("정수 입력이 잘못되었습니다 다시 입력해주세요.");
+            return Integer.parseInt(prompt);
+        } catch (NumberFormatException e) {
+            throw new NumberOutOfRangeException(prompt);
+        }
+    }
+
+    private long parseLongOrThrow(String prompt) {
+        try {
+            return Long.parseLong(prompt);
+        } catch (NumberFormatException e) {
+            throw new NumberOutOfRangeException(prompt);
         }
     }
 }

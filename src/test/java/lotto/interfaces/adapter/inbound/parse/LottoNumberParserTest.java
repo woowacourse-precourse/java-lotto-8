@@ -12,13 +12,13 @@ class LottoNumberParserTest {
     @DisplayName("로또 번호 파싱 기능 테스트")
     void 로또_번호_파싱_기능_테스트() {
         // give
-        Parser<List<Integer>> lottoParser = new LottoNumberParser();
+        Parser<List<String>> lottoParser = new LottoNumberParser();
         String message = "1,2,3,4,5,6";
 
         // when
-        List<Integer> parse = lottoParser.parse(message);
+        List<String> parse = lottoParser.parse(message);
 
         // then
-        assertThat(parse).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(parse).isEqualTo(List.of("1", "2", "3", "4", "5", "6"));
     }
 }
