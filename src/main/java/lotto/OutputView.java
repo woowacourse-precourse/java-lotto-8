@@ -24,12 +24,20 @@ public class OutputView {
     }
 
     private static double calculateRateOfReturn(Integer ticketCount, List<Integer> winningStatistics) {
-        return (double) ((5000 * winningStatistics.get(0)
-                + 50000 * winningStatistics.get(1)
-                + 1500000 * winningStatistics.get(2)
-                + 30000000 * winningStatistics.get(3)
-                + 2000000000 * winningStatistics.get(4))
-        ) / (ticketCount * 1000) * 100;
+        List<LottoRank> ranks = List.of(
+                LottoRank.FIFTH,
+                LottoRank.FOURTH,
+                LottoRank.THIRD,
+                LottoRank.SECOND,
+                LottoRank.FIRST
+        );
+
+        long totalPrize = 0L;
+        for (int i = 0; i < ranks.size(); i++) {
+            totalPrize += (long) ranks.get(i).getPrize() * winningStatistics.get(i);
+        }
+
+        return (double) totalPrize / (ticketCount * 1000) * 100;
     }
 
 }
