@@ -1,35 +1,29 @@
 package lotto.service;
 
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
-import lotto.domain.Lotto;
 import lotto.domain.LottoTickets;
-import lotto.domain.Rank;
 import lotto.domain.WinningLotto;
+import lotto.dto.GameResultDto;
 
 public class LottoGameService {
+    private static final int LOTTO_UNIT_PRICE = 1_000;
 
-    private final Map<Rank, Integer> baseRankCounts;
+    private final LottoNumberService numberService;
+    private final LottoGameLogicService logicService;
 
     public LottoGameService() {
-        this.baseRankCounts = createEmptyRankCounts();
+        this.numberService = new LottoNumberService();
+        this.logicService = new LottoGameLogicService();
     }
 
-    public Map<Rank, Integer> countRanks(LottoTickets tickets, WinningLotto winningLotto) {
-        Map<Rank, Integer> rankCounts = new EnumMap<>(baseRankCounts);
-        tickets.getTickets().forEach(lotto ->
-                rankCounts.merge(winningLotto.calculateRank(lotto), 1, Integer::sum)
-        );
-        return rankCounts;
+    public LottoGameService(LottoNumberService numberService,
+                            LottoGameLogicService logicService) {
+        this.numberService = numberService;
+        this.logicService = logicService;
     }
 
-    private Map<Rank, Integer> createEmptyRankCounts() {
-        Map<Rank, Integer> counts = new EnumMap<>(Rank.class);
-        for (Rank rank : Rank.values()) {
-            counts.put(rank, 0);
-        }
-        return Collections.unmodifiableMap(counts);
+    public GameResultDto runGame(int purchaseAmount, String winningNumbers, String bonusNumber) {
+        LottoTickets tickets = numberService.generateRandomTickets(purchaseAmount / LOTTO_UNIT_PRICE);
+        WinningLotto winningLotto = numberService.createWinningLotto(winningNumbers, bonusNumber);
+        return logicService.calculateResult(tickets, winningLotto, purchaseAmount);
     }
 }
