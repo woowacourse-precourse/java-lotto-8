@@ -8,7 +8,7 @@ mvc 패턴을 이용한 로또 발매기
 ### Main
 
 - **Application**
-    - [ ] LottoController를 통해 로또 발매기를 실행한다.
+    - [X] LottoController를 통해 로또 발매기를 실행한다.
 
 ### Model
 
