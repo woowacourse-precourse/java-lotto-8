@@ -1,6 +1,7 @@
 package lotto.lotto.controller;
 
 import lotto.lotto.model.Lotto;
+import lotto.lotto.model.Result;
 import lotto.lotto.service.LottoService;
 import lotto.view.inputview.bonusnumberinputview.BonusNumberInputView;
 import lotto.view.inputview.lottonumbersinputview.LottoNumbersInputView;
@@ -33,12 +34,13 @@ public class ConsoleLottoController {
     public void run() {
         int number = payInputView.inputPayMoney();
         List<Lotto> lottos = lottoService.generateLottos(number);
-        outputView.LottosOutputView(lottos);
+        outputView.printLottosList(lottos);
 
         String numberString = lottoNumbersInputView.inputLottoNumbers();
         List<Integer> inputLottoNumbers = lottoService.convertToList(numberString);
-        Lotto resultLotto = new Lotto(inputLottoNumbers);
 
-        bonusNumberInputView.inputBonusNumber(inputLottoNumbers);
+        int bonusNumber = bonusNumberInputView.inputBonusNumber(inputLottoNumbers);
+        Result result = lottoService.calculateTotalResult(lottos,inputLottoNumbers,bonusNumber);
+        outputView.printLastResult(result,number*1000);
     }
 }

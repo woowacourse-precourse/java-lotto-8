@@ -11,7 +11,7 @@ public class ConsoleBonusNumberInputView implements BonusNumberInputView {
     @Override
     public int inputBonusNumber(List<Integer> lottoNumbers){
         System.out.println(InputMessage.BONUS_NUMBER_INPUT_MESSAE);
-        String number = Console.readLine();
+        String number = Console.readLine().trim();
         try{
             InputValidate.validateIsNumber(number);
             InputValidate.validateIsCorrectRange(number);
