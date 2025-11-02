@@ -3,6 +3,7 @@ package lotto.controller;
 import lotto.domain.Lotto;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.PurchasedLottos;
+import lotto.domain.WinningLotto;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -20,7 +21,7 @@ public class LottoController {
         PurchaseAmount purchaseAmount = getPurchaseAmount();
         PurchasedLottos purchasedLottos = getPurchasedLottos(purchaseAmount);
         showPurchasedLottos(purchasedLottos);
-        String winningLotto = getWinningLotto();
+        WinningLotto winningLotto = getWinningLotto();
     }
 
     private PurchaseAmount getPurchaseAmount() {
@@ -46,11 +47,11 @@ public class LottoController {
         }
     }
 
-    private String getWinningLotto() {
+    private WinningLotto getWinningLotto() {
         while (true) {
             try {
                 Lotto winningNumber = getWinningNumber();
-                return null;
+                return new WinningLotto(winningNumber);
             } catch (IllegalArgumentException e) {
                 outputView.printError(e);
 
