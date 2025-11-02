@@ -7,10 +7,10 @@ public final class NumberUtils {
 
     private NumberUtils() {}
 
-    public static int parsePositiveInt(String str){
-        try{
+    public static int parsePositiveInt(String str) {
+        try {
             int number = Integer.parseInt(str.strip());
-            if (number <= 0 ){
+            if (number <= 0) {
                 throw new IllegalArgumentException(NOT_POSITIVE_NUMBER.getMessage());
             }
             return number;
