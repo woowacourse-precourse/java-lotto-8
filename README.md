@@ -48,59 +48,65 @@ graph TD
 ```mermaid
 classDiagram
     class Application {
+        <<lotto>>
         +main(String[] args) void
     }
     class LottoController {
+        <<lotto.controller>>
         +run() void
         -purchaseLottos() List~Lotto~
         -defineWinningLotto() WinningLotto
         -showResults(List~Lotto~ lottos, WinningLotto winningLotto) void
     }
-    class Lotto {
-        -List~Integer~ numbers
-        +Lotto(List~Integer~ numbers)
-    }
-    class LottoMachine {
-        +issueLottos(int purchaseAmount) List~Lotto~
-    }
-    class WinningLotto {
-        -Lotto winningNumbers
-        -int bonusNumber
-        +calculateRank(Lotto userLotto) Rank
-    }
-    class Rank {
-        <<enumeration>>
-        FIRST
-        SECOND
-        THIRD
-        FOURTH
-        FIFTH
-        MISS
-    }
-    class LottoResult {
-        -Map~Rank, Integer~ statistics
-        +calculate(List~Lotto~ userLottos, WinningLotto winningLotto)
-        +getProfitRate(int purchaseAmount) double
-    }
     class InputView {
+        <<lotto.view>>
         +readPurchaseAmount() int
         +readWinningNumbers() List~Integer~
         +readBonusNumber() int
     }
     class OutputView {
+        <<lotto.view>>
         +printLottos(List~Lotto~ lottos) void
         +printStatistics(LottoResult result, double profitRate) void
         +printError(String message) void
+    }
+    class Lotto {
+        <<lotto.domain>>
+        -List~Integer~ numbers
+        +Lotto(List~Integer~ numbers)
+    }
+    class LottoMachine {
+        <<lotto.domain>>
+        +issueLottos(int purchaseAmount) List~Lotto~
+    }
+    class WinningLotto {
+        <<lotto.domain>>
+        -Lotto winningNumbers
+        -int bonusNumber
+        +WinningLotto(Lotto winningNumbers, int bonusNumber)
+        +calculateRank(Lotto userLotto) Rank
+    }
+    class LottoResult {
+        <<lotto.domain>>
+        -Map~Rank, Integer~ statistics
+        +calculate(List~Lotto~ userLottos, WinningLotto winningLotto)
+        +getProfitRate(int purchaseAmount) double
+    }
+    class Rank {
+        <<lotto.domain>>
+        <<enumeration>>
+        FIRST, SECOND, THIRD, FOURTH, FIFTH, MISS
     }
 
     Application --> LottoController
     LottoController ..> InputView
     LottoController ..> OutputView
     LottoController ..> LottoMachine
-    LottoController ..> WinningLotto
     LottoController ..> LottoResult
+    LottoController ..> WinningLotto
 
     LottoMachine --> Lotto
     WinningLotto --> Lotto
     LottoResult o-- Rank
+    WinningLotto ..> Rank
 ```
