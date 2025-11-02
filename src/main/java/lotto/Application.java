@@ -21,8 +21,6 @@ public class Application {
         List<LottoReward> rewards = lottos.compareWinnerNumbers(winnerNumber);
         LottoResult lottoResult = new LottoResult(rewards);
 
-        for (Entry<LottoReward, Integer> entrySet : lottoResult.getLottoResult().entrySet()) {
-            System.out.println(entrySet.getKey() + " : " + entrySet.getValue());
-        }
+        OutputView.printLottoStatistics(lottoResult.getLottoResult());
     }
 }
