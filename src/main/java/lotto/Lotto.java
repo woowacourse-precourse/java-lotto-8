@@ -11,6 +11,16 @@ public class Lotto {
         this.numbers = numbers;
     }
 
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    public int countMatch(Lotto other) {
+        return (int) other.numbers.stream() // stream().count()는 long을 리턴함
+                .filter(numbers::contains)  // number -> this.numbers.contains(number)
+                .count();
+    }
+
     private void validate(List<Integer> numbers) {
         validateSize(numbers);
         validateDuplicate(numbers);
