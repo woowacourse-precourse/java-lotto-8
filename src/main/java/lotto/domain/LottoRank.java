@@ -22,7 +22,7 @@ public enum LottoRank {
         return prize;
     }
 
-    public static LottoRank valueOf(int matchCount, boolean bonusMatch) {
+    public static LottoRank from(int matchCount, boolean bonusMatch) {
         if (matchCount == 6) return FIRST;
         if (matchCount == 5 && bonusMatch) return SECOND;
         if (matchCount == 5) return THIRD;
