@@ -25,5 +25,15 @@ class LottoTest {
                 .hasMessageContaining("[ERROR] 중복된 번호가 있습니다.");
     }
 
+    @DisplayName("로또 번호는 1~45 사이")
+    @Test
+    void 로또_번호가_1에서45_사이가_아니면_예외_발생한다(){
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 55,34)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 로또 번호는 1~45 사이여야 합니다.");
+
+
+    }
+
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
 }
