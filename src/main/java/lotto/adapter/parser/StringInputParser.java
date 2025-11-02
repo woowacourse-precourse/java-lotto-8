@@ -24,7 +24,7 @@ public final class StringInputParser {
 
     public Money parseMoney(String text) {
         String normalized = requireDigits(text, MSG_MONEY_INVALID);
-        final long value = parseLongStrict(normalized, MSG_MONEY_INVALID);
+        final long value = parseLongStrict(normalized);
         if (value <= 0 || value % 1_000 != 0) {
             throw new IllegalArgumentException(MSG_MONEY_UNIT);
         }
@@ -32,7 +32,7 @@ public final class StringInputParser {
     }
 
     public List<Integer> parseWinningSix(String text) {
-        final String[] tokens = tokensOrThrow(text, REQUIRED_WIN_COUNT, MSG_WIN_SIX_FORMAT);
+        final String[] tokens = tokensOrThrow(text);
 
         final Set<Integer> seen = new HashSet<>(REQUIRED_WIN_COUNT);
         final List<Integer> numbers = new ArrayList<>(REQUIRED_WIN_COUNT);
@@ -60,10 +60,11 @@ public final class StringInputParser {
         return bonus;
     }
 
-    private static String[] tokensOrThrow(String text, int required, String errorMessage) {
-        if (text == null) throw new IllegalArgumentException(errorMessage);
+    private static String[] tokensOrThrow(String text) {
+        if (text == null) throw new IllegalArgumentException(StringInputParser.MSG_WIN_SIX_FORMAT);
         final String[] tokens = text.split(",", -1); // 빈 토큰 보존
-        if (tokens.length != required) throw new IllegalArgumentException(errorMessage);
+        if (tokens.length != StringInputParser.REQUIRED_WIN_COUNT) throw new IllegalArgumentException(
+                StringInputParser.MSG_WIN_SIX_FORMAT);
         return tokens;
     }
 
@@ -92,11 +93,11 @@ public final class StringInputParser {
         }
     }
 
-    private static long parseLongStrict(String s, String errorMessage) {
+    private static long parseLongStrict(String s) {
         try {
             return Long.parseLong(s);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(errorMessage);
+            throw new IllegalArgumentException(StringInputParser.MSG_MONEY_INVALID);
         }
     }
 }
