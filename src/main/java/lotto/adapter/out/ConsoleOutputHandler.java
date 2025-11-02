@@ -1,5 +1,6 @@
 package lotto.adapter.out;
 
+import lotto.application.required.OutputHandler;
 import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
 import lotto.domain.PayAmount;
@@ -9,7 +10,7 @@ import java.util.stream.Collectors;
 
 import static lotto.domain.Prize.*;
 
-public class ConsoleOutputHandler {
+public class ConsoleOutputHandler implements OutputHandler {
     public void showPurchasedLotteries(List<Lotto> allLottos){
         System.out.println("\n" + allLottos.size() + "개를 구매했습니다.");
         for (Lotto lotto: allLottos) {
