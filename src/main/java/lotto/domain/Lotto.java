@@ -21,6 +21,10 @@ public class Lotto {
                 .toList();
     }
 
+    public List<Integer> getLotto() {
+        return numbers;
+    }
+
     private void validateLotto(List<Integer> numbers) {
         validateSize(numbers);
         validateRange(numbers);
