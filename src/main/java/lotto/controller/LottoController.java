@@ -54,7 +54,7 @@ public class LottoController {
         });
     }
 
-    private WinningLotto getWinningLotto(Lotto winningNumbers){
+    private WinningLotto getWinningLotto(Lotto winningNumbers) {
         return retryUntilValid(() -> {
             String bonusInput = inputView.requestBonusNumber();
             outputView.printEmptyLine();

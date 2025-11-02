@@ -12,8 +12,7 @@ public enum ErrorMessage {
     DUPLICATE_NUMBER("로또 번호는 중복될 수 없습니다."),
     OUT_OF_RANGE_NUMBER("로또 번호는 %d 이상 %d 이하의 숫자여야 합니다."),
 
-    DUPLICATE_BONUS_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다.")
-    ;
+    DUPLICATE_BONUS_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
 
     private static final String PREFIX = "[ERROR] ";
 
@@ -23,7 +22,7 @@ public enum ErrorMessage {
         this.message = message;
     }
 
-    public String getMessage(Object... obj){
-        return PREFIX+ message.formatted(obj);
+    public String getMessage(Object... obj) {
+        return PREFIX + message.formatted(obj);
     }
 }
