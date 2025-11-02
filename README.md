@@ -68,9 +68,9 @@
 
 ## 기능 구현 목록
 
-- [ ]  View
-    - [ ]  printAndGetInput
-    - [ ]  printError
+- [X]  View
+    - [X]  printAndGetInput
+    - [X]  printError
     - [X]  InputView
         - [X]  readText
     - [X]  OutputView
