@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
 public class InputView {
     private final String moneyInputMessage = "구입금액을 입력해 주세요.";
     private final String lottoNumbersInputMessage = "당첨 번호를 입력해 주세요.";
+    private final String bonusNumberInputMessage = "보너스 번호를 입력해 주세요.";
 
     public int getMoney() {
         System.out.println(moneyInputMessage);
@@ -47,5 +48,22 @@ public class InputView {
             throw new IllegalArgumentException("유효하지 않은 로또 범위 입니다.");
         }
         return lottoNumbers;
+    }
+
+    public int getBonusNumbers() {
+        System.out.println(bonusNumberInputMessage);
+        String input = Console.readLine();
+
+        boolean isNumericString = Pattern.matches("^[1-9]\\d*$", input);
+
+        if (!isNumericString) {
+            throw new IllegalArgumentException();
+        }
+
+        int money = Integer.parseInt(input);
+        if (money > MAXIMUM_NUMBER || money < MINIMUM_NUMBER) {
+            throw new IllegalArgumentException();
+        }
+        return money;
     }
 }
