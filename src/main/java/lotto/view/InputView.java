@@ -28,13 +28,7 @@ public class InputView {
                 System.out.println("당첨 번호를 입력해 주세요.");
                 String input = Console.readLine();
                 validateWinningNumber(input);
-                String[] inputNumbers = input.trim().split(",");
-
-                List<Integer> Numbers = new ArrayList<>();
-                for(String number : inputNumbers){
-                    Numbers.add(Integer.parseInt(number));
-                }
-
+                List<Integer> Numbers = parseWinningNumber(input);
                 return Numbers;
             }catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());
@@ -66,6 +60,14 @@ public class InputView {
         if(!number.matches("^\\d+(,\\d+)*$")){
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 쉼표(,)로 구분된 숫자만 입력해야 합니다.");
         }
+    }
 
+    public List<Integer> parseWinningNumber(String input){
+        String[] inputNumbers = input.trim().split(",");
+        List<Integer> Numbers = new ArrayList<>();
+        for(String number : inputNumbers){
+            Numbers.add(Integer.parseInt(number));
+        }
+        return Numbers;
     }
 }
