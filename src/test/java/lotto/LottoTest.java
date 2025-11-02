@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.util.List;
 import lotto.enums.WinningRank;
 import lotto.model.Lotto;
+import lotto.model.WinningNumbers;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -35,9 +36,10 @@ class LottoTest {
             Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
             List<Integer> winningNumber = List.of(1, 2, 3, 4, 5, 6);
             int bonusNumber = 7;
+            WinningNumbers winningNumbers = new WinningNumbers(winningNumber, bonusNumber);
 
             // when
-            WinningRank winningRank = lotto.match(winningNumber, bonusNumber);
+            WinningRank winningRank = lotto.match(winningNumbers);
 
             //then
             assertThat(winningRank).isEqualTo(WinningRank.FIRST);
@@ -49,9 +51,10 @@ class LottoTest {
             Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 7));
             List<Integer> winningNumber = List.of(1, 2, 3, 4, 5, 6);
             int bonusNumber = 7;
+            WinningNumbers winningNumbers = new WinningNumbers(winningNumber, bonusNumber);
 
             // when
-            WinningRank winningRank = lotto.match(winningNumber, bonusNumber);
+            WinningRank winningRank = lotto.match(winningNumbers);
 
             //then
             assertThat(winningRank).isEqualTo(WinningRank.SECOND);
@@ -63,9 +66,10 @@ class LottoTest {
             Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 16));
             List<Integer> winningNumber = List.of(1, 2, 3, 4, 5, 6);
             int bonusNumber = 7;
+            WinningNumbers winningNumbers = new WinningNumbers(winningNumber, bonusNumber);
 
             // when
-            WinningRank winningRank = lotto.match(winningNumber, bonusNumber);
+            WinningRank winningRank = lotto.match(winningNumbers);
 
             //then
             assertThat(winningRank).isEqualTo(WinningRank.THIRD);
@@ -77,9 +81,10 @@ class LottoTest {
             Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 15, 16));
             List<Integer> winningNumber = List.of(1, 2, 3, 4, 5, 6);
             int bonusNumber = 7;
+            WinningNumbers winningNumbers = new WinningNumbers(winningNumber, bonusNumber);
 
             // when
-            WinningRank winningRank = lotto.match(winningNumber, bonusNumber);
+            WinningRank winningRank = lotto.match(winningNumbers);
 
             //then
             assertThat(winningRank).isEqualTo(WinningRank.FOURTH);
@@ -91,9 +96,10 @@ class LottoTest {
             Lotto lotto = new Lotto(List.of(1, 2, 3, 14, 15, 16));
             List<Integer> winningNumber = List.of(1, 2, 3, 4, 5, 6);
             int bonusNumber = 7;
+            WinningNumbers winningNumbers = new WinningNumbers(winningNumber, bonusNumber);
 
             // when
-            WinningRank winningRank = lotto.match(winningNumber, bonusNumber);
+            WinningRank winningRank = lotto.match(winningNumbers);
 
             //then
             assertThat(winningRank).isEqualTo(WinningRank.FIFTH);
@@ -105,9 +111,10 @@ class LottoTest {
             Lotto lotto = new Lotto(List.of(1, 2, 13, 14, 15, 16));
             List<Integer> winningNumber = List.of(1, 2, 3, 4, 5, 6);
             int bonusNumber = 7;
+            WinningNumbers winningNumbers = new WinningNumbers(winningNumber, bonusNumber);
 
             // when
-            WinningRank winningRank = lotto.match(winningNumber, bonusNumber);
+            WinningRank winningRank = lotto.match(winningNumbers);
 
             //then
             assertThat(winningRank).isEqualTo(WinningRank.NONE);

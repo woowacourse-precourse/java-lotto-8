@@ -22,11 +22,10 @@ public class Lotto {
         }
     }
 
-
     // TODO: 추가 기능 구현
-    public WinningRank match(List<Integer> winningNumbers, int bonusNumber) {
-        int correctCount = numbers.stream().filter(winningNumbers::contains).toArray().length;
-        boolean correctBonusNumber = numbers.contains(bonusNumber);
+    public WinningRank match(WinningNumbers winningNumbers) {
+        int correctCount = numbers.stream().filter(winningNumbers.getLottos()::contains).toArray().length;
+        boolean correctBonusNumber = numbers.contains(winningNumbers.getBonus());
 
         return WinningRank.from(correctCount, correctBonusNumber);
     }
