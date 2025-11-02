@@ -27,9 +27,27 @@ public class LottoController {
         for (int i = 0; i < count; i++) {
             tickets.add(generator.generate());
         }
-
-        // 4. 출력
+        // 4. 발행 티켓 출력
         outputView.printPurchaseCount(count);
         outputView.printLottos(tickets);
+
+        // 5. 당첨 번호/보너스 입력
+        WinningNumbers winningNumbers = readValidWinningNumbers();
+    }
+
+    private WinningNumbers readValidWinningNumbers() {
+        while (true) {
+            try {
+                String rawWinning = inputView.readWinningNumbers();
+                String rawBonus = inputView.readBonusNumber();
+
+                return new WinningNumbers(
+                        InputParser.parseCsvToInts(rawWinning),
+                        InputParser.parseToInt(rawBonus)
+                );
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 }
