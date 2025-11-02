@@ -1,12 +1,9 @@
 package lotto.config;
 
-import lotto.Lotto;
 import lotto.controller.LottoController;
 import lotto.service.LottoService;
 import lotto.service.WinningResult;
 import lotto.view.*;
-
-import java.util.List;
 
 public class AppConfig {
 
@@ -27,15 +24,15 @@ public class AppConfig {
         return new RetryProxyInput(input);
     }
 
-    public static Input purchaseAmount() {
+    public static Input getPurchaseAmountInput() {
         return retry(new PurchaseAmountInput());
     }
 
-    public static Input bonusNumber() {
+    public static Input getBonusNumberInput() {
         return retry(new BonusNumberInput());
     }
 
-    public static Input winningNumber() {
+    public static Input getWinningNumberInput() {
         return retry(new WinningNumbersInput());
     }
 }

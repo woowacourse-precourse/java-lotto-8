@@ -23,19 +23,19 @@ public class LottoController {
     public void run() {
 
         ConsoleOutput.printPurchaseAmount();
-        int totalPrice = (Integer)getInputValue(AppConfig.purchaseAmount());
+        int totalPrice = (Integer)getInputValue(AppConfig.getPurchaseAmountInput());
 
         int ticketCount = LottoUtil.purchaseLotto(totalPrice);
-
+        ConsoleOutput.printPurchaseCount(ticketCount);
 
         lottoService.generateTickets(ticketCount, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
 
         ConsoleOutput.printLottoInputNumber();
-        List<Integer> numbers =  (List<Integer>)getInputValue(AppConfig.winningNumber());
+        List<Integer> numbers =  (List<Integer>)getInputValue(AppConfig.getWinningNumberInput());
         Lotto lotto = new Lotto(numbers);
 
         ConsoleOutput.printBonusNumber();
-        int bonusNum = (Integer) getInputValue(AppConfig.bonusNumber());
+        int bonusNum = (Integer) getInputValue(AppConfig.getBonusNumberInput());
         lottoService.initWinning();
 
         lottoService.evaluateWinningResults(bonusNum, lotto);
