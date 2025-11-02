@@ -3,6 +3,7 @@ package lotto;
 import java.util.ArrayList;
 import java.util.List;
 import model.MatchManager;
+import model.Validator;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -16,6 +17,7 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+        Validator.validateNoDuplicateNumbers(numbers);
     }
 
     public Rank calculateRank(WinningNumbers winningNumbers) {

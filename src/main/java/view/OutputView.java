@@ -1,5 +1,6 @@
 package view;
 
+import java.math.BigDecimal;
 import lotto.LottoSummary;
 import lotto.Lottos;
 import lotto.Rank;
@@ -24,7 +25,7 @@ public class OutputView {
     }
 
     public void showYield(double Yield){
-
+        System.out.printf("총 수익률은 %.2f%%입니다.",Yield);
     }
 
     private void printAmount(String s,Long prize,int count){
