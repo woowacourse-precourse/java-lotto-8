@@ -95,7 +95,7 @@
         - [ ]  getPrizeMoney
         - [ ]  getRankMatches
 - [ ]  Utils
-    - [ ]  ErrorMessages
+    - [X]  ErrorMessages
     - [X]  InputParser
         - [X]  parseInt
         - [X]  parseMultipleInt
