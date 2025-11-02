@@ -27,7 +27,7 @@ public class Validation {
         }
         List<String> list = Arrays.asList(string.split(","));
         for (String str : list) {
-            validateStringToInteger(str);
+            validateStringToInteger(str.trim());
         }
     }
 

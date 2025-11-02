@@ -1,7 +1,7 @@
-package lotto.domain;
+package lotto.application;
 
 import lotto.adapter.in.RandomNumberGenerator;
-import lotto.application.LottoMachine;
+import lotto.domain.PayAmount;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
