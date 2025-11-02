@@ -2,6 +2,12 @@ package lotto.view;
 
 import static lotto.constants.LottoConstant.MAXIMUM_NUMBER;
 import static lotto.constants.LottoConstant.MINIMUM_NUMBER;
+import static lotto.exception.LottoErrorMessage.BONUS_NUMBER_IS_NUMBER_TYPE;
+import static lotto.exception.LottoErrorMessage.BONUS_NUMBER_OUT_OF_RANGE;
+import static lotto.exception.LottoErrorMessage.DUPLICATED_LOTTO_NUMBER;
+import static lotto.exception.LottoErrorMessage.LOTTO_NUMBER_IS_NUMBER_TYPE;
+import static lotto.exception.LottoErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE;
+import static lotto.exception.LottoErrorMessage.MONEY_IS_NUMBER_TYPE;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
@@ -20,7 +26,7 @@ public class InputView {
         boolean isNumericString = Pattern.matches("^[1-9]\\d*$", input);
 
         if (!isNumericString) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(MONEY_IS_NUMBER_TYPE.getMessage());
         }
         return Integer.parseInt(input);
     }
@@ -36,17 +42,23 @@ public class InputView {
                     if (Pattern.matches("^[1-9]\\d*$", number)) {
                         return Integer.parseInt(number);
                     }
-                    throw new IllegalArgumentException("유효하지 않은 로또 번호 입니다.");
+                    throw new IllegalArgumentException(LOTTO_NUMBER_IS_NUMBER_TYPE.getMessage());
                 }).toList();
 
         int filteredSize = (int) lottoNumbers.stream()
                 .filter(number -> number <= MAXIMUM_NUMBER && number >= MINIMUM_NUMBER)
+                .count();
+        if (lottoNumbers.size() != filteredSize) {
+            throw new IllegalArgumentException(LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
+        }
+
+        int distinctSize = (int) lottoNumbers.stream()
                 .distinct()
                 .count();
-
-        if (lottoNumbers.size() != filteredSize) {
-            throw new IllegalArgumentException("유효하지 않은 로또 범위 입니다.");
+        if (lottoNumbers.size() != distinctSize) {
+            throw new IllegalArgumentException(DUPLICATED_LOTTO_NUMBER.getMessage());
         }
+
         return lottoNumbers;
     }
 
@@ -57,12 +69,12 @@ public class InputView {
         boolean isNumericString = Pattern.matches("^[1-9]\\d*$", input);
 
         if (!isNumericString) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(BONUS_NUMBER_IS_NUMBER_TYPE.getMessage());
         }
 
         int money = Integer.parseInt(input);
         if (money > MAXIMUM_NUMBER || money < MINIMUM_NUMBER) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(BONUS_NUMBER_OUT_OF_RANGE.getMessage());
         }
         return money;
     }
