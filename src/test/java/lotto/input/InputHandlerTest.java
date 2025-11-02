@@ -9,22 +9,22 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 class InputHandlerTest {
     private final InputHandler inputHandler = new InputHandler();
 
-    @DisplayName("금액 입력이 숫자가 아닌 경우 예외가 발생한다.")
+    @DisplayName("1, 2, 3, 4, 5, 6의 형식이 아닌 경우 예외가 발생한다")
     @Test
-    void throwExceptionWhenInputIsNotInteger() {
-        List<String> invalidInputs = List.of("", "abc", "1,000", " 1000 ");
-
-        invalidInputs.forEach(input -> assertThatIllegalArgumentException()
-                .isThrownBy(() -> inputHandler.parseToInteger(input))
-                .withMessage("[ERROR] 구입 금액은 숫자여야 합니다."));
+    void throwExceptionWhenFormatIsInvalid() {
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> inputHandler.parseToIntegerList("1, 2, 3, 4, 5, 6"))
+                .withMessage("[ERROR] 당첨 번호는 숫자여야 합니다.");
     }
 
-    @DisplayName("금액 입력이 null인 경우 예외가 발생한다.")
+    @DisplayName("당첨 번호 입력이 숫자 형식이 아닌 경우 예외가 발생한다")
     @Test
-    void throwExceptionWhenInputIsNull() {
-        assertThatIllegalArgumentException()
-                .isThrownBy(() -> inputHandler.parseToInteger(null))
-                .withMessage("[ERROR] 구입 금액은 숫자여야 합니다.");
+    void throwExceptionWhenWinningNumbersIsNotNumber() {
+        List<String> invalidInputs = List.of("", "abc", "a,b,c,d,e,f", "1,2,3,4,5,abc");
+
+        invalidInputs.forEach(input -> assertThatIllegalArgumentException()
+                .isThrownBy(() -> inputHandler.parseToIntegerList(input))
+                .withMessage("[ERROR] 당첨 번호는 숫자여야 합니다."));
     }
 
 }
