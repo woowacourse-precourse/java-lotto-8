@@ -46,7 +46,7 @@ public class Application {
             }
         }
         double yield = (double) sum / (t*1000) * 100; // 수익률
-        //printResult(stats, resultPrice, yield);
+        printResult(stats, resultPrice, yield);
     }
 
     static void printResult(int[] stats, int[] resultPrice, double yield){
