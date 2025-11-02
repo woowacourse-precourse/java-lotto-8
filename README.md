@@ -56,6 +56,31 @@
 
 ---
 
+
+### 패키지 구조
+
+- **`lotto/`**: 도메인 객체 (Lotto, Payment, WinningNumbers, BonusNumber, WinningTicket, Rank)
+- **`config/`**: 의존성 주입 설정 (AppConfig)
+- **`controller/`**: 애플리케이션 흐름 제어 (LottoController)
+- **`service/`**: 비즈니스 로직 (LottoIssueService, LottoMatchService, LottoStatisticsService)
+- **`view/`**: 입출력 담당 (InputView, OutputView)
+- **`parser/`**: 문자열 파싱 (InputParser)
+- **`constant/`**: 상수 관리 (ErrorMessage)
+
+### 주요 클래스 역할
+
+- **Application**: 프로그램 진입점
+- **AppConfig**: 싱글톤 패턴으로 의존성 주입 관리
+- **LottoController**: 사용자 입력 읽기, Service 호출, View로 결과 전달
+- **InputView/OutputView**: Console 입출력 처리
+- **InputParser**: 문자열 파싱 및 형식 검증
+- **LottoIssueService**: 로또 발행 비즈니스 로직
+- **LottoMatchService**: 당첨 판정 및 통계 계산
+- **LottoStatisticsService**: 수익률 계산
+- **Domain 객체들**: 비즈니스 규칙 검증 및 상태 관리
+
+---
+
 ## 구현 과정에서의 고민과 알게된점
 
 ### 1. 문재 재정의의 필요성
@@ -68,7 +93,9 @@
 
 **해결책: 공통 책임을 묶어내기**
 
-문제를 다시 바라봤더니, `LottoNumberParser`와 `BonusNumberParser`는 **"파싱"이라는 공통 책임**을 가지고 있었다. 그래서:
+문제를 다시 바라봤더니, `LottoNumberParser`와 `BonusNumberParser`는 **"파싱"이라는 공통 책임**을 가지고 있었다. 
+
+그래서:
 
 1. **공통 책임을 하나로 통합** → `InputParser`
 2. **도메인 규칙은 각자 분리** → `WinningNumbers`, `BonusNumber`
@@ -129,7 +156,9 @@
 
 ### 5. MVC와 레이어드 아키텍처의 본질
 
-이번 과제에서 제일 이해하고 싶었던 것은 **"왜 이렇게 나눠야 하는가"**였다. 많은 자료를 보면서 깨달은 점은:
+이번 과제에서 제일 이해하고 싶었던 것은 **"왜 이렇게 나눠야 하는가"**였다. 
+
+많은 자료를 보면서 깨달은 점은:
 
 **MVC의 핵심 목적:**
 - **View와 Controller 분리**: UI 변경이 비즈니스 로직에 영향을 주지 않도록
@@ -157,7 +186,9 @@ View (입출력) → Controller (흐름 제어) → Service (비즈니스 로직
 제공된 `Lotto` 클래스는 `List<Integer>`를 사용한다. 만약 `List<LottoNumber>`처럼 값 객체로 감쌀 수 있다면 검증 책임을 더 자연스럽게 분리할 수 있을 것이다. 다만 현재는 필드에 대한 제약이 있으므로 `Lotto` 내부에서 검증 로직을 수행하는 방식으로 타협했다.
 
 
-### WinningNumbers와 Lotto클래스는 매우 유사하다. 검증해야할 것도 거의 동일하고, 담는 값의 형태도 동일하다. 하지만 약간의 의미가 다른데 이 의미떄문에 클래스를 구분하는것이 맞을까? 에 대한 고민이 있다.
+### Lotto와 WinningNumbers의 중복 고민
+
+`WinningNumbers`와 `Lotto` 클래스는 매우 유사하다. 검증해야 할 것도 거의 동일하고, 담는 값의 형태도 동일하다. 하지만 약간의 의미가 다른데 이 의미 때문에 클래스를 구분하는 것이 맞을까? 에 대한 고민이 있었지만 의미가 다르다는 생각에 분리를 했는데 맞는지는 모르겠다.
 
 
 ---
