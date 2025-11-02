@@ -42,7 +42,7 @@ public class LottoBatchTest {
         assertThat(testBatch.getBatchAsMatrix())
                 .hasSize(2)
                 .allMatch(row -> row.size() == 6)
-                .contains(testLottoNumbers.get(0),testLottoNumbers.get(1));
+                .containsExactly(testLottoNumbers.get(0),testLottoNumbers.get(1));
     }
 
 }

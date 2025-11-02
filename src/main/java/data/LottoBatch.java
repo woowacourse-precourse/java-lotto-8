@@ -2,7 +2,6 @@ package data;
 
 import constants.LottoBatchErrorMessage;
 import data.strategy.LottoNumberGeneratingStrategy;
-import data.LottoNumberGeneratingStrategyImplement;
 import lotto.Lotto;
 
 import java.util.ArrayList;
@@ -42,6 +41,13 @@ public class LottoBatch {
     }
 
     public List<List<Integer>> getBatchAsMatrix() {
-        return new ArrayList<>();
+        List<List<Integer>> result = new ArrayList<>();
+
+        for (Lotto single: this.batch){
+            List<Integer> lottoNumberBuffer = new ArrayList<>(single.getNumbers());
+            result.add(lottoNumberBuffer);
+        }
+
+        return result;
     }
 }
