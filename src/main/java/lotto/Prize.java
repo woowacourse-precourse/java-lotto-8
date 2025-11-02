@@ -30,4 +30,8 @@ public enum Prize {
         if (matchCount == 3) return FIFTH;
         return NONE;
     }
+
+    public int getPrizeAmount() {
+        return prizeAmount;
+    }
 }
