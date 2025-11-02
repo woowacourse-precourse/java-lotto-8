@@ -1,5 +1,7 @@
 package lotto.model;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
@@ -7,14 +9,20 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {//생성자?
         validateSize(numbers);
-        this.numbers = numbers;
+        validateDuplicate(numbers);
+        this.numbers = new ArrayList<>(numbers); //방어적 복사....이거 테스트코드 짜야됨...
     }
-
     private void validateSize(List<Integer> numbers) {
         //중복 제거
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
+    private void validateDuplicate(List<Integer> numbers) {
+        if(new HashSet<>(numbers).size() != numbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 중복된 번호가 있습니다.");
+        }
+    }
+
 
 }
