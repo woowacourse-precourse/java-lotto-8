@@ -2,13 +2,16 @@ package lotto;
 
 import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningNumbers;
+import lotto.domain.Rank;
 import lotto.view.InputView;
 import lotto.util.Parser;
 import lotto.domain.LottoGenerator;
 import lotto.domain.Lotto;
 import lotto.view.OutputView;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 
 public class Application {
@@ -19,7 +22,8 @@ public class Application {
 
         WinningNumbers winning = readWinningNumbers();
 
-        // TODO: 결과 집계/출력
+        Map<Rank, Integer> stats = evaluate(tickets, winning);
+        OutputView.printStatistics(stats, amount.value());
     }
 
     private static PurchaseAmount readPurchaseAmount() {
@@ -43,5 +47,18 @@ public class Application {
                 System.out.println(e.getMessage());
             }
         }
+    }
+
+    private static Map<Rank, Integer> evaluate(List<Lotto> tickets, WinningNumbers winning) {
+        Map<Rank, Integer> counts = new EnumMap<>(Rank.class);
+        for (Rank r : Rank.values()) counts.put(r, 0);
+
+        for (Lotto t : tickets) {
+            int match = winning.matchCount(t);
+            boolean bonus = winning.isBonusMatched(t);
+            Rank rank = Rank.of(match, bonus);
+            counts.put(rank, counts.get(rank) + 1);
+        }
+        return counts;
     }
 }
