@@ -11,7 +11,7 @@ public class Money {
         this.money = money;
     }
 
-    private void validateMoney(int money){
+    private void validateMoney(int money) {
         validatePositive(money);
         validateUnit(money);
     }
