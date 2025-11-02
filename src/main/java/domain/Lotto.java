@@ -18,8 +18,16 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers == null) {
+            throw new IllegalArgumentException(LOTTO_NULL_ERROR.getMessage());
+        }
+
+        if (numbers.size() != SIZE) {
+            throw new IllegalArgumentException(LOTTO_NUMS_INAPPROPRIATE_ERROR.getMessage());
+        }
+
+        if (new HashSet<>(numbers).size() != SIZE) {
+            throw new IllegalArgumentException(LOTTO_NUMS_DUPLICATED_ERROR.getMessage());
         }
     }
 
