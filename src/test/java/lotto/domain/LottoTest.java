@@ -28,4 +28,14 @@ class LottoTest {
         Lotto otherLotto = Lotto.from(List.of(1, 2, 3, 4, 5, 12));
         assertThat(lotto.countMatchNumber(otherLotto)).isEqualTo(5);
     }
+
+    @Test
+    void 로또_번호_포함_확인() {
+        Lotto lotto = Lotto.from(List.of(1, 2, 3, 4, 5, 6));
+        LottoNumber existNumber = new LottoNumber(1);
+        LottoNumber noExistNumber = new LottoNumber(7);
+
+        assertThat(lotto.hasNumber(existNumber)).isTrue();
+        assertThat(lotto.hasNumber(noExistNumber)).isFalse();
+    }
 }
