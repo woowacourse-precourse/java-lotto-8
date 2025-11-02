@@ -1,7 +1,10 @@
 package lotto;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class LottoChecker {
     private final WinningLotto winningLotto;
@@ -14,5 +17,21 @@ public class LottoChecker {
         return purchasedLottos.stream()
                 .map(winningLotto::matchBonusNumber)
                 .toList();
+    }
+
+    public Map<Prize, Integer> calculateStatistics(List<Lotto> purchasedLottos) {
+        Map<Prize, Long> counted = checker(purchasedLottos).stream()
+                .map(MatchResult::toPrize)
+                .collect(Collectors.groupingBy(
+                        prize -> prize,
+                        Collectors.counting()
+                ));
+
+        Map<Prize, Integer> statistics = new EnumMap<>(Prize.class);
+        for (Prize prize : Prize.values()) {
+            statistics.put(prize, counted.getOrDefault(prize, 0L).intValue());
+        }
+
+        return statistics;
     }
 }
