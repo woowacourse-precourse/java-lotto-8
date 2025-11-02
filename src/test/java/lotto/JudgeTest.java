@@ -1,11 +1,11 @@
 package lotto;
 
+import constants.JudgeErrorMessage;
 import constants.LottoErrorMessage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import utils.Judge;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -17,7 +17,7 @@ public class JudgeTest {
     void checkNumberCount() {
         assertThatThrownBy(() -> new Judge(List.of(1,2,3,4,5,6,7), 10))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(LottoErrorMessage.NOT_SIX_NUMBERS);
+                .hasMessage(JudgeErrorMessage.NOT_WINNING_NUMBER_COUNT);
     }
 
     @DisplayName("당첨 번호에 중복된 숫자가 있으면 예외가 발생한다.")
@@ -25,7 +25,7 @@ public class JudgeTest {
     void checkDuplicates() {
         assertThatThrownBy(() -> new Judge(List.of(1, 2, 3, 4, 5, 5), 10))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(LottoErrorMessage.DUPLICATE_NUMBERS);
+                .hasMessage(JudgeErrorMessage.DUPLICATE_WINNING_NUMBERS);
     }
 
     @DisplayName("당첨 번호가 1보다 작거나 45 보다 크면 예외가 발생한다.")
@@ -33,11 +33,11 @@ public class JudgeTest {
     void checkIfNumbersAreInRange() {
         assertThatThrownBy(() -> new Judge(List.of(1,2,3,4,5,100), 10))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(LottoErrorMessage.NUMBER_OUT_OF_RANGE);
+                .hasMessage(JudgeErrorMessage.WINNING_NUMBERS_OUT_OF_RANGE);
 
         assertThatThrownBy(() -> new Judge(List.of(-1,2,3,4,5,6), 10))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(LottoErrorMessage.NUMBER_OUT_OF_RANGE);
+                .hasMessage(JudgeErrorMessage.WINNING_NUMBERS_OUT_OF_RANGE);
     }
 
     @DisplayName("보너스 번호가 1보다 작거나 45 보다 크면 예외가 발생한다.")
@@ -45,11 +45,20 @@ public class JudgeTest {
     void checkIfBonusNumberIsInRange() {
         assertThatThrownBy(() -> new Judge(List.of(1,2,3,4,5,6), 0))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(LottoErrorMessage.NUMBER_OUT_OF_RANGE);
+                .hasMessage(JudgeErrorMessage.WINNING_NUMBERS_OUT_OF_RANGE);
 
         assertThatThrownBy(() -> new Judge(List.of(1,2,3,4,5,6), 100))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(LottoErrorMessage.NUMBER_OUT_OF_RANGE);
+                .hasMessage(JudgeErrorMessage.WINNING_NUMBERS_OUT_OF_RANGE);
+    }
+
+
+    @DisplayName("보너스 번호가 당첨 번호와 겹치면 예외가 발생한다.")
+    @Test
+    void checkIfBonusIsInWinningNumber() {
+        assertThatThrownBy(() -> new Judge(List.of(1,2,3,4,5,6), 6))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(JudgeErrorMessage.BONUS_NUMBER_IN_WINNING_NUMBER);
     }
 
     @DisplayName("각 로또의 당첨 번호와 일치하는 번호 갯수 계산하기")
