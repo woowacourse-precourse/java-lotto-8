@@ -26,20 +26,35 @@ public class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-
     @DisplayName("로또 번호가 6개가 아닌 경우 예외를 발생시킨다.")
     @ParameterizedTest
-    @MethodSource("provideLottoCase")
+    @MethodSource("provideLottoLengthNotSixCase")
     void validate_lottoLengthMustSix(List<Integer> input) {
         Assertions.assertThatThrownBy(() -> new Lotto(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    private static Stream<Arguments> provideLottoCase() {
+    @DisplayName("로또 번호가 1~45가 아닌 걍우 예외를 발생시킨다.")
+    @ParameterizedTest
+    @MethodSource("provideLottoOverBoundaryCase")
+    void validate_lottoInBoundary(List<Integer> input) {
+        Assertions.assertThatThrownBy(() -> new Lotto(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    private static Stream<Arguments> provideLottoLengthNotSixCase() {
         return Stream.of(
                 Arguments.of(List.of(1, 2, 3, 4, 5)),
                 Arguments.of(List.of(45)),
                 Arguments.of(List.of(5, 8, 13, 25))
+        );
+    }
+
+    private static Stream<Arguments> provideLottoOverBoundaryCase() {
+        return Stream.of(
+                Arguments.of(List.of(0, 2, 3, 4, 5, 6)),
+                Arguments.of(List.of(3, 12, 24, 35, 45, 48)),
+                Arguments.of(List.of(1, 45, 43, 23, 36, 0))
         );
     }
 
