@@ -4,10 +4,11 @@ import static lotto.global.Constants.LOTTO_LOWER_BOUND;
 import static lotto.global.Constants.LOTTO_UPPER_BOUND;
 import static lotto.global.StringFormats.ERROR_INPUT_NULL_OR_BLANK;
 import static lotto.global.StringFormats.ERROR_NOT_CONVERTIBLE_TO_INTEGER;
+import static lotto.global.StringFormats.ERROR_NOT_DIVISIBLE_PURCHASE_AMOUNT;
 import static lotto.global.StringFormats.ERROR_WRONG_BONUS_NUMBER;
 import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_NUMBER_RANGE;
-import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_PURCHASE_AMOUNT;
 import static lotto.global.StringFormats.ERROR_WRONG_PRIZE_NUMBERS_COUNT;
+import static lotto.global.StringFormats.ERROR_WRONG_PURCHASE_AMOUNT;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
@@ -21,6 +22,7 @@ public class InputView {
         validateConvertibleToInteger(input);
 
         int lottoPurchaseAmount = Integer.parseInt(input);
+        validatePurchaseAmount(lottoPurchaseAmount);
         validateDivisibleBy1000(lottoPurchaseAmount);
 
         return lottoPurchaseAmount;
@@ -73,7 +75,7 @@ public class InputView {
 
     private void validateDivisibleBy1000(int input) {
         if (input % 1000 != 0) {
-            throw new IllegalArgumentException(ERROR_WRONG_LOTTO_PURCHASE_AMOUNT);
+            throw new IllegalArgumentException(ERROR_NOT_DIVISIBLE_PURCHASE_AMOUNT);
         }
     }
 
@@ -92,6 +94,12 @@ public class InputView {
     private void validateBonusNumberNotOverlaps(List<Integer> prizeNumbers, int bonusNumber) {
         if (prizeNumbers.contains(bonusNumber)) {
             throw new IllegalArgumentException(ERROR_WRONG_BONUS_NUMBER);
+        }
+    }
+
+    private void validatePurchaseAmount(int input) {
+        if (input < 1000) {
+            throw new IllegalArgumentException(ERROR_WRONG_PURCHASE_AMOUNT);
         }
     }
 }

@@ -10,7 +10,8 @@ public class StringFormats {
 
     public static final String ERROR_INPUT_NULL_OR_BLANK = "[ERROR] 값이 입력되지 않았습니다.";
     public static final String ERROR_NOT_CONVERTIBLE_TO_INTEGER = "[ERROR] 숫자를 입력해야 합니다.";
-    public static final String ERROR_WRONG_LOTTO_PURCHASE_AMOUNT = "[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.";
+    public static final String ERROR_WRONG_PURCHASE_AMOUNT = "[ERROR] 구입 금액은 1000원 이상이어야 합니다.";
+    public static final String ERROR_NOT_DIVISIBLE_PURCHASE_AMOUNT = "[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.";
     public static final String ERROR_WRONG_LOTTO_NUMBERS_COUNT = "[ERROR] 로또 번호는 6개여야 합니다.";
     public static final String ERROR_NOT_DISTINCT_LOTTO_NUMBERS = "[ERROR] 로또 번호는 중복될 수 없습니다.";
     public static final String ERROR_WRONG_BONUS_NUMBER = "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.";
