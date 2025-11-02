@@ -23,7 +23,7 @@ class LottoTest {
 
     @Test
     @DisplayName("로또 번호가 범위안에 없을 때 예외 발생")
-    void failOnRangeLottoNum() {
+    void shouldThrowExceptionWhenNumberIsOutOfRange() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
                 .isInstanceOf(IllegalArgumentException.class).hasMessage("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
 
@@ -31,7 +31,7 @@ class LottoTest {
 
     @Test
     @DisplayName("문자열 로또로 변환 성공")
-    void parseToLotto() {
+    void shouldParseStringToLottoSuccessfully() {
         String numbers = "1,4,9,7,42,23";
         // 정렬된 결과값
         Assertions.assertThat(Lotto.parseToLotto(numbers).getLottoNumbers()).isEqualTo(List.of(1, 4, 7, 9, 23, 42));
@@ -39,7 +39,7 @@ class LottoTest {
 
     @Test
     @DisplayName("문자열 로또 변환시 숫자가 아닌 값이 포함되어있으면 예외 발생")
-    void failOnNonNumericInput() {
+    void shouldThrowExceptionWhenInputIsNonNumeric() {
         String numbers = "1,2,a,4,5,6";
 
         assertThatThrownBy(() -> Lotto.parseToLotto(numbers))
@@ -49,7 +49,7 @@ class LottoTest {
 
     @Test
     @DisplayName("문자열 로또 변환시 빈 값(,,)이 포함되어있으면 예외 발생")
-    void failOnEmptyPart() {
+    void shouldThrowExceptionWhenInputIsEmptyPart() {
         String numbers = "1,2,,4,5,6";
 
         assertThatThrownBy(() -> Lotto.parseToLotto(numbers))
