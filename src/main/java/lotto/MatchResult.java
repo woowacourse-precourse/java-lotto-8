@@ -16,4 +16,8 @@ public class MatchResult {
     public boolean isBonusMatch() {
         return bonusMatch;
     }
+
+    public Prize toPrize() {
+        return Prize.from(this);
+    }
 }
