@@ -1,5 +1,4 @@
 package lotto;
-import camp.nextstep.edu.missionutils.Console;
 
 import java.util.List;
 
@@ -17,5 +16,8 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<Integer> getNumbers(){
+        return numbers;
+    }
+    
 }
