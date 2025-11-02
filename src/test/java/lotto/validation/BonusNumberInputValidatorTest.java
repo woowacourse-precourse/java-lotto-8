@@ -59,7 +59,7 @@ public class BonusNumberInputValidatorTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"45", "344", "2123", "88", "489"})
+    @ValueSource(strings = {"47", "344", "2123", "88", "489"})
     @DisplayName("보너스 번호 입력에 1 이상 45 이하가 아닌 값이 들어오면 예외가 발생한다.")
     void bonusNumberInput_outOfRangeOneToFortyFive_throwsException(String numbersInput) {
         assertThatThrownBy(() -> BonusNumberInputValidator.validate(numbersInput))
