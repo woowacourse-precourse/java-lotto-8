@@ -5,5 +5,6 @@ import static constants.MessageConstants.ERROR_HEADER;
 
 public class InputErrorMessage {
     static public final String INPUT_IS_NOT_INTEGER  = String.format("%s숫자만 입력해주세요.", ERROR_HEADER);
-    static public final String INPUT_HAS_DIFFERENT_DELIMITTER= String.format("%s숫자만 입력해주세요.", ERROR_HEADER);
+    static public final String WRONG_DELIMITER = String.format("%s구분자는 쉽표(,)만 사용해주세요.", ERROR_HEADER);
+    static public final String INPUT_CONTAINS_BLANKS= String.format("%s빈칸은 사용하실 수 없습니다..", ERROR_HEADER);
 }
