@@ -51,7 +51,8 @@ public class LottoController {
         while (true) {
             try {
                 Lotto winningNumber = getWinningNumber();
-                return new WinningLotto(winningNumber);
+                String bonusNumber = getBonusNumber();
+                return new WinningLotto(winningNumber, bonusNumber);
             } catch (IllegalArgumentException e) {
                 outputView.printError(e);
 
@@ -64,6 +65,11 @@ public class LottoController {
         outputView.requestWinningNumber();
         String winningNumber = inputView.inputWinningNumber();
         return Lotto.parseToLotto(winningNumber);
+    }
+
+    private String getBonusNumber() {
+        outputView.requestBonusNumber();
+        return inputView.inputBonusNumber();
     }
 
 }
