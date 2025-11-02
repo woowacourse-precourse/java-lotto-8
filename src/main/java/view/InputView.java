@@ -27,22 +27,7 @@ public class InputView {
         String userInput = Console.readLine();
         Console.close();
 
-        List<Integer> winningNumbers = new ArrayList<>();
-        List<String> parsedInput = List.of(userInput.split(","));
-
-        for (String number : parsedInput) {
-            checkIfBlank(number);
-            try {
-                checkIfNumber(number.strip());
-            } catch (IllegalArgumentException e) {
-                throw new IllegalArgumentException(InputMessage.WRONG_DELIMITER);
-            }
-
-            int newWinningNumber = Integer.parseInt(number.strip());
-            winningNumbers.add(newWinningNumber);
-        }
-
-        return winningNumbers;
+        return parseIntoWinningNumbers(userInput);
     }
 
     public int receiveBounusNumbers() {
@@ -74,4 +59,21 @@ public class InputView {
         }
     }
 
+    private List<Integer> parseIntoWinningNumbers(String userInput) {
+        List<Integer> winningNumbers = new ArrayList<>();
+        List<String> parsedInput = List.of(userInput.split(","));
+
+        for (String number : parsedInput) {
+            checkIfBlank(number);
+            try {
+                checkIfNumber(number.strip());
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException(InputMessage.WRONG_DELIMITER);
+            }
+
+            winningNumbers.add(Integer.parseInt(number.strip()));
+        }
+
+        return winningNumbers;
+    }
 }
