@@ -66,7 +66,7 @@
             }
         }
 
-        private boolean isBonus(int bonusNumber, List<Integer> randomNumber) {
+        public boolean isBonus(int bonusNumber, List<Integer> randomNumber) {
             return randomNumber.contains(bonusNumber);
         }
 

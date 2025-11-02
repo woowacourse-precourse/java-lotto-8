@@ -8,6 +8,7 @@ public class RetryProxyInput implements Input{
         this.target = target;
     }
 
+    // 잘못된 입력의 경우 재시도를 진행합니다.
     @Override
     public Object readInput() {
 
