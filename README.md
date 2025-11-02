@@ -51,7 +51,7 @@
 ---
 
 ### 예외 처리
-- [ ] 모든 예외는 `IllegalArgumentException` 또는 `IllegalStateException`으로 처리한다.
-- [ ] 예외 메시지는 반드시 `[ERROR]`로 시작해야 한다.
-- [ ] 잘못된 입력 발생 시 해당 단계부터 재입력받는다.
-- [ ] 프로그램 종료 시 `System.exit()` 호출 금지
+- [X] 모든 예외는 `IllegalArgumentException` 또는 `IllegalStateException`으로 처리한다.
+- [X] 예외 메시지는 반드시 `[ERROR]`로 시작해야 한다.
+- [X] 잘못된 입력 발생 시 해당 단계부터 재입력받는다.
+- [X] 프로그램 종료 시 `System.exit()` 호출 금지
