@@ -13,6 +13,102 @@ class ApplicationTest extends NsTest {
     private static final String ERROR_MESSAGE = "[ERROR]";
 
     @Test
+    void 구입_금액이_숫자가_아닐_경우_예외_메시지를_출력하고_다시_입력받는다() {
+        assertSimpleTest(() -> {
+            run("abc", "8000", "1,2,3,4,5,6", "7");
+
+            assertThat(output()).contains(
+                    "[ERROR] 구입 금액은 숫자여야 합니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    void 구입_금액이_1000원_단위가_아닐_경우_예외_메시지를_출력하고_다시_입력받는다() {
+        assertSimpleTest(() -> {
+            run("1500", "8000", "1,2,3,4,5,6", "7");
+
+            assertThat(output()).contains(
+                    "[ERROR] 구입 금액은 1,000원 단위여야 합니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    void 구입_금액이_0원_이하일_경우_예외_메시지를_출력하고_다시_입력받는다() {
+        assertSimpleTest(() -> {
+            run("0", "8000", "1,2,3,4,5,6", "7");
+
+            assertThat(output()).contains(
+                    "[ERROR] 구입 금액은 0원보다 커야 합니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    void 당첨_번호_형식이_숫자가_아닐_경우_예외_메시지를_출력하고_다시_입력받는다() {
+        assertSimpleTest(() -> {
+            run("8000", "a,2,3,4,5,6", "1,2,3,4,5,6", "7");
+
+            assertThat(output()).contains(
+                    "[ERROR] 당첨 번호는 쉼표(,)로 구분된 숫자여야 합니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    void 당첨_번호_개수가_6개가_아닐_경우_예외_메시지를_출력하고_다시_입력받는다() {
+        assertSimpleTest(() -> {
+            run("8000", "1,2,3,4,5", "1,2,3,4,5,6", "7");
+
+            assertThat(output()).contains(
+                    "[ERROR] 로또 번호는 6개여야 합니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    void 당첨_번호의_범위가_1미만_혹은_45초과일_경우_예외_메시지를_출력하고_다시_입력받는다() {
+        assertSimpleTest(() -> {
+            run("8000", "1,2,3,4,46", "1,2,3,4,5,6", "7");
+
+            assertThat(output()).contains(
+                    "[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    void 당첨_번호에_중복된_숫자가_있을_경우_예외_메시지를_출력하고_다시_입력받는다() {
+        assertSimpleTest(() -> {
+            run("8000", "1,2,3,4,5,5", "1,2,3,4,5,6", "7");
+
+            assertThat(output()).contains(
+                    "[ERROR] 로또 번호는 중복될 수 없습니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    void 보너스_번호가_당첨_번호와_중복될_경우_예외_메시지를_출력하고_다시_입력받는다() {
+        assertSimpleTest(() -> {
+            run("8000", "1,2,3,4,5,6", "6", "7");
+
+            assertThat(output()).contains(
+                    "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
     void 기능_테스트() {
         assertRandomUniqueNumbersInRangeTest(
                 () -> {
