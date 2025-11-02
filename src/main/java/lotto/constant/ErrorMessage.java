@@ -9,6 +9,7 @@ public enum ErrorMessage {
     INPUT_EMPTY("입력값이 비어있습니다."),
     INPUT_INVALID_FORMAT("쉼표 사이에 빈 값이 있습니다."),
     INPUT_INVALID_NUMBER("숫자 형식이 아닙니다."),
+    INPUT_WINNING_FORMAT("올바른 형식으로 입력해 주세요. 1부터 45까지의 숫자 중에 6개를 쉼표로 구분해야 합니다."),
     WINNING_INVALID_SIZE("당첨 번호는 6개여야 합니다."),
     WINNING_DUPLICATED_NUMBER("당첨 번호는 중복될 수 없습니다."),
     WINNING_INVALID_RANGE("당첨 번호는 1부터 45 사이의 숫자여야 합니다."),
@@ -26,4 +27,3 @@ public enum ErrorMessage {
         return PREFIX + message;
     }
 }
-

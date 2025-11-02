@@ -13,9 +13,9 @@ public class WinningNumbers {
     }
     
     private static void validate(List<Integer> numbers) {
+        validateRange(numbers);
         validateSize(numbers);
         validateDuplicate(numbers);
-        validateRange(numbers);
     }
     
     private static void validateSize(List<Integer> numbers) {

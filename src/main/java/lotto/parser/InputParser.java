@@ -9,7 +9,15 @@ public class InputParser {
     
     public static List<Integer> parseWinningNumbers(String input) {
         validateInput(input);
+        validateCommaCount(input);
         return parseNumberList(input);
+    }
+    
+    private static void validateCommaCount(String input) {
+        long commaCount = input.chars().filter(ch -> ch == ',').count();
+        if (commaCount != 5) {
+            throw new IllegalArgumentException(ErrorMessage.INPUT_WINNING_FORMAT.getMessage());
+        }
     }
     
     public static int parseBonusNumber(String input) {
