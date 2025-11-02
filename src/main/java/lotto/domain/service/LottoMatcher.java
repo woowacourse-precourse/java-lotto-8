@@ -35,10 +35,6 @@ public final class LottoMatcher {
 
     private int countMatches(List<Integer> a, List<Integer> b) {
         Set<Integer> set = new HashSet<>(b);
-        int cnt = 0;
-        for (Integer x : a) {
-            if (set.contains(x)) cnt++;
-        }
-        return cnt;
+        return (int) a.stream().filter(set::contains).count();
     }
 }
