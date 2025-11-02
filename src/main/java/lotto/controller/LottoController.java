@@ -1,11 +1,13 @@
 package lotto.controller;
 
+import lotto.dto.LottoDto;
 import lotto.model.*;
 import lotto.view.Input;
 import lotto.view.Output;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class LottoController {
 
@@ -14,7 +16,12 @@ public class LottoController {
 
     public void run() {
         List<Lotto> tickets = readAndBuyLottos();
-        Output.printPurchasedLottos(tickets);
+
+        List<LottoDto> lottoDtos = tickets.stream()
+                .map(lotto -> new LottoDto(lotto.getNumbers()))
+                .collect(Collectors.toList());
+
+        Output.printPurchasedLottos(lottoDtos);
 
         WinningNumbers winning = readWinningNumbers();
         LottoResult stats = calculator.calculate(tickets, winning);

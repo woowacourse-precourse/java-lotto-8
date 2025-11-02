@@ -1,6 +1,6 @@
 package lotto.view;
 
-import lotto.model.Lotto;
+import lotto.dto.LottoDto;
 import lotto.model.LottoRank;
 import lotto.model.LottoResult;
 
@@ -10,10 +10,10 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class Output {
-    public static void printPurchasedLottos(List<Lotto> lottos) {
-        System.out.println("\n" + lottos.size() + "개를 구매했습니다.");
-        for (Lotto lotto : lottos) {
-            List<Integer> sorted = lotto.getNumbers().stream()
+    public static void printPurchasedLottos(List<LottoDto> tickets) {
+        System.out.println(tickets.size() + "개를 구매했습니다.");
+        for (LottoDto dto : tickets) {
+            List<Integer> sorted = dto.numbers().stream()
                     .sorted(Comparator.naturalOrder())
                     .collect(Collectors.toList());
 
