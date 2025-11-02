@@ -1,1 +1,106 @@
-# java-lotto-precourse
+# 로또
+
+## 구현할 기능 목록
+
+- [ ] 로또 구입 금액을 입력받는다.
+  - [ ] 1,000원 단위가 아닐 경우 예외를 발생시킨다.
+- [ ] 구입 금액에 해당하는 만큼 로또를 발행하고 출력한다.
+  - [ ] 로또 번호는 오름차순으로 정렬하여 출력한다.
+- [ ] 당첨 번호를 입력받는다.
+  - [ ] 쉼표(,)를 기준으로 6개의 숫자를 분리한다.
+  - [ ] 각 번호가 1~45 범위에 속하지 않거나 중복된 경우 예외를 발생시킨다.
+- [ ] 보너스 번호를 입력받는다.
+  - [ ] 1~45 범위에 속하지 않거나 당첨 번호와 중복된 경우 예외를 발생시킨다.
+- [ ] 구매한 로또와 당첨 번호를 비교하여 당첨 통계를 계산한다.
+- [ ] 최종 당첨 내역과 총 수익률을 계산하여 출력한다.
+  - [ ] 수익률은 소수점 둘째 자리에서 반올림한다.
+- [ ] 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시키고, 에러 메시지를 출력한 후 해당 부분부터 입력을 다시 받는다.
+
+---
+
+## 순서도
+
+```mermaid
+graph TD
+    A([시작]) --> B[/구입 금액 입력/];
+    B --> C{1,000원 단위인가?};
+    C -->|NO| D[IllegalArgumentException 발생];
+    C -->|YES| E[로또 발행 및 출력];
+    E --> F[/당첨 번호 입력/];
+    F --> G{번호 형식 및 범위/중복 유효성 검사};
+    G -->|NO| D;
+    G -->|YES| H[/보너스 번호 입력/];
+    H --> I{번호 범위/중복 유효성 검사};
+    I -->|NO| D;
+    I -->|YES| J[당첨 내역 계산];
+    J --> K[/당첨 통계 및 수익률 출력/];
+    D --> M{다시 입력};
+    M --> B;
+    M --> F;
+    M --> H;
+    K --> L([종료]);
+```
+
+---
+
+## 클래스 다이어그램
+
+```mermaid
+classDiagram
+    class Application {
+        +main(String[] args) void
+    }
+    class LottoController {
+        +run() void
+        -purchaseLottos() List~Lotto~
+        -defineWinningLotto() WinningLotto
+        -showResults(List~Lotto~ lottos, WinningLotto winningLotto) void
+    }
+    class Lotto {
+        -List~Integer~ numbers
+        +Lotto(List~Integer~ numbers)
+    }
+    class LottoMachine {
+        +issueLottos(int purchaseAmount) List~Lotto~
+    }
+    class WinningLotto {
+        -Lotto winningNumbers
+        -int bonusNumber
+        +calculateRank(Lotto userLotto) Rank
+    }
+    class Rank {
+        <<enumeration>>
+        FIRST
+        SECOND
+        THIRD
+        FOURTH
+        FIFTH
+        MISS
+    }
+    class LottoResult {
+        -Map~Rank, Integer~ statistics
+        +calculate(List~Lotto~ userLottos, WinningLotto winningLotto)
+        +getProfitRate(int purchaseAmount) double
+    }
+    class InputView {
+        +readPurchaseAmount() int
+        +readWinningNumbers() List~Integer~
+        +readBonusNumber() int
+    }
+    class OutputView {
+        +printLottos(List~Lotto~ lottos) void
+        +printStatistics(LottoResult result, double profitRate) void
+        +printError(String message) void
+    }
+
+    Application --> LottoController
+    LottoController ..> InputView
+    LottoController ..> OutputView
+    LottoController ..> LottoMachine
+    LottoController ..> WinningLotto
+    LottoController ..> LottoResult
+
+    LottoMachine --> Lotto
+    WinningLotto --> Lotto
+    LottoResult o-- Rank
+```
