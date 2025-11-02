@@ -22,7 +22,7 @@ public class OutputView {
         }
     }
 
-    public void printStatistics(LottoResult result) {
+    public void printStatistics(LottoResult result, int purchaseAmount) {
         System.out.println("\n당첨 통계");
         System.out.println("---");
 
@@ -36,5 +36,8 @@ public class OutputView {
                     statistics.getOrDefault(rank, 0)
             );
         }
+
+        double profileRate = result.calculateProfitRate(purchaseAmount);
+        System.out.printf("총 수익률은 %,.1f%%입니다.\n", profileRate);
     }
 }

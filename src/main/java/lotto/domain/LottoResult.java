@@ -23,4 +23,20 @@ public class LottoResult {
     public Map<Rank, Integer> getStatistics() {
         return statistics;
     }
+
+    public double calculateProfitRate(int purchaseAmount) {
+        long totalPrize = getTotalPrize();
+
+        if (purchaseAmount == 0) {
+            return 0.0;
+        }
+
+        return (double) totalPrize / purchaseAmount * 100.0;
+    }
+
+    private long getTotalPrize() {
+        return statistics.entrySet().stream()
+                .mapToLong(entry -> (long) entry.getKey().getPrizeMoney() * entry.getValue())
+                .sum();
+    }
 }

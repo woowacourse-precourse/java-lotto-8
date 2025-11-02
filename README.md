@@ -12,9 +12,9 @@
 - [x] 보너스 번호를 입력받는다.
   - [x] 1~45 범위에 속하지 않거나 당첨 번호와 중복된 경우 예외를 발생시킨다.
 - [x] 구매한 로또와 당첨 번호를 비교하여 당첨 통계를 계산한다.
-- [ ] 최종 당첨 내역과 총 수익률을 계산하여 출력한다.
-  - [ ] 수익률은 소수점 둘째 자리에서 반올림한다.
-- [ ] 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시키고, 에러 메시지를 출력한 후 해당 부분부터 입력을 다시 받는다.
+- [x] 최종 당첨 내역과 총 수익률을 계산하여 출력한다.
+  - [x] 수익률은 소수점 둘째 자리에서 반올림한다.
+- [x] 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시키고, 에러 메시지를 출력한 후 해당 부분부터 입력을 다시 받는다.
 
 ---
 
@@ -53,60 +53,68 @@ classDiagram
     }
     class LottoController {
         <<lotto.controller>>
+        +LottoController(InputView, OutputView, LottoMachine)
         +run() void
-        -purchaseLottos() List~Lotto~
-        -defineWinningLotto() WinningLotto
-        -showResults(List~Lotto~ lottos, WinningLotto winningLotto) void
+        +parseBonusNumber(String) int
+        +parseAmount(String) int
     }
     class InputView {
         <<lotto.view>>
-        +readPurchaseAmount() int
-        +readWinningNumbers() List~Integer~
-        +readBonusNumber() int
+        +readPurchaseAmount() String
+        +readWinningNumbers() String
+        +readBonusNumber() String
     }
     class OutputView {
         <<lotto.view>>
-        +printLottos(List~Lotto~ lottos) void
-        +printStatistics(LottoResult result, double profitRate) void
-        +printError(String message) void
+        +printMessage(String) void
+        +printLottoList(List~Lotto~) void
+        +printStatistics(LottoResult, int) void
     }
     class Lotto {
         <<lotto.domain>>
         -List~Integer~ numbers
-        +Lotto(List~Integer~ numbers)
+        +Lotto(List~Integer~)
+        +getNumbers() List~Integer~
+        +contains(int) boolean
+        +toString() String
     }
     class LottoMachine {
         <<lotto.domain>>
-        +issueLottos(int purchaseAmount) List~Lotto~
+        +issueLottoList(int) List~Lotto~
     }
-    class WinningLotto {
+    class AnswerLotto {
         <<lotto.domain>>
-        -Lotto winningNumbers
+        -Lotto numbers
         -int bonusNumber
-        +WinningLotto(Lotto winningNumbers, int bonusNumber)
-        +calculateRank(Lotto userLotto) Rank
+        +AnswerLotto(Lotto, int)
+        +calculateRank(Lotto) Rank
     }
     class LottoResult {
         <<lotto.domain>>
         -Map~Rank, Integer~ statistics
-        +calculate(List~Lotto~ userLottos, WinningLotto winningLotto)
-        +getProfitRate(int purchaseAmount) double
+        +LottoResult(List~Lotto~, AnswerLotto)
+        +getStatistics() Map~Rank, Integer~
+        +calculateProfitRate(int) double
     }
     class Rank {
         <<lotto.domain>>
         <<enumeration>>
         FIRST, SECOND, THIRD, FOURTH, FIFTH, MISS
+        +valueOf(int, boolean) Rank
+        +getDescription() String
+        +getPrizeMoney() int
     }
 
     Application --> LottoController
     LottoController ..> InputView
     LottoController ..> OutputView
     LottoController ..> LottoMachine
+    
     LottoController ..> LottoResult
-    LottoController ..> WinningLotto
+    LottoController ..> AnswerLotto
 
     LottoMachine --> Lotto
-    WinningLotto --> Lotto
+    AnswerLotto --> Lotto
     LottoResult o-- Rank
-    WinningLotto ..> Rank
+    AnswerLotto ..> Rank
 ```

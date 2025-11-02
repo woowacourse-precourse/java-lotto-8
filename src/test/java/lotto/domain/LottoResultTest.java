@@ -25,4 +25,16 @@ public class LottoResultTest {
         assertThat(statistics.get(Rank.MISS)).isEqualTo(1);
         assertThat(statistics.get(Rank.FIRST)).isEqualTo(0);
     }
+
+    @Test
+    void 총_수익률을_계산() {
+        AnswerLotto answerLotto = new AnswerLotto(new Lotto(List.of(1, 2, 3, 4, 5, 6)), 7);
+        List<Lotto> userLottoList = List.of(new Lotto(List.of(1, 2, 3, 10, 11, 12)));
+        int purchaseAmount = 8000;
+        LottoResult lottoResult = new LottoResult(userLottoList, answerLotto);
+
+        double profitRate = lottoResult.calculateProfitRate(purchaseAmount);
+
+        assertThat(profitRate).isEqualTo(62.5);
+    }
 }

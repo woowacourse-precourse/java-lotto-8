@@ -23,14 +23,15 @@ public class LottoController {
     }
 
     public void run() {
-        List<Lotto> lottoList = purchaseLottoList();
+        int purchaseAmount = getPurchaseAmount();
+        List<Lotto> lottoList = lottoMachine.issueLottoList(purchaseAmount);
         outputView.printLottoList(lottoList);
 
         AnswerLotto answerLotto = defineWinningLotto();
 
         LottoResult lottoResult = new LottoResult(lottoList, answerLotto);
 
-        outputView.printStatistics(lottoResult);
+        outputView.printStatistics(lottoResult, purchaseAmount);
     }
 
     private <T> T retryOnException(Supplier<T> operation) {
@@ -83,11 +84,12 @@ public class LottoController {
         }
     }
 
-    private List<Lotto> purchaseLottoList() {
+    private int getPurchaseAmount() {
         return retryOnException(() -> {
             String inputAmount = inputView.readPurchaseAmount();
             int parsedAmount = parseAmount(inputAmount);
-            return lottoMachine.issueLottoList(parsedAmount);
+            lottoMachine.validate(parsedAmount);
+            return parsedAmount;
         });
     }
 
