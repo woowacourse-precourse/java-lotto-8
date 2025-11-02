@@ -14,6 +14,14 @@ public class LottoNumber {
         return new LottoNumber(number);
     }
 
+    public static LottoNumber from(String numberInput) {
+        try {
+            return new LottoNumber(Integer.parseInt(numberInput));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자만 입력할 수 있습니다.", e);
+        }
+    }
+
     public int getNumber() {
         return number;
     }

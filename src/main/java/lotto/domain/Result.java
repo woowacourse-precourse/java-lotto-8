@@ -1,7 +1,6 @@
 package lotto.domain;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Result {
@@ -11,11 +10,11 @@ public class Result {
         this.winningResult = winningResult;
     }
 
-    public static Result of(List<Lotto> lottos, WinningNumber winningNumber, BonusNumber bonusNumber) {
+    public static Result of(Lottos lottos, WinningCombination winningCombination) {
         Map<Rank, Integer> winningResult = new HashMap<>();
-        for (Lotto lotto : lottos) {
-            int matchCount = winningNumber.countMatches(lotto.getNumbers());
-            boolean bonusMatched = bonusNumber.isBonusMatched(lotto.getNumbers());
+        for (Lotto lotto : lottos.getLottos()) {
+            int matchCount = winningCombination.countMatches(lotto.getNumbers());
+            boolean bonusMatched = winningCombination.isBonusMatched(lotto.getNumbers());
             Rank rank = Rank.findRank(matchCount, bonusMatched);
             int rankCount = winningResult.getOrDefault(rank, 0);
             winningResult.put(rank, rankCount + 1);

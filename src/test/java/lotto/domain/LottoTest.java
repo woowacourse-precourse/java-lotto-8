@@ -33,12 +33,10 @@ class LottoTest {
     @Test
     void 팩토리메서드_from으로_인스턴스를_생성한다() {
         // given
-        List<LottoNumber> lottoNumbers = Stream.of(1, 2, 3, 4, 5, 6)
-                .map(LottoNumber::from)
-                .toList();
+        String lottoInput = "1,2,3,4,5,6";
 
         // when
-        Lotto lotto = Lotto.from(lottoNumbers);
+        Lotto lotto = Lotto.from(lottoInput);
 
         // then
         assertThat(lotto.getNumbers()).hasSize(6);
