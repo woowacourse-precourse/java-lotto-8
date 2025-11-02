@@ -14,11 +14,6 @@ public class LottoValidator {
         }
     }
 
-    public static void validateLottoNumber(List<Integer> numbers){
-        if (new HashSet<>(numbers).size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호에 중복이 있습니다.");
-        }
-    }
 
     public static void validateBonusNumber(List<Integer> numbers, int bonus){
         if (numbers.contains(bonus)) {
