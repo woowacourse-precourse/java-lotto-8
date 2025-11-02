@@ -35,7 +35,7 @@ public class Lotto {
         }
     }
 
-    public List<Integer> getNumbers() {
-        return numbers;
+    public boolean contains(int bonusNumber) {
+        return numbers.contains(bonusNumber);
     }
 }
