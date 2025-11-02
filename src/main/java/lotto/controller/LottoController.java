@@ -1,0 +1,84 @@
+package lotto.controller;
+
+import lotto.model.*;
+import lotto.view.Input;
+import lotto.view.Output;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class LottoController {
+
+    private final LottoMachine machine = new LottoMachine();
+    private final LottoResultCalculator calculator = new LottoResultCalculator();
+
+    public void run() {
+        List<Lotto> tickets = readAndBuyLottos();
+        Output.printPurchasedLottos(tickets);
+
+        WinningNumbers winning = readWinningNumbers();
+        LottoResult stats = calculator.calculate(tickets, winning);
+
+        Output.printStatistics(stats);
+    }
+
+    private List<Lotto> readAndBuyLottos() {
+        while (true) {
+            try {
+                String input = Input.readInputMoney();
+                int money = parseNumber(input);
+                return machine.buyLottos(money);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private WinningNumbers readWinningNumbers() {
+        List<Integer> winningNumbers;
+        int bonus;
+
+        while (true) {
+            try {
+                String input = Input.readLottoNumbers();
+                winningNumbers = parseNumberList(input);
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        while (true) {
+            try {
+                String input = Input.readBonusNumber();
+                bonus = parseNumber(input);
+
+                return new WinningNumbers(winningNumbers, bonus);
+
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private int parseNumber(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자를 입력해야 합니다.");
+        }
+    }
+
+    private List<Integer> parseNumberList(String input) {
+        try {
+            String[] split = input.split(",");
+            List<Integer> numbers = new ArrayList<>();
+            for (String s : split) {
+                numbers.add(Integer.parseInt(s.trim()));
+            }
+            return numbers;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 쉼표로 구분된 숫자여야 합니다.");
+        }
+    }
+}
