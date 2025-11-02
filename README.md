@@ -3,7 +3,7 @@
 ## 구현할 기능 목록
 
 ### 로또 번호 생성기
-- [x] 중복되지 않는 1~45 사이의 숫자 6개 생성
+- 중복되지 않는 1~45 사이의 숫자 6개 생성
   - [x] RandomNumberGenerator 통해 중복되지 않는 로또 번호 6자리 생성
   - [x] 최종적으로 오름차순으로 정렬된 List를 클라이언트에 반환
 ***
@@ -14,14 +14,14 @@
 ***
 ### 사용자로부터 받는 입력
 - 입력받는 모든 숫자는 양수 판별 검사를 거쳐야 함. 양수가 아닌 숫자인 경우, **예외 발생**
-- [x] 구입 금액
+- 구입 금액
   - [x] 1000 미만인 경우, **예외 발생**
   - [x] 1000의 배수가 아닌 경우, **예외 발생**
-- [x] 6개의 당첨 번호
+- 6개의 당첨 번호
   - [x] 번호 사이 쉼표 구분자 (5개) 포함되지 않은 경우, **예외 발생**
   - [x] 중복된 숫자가 있는 경우, **예외 발생**
   - [x] 각 숫자가 1~45 사이가 아닌 경우, **예외 발생**
-- [x] 보너스 번호
+- 보너스 번호
   - [x] 1~45 사이가 아닌 경우, **예외 발생**
   - [x] 보너스 번호가 당첨 번호에 포함된 경우, **예외 발생**
 ***
@@ -30,21 +30,33 @@
 - [x] 구입 금액에 따른 로또 구매 갯수 출력
 - [x] 당첨 번호 입력 요청
 - [x] 보너스 번호 입력 요청
-- [x] 당첨 통계 출력
+- 당첨 통계 출력
   - [x] 로또 번호 일치 횟수에 따른 당첨 금액 출력(3개~6개+보너스)
   - [x] 수익률 (소수점 둘째 자리에서 반올림)
 ***
 ### 단위 테스트
-- [x] 구매 금액 (paymentAmount)
-  - [x] 1000의 배수가 아닌 경우 IllegalArgument exception
-  - [x] 1000의 배수인 경우, 정상 처리
-- [x] 구매한 로또 번호 (Lotto)
+- 입력 검증
+  - 구매 금액 (paymentAmount)
+     - [x] 1000의 배수가 아닌 경우 IllegalArgument exception
+     - [x] 1000의 배수인 경우, 정상 처리
+  - 로또 번호 (LottoNumbers)
+    - [x] 쉼표 구분자로 1~45 사이의 중복되지 않는 6개의 숫자를 입력받은 경우, 정상 처리
+    - [x] 6개의 숫자가 쉼표 구분자로 구분되지 않는 경우, IllegalArgumentException(SEPARATOR_ERROR) 발생
+    - [x] 5개의 숫자를 입력받은 경우, IllegalArgumentException(SEPARATOR_ERROR) 발생
+    - [x] 숫자가 아닌 입력을 받은 경우, IllegalArgumentException(NON_POSITIVE_ERROR) 발생
+    - [x] 하나의 숫자라도 양수가 아닌 경우, IllegalArgumentException(NON_POSITIVE_ERROR) 발생
+    - [x] 하나의 숫자라도 45를 초과하는 경우, IllegalArgumentException(RANGE_ERROR) 발생
+    - [x] 중복된 숫자가 존재하는 경우, IllegalArgumentException(NUMBER_DUPLICATED_ERROR) 발생
+  - 보너스 번호 (BonusNumber)
+    - [x] 보너스 번호가 입력받은 로또 번호에 포함되지 않은 1~45 사이의 숫자인 경우, 정상 처리
+    - [x] 보너스 번호가 입력받은 로또 번호에 포함된 경우, IllegalArgumentException(INVALID_BONUS_NUMBER) 발생
+    - [x] 보너스 번호가 양수가 아닌 경우, IllegalArgumentException(NON_POSITIVE_ERROR) 발생
+    - [x] 보너스 번호가 45를 초과하는 경우, IllegalArgumentException(RANGE_ERROR) 발생
+- 구매한 로또 번호 (Lotto)
   - [x] 각 로또 번호가 1~45 사이의 값인지 검증
   - [x] 로또 번호에 중복이 없는지 검증
   - [x] 로또 번호가 오름차순으로 정렬되어 있는지 검증
-- [ ] 보너스 번호
-  - [ ] 1~45 사이의 수
-- [x] 하나의 로또에서 일치 개수별 보상 검증 (LottoReward)
+- 하나의 로또에서 일치 개수별 보상 검증 (LottoReward)
   - [x] 0~2개 일치 -> 꽝
   - [x] 3개 일치 -> LottoReward.THREE
   - [x] 4개 일치 -> LottoReward.FOUR
