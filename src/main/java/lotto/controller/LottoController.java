@@ -1,6 +1,6 @@
 package lotto.controller;
 
-import lotto.model.*;
+import lotto.domain.*;
 import lotto.view.ConsoleInputHandler;
 import lotto.view.ConsoleOutputHandler;
 

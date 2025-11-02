@@ -2,7 +2,7 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.controller.LottoController;
-import lotto.model.LottoMachine;
+import lotto.domain.LottoMachine;
 import lotto.view.ConsoleInputHandler;
 import lotto.view.ConsoleOutputHandler;
 

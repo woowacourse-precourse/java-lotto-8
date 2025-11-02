@@ -1,14 +1,12 @@
 package lotto.view;
 
-import lotto.model.BonusNumber;
-import lotto.model.Lotto;
-import lotto.model.PayAmount;
+import lotto.domain.BonusNumber;
+import lotto.domain.Lotto;
+import lotto.domain.PayAmount;
 
 import java.util.List;
 import java.util.function.Supplier;
 
-import static lotto.model.LottoConstants.LOTTO_LAST_NUMBER;
-import static lotto.model.LottoConstants.LOTTO_START_NUMBER;
 import static lotto.validation.Validation.*;
 import static lotto.view.InputParser.*;
 

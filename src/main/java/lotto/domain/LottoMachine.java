@@ -1,4 +1,4 @@
-package lotto.model;
+package lotto.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static lotto.model.LottoConstants.*;
+import static lotto.domain.LottoConstants.*;
 
 public class LottoMachine {
 

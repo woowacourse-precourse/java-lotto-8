@@ -1,14 +1,13 @@
 package lotto.view;
 
-import lotto.model.Lotto;
-import lotto.model.LottoResult;
-import lotto.model.PayAmount;
-import lotto.model.Prize;
+import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
+import lotto.domain.PayAmount;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static lotto.model.Prize.*;
+import static lotto.domain.Prize.*;
 
 public class ConsoleOutputHandler {
     public void showPurchasedLotteries(List<Lotto> allLottos){

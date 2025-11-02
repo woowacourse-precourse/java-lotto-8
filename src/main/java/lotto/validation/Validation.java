@@ -4,8 +4,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 
-import static lotto.model.LottoConstants.LEAST_PAY_AMOUNT;
-import static lotto.model.LottoConstants.LOTTO_LENGTH;
+import static lotto.domain.LottoConstants.LOTTO_LENGTH;
 import static lotto.validation.ErrorMessage.*;
 
 public class Validation {

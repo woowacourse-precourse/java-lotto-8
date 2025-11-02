@@ -1,4 +1,4 @@
-package lotto.model;
+package lotto.domain;
 
 public final class LottoConstants {
     public static final int LOTTO_START_NUMBER = 1;
