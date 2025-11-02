@@ -1,7 +1,17 @@
 package lotto;
 
+import lotto.domain.LottoGame;
+import lotto.presentation.InputView;
+import lotto.presentation.LottoGameApp;
+import lotto.presentation.OutputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        InputView inputView = new InputView();
+        OutputView outputView = new OutputView();
+        LottoGame lottoGame = new LottoGame();
+
+        LottoGameApp lottoGameApp = new LottoGameApp(inputView, outputView, lottoGame);
+        lottoGameApp.run();
     }
 }
