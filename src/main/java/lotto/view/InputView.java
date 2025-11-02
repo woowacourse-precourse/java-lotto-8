@@ -29,6 +29,7 @@ public class InputView {
                 String input = Console.readLine();
                 validateWinningNumber(input);
                 List<Integer> Numbers = parseWinningNumber(input);
+                System.out.println();
                 return Numbers;
             }catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());
@@ -40,6 +41,7 @@ public class InputView {
     public int inputBonusNumber(){
         System.out.println("보너스 번호를 입력해 주세요.");
         String inputBonus = Console.readLine();
+        validateBonusNumber(inputBonus);
         System.out.println();
         return Integer.parseInt(inputBonus);
     }
@@ -69,5 +71,11 @@ public class InputView {
             Numbers.add(Integer.parseInt(number));
         }
         return Numbers;
+    }
+
+    public void validateBonusNumber(String number){
+        if(number == null || number.isBlank()){
+            throw new IllegalArgumentException("[ERROR] 보너스 번호를 잘못 입력했습니다.");
+        }
     }
 }
