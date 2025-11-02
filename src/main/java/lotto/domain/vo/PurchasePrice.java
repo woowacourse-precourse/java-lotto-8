@@ -14,5 +14,11 @@ public class PurchasePrice {
         this.value = value;
     }
 
-    public int value() { return value; }
+    public int getValue() {
+        return value;
+    }
+
+    public int IssueCount() {
+        return value / UNIT;
+    }
 }
