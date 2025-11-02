@@ -43,4 +43,14 @@ public class Lotto {
     public List<Integer> getNumbers() {
         return numbers;
     }
+
+    public int getMatchCount(Lotto other) {
+        return (int) numbers.stream()
+                .filter(number -> other.getNumbers().contains(number))
+                .count();
+    }
+
+    public boolean hasBonus(BonusNumber bonusNumber) {
+        return numbers.contains(bonusNumber.getNumber());
+    }
 }
