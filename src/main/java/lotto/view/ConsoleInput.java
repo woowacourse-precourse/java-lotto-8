@@ -1,5 +1,7 @@
 package lotto.view;
 
+import static lotto.constants.ErrorMessage.*;
+
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
@@ -31,7 +33,7 @@ public class ConsoleInput {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자를 입력해야 합니다.");
+            throw new IllegalArgumentException(INVALID_NUMBER_FORMAT);
         }
     }
 
@@ -42,7 +44,7 @@ public class ConsoleInput {
                     .map(Integer::parseInt)
                     .collect(Collectors.toList()); // 변환된 모든 Integer 객체를 하나의 List로 모아서 반환
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.");
+            throw new IllegalArgumentException(INVALID_WINNING_NUMBERS);
         }
     }
 }

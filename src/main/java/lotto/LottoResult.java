@@ -1,5 +1,7 @@
 package lotto;
 
+import static lotto.constants.CalculationConstants.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,8 +41,8 @@ public class LottoResult {
     }
 
     public double calculateProfitRate(int purchaseAmount) {
-        double rate = (double) calculateTotalPrize() / purchaseAmount * 100;
-        return Math.round(rate * 10) / 10.0;
+        double rate = (double) calculateTotalPrize() / purchaseAmount * PERCENTAGE_MULTIPLIER;
+        return Math.round(rate * PROFIT_RATE_SCALE) / PROFIT_RATE_SCALE;
     }
 
     public int getCountByRank(Rank rank) {

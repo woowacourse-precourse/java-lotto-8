@@ -1,7 +1,9 @@
 package lotto;
 
+import static lotto.constants.LottoConstants.*;
+import static lotto.constants.ErrorMessage.*;
+
 public class LottoPurchase {
-    private static final int LOTTO_PRICE = 1000;
     private final int amount;
 
     public LottoPurchase(int amount) {
@@ -11,7 +13,7 @@ public class LottoPurchase {
 
     private void validate(int amount) {
         if (amount % LOTTO_PRICE != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위여야 합니다.");
+            throw new IllegalArgumentException(INVALID_PURCHASE_AMOUNT);
         }
     }
 
