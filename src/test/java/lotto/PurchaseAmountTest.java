@@ -47,4 +47,15 @@ class PurchaseAmountTest {
         // when & then
         assertThat(purchaseAmount.getLottoCount()).isEqualTo(3);
     }
+
+    @DisplayName("수익률을 소수점 둘째 자리에서 반올림하여 계산한다")
+    @Test
+    void 수익률을_계산한다() {
+        PurchaseAmount amount = new PurchaseAmount(14000);
+        int totalPrize = 5000;
+
+        double profitRate = amount.calculateProfitRate(totalPrize);
+
+        assertThat(profitRate).isEqualTo(35.7);
+    }
 }
