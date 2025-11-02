@@ -9,7 +9,7 @@
 ### 1. 로또 입력 검증
 - [x] **로또 구입 금액 검증**
     - 1000원 단위가 아닐 경우: `IllegalArgumentException`
-    - 
+    - 숫자 입력이 아닌 경우: `IllegalArgumentException`
 - [x] **당첨 번호 검증**
     - 정규식(`^\\d+(,\\d+){5}$`)에 맞지 않을 경우: `IllegalArgumentException`
     - 당첨 번호가 1~45 범위를 벗어날 경우: `IllegalArgumentException`

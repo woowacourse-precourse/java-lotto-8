@@ -13,7 +13,7 @@ public class PurchaseAmountInput implements Input {
     public Integer readInput() {
         String input = Console.readLine();
         validatePattern(input);
-        int amount = Integer.parseInt(Console.readLine());
+        int amount = Integer.parseInt(input);
         validate(amount);
         return amount;
     }
