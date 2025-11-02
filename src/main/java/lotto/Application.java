@@ -1,5 +1,6 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Console;
 import lotto.controller.LottoController;
 import lotto.model.LottoMachine;
 import lotto.view.ConsoleInputHandler;
@@ -9,5 +10,6 @@ public class Application {
     public static void main(String[] args) {
         LottoController lottoController = new LottoController(new ConsoleInputHandler(), new ConsoleOutputHandler(), new LottoMachine());
         lottoController.run();
+        Console.close();
     }
 }
