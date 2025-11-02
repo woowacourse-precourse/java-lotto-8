@@ -1,5 +1,6 @@
 package lotto;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Lotto {
@@ -16,5 +17,16 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public Integer result(List<Integer> nums, int addtionalNum) {
+        validate(nums);
+        List<Integer> copy = new ArrayList<>(numbers);
+        copy.retainAll(nums);
+        if (copy.size() == 5 && numbers.contains(addtionalNum) == true){
+            return 3;
+        }
+        else if (copy.size() == 6 && numbers.contains(addtionalNum) == true){
+            return 4;
+        }
+        return copy.size() - 3;
+    }
 }

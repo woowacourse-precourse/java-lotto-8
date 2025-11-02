@@ -3,6 +3,7 @@ package lotto;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
+import java.text.DecimalFormat;
 import java.util.*;
 
 public class Application {
@@ -31,6 +32,25 @@ public class Application {
         return Integer.parseInt(num);
     }
 
+    static void gameResult(List<List<Integer>> list, List<Integer> winNums, Integer addtionalNum){
+        int t = list.size();
+        Lotto lotto = new Lotto(winNums);
+        int sum = 0;
+        int resultPrice[] = {5000, 50000, 1500000, 30000000, 2000000000}, stats[] = {0, 0, 0, 0, 0};
+        for (int i = 0; i < t; i++){
+            List<Integer> nums = list.get(i);
+            int n =lotto.result(nums, addtionalNum);
+            if (n >= 0){
+                stats[n] += 1;
+                sum += resultPrice[n];
+            }
+        }
+        double yield = (double) sum / (t*1000) * 100; // 수익률
+        //printResult(stats, resultPrice, yield);
+    }
+
+
+
     public static void main(String[] args) {
         System.out.println("구입금액을 입력해 주세요");
         String price = Console.readLine();
@@ -39,11 +59,13 @@ public class Application {
         System.out.println("\n" + loopCount + "개를 구매했습니다.");
         List<List<Integer>> list = generateRandomNums(loopCount);
 
-        System.out.println("당첨 번호를 입력해 주세요.");
+        System.out.println("\n당첨 번호를 입력해 주세요.");
         List<Integer> winNums = setWinNums();
 
-        System.out.println("보너스 번호를 입력해 주세요.");
+        System.out.println("\n보너스 번호를 입력해 주세요.");
         Integer additionalNum = setAddtionalNum();
 
+        System.out.println("\n당첨 통계\n---");
+        gameResult(list, winNums, additionalNum);
     }
 }
