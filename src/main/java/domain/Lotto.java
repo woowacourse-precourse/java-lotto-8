@@ -2,7 +2,10 @@ package lotto;
 
 import java.util.List;
 
-public class Lotto {
+public final class Lotto {
+
+    private static final int SIZE = 6;
+
     private final List<Integer> numbers;
 
     /**
