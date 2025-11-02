@@ -34,25 +34,25 @@ public class Lotto {
         boolean isValid = numbers.stream()
                 .allMatch(number -> MINIMUM_LOTTO_NUMBER <= number && number <= MAXIMUM_LOTTO_NUMBER);
 
-        if(!isValid) {
+        if (!isValid) {
             throw new IllegalArgumentException(ErrorCode.LOTTO_NUMBER_NOT_IN_RANGE.getMessage());
         }
     }
 
     private void validateUniqueLottoNumbers(List<Integer> numbers) {
         Set<Integer> distinctNumbers = new HashSet<>(numbers);
-        if(distinctNumbers.size() != numbers.size()) {
+        if (distinctNumbers.size() != numbers.size()) {
             throw new IllegalArgumentException(ErrorCode.DUPLICATED_LOTTO_NUMBERS.getMessage());
         }
     }
 
     public int compare(Lotto other) {
-        return 0;
+        return Math.toIntExact(numbers.stream()
+                .filter(other::contains)
+                .count());
     }
 
-    public boolean contains(Integer number) {
-        return false;
+    public boolean contains(int number) {
+        return numbers.contains(number);
     }
-
-    // TODO: 추가 기능 구현
 }

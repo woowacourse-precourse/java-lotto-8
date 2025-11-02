@@ -69,7 +69,7 @@ class LottoTest {
                 .map(Integer::parseInt)
                 .toList();
         Lotto lotto1 = new Lotto(numbers);
-        Lotto lotto2 = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto2 = new Lotto(List.of(10, 11, 12, 13, 14, 15));
 
         // when
         int equalNumberCount = lotto1.compare(lotto2);
@@ -83,8 +83,8 @@ class LottoTest {
     void containsNumberTest() {
         // given
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        Integer number1 = 1;
-        Integer number2 = 10;
+        int number1 = 1;
+        int number2 = 10;
 
         // when
         boolean isContains1 = lotto.contains(number1);
