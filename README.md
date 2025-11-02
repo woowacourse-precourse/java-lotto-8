@@ -30,6 +30,19 @@
     - 작은 단위의 테스트부터 작성하고, 실패 테스트(RED) → 성공 구현(GREEN) → 리팩터(REFACTOR) 순으로 진행한다.
 
 ---
+🧰 라이브러리 사용
+
+난수 생성: camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange(1, 45, 6)
+
+사용자 입력: camp.nextstep.edu.missionutils.Console.readLine()
+
+어댑터 구성:
+
+MissionUtilsNumberPicker — Randoms 래핑
+
+ConsoleInputAdapter / ConsoleOutputAdapter — Console 입출력 처리
+
+---
 
 ## 📝 Function requirements
 
@@ -142,12 +155,15 @@ N개를 구매했습니다.
 총 수익률은 X.Y%입니다.
 ```
 
-### 예외 처리 규칙(재입력 정책)
+### ⚠️ 예외 처리 규칙(재입력 정책)
 
-- 예외 메시지는 반드시 `"[ERROR] ..."`.
-- 잘못된 입력이 발생한 **해당 단계부터 재입력**(프로그램 전체 재시작 금지).
-- 예외 유형은 `IllegalArgumentException`, `IllegalStateException` 등 **명확한 타입**을 사용.
+- 예외는 IllegalArgumentException, IllegalStateException 등 명확한 타입으로 던진다.
 
+- 에러 출력 시 [ERROR] 접두사는 Output 어댑터가 부착한다.
+→ 예외 메시지 자체는 [ERROR] 없이 순수 문장만 포함한다.
+
+- 잘못된 입력이 발생한 해당 단계부터 재입력한다.
+프로그램 전체를 다시 시작하지 않는다.
 ## 💰 **Feature List**
 
 ### 1. 구매 금액과 장수 계산
@@ -261,32 +277,20 @@ N개를 구매했습니다.
 - [x]  구매 결과: `N개를 구매했습니다.` 와 각 로또 `[n1, n2, n3, n4, n5, n6]`.
 - [x]  통계 헤더/구분선/순서 고정(3→4→5→5+보너스→6).
 - [x]  금액 포맷은 `#,###원`, 수익률: `총 수익률은 X.Y%입니다.`
-
-**테스트)** *(선택: 포맷터 단위로만, 콘솔 출력 아님)*
-
-- [ ]  임의의 로또/집계 입력에 대해 요구 포맷의 문자열이 생성된다.
-- [ ]  금액과 퍼센트 포맷(쉼표, 한 자리 소수)이 요구사항과 일치한다.
-- [ ]  등수 출력 순서가 규격(3→4→5→5+보너스→6)과 동일하다.
+- [x]  출력 형식 검증은 `ConsoleOutputAdapter` 단위 테스트로 수행.
 
 ### 9. 실행 흐름
 
-- [ ]  각 입력 단계에서 예외 발생 시 `[ERROR] ...` 출력 후 해당 단계부터 재입력한다.
-- [x]  흐름: 금액 입력→발행/출력→당첨 입력→보너스 입력→매칭/통계/수익률 출력→종료.
-- [ ]  `System.exit()` 미사용.
+- [x]  각 입력 단계에서 예외 발생 시 `[ERROR] ...` 출력 후 해당 단계부터 재입력한다. *(출력 접두사는 Output 어댑터가 부착)*
+- [x]  흐름: 금액 입력 → 발행/출력 → 당첨 입력 → 보너스 입력 → 매칭/통계/수익률 출력 → 종료.
+- [x]  `System.exit()` 미사용.
 
 ### 10. 공통: 상수/에러 메시지/불변성
 
-- [ ]  상수(`PRICE_PER_TICKET`, `MIN`, `MAX`, 상금 테이블 등)로 의미를 드러낸다.
-- [ ]  에러 메시지는 `"[ERROR] ..."` 규격을 지킨다.
-- [ ]  외부에 노출되는 컬렉션/객체는 불변 또는 방어적 복사로 캡슐화를 보장한다.
-- [ ]  메서드 ≤ 15줄 / indent ≤ 2 / else·switch 금지 / UI 테스트 제외 / `System.exit()` 금지
-
-**테스트)**
-
-- [ ]  방어적 복사가 적용되어 외부 변경이 내부 상태에 영향을 주지 않는다.
-- [ ]  (선택) 에러 메시지 규격이 `[ERROR]`로 시작하는지 확인한다.
-- [ ]  (선택) 코딩 컨벤션 위반 여부는 정적 점검(리뷰 체크리스트)로 관리한다.
-
+- [x]  상수(`PRICE_PER_TICKET`, `MIN`, `MAX`, 상금 테이블 등)로 의미를 드러낸다.
+- [x]  외부에 노출되는 컬렉션/객체는 불변 또는 방어적 복사로 캡슐화를 보장한다.
+- [x]  `Lotto`는 제공된 클래스의 제약(필드 추가 금지, `numbers`의 `private` 유지)을 준수하며 필요한 기능만 추가 구현한다.
+- [x]  메서드 ≤ 15줄 / indent ≤ 2 / else·switch 금지 / UI 테스트 제외 / `System.exit()` 금지
 ---
 
 ## **🔗 도메인 설계**
@@ -294,7 +298,7 @@ N개를 구매했습니다.
 > **Slim Hexagonal on Layered MVC**
 > 
 > : 가벼운 도메인 주도 설계 + 얇은 Layered + 포트/어댑터(헥사고날) 최소 적용
->
+> 
 
 ```
 lotto
@@ -323,9 +327,14 @@ lotto
     ├─ console
     │   ├─ ConsoleInputAdapter      // InputPort 구현
     │   ├─ ConsoleOutputAdapter     // OutputPort 구현
-    │   └─ messages                 // (선택) 뷰용 메시지/포맷 상수
+    │   └─ messages                 
     ├─ parser
     │   └─ StringInputParser
     └─ random
         └─ MissionUtilsNumberPicker // NumberPickerPort 구현
 ```
+> Controller 역할
+> 
+> 본 프로젝트에서 Controller는 app/GameOrchestrator가 담당합니다.
+> 
+> Application.main은 의존성 조립 및 실행 시작만 수행하며, 도메인 규칙은 Domain(Service/Model)이 스스로 수행합니다.
