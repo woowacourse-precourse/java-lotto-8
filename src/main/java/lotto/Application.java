@@ -15,6 +15,9 @@ public class Application {
         LottoMachine lottoMachine = new LottoMachine(purchaseAmount.getLottoCount());
         List<Lotto> purchasedLottos = lottoMachine.getLottos();
         printPurchasedLottos(purchasedLottos);
+
+        // 3. 당첨 번호 입력
+        Lotto winningNumbers = inputWinningNumbers();
     }
 
     private static PurchaseAmount inputPurchaseAmount() {
@@ -32,5 +35,17 @@ public class Application {
         System.out.println();
     }
 
+    private static List<Integer> parseNumbers(String input) {
+        return Arrays.stream(input.split(","))
+                .map(String::trim)
+                .map(Integer::parseInt)
+                .toList();
+    }
 
+    private static Lotto inputWinningNumbers() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        String input = Console.readLine();
+        List<Integer> numbers = parseNumbers(input);
+        return new Lotto(numbers);
+    }
 }
