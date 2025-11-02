@@ -19,7 +19,7 @@ public class LottoChecker {
                 .toList();
     }
 
-    public Map<Prize, Integer> calculateStatistics(List<Lotto> purchasedLottos) {
+    public LottoStatistics calculateStatistics(List<Lotto> purchasedLottos) {
         Map<Prize, Long> counted = checker(purchasedLottos).stream()
                 .map(MatchResult::toPrize)
                 .collect(Collectors.groupingBy(
@@ -32,6 +32,6 @@ public class LottoChecker {
             statistics.put(prize, counted.getOrDefault(prize, 0L).intValue());
         }
 
-        return statistics;
+        return new LottoStatistics(statistics);
     }
 }

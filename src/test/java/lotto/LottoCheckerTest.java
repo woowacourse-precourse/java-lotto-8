@@ -57,12 +57,12 @@ class LottoCheckerTest {
         );
 
         // when
-        Map<Prize, Integer> statistics = checker.calculateStatistics(lottos);
+        LottoStatistics statistics = checker.calculateStatistics(lottos);
 
         // then
-        assertThat(statistics.get(Prize.FIFTH)).isEqualTo(1);
-        assertThat(statistics.get(Prize.FOURTH)).isEqualTo(1);
-        assertThat(statistics.get(Prize.SECOND)).isEqualTo(1);
-        assertThat(statistics.get(Prize.FIRST)).isEqualTo(0);
+        assertThat(statistics.getCount(Prize.FIFTH)).isEqualTo(1);
+        assertThat(statistics.getCount(Prize.FOURTH)).isEqualTo(1);
+        assertThat(statistics.getCount(Prize.SECOND)).isEqualTo(1);
+        assertThat(statistics.getCount(Prize.FIRST)).isEqualTo(0);
     }
 }
