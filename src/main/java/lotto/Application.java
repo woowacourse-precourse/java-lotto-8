@@ -12,6 +12,20 @@ public class Application {
         return list;
     }
 
+    static List<Integer> setWinNums(){
+        String[] nums = Console.readLine().split(",");
+        List<Integer> list = new ArrayList<>();
+        for (int i = 0; i < nums.length; i++){
+            list.add(Integer.parseInt(nums[i]));
+        }
+        return list;
+    }
+
+    static Integer setAddtionalNum(){
+        String num = Console.readLine();
+        return Integer.parseInt(num);
+    }
+
     public static void main(String[] args) {
         System.out.println("구입금액을 입력해 주세요");
         String price = Console.readLine();
@@ -24,11 +38,11 @@ public class Application {
             System.out.println(list.get(i));
         }
 
-//        System.out.println("당첨 번호를 입력해 주세요.");
-//        List<String> winNums = List.of(Console.readLine().split(","));
-//
-//        System.out.println("보너스 번호를 입력해 주세요.");
-//        String additionalNum = Console.readLine();
+        System.out.println("당첨 번호를 입력해 주세요.");
+        List<Integer> winNums = setWinNums();
+
+        System.out.println("보너스 번호를 입력해 주세요.");
+        Integer additionalNum = setAddtionalNum();
 
     }
 }
