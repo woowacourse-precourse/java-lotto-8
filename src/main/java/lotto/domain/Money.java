@@ -25,10 +25,4 @@ public class Money {
     public int calculateTicketCount() {
         return amount / ticket_price;
     }
-
-    //임시 출력 확인용
-    @Override
-    public String toString() {
-        return amount + "원";
-    }
 }

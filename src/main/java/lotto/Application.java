@@ -4,15 +4,11 @@ import lotto.controller.LottoController;
 import lotto.domain.Money;
 import lotto.view.InputView;
 import lotto.view.OutputView;
+import lotto.domain.Lotto;
+import lotto.domain.LottoGenerator;
 
 public class Application {
     public static void main(String[] args) {
-        InputView inputView = new InputView();
-        OutputView outputView = new OutputView();
-        LottoController controller = new LottoController(inputView, outputView);
-
-        Money money = controller.inputPurchaseAmount();
-
-        System.out.println("구입 금액: " + money); //임시 출력
+        new LottoController().run();
     }
 }
