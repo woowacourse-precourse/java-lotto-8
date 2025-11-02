@@ -42,6 +42,16 @@ public class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("입력된 로또 번호는 오름차순으로 정렬되어야 한다.")
+    @ParameterizedTest
+    @MethodSource("provideLottoSortCase")
+    void sort_numbers(List<Integer> input, List<Integer> expected) {
+        Lotto lotto = new Lotto(input);
+        List<Integer> actual = lotto.getnumbers();
+
+        Assertions.assertThat(actual).isEqualTo(expected);
+    }
+
     private static Stream<Arguments> provideLottoLengthNotSixCase() {
         return Stream.of(
                 Arguments.of(List.of(1, 2, 3, 4, 5)),
@@ -55,6 +65,14 @@ public class LottoTest {
                 Arguments.of(List.of(0, 2, 3, 4, 5, 6)),
                 Arguments.of(List.of(3, 12, 24, 35, 45, 48)),
                 Arguments.of(List.of(1, 45, 43, 23, 36, 0))
+        );
+    }
+
+    private static Stream<Arguments> provideLottoSortCase() {
+        return Stream.of(
+                Arguments.of(List.of(9, 7, 4, 34, 12, 45), List.of(4, 7, 9, 12, 34, 45)),
+                Arguments.of(List.of(9, 8, 7, 6, 5, 4), List.of(4, 5, 6, 7, 8, 9)),
+                Arguments.of(List.of(2, 4, 6, 8, 10, 12), List.of(2, 4, 6, 8, 10, 12))
         );
     }
 
