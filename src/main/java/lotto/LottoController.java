@@ -63,7 +63,7 @@ class LottoController {
                 System.out.println("[ERROR] " + e.getMessage());
             }
         }
-/*
+
         // 4. 보너스 번호 입력
         int bonusNumber = 0;
         while (true) {
@@ -84,4 +84,4 @@ class LottoController {
         LottoResult lottoResult = new LottoResult(purchasedLottos, winningNumbers, bonusNumber);
         ResultView.printStatistics(lottoResult, purchaseAmount);
     }
-}*/
+}
