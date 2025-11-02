@@ -20,7 +20,6 @@ public class LottoController {
         this.lottoService = lottoService;
     }
 
-
     public void run() {
         try {
             int amount = validateAmount();
@@ -40,9 +39,10 @@ public class LottoController {
     }
 
     private LottoMatch matches() {
+        List<Integer> winNumbers = validateWinNumbers();
         int bonus = validateBonus();
-        Lotto winning = lottoService.createLotto(validateWinNumbers(), bonus);
-        return new LottoMatch(winning, bonus);
+        Lotto winningLotto = lottoService.createLotto(winNumbers, bonus);
+        return new LottoMatch(winningLotto, bonus);
     }
 
     private List<Lotto> purchaseLottos(int amount) {
