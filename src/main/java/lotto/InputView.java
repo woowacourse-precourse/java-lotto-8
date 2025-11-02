@@ -4,7 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 
 /**
  * 사용자 입력을 담당하는 클래스
- * - 구입 금액, 당첨 번호, 보너스 번호를 입력받음
+ * - 구입 금액, 당첨 번호, 보너스 번호를 입력받음.
  * - 입력값의 형식 및 유효성 검증 포함
  */
 public class InputView {
