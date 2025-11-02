@@ -18,4 +18,13 @@ public class WinningLotto {
             throw new IllegalArgumentException(DUPLICATE_BONUS_NUMBER);
         }
     }
+
+    public MatchResult match(Lotto userLotto) {
+        int matchCount = userLotto.getMatchCount(winningNumbers);
+        boolean bonusMatch = userLotto.contains(bonusNumber);
+        return new MatchResult(matchCount, bonusMatch);
+    }
+
+    public record MatchResult(int matchCount, boolean bonusMatch) {
+    }
 }
