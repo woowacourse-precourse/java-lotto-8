@@ -1,5 +1,8 @@
 package lotto.model;
 
-public class Rank {
+public enum Rank {
+    FIRST, SECOND, THIRD, FOURTH, FIFTH
+
+
 
 }

@@ -34,25 +34,18 @@ public class WinningLotto { //당첨 번호
             throw new IllegalArgumentException("[ERROR] 이미 당첨 번호에 있는 번호입니다.");
         }
     }
-
     private void validateRangeWinningNumbers(List<Integer> winningNumbers) {
         for(Integer winningNumber : winningNumbers) {
             if(winningNumber<LOTTO_MIN||winningNumber>LOTTO_MAX) {
                 throw new IllegalArgumentException("[ERROR] 당첨 번호는 1~45 사이여야 합니다.");
-
             }
         }
-
     }
-
     private void validateDuplicateWinningNumbers(List<Integer> winningNumbers) {
         if(new HashSet<>(winningNumbers).size() != winningNumbers.size()) {
             throw new IllegalArgumentException("[ERROR] 중복된 번호가 있습니다.");
         }
-
     }
-
-
     private void validateSize(List<Integer> winningNumbers, int bonusNumber) {
         if (winningNumbers.size() != LOTTO_SIZE) { //숫자 상수화!(매직넘버)
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");

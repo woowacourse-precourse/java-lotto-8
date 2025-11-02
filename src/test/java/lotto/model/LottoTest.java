@@ -43,7 +43,7 @@ class LottoTest {
         //int matchCount = lotto.match(winningLotto);
         //int rankNum = winningLotto.rank(matchCount);
         Rank result =winningLotto.match(lotto);//....?
-        assertThat(result).isEqualTo(Rank.Fifth);
+        assertThat(result).isEqualTo(Rank.THIRD);
     }
 
 }

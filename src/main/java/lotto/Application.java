@@ -8,9 +8,5 @@ public class Application {
         //System.out.println("구입금액을 입력해 주세요.");
         //String inputPrice = Console.readLine();
         //Validator.validatePrice(inputPrice);
-
-
-
-
     }
 }

@@ -23,5 +23,4 @@ public class Validator {
             throw new IllegalArgumentException("[ERROR] 금액은 1000원 단위여야합니다.");
         }
     }
-
 }
