@@ -32,7 +32,7 @@ public class ConsoleInputHandler implements InputHandler {
         return retryUntilSuccess(() -> {
             String input = consoleInputView.readWinningLottoNumbers();
             validateStringToListInteger(input);
-            List<Integer> winning_numbers = parseWinningNumbers(input);
+            List<Integer> winning_numbers = parseWinningLottoNumbers(input);
             return new Lotto(winning_numbers);
         });
     }

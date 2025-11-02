@@ -10,8 +10,9 @@ public class InputParser {
         return Integer.valueOf(amount);
     }
 
-    public static List<Integer> parseWinningNumbers(String winningLottoNumbers) {
+    public static List<Integer> parseWinningLottoNumbers(String winningLottoNumbers) {
         return Arrays.stream(winningLottoNumbers.split(","))
+                .map(String::trim)
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
     }
