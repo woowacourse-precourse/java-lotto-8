@@ -19,15 +19,17 @@ public class InputView {
     }
 
     public static List<Integer> readWinningNumbers() {
+        System.out.println();
         System.out.println(MessageConstants.INPUT_WINNING_NUMBERS);
         String input = Console.readLine();
         return Validator.validateWinningNumbers(input);
     }
 
-    public static int readBonusNumber() {
+    public static int readBonusNumber(List<Integer> winningNumbers) {
+        System.out.println();
         System.out.println(MessageConstants.INPUT_BONUS_NUMBER);
         String input = Console.readLine();
-        return Validator.validateBonusNumber(input);
+        return Validator.validateBonusNumber(input, winningNumbers);
     }
 
 }

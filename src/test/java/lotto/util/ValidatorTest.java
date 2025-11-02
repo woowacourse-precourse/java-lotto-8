@@ -23,7 +23,7 @@ public class ValidatorTest {
     void decimalInputThrowsException() {
         assertThatThrownBy(() -> Validator.validatePurchaseAmount("3.14"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
     }
 
     @Test
@@ -31,7 +31,7 @@ public class ValidatorTest {
     void negativeNumberThrowsException() {
         assertThatThrownBy(() -> Validator.validatePurchaseAmount("-500"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NEGATIVE_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NEGATIVE_NUMBER);
     }
 
     @Test
@@ -39,7 +39,7 @@ public class ValidatorTest {
     void nonNumericInputThrowsException() {
         assertThatThrownBy(() -> Validator.validatePurchaseAmount("1000j"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
     }
 
     @Test
@@ -47,7 +47,7 @@ public class ValidatorTest {
     void pureAlphabetInputThrowsException() {
         assertThatThrownBy(() -> Validator.validatePurchaseAmount("abc"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
     }
 
     @Test
@@ -55,7 +55,7 @@ public class ValidatorTest {
     void blankInputThrowsException() {
         assertThatThrownBy(() -> Validator.validatePurchaseAmount(" "))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
     }
 
     @Test
@@ -63,7 +63,7 @@ public class ValidatorTest {
     void numberWithCommaThrowsException() {
         assertThatThrownBy(() -> Validator.validatePurchaseAmount("1,000"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
     }
 
     @Test
@@ -71,7 +71,7 @@ public class ValidatorTest {
     void numberWithSpaceThrowsException() {
         assertThatThrownBy(() -> Validator.validatePurchaseAmount("1 000"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
     }
 
     @DisplayName("정상적인 당첨 번호 입력 시 올바른 숫자 리스트를 반환한다.")
@@ -89,7 +89,7 @@ public class ValidatorTest {
     void 당첨번호_6개미만_예외() {
         assertThatThrownBy(() -> Validator.validateWinningNumbers("1,2,3,4,5"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.INVALID_WINNING_NUMBERS);
+                .hasMessage(Validator.ErrorMessages.INVALID_WINNING_NUMBERS);
     }
 
     @DisplayName("당첨 번호가 6개 초과이면 예외가 발생한다.")
@@ -97,7 +97,7 @@ public class ValidatorTest {
     void 당첨번호_6개초과_예외() {
         assertThatThrownBy(() -> Validator.validateWinningNumbers("1,2,3,4,5,6,7"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.INVALID_WINNING_NUMBERS);
+                .hasMessage(Validator.ErrorMessages.INVALID_WINNING_NUMBERS);
     }
 
     @DisplayName("당첨 번호에 중복된 숫자가 있으면 예외가 발생한다.")
@@ -105,7 +105,7 @@ public class ValidatorTest {
     void 당첨번호_중복_예외() {
         assertThatThrownBy(() -> Validator.validateWinningNumbers("1,2,3,4,5,5"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.INVALID_WINNING_NUMBERS);
+                .hasMessage(Validator.ErrorMessages.INVALID_WINNING_NUMBERS);
     }
 
     @DisplayName("당첨 번호가 1~45 범위를 벗어나면 예외가 발생한다.")
@@ -113,7 +113,7 @@ public class ValidatorTest {
     void 당첨번호_범위_초과_예외() {
         assertThatThrownBy(() -> Validator.validateWinningNumbers("1,2,3,4,5,46"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.INVALID_WINNING_NUMBERS);
+                .hasMessage(Validator.ErrorMessages.INVALID_WINNING_NUMBERS);
     }
 
     @DisplayName("당첨 번호에 숫자가 아닌 값이 포함되면 예외가 발생한다.")
@@ -121,44 +121,53 @@ public class ValidatorTest {
     void 당첨번호_비숫자값_예외() {
         assertThatThrownBy(() -> Validator.validateWinningNumbers("1,2,3,4,5,a"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
     }
 
 
 //    보너스 번호 입력 유효성 검사 테스트
-    
+
     @DisplayName("정상적인 보너스 번호 입력 시 숫자를 반환한다.")
     @Test
     void 정상적인_보너스번호_입력() {
-        int bonus = Validator.validateBonusNumber("7");
+        int bonus = Validator.validateBonusNumber("7", List.of(1, 2, 3, 4, 5, 6));
         assertThat(bonus).isEqualTo(7);
     }
 
     @DisplayName("보너스 번호가 1~45 범위를 벗어나면 예외가 발생한다.")
     @Test
     void 보너스번호_범위_초과_예외() {
-        assertThatThrownBy(() -> Validator.validateBonusNumber("46"))
+        assertThatThrownBy(() -> Validator.validateBonusNumber("46", List.of(1, 2, 3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.INVALID_BONUS_NUMBER);
+                .hasMessage(Validator.ErrorMessages.INVALID_BONUS_NUMBER);
 
-        assertThatThrownBy(() -> Validator.validateBonusNumber("0"))
+        assertThatThrownBy(() -> Validator.validateBonusNumber("0", List.of(1, 2, 3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.INVALID_BONUS_NUMBER);
+                .hasMessage(Validator.ErrorMessages.INVALID_BONUS_NUMBER);
     }
 
     @DisplayName("보너스 번호에 숫자가 아닌 값이 입력되면 예외가 발생한다.")
     @Test
     void 보너스번호_비숫자값_예외() {
-        assertThatThrownBy(() -> Validator.validateBonusNumber("abc"))
+        assertThatThrownBy(() -> Validator.validateBonusNumber("abc", List.of(1, 2, 3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
     }
 
     @DisplayName("보너스 번호에 여러 개의 숫자가 입력되면 예외가 발생한다.")
     @Test
     void 보너스번호_여러개입력_예외() {
-        assertThatThrownBy(() -> Validator.validateBonusNumber("1,2,3"))
+        assertThatThrownBy(() -> Validator.validateBonusNumber("1,2,3", List.of(1, 2, 3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(Validator.ErrorMessage.NOT_A_NUMBER);
+                .hasMessage(Validator.ErrorMessages.NOT_A_NUMBER);
+    }
+
+    @DisplayName("보너스 번호가 당첨 번호와 중복되면 예외 발생")
+    @Test
+    void 보너스번호_당첨번호_중복시_예외() {
+        List<Integer> winning = List.of(1, 2, 3, 4, 5, 6);
+        assertThatThrownBy(() -> Validator.validateBonusNumber("5", winning))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(Validator.ErrorMessages.DUPLICATED_BONUS_NUMBER);
     }
 }

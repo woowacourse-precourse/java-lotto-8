@@ -16,21 +16,22 @@ public class OutputView {
     }
 
     public static void printLottos(Lottos lottos) {
+        System.out.println();
         System.out.println(lottos.count()+MessageConstants.PURCHASE_RESULT);
         for (Lotto lotto : lottos.getLottos()) {
             System.out.println(lotto);
         }
-        System.out.println();
     }
 
     public static void printResult(Map<LottoRank, Integer> result) {
+        System.out.println();
         System.out.println(MessageConstants.STATISTICS_HEADER);
         System.out.println(MessageConstants.STATISTICS_DIVIDER);
 
         for (LottoRank rank : LottoRank.values()) {
             if (rank == LottoRank.NONE) continue;
 
-            System.out.printf("%s (%d원) - %d개%n",
+            System.out.printf("%s (%,d원) - %d개%n",
                     rank.getMatchMessage(),
                     rank.getReward(),
                     result.getOrDefault(rank, 0)
@@ -39,6 +40,6 @@ public class OutputView {
     }
 
     public static void printProfit(double profitRate) {
-        System.out.printf("총 수익률은 %.2f%%%n", profitRate);
+        System.out.printf("총 수익률은 %.1f%%%s%n", profitRate, "입니다.");
     }
 }
