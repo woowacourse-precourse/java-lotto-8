@@ -2,6 +2,7 @@ package lotto.view;
 
 import lotto.model.Lotto;
 import lotto.model.LottoMatchResult;
+import lotto.model.LottoRank;
 import lotto.model.LottoStatistics;
 
 import java.util.Comparator;
@@ -18,14 +19,21 @@ public class OutputView {
         }
     }
 
-    public void printResult(LottoStatistics stats) {
+    public void printResult(LottoStatistics statistic) {
         System.out.println("\n당첨 통계");
         System.out.println("---");
-        System.out.println("3개 일치 (5,000원) - " + stats.getThird() + "개");
-        System.out.println("4개 일치 (50,000원) - " + stats.getFourth() + "개");
-        System.out.println("5개 일치 (1,500,000원) - " + stats.getFifth() + "개");
-        System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + stats.getFifthBonus() + "개");
-        System.out.println("6개 일치 (2,000,000,000원) - " + stats.getSixth() + "개");
+
+        LottoRank[] ranks = {LottoRank.FIFTH, LottoRank.FOURTH, LottoRank.THIRD, LottoRank.SECOND, LottoRank.FIRST};
+
+        for (LottoRank rank : ranks) {
+            int count = statistic.getCount(rank);
+            String bonus = "";
+            if (rank.getMatchBonus()){
+                bonus = ", 보너스 볼 일치";
+            }
+            System.out.printf("%d개 일치%s (%,d원) - %d개%n",
+                    rank.getMatchCount(), bonus, rank.getPrize(), count);
+        }
     }
 
     public void printProfitRate(double profitRate) {

@@ -4,14 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LottoResult {
-    public List<LottoMatchResult> getResult(Lottos lottos, Lotto mylotto, int bonusNumber) {
-        List<LottoMatchResult> results = new ArrayList<>();
+    public List<LottoRank> getResult(Lottos lottos, Lotto mylotto, int bonusNumber) {
+        List<LottoRank> results = new ArrayList<>();
 
         for (Lotto lotto : lottos.getLottos()) {
             int matchCount = lottoNumberMatch(lotto, mylotto);
-            boolean bonusMatch = bonusNumberMatch(lotto, bonusNumber);
-
-            results.add(new LottoMatchResult(matchCount, bonusMatch));
+            boolean matchBonus = bonusNumberMatch(lotto, bonusNumber);
+            LottoRank rank = LottoRank.valueOf(matchCount, matchBonus);
+            results.add(rank);
         }
         return results;
     }

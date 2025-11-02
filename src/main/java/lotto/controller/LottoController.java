@@ -16,7 +16,7 @@ public class LottoController {
         Lottos lottos = createLottos(count);
         Lotto mylotto = inputMyLotto();
         int bonusNumber = inputView.inputBonusNumber();
-        List<LottoMatchResult> results = getLottoResults(lottos, mylotto, bonusNumber);
+        List<LottoRank> results = getLottoResults(lottos, mylotto, bonusNumber);
 
         LottoStatistics statistics = new LottoStatistics(results);
         outputView.printResult(statistics);
@@ -55,7 +55,7 @@ public class LottoController {
         }
     }
 
-    private List<LottoMatchResult> getLottoResults(Lottos lottos, Lotto winningLotto, int bonusNumber) {
+    private List<LottoRank> getLottoResults(Lottos lottos, Lotto winningLotto, int bonusNumber) {
         LottoResult lottoResult = new LottoResult();
         return lottoResult.getResult(lottos, winningLotto, bonusNumber);
     }

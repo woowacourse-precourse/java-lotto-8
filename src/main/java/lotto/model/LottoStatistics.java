@@ -1,40 +1,27 @@
 package lotto.model;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class LottoStatistics {
-    private int third = 0, fourth = 0, fifth = 0, fifthBonus = 0, sixth = 0;
+    private final Map<LottoRank, Integer> statistics = new EnumMap<>(LottoRank.class);
 
-    public LottoStatistics(List<LottoMatchResult> results) {
-        calculate(results);
-    }
+    public LottoStatistics(List<LottoRank> results) {
+        for (LottoRank rank : LottoRank.values()) {
+            statistics.put(rank, 0);
+        }
 
-    private void calculate(List<LottoMatchResult> results) {
-        for (LottoMatchResult result : results) {
-            int match = result.getMatchCount();
-            boolean bonus = result.getMatchBonus();
-
-            if (match == 3) { third++; continue; }
-            if (match == 4) { fourth++; continue; }
-            if (match == 5 && bonus) { fifthBonus++; continue; }
-            if (match == 5) { fifth++; continue; }
-            if (match == 6) { sixth++; }
+        for (LottoRank rank : results) {
+            statistics.put(rank, statistics.get(rank) + 1);
         }
     }
 
-    public int getThird() {
-        return third;
+    public Map<LottoRank, Integer> getStatistics() {
+        return statistics;
     }
-    public int getFourth() {
-        return fourth;
-    }
-    public int getFifth() {
-        return fifth;
-    }
-    public int getFifthBonus() {
-        return fifthBonus;
-    }
-    public int getSixth() {
-        return sixth;
+
+    public int getCount(LottoRank rank) {
+        return statistics.getOrDefault(rank, 0);
     }
 }
