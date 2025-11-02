@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.ArrayList;
 import lotto.exception.ErrorMessage;
 
 import java.util.Collections;
@@ -10,8 +11,9 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        Collections.sort(numbers);
-        this.numbers = numbers;
+        List<Integer> copy = new ArrayList<>(numbers);
+        Collections.sort(copy);
+        this.numbers = Collections.unmodifiableList(copy);
     }
 
     private void validate(List<Integer> numbers) {
