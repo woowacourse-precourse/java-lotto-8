@@ -14,7 +14,7 @@ public class LottoMatcher {
             if (matchCount == 5) {
                 bonusMatch = isBonusMatched(lotto, winningLotto.getBonusNumber().getNumber());
             }
-            result.put(LottoRank.of(matchCount, bonusMatch), result.getOrDefault(matchCount, 0) + 1);
+            result.put(LottoRank.of(matchCount, bonusMatch), result.getOrDefault(LottoRank.of(matchCount, bonusMatch), 0) + 1);
         }
         return result;
     }
