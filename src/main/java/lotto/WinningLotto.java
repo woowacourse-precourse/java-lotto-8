@@ -26,4 +26,10 @@ public class WinningLotto {
     public int getBonusNumber() {
         return bonusNumber;
     }
+
+    public MatchResult matchBonusNumber(Lotto purchasedLotto) {
+        int matchCount = lotto.countMatches(purchasedLotto);
+        boolean bonusMatch = purchasedLotto.contains(bonusNumber);
+        return new MatchResult(matchCount, bonusMatch);
+    }
 }
