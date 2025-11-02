@@ -1,9 +1,48 @@
-# 로또 미션
-## 소개
+# 🎫로또 미션
+## 💚소개
 간단한 로또 발매기 프로그램입니다.
 사용자는 로또 금액을 입력하여, 로또를 구매하고 당첨 통계 및 수익률을 볼 수 있습니다.
+## 📁프로젝트 구조
+```text
+src/
+├── main/
+│   ├── java/
+│       ├── lotto/
+│           ├── controller/
+│           │   └── LottoController.java
+│           ├── domain/
+│           │   ├── Lotto.java
+│           │   ├── LottoNumber.java
+│           │   ├── LottoResult.java
+│           │   ├── LottoTickets.java
+│           │   ├── Money.java
+│           │   ├── Rank.java
+│           │   └── WinningLotto.java
+│           ├── service/
+│           │   └── LottoGenerator.java
+│           ├── view/
+│           │   ├── InputView.java
+│           │   └── OutputView.java
+│           └── Application.java
+├── test/
+│   ├── java/
+│       ├── lotto/
+│           ├── controller/
+│           ├── domain/
+│               ├── LottoFixture.java
+│               ├── LottoNumberTest.java
+│               ├── LottoResultTest.java
+│               ├── LottoTest.java
+│               ├── LottoTicketsTest.java
+│               ├── MoneyTest.java
+│               └── WinningLottoTest.java
+│           ├── service/
+│               └── LottoGeneratorTest.java
+│           ├── view/
+│       └── ApplicationTest.java
+```
 
-## 기능 목록
+## ☑️기능 목록
 ### 입출력
 - [ ] 로또 구입 금앱 입력 받기
 - [ ] 당첨 번호 입력 받기
