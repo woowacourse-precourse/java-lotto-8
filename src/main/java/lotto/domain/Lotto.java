@@ -31,7 +31,17 @@ public class Lotto {
         return new HashSet<>(numbers).size() != numbers.size();
     }
 
-    public List<Integer> numbers() {
-        return numbers;
+    public int matchCount(Lotto other) {
+        var set = new HashSet<>(this.numbers);
+        int cnt = 0;
+        for (int n : other.numbers) if (set.contains(n)) cnt++;
+        return cnt;
     }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    @Override
+    public String toString() { return numbers.toString(); }
 }

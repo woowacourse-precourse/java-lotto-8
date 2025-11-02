@@ -14,27 +14,24 @@ public final class WinningNumbers {
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(e.getMessage().replace("로또 번호", "당첨 번호"));
         }
-        validateBonus(bonus, winning.numbers());
+        validateBonus(bonus);
         this.bonus = bonus;
     }
 
-    private void validateBonus(int bonus, List<Integer> winningNumbers) {
+    private void validateBonus(int bonus) {
         if (bonus < 1 || bonus > 45) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
-        if (winningNumbers.contains(bonus)) {
+        if (winning.contains(bonus)) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복되지 않아야 합니다.");
         }
     }
 
     public int matchCount(Lotto ticket) {
-        Set<Integer> winSet = new HashSet<>(winning.numbers());
-        int cnt = 0;
-        for (int n : ticket.numbers()) if (winSet.contains(n)) cnt++;
-        return cnt;
+        return winning.matchCount(ticket);
     }
 
     public boolean isBonusMatched(Lotto ticket) {
-        return ticket.numbers().contains(bonus);
+        return ticket.contains(bonus);
     }
 }
