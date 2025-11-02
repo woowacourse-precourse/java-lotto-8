@@ -1,6 +1,8 @@
 package lotto.domain;
 
 public class LottoPrize {
+    private static final int PROFIT_RATE_BASE = 100;
+
     private final int prizeMoney;
 
     public LottoPrize(int prizeMoney) {
@@ -8,6 +10,6 @@ public class LottoPrize {
     }
 
     public double calculateProfit(int purchasePrice) {
-        return (double) prizeMoney / purchasePrice * 100;
+        return (double) prizeMoney / purchasePrice * PROFIT_RATE_BASE;
     }
 }

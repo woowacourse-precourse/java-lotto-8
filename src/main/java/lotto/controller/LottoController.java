@@ -6,7 +6,7 @@ import lotto.view.InputView;
 import lotto.view.OutputView;
 
 public class LottoController {
-    
+
     public void run() {
         PurchasePrice purchasePrice = buyLotto();
 
