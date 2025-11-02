@@ -11,7 +11,7 @@ public class Lotto {
         validateSize(numbers);
         validateDuplicate(numbers);
         validateRange(numbers);
-        this.numbers = new ArrayList<>(numbers); //방어적 복사....이거 테스트코드 짜야됨...
+        this.numbers = new ArrayList<>(numbers); //방어적 복사....이거 테스트코드 짜야됨...순서는 검증 후!
     }
 
     private void validateRange(List<Integer> numbers) {
@@ -21,7 +21,6 @@ public class Lotto {
             }
         }
     }
-
     private void validateSize(List<Integer> numbers) {
         //중복 제거
         if (numbers.size() != 6) {
