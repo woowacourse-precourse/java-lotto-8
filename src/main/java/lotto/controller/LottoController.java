@@ -7,14 +7,18 @@ import lotto.model.LottoRank;
 import lotto.service.LottoService;
 import lotto.service.LottoWinService;
 import lotto.view.InputView;
+import lotto.view.OutputView;
 
 public class LottoController {
     private final InputView inputView;
+    private final OutputView outputView;
     private final LottoService lottoService;
     private final LottoWinService lottoWinService;
 
-    public LottoController(InputView inputView, LottoService lottoService, LottoWinService lottoWinService) {
+    public LottoController(InputView inputView, OutputView outputView,
+                           LottoService lottoService, LottoWinService lottoWinService) {
         this.inputView = inputView;
+        this.outputView = outputView;
         this.lottoService = lottoService;
         this.lottoWinService = lottoWinService;
     }
@@ -26,7 +30,8 @@ public class LottoController {
         // 로또 구입
         List<Lotto> purchasedLottos = lottoService.purchases(money);
 
-        // TODO: 구입한 로또 목록 출력
+        // 구입한 로또 목록 출력
+        outputView.purchasedLottos(purchasedLottos);
 
         // TODO: 당첨, 보너스 번호 입력
         List<Integer> winningNumbers = inputView.getLottoNumbers();
