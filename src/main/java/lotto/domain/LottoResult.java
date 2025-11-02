@@ -16,6 +16,6 @@ public class LottoResult {
     }
 
     public Map<LottoReward, Integer> getLottoResult() {
-        return lottoResult;
+        return Collections.unmodifiableMap(lottoResult);
     }
 }
