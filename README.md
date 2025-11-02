@@ -6,10 +6,10 @@
   - [x] `int amount`: 구입 금액
     - [x] 1000 으로 나누어 떨어지는지 검증한다.
     - [x] Division by Zero 를 검증한다.
-- [ ] **Lotto**: 로또 숫자 리스트를 관리한다.
-  - [ ] `List<int> numbers`: 오름차순 정렬된 정수 리스트
-    - [ ] 각 숫자는 1부터 45 사이의 숫자 인지 검증한다.
-    - [ ] 길이는 6 인지 검증한다.
+- [x] **Lotto**: 로또 숫자 리스트를 관리한다.
+  - [x] `List<int> numbers`: 오름차순 정렬된 정수 리스트
+    - [x] 각 숫자는 1부터 45 사이의 숫자 인지 검증한다.
+    - [x] 길이는 6 인지 검증한다.
   - [ ] `isInNumbers(int num)`: `num` 이 `numbers` 안에 있는지 검사한다.
   - [ ] `countMatches(LottoNumbers other)`: `other` 과 `this.numbers` 의 교집합 갯수를 반환한다.
 - [ ] **PurchasedLottoTickets**: 로또 숫자 묶음을 관리한다.
