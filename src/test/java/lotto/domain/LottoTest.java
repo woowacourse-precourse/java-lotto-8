@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.Arrays;
@@ -49,5 +50,48 @@ class LottoTest {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorCode.INVALID_LOTTO_NUMBER_COUNT.getMessage());
+    }
+
+    @DisplayName("로또 비교 테스트")
+    @ParameterizedTest
+    @CsvSource(value = {
+            "10,11,12,13,14,15:6",      // 6개 일치
+            "11,12,13,14,15,16:5",      // 5개 일치
+            "12,13,14,15,16,17:4",      // 4개 일치
+            "13,14,15,16,17,18:3",      // 3개 일치
+            "14,15,16,17,18,19:2",      // 2개 일치
+            "15,16,17,18,19,20:1",      // 1개 일치
+            "16,17,18,19,20,21:0"       // 0개 일치
+    }, delimiter = ':')
+    void compareTest(String numberString, int expected) {
+        // given
+        List<Integer> numbers = Arrays.stream(numberString.split(","))
+                .map(Integer::parseInt)
+                .toList();
+        Lotto lotto1 = new Lotto(numbers);
+        Lotto lotto2 = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        // when
+        int equalNumberCount = lotto1.compare(lotto2);
+
+        // then
+        assertThat(equalNumberCount).isEqualTo(expected);
+    }
+
+    @DisplayName("로또 번호 포함 테스트")
+    @Test
+    void containsNumberTest() {
+        // given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Integer number1 = 1;
+        Integer number2 = 10;
+
+        // when
+        boolean isContains1 = lotto.contains(number1);
+        boolean isContains2 = lotto.contains(number2);
+
+        // then
+        assertThat(isContains1).isTrue();
+        assertThat(isContains2).isFalse();
     }
 }

@@ -46,5 +46,13 @@ public class Lotto {
         }
     }
 
+    public int compare(Lotto other) {
+        return 0;
+    }
+
+    public boolean contains(Integer number) {
+        return false;
+    }
+
     // TODO: 추가 기능 구현
 }
