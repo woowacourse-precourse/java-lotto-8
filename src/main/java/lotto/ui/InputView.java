@@ -1,0 +1,21 @@
+package lotto.ui;
+
+import camp.nextstep.edu.missionutils.Console;
+
+public class InputView {
+
+    public String purchaseAmount() {
+        System.out.println("구입금액을 입력해 주세요.");
+        return Console.readLine();
+    }
+
+    public String drawNumbers() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        return Console.readLine();
+    }
+
+    public String drawBonusNumber() {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        return Console.readLine();
+    }
+}
