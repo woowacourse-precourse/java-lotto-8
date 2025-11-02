@@ -41,11 +41,13 @@ public class LottoController {
         Map<LottoRank, Integer> lottoResult = lottoWinService.getWinningResult(
                 bonusNumber, winningNumbers, purchasedLottos);
 
+        // TODO: 당첨 내역 출력
+        outputView.showWinningResult(lottoResult);
+
         // 수익률 집계
         double rateOfReturn = lottoWinService.rateOfReturn(money, lottoResult);
 
-        // TODO: 당첨 내역 출력
-
         // TODO: 수익률 출력
+        outputView.showReturnOfRate(rateOfReturn);
     }
 }

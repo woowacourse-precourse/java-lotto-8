@@ -36,4 +36,12 @@ public enum LottoRank {
     public int getPrize() {
         return this.prize;
     }
+
+    public String getPrizeToStrong() {
+        return String.format("%,d", this.prize);
+    }
+
+    public int getMatchingCount() {
+        return this.matchingCount;
+    }
 }
