@@ -42,4 +42,8 @@ public enum Rank {
         }
         return NONE;
     }
+
+    public String getDescription() {
+        return description;
+    }
 }

@@ -30,10 +30,6 @@ public class LottoResult {
         return counts;
     }
 
-    public int getCountByRank(Rank rank) {
-        return rankCounts.get(rank);
-    }
-
     public long calculateTotalPrize() {
         long total = 0;
         for (Rank rank : rankCounts.keySet()) {
@@ -45,6 +41,10 @@ public class LottoResult {
     public double calculateProfitRate(int purchaseAmount) {
         double rate = (double) calculateTotalPrize() / purchaseAmount * 100;
         return Math.round(rate * 10) / 10.0;
+    }
+
+    public int getCountByRank(Rank rank) {
+        return rankCounts.get(rank);
     }
 }
 
