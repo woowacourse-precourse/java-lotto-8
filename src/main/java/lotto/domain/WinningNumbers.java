@@ -30,4 +30,11 @@ public class WinningNumbers {
         }
     }
 
+    public WinningRules checkWin(Lotto issuedLotto) {
+        int matchCount = baseNumbers.countMatchesWith(issuedLotto);
+        boolean bonusMatch = issuedLotto.contains(bonusNumber);
+
+        return WinningRules.valueOf(matchCount, bonusMatch);
+    }
+    
 }

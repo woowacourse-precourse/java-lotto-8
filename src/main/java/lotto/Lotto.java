@@ -51,12 +51,19 @@ public class Lotto {
         }
     }
 
-    public boolean contains(int bonus) {
+    public boolean contains(int otherNumber) {
         for (Integer number : numbers) {
-            if (number == bonus) {
+            if (number == otherNumber) {
                 return true;
             }
         }
         return false;
+    }
+
+    public int countMatchesWith(Lotto other) {
+        long matchCount = this.numbers.stream()
+                .filter(other::contains)
+                .count();
+        return (int) matchCount;
     }
 }

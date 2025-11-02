@@ -1,5 +1,6 @@
 package lotto;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -34,5 +35,23 @@ class LottoTest {
     void 로또_번호가_중복_없는_6개인_경우_정상_생성() {
         assertThatCode(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6)))
                 .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("두 개의 로또를 비교하여 일치하는 번호의 갯수를 정상 반환")
+    void 두_개의_로또를_비교하여_일치하는_번호의_갯수를_정상_반환() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        Lotto compareLotto1 = new Lotto(List.of(1, 2, 3, 7, 8, 9));
+        Lotto compareLotto2 = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto compareLotto3 = new Lotto(List.of(31, 32, 33, 34, 35, 36));
+
+        int match3 = lotto.countMatchesWith(compareLotto1);
+        int match6 = lotto.countMatchesWith(compareLotto2);
+        int match0 = lotto.countMatchesWith(compareLotto3);
+
+        assertThat(match3).isEqualTo(3);
+        assertThat(match6).isEqualTo(6);
+        assertThat(match0).isEqualTo(0);
     }
 }
