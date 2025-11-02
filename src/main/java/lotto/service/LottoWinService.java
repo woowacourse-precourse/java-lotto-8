@@ -23,8 +23,7 @@ public class LottoWinService {
 
         Map<LottoRank, Integer> rankResult = new HashMap<>();
 
-        for (int lottoIndex = 0; lottoIndex < lottos.size(); lottoIndex++) {
-            Lotto lotto = lottos.get(lottoIndex);
+        for (Lotto lotto : lottos) {
             List<Integer> lottoNumber = lotto.get();
 
             int winningCount = matcher.countWinningNumber(lottoNumber);
@@ -54,7 +53,7 @@ public class LottoWinService {
 
         for (Map.Entry<LottoRank, Integer> rankEntry : winningResult.entrySet()) {
             LottoRank rank = rankEntry.getKey();
-            
+
             int prizeMoney = rank.getPrize();
             int count = rankEntry.getValue();
 
