@@ -42,6 +42,6 @@ public class LottoService {
     private Lotto getRandomOne() {
         List<Integer> randomNumbers = Randoms.pickUniqueNumbersInRange(
                 MINIMUM_NUMBER, MAXIMUM_NUMBER, LOTTO_NUMBER_COUNT);
-        return new Lotto(randomNumbers);
+        return new Lotto(new ArrayList<>(randomNumbers));
     }
 }
