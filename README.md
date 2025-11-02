@@ -326,8 +326,7 @@ lotto
 └─ adapter
     ├─ console
     │   ├─ ConsoleInputAdapter      // InputPort 구현
-    │   ├─ ConsoleOutputAdapter     // OutputPort 구현
-    │   └─ messages                 
+    │   └─ ConsoleOutputAdapter     // OutputPort 구현
     ├─ parser
     │   └─ StringInputParser
     └─ random
