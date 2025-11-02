@@ -23,7 +23,7 @@ public class AppConfig {
     }
 
     public static Input retry(Input input) {
-        return new RetryProxyInput(input);
+        return new RetryInput(input);
     }
 
     public static Input getPurchaseAmountInput() {

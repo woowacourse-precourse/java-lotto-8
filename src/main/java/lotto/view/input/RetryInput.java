@@ -1,10 +1,10 @@
 package lotto.view.input;
 
-public class RetryProxyInput implements Input {
+public class RetryInput implements Input {
 
     private final Input target;
 
-    public RetryProxyInput(Input target) {
+    public RetryInput(Input target) {
         this.target = target;
     }
 
