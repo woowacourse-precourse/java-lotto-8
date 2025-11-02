@@ -45,10 +45,12 @@ public enum LottoRank {
         return NOTHING;
     }
 
-    public static LottoRank[] print(){
+    public static LottoRank[] print() {
         return Arrays.stream(values())
-            .filter(lottoRank -> lottoRank!=NOTHING)
-            .sorted(Comparator.comparingInt(a -> a.sameBallCount))
+            .filter(lottoRank -> lottoRank != NOTHING)
+            .sorted(Comparator
+                .comparingInt((LottoRank lottoRank) -> lottoRank.sameBallCount)
+                .thenComparing(lottoRank -> lottoRank.isBonusBallSame))
             .toArray(LottoRank[]::new);
     }
 
