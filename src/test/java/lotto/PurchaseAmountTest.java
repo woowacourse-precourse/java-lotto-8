@@ -1,0 +1,39 @@
+package lotto;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+
+class PurchaseAmountTest {
+
+    @DisplayName("금액이 1,000원 단위로 나누어떨어지는지 검증에 실패한다")
+    @Test
+    void 금액이_1000원_단위로_나누어떨어지는지_검증에_실패한다() {
+        assertThatThrownBy(() -> new PurchaseAmount(2100))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("금액이 0원이면 예외가 발생한다.")
+    @Test
+    void 금액이_0원이면_예외가_발생한다() {
+        assertThatThrownBy(() -> new PurchaseAmount(0))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("금액이 음수이면 예외가 발생한다.")
+    @Test
+    void 금액이_음수이면_예외가_발생한다() {
+        assertThatThrownBy(() -> new PurchaseAmount(-1000))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("금액이 정상적으로 생성된다.")
+    @Test
+    void 금액이_정상적으로_생성된다() {
+        assertThatCode(() -> new PurchaseAmount(2000))
+                .doesNotThrowAnyException();
+    }
+}
