@@ -1,6 +1,8 @@
 package lotto.view;
 
 import java.util.List;
+import java.util.Map;
+import lotto.domain.LottoRank;
 
 public class OutputView {
     public void requestPurchaseAmount() {
@@ -28,4 +30,30 @@ public class OutputView {
     public void requestBonusNumber() {
         System.out.println("\n보너스 번호를 입력해 주세요.");
     }
+
+    public void printLottoStatistics(Map<LottoRank, Integer> rankCounts) {
+        System.out.println("\n당첨 통계\n---");
+
+        printSingleRankResult(rankCounts, LottoRank.FIFTH);
+        printSingleRankResult(rankCounts, LottoRank.FOURTH);
+        printSingleRankResult(rankCounts, LottoRank.THIRD);
+        printSingleRankResult(rankCounts, LottoRank.SECOND);
+        printSingleRankResult(rankCounts, LottoRank.FIRST);
+    }
+
+
+    private void printSingleRankResult(Map<LottoRank, Integer> rankCounts, LottoRank rank) {
+        String formattedPrize = formatPrizeMoney(rank.getPrizeMoney());
+        String description = rank.getDescription();
+        int count = rankCounts.get(rank);
+
+        System.out.printf("%s (%s) - %d개\n", description, formattedPrize, count);
+    }
+
+    private String formatPrizeMoney(int money) {
+        // "%,d"가 1000단위 쉼표를 찍어줍니다.
+        String formattedNumber = String.format("%,d", money);
+        return formattedNumber + "원";
+    }
 }
+

@@ -78,6 +78,7 @@ public class LottoController {
     private void calculateLottoResult(PurchaseAmount purchaseAmount, PurchasedLottos purchasedLottos,
                                       WinningLotto winningLotto) {
         LottoResult lottoResult = purchasedLottos.calculateStatistics(winningLotto);
+        outputView.printLottoStatistics(lottoResult.getRankCounts());
     }
 
 }
