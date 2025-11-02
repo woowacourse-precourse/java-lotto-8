@@ -18,16 +18,20 @@ public class LottoService {
 
     public List<Lotto> createLottos(int amount) {
         List<Lotto> lottos = new ArrayList<>();
-        for (int i = 0; i < purchase(amount); i++) {
+        for (int i = 0; i < getQuantity(amount); i++) {
             lottos.add(createLotto(pickNumbers()));
         }
         return lottos;
     }
 
-
     public Lotto createLotto(List<Integer> numbers, int bonus) {
         validateLotto(numbers, bonus);
         return new Lotto(numbers);
+    }
+
+    public int getQuantity(int amount) {
+        validateAmount(amount);
+        return amount / Constant.MIN_AMOUNT;
     }
 
     private Lotto createLotto(List<Integer> numbers) {
@@ -37,11 +41,6 @@ public class LottoService {
     private List<Integer> pickNumbers() {
         return Randoms.pickUniqueNumbersInRange(Constant.MIN_BALL_NUMBER, Constant.MAX_BALL_NUMBER,
                 Constant.BALL_COUNT);
-    }
-
-    private int purchase(int amount) {
-        validateAmount(amount);
-        return amount / Constant.MIN_AMOUNT;
     }
 
     private void validateAmount(int amount) {
