@@ -44,7 +44,7 @@ public final class StringInputParser {
         Set<Integer> seen = new HashSet<>();
         for (String raw : tokens) {
             String t = raw.trim();
-            if (!isDigits(text)) { // 빈 토큰/문자/부호/콤마 섞임 거부
+            if (!isDigits(t)) { // 빈 토큰/문자/부호/콤마 섞임 거부
                 throw new IllegalArgumentException(MSG_WIN_SIX_FORMAT);
             }
             int n = parseIntStrict(t);

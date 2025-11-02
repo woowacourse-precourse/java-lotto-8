@@ -50,7 +50,7 @@ class LottoGeneratorTest {
 
             Lottos lottos = gen.generate(3);
 
-            assertThat(lottos.size()).isEqualTo(3);
+            assertThat(lottos.count()).isEqualTo(3);
             for (Lotto t : lottos.view()) {
                 assertThat(t.numbersView()).hasSize(6);
             }
