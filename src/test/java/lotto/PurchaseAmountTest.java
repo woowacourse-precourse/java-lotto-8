@@ -3,6 +3,7 @@ package lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -35,5 +36,15 @@ class PurchaseAmountTest {
     void 금액이_정상적으로_생성된다() {
         assertThatCode(() -> new PurchaseAmount(2000))
                 .doesNotThrowAnyException();
+    }
+
+    @DisplayName("로또의 갯수를 반환한다.")
+    @Test
+    void 로또의_갯수를_반환한다() {
+        // given
+        PurchaseAmount purchaseAmount= new PurchaseAmount(3000);
+
+        // when & then
+        assertThat(purchaseAmount.getLottoCount()).isEqualTo(3);
     }
 }
