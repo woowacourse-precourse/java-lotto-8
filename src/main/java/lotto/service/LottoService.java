@@ -24,7 +24,7 @@ public class LottoService {
         return lottos;
     }
 
-    public void validateNumber(int number) {
+    public void validateBonusRange(int number) {
         if (number < 1 || number > 45) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호가 유효한 범위가 아닙니다.");
         }
@@ -46,7 +46,7 @@ public class LottoService {
         }
     }
     public void validateBonusNumber(List<Integer> numbers, int number){
-        validateNumber(number);
+        validateBonusRange(number);
         if(numbers.contains(number)){
             throw new IllegalArgumentException("[ERROR] 보너스 번호가 당첨 번호에 중복되지 않아야합니다.");
         }
