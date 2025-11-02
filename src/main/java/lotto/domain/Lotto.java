@@ -1,12 +1,11 @@
 package lotto.domain;
 
 
-import lotto.exception.LottoError;
+import lotto.exception.InputError;
+import lotto.exception.InvalidInputException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 import java.util.List;
 
@@ -64,13 +63,13 @@ public class Lotto {
 
     private void validateNumbersNotNull(List<Integer> numbers) {
         if (numbers == null) {
-            throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_NULL_INVALID.getMessage());
+            throw new InvalidInputException(InputError.LOTTO_NULL.getMessage());
         }
     }
 
     private void validateNumbersSizeIsSix(List<Integer> numbers) {
         if (numbers.size() != LOTTO_NUMBER_SIZE) {
-            throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_SIZE_INVALID.getMessage());
+            throw new InvalidInputException(InputError.LOTTO_SIZE.getMessage());
         }
     }
 
@@ -78,7 +77,7 @@ public class Lotto {
         boolean hasOutOfRangeNumber = numbers.stream()
                 .anyMatch(number -> number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX);
         if (hasOutOfRangeNumber) {
-            throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_RANGE_INVALID.getMessage());
+            throw new InvalidInputException(InputError.LOTTO_RANGE.getMessage());
         }
     }
 
@@ -86,7 +85,7 @@ public class Lotto {
         Set<Integer> uniqueNumbers = new HashSet<>();
         for (Integer number : numbers) {
             if (!uniqueNumbers.add(number)) {
-                throw new IllegalArgumentException(LottoError.LOTTO_NUMBER_DUPLICATED.getMessage());
+                throw new InvalidInputException(InputError.LOTTO_DUPLICATE.getMessage());
             }
         }
     }
