@@ -44,9 +44,7 @@ public class LottoController {
         while (true) {
             try {
                 numbers = LottoNumberParser.parser(inputLotto);
-                Lotto myLotto= new Lotto(numbers);
-                Validator.lottoNumberValidate(myLotto);
-                return myLotto;
+                return new Lotto(numbers);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
                 inputLotto = inputView.inputNumbers();

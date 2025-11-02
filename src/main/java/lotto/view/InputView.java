@@ -55,7 +55,7 @@ public class InputView {
     }
 
     private void validateLottoFormat(String input) {
-        if (!input.matches("^[0-9,]+$")) {
+        if (!input.matches("^[0-9,\\s]+$")) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 숫자와 쉼표(,)만 포함해야 합니다.");
         }
     }
