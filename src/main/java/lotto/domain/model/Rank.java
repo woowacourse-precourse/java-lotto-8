@@ -1,19 +1,23 @@
 package lotto.domain.model;
 
+import java.util.Arrays;
+
 public enum Rank {
-    FIRST (2_000_000_000L, true),
-    SECOND(   30_000_000L, true),
-    THIRD (    1_500_000L, true),
-    FOURTH(       50_000L, true),
-    FIFTH (        5_000L, true),
-    MISS  (             0L, false);
+    FIRST(6, false, 2_000_000_000L),
+    SECOND(5, true, 30_000_000L),
+    THIRD(5, false, 1_500_000L),
+    FOURTH(4, false, 50_000L),
+    FIFTH(3, false, 5_000L),
+    MISS(0, false, 0L);
 
+    private final int matchCount;
+    private final boolean requiresBonus;
     private final long prize;
-    private final boolean winning;
 
-    Rank(long prize, boolean winning) {
+    Rank(int matchCount, boolean requiresBonus, long prize) {
+        this.matchCount = matchCount;
+        this.requiresBonus = requiresBonus;
         this.prize = prize;
-        this.winning = winning;
     }
 
     public long prize() {
@@ -21,15 +25,14 @@ public enum Rank {
     }
 
     public boolean isWinning() {
-        return winning;
+        return this != MISS;
     }
 
-    public static Rank from(int matchCount, boolean bonusMatch) {
-        if (matchCount == 6) return FIRST;
-        if (matchCount == 5 && bonusMatch) return SECOND;
-        if (matchCount == 5) return THIRD;
-        if (matchCount == 4) return FOURTH;
-        if (matchCount == 3) return FIFTH;
-        return MISS;
+    public static Rank from(int matchCount, boolean bonusMatched) {
+        return Arrays.stream(values())
+                .filter(rank -> rank.matchCount == matchCount)
+                .filter(rank -> !rank.requiresBonus || bonusMatched)
+                .findFirst()
+                .orElse(MISS);
     }
 }
