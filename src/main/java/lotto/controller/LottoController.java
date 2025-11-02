@@ -3,6 +3,7 @@ package lotto.controller;
 import lotto.Error.Error;
 import lotto.model.Lotto;
 import lotto.model.LottoMatch;
+import lotto.model.LottoRank;
 import lotto.model.LottoResult;
 import lotto.service.LottoService;
 import lotto.validator.InputValidator;
@@ -10,6 +11,7 @@ import lotto.view.Input;
 import lotto.view.Output;
 
 import java.util.List;
+import java.util.Map;
 
 public class LottoController {
     private final LottoService lottoService;
@@ -22,13 +24,19 @@ public class LottoController {
     public void run() {
         try {
             int amount = validateAmount();
-            LottoResult result = matches().getLottoResult(purchaseLottos(amount));
+            List<Lotto> lottos = purchaseLottos(amount);
+            LottoResult result = createLottoResult(lottos);
 
             Output.printResult(result.removeNone(), result.revenue(amount));
         } catch (IllegalArgumentException e) {
             System.err.println(e.getMessage());
             throw e;
         }
+    }
+
+    private LottoResult createLottoResult(List<Lotto> lottos) {
+        Map<LottoRank, Integer> result = matches().getLottoResult((lottos));
+        return new LottoResult(result);
     }
 
     private LottoMatch matches() {
