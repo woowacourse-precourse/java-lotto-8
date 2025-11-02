@@ -32,4 +32,8 @@ public enum Rank {
 
         return NONE;
     }
+
+    public long addPrize(long currentPrize) {
+        return currentPrize + this.prize;
+    }
 }
