@@ -31,8 +31,4 @@ public class Payment {
     public int getAmount() {
         return amount;
     }
-    
-    public int getLottoCount() {
-        return amount / LOTTO_PRICE;
-    }
 }

@@ -42,12 +42,4 @@ class PaymentTest {
         assertThatThrownBy(() -> new Payment(-1000))
                 .isInstanceOf(IllegalArgumentException.class);
     }
-
-    @DisplayName("로또 구매 개수를 계산한다.")
-    @Test
-    void 로또_구매_개수를_계산한다() {
-        Payment payment = new Payment(8000);
-        assertThat(payment.getLottoCount()).isEqualTo(8);
-    }
 }
-
