@@ -28,7 +28,7 @@ public class LottoShop {
     }
 
     public void useTickets(int count) {
-        lottoService.generateTickets(count, () -> Randoms.pickUniqueNumbersInRange(LOTTO_NUMBER_MIN,LOTTO_NUMBER_MAX,LOTTO_NUMBER_COUNT));
+        lottoService.generateTickets(count, () -> Randoms.pickUniqueNumbersInRange(LOTTO_NUMBER_MIN, LOTTO_NUMBER_MAX, LOTTO_NUMBER_COUNT));
     }
 
 }
