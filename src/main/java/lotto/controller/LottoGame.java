@@ -28,6 +28,8 @@ public class LottoGame {
         WinningLotto winningLotto = getWinningLottoWithBonus();
 
         Statistics statistics = new Statistics(userLottos, winningLotto);
+        outputView.printStatistics(statistics);
+        outputView.printProfitRate(statistics, purchaseAmount);
     }
 
     private WinningLotto getWinningLottoWithBonus() {
