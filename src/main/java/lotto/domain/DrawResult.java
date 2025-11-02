@@ -26,4 +26,23 @@ public class DrawResult {
         return drawResultMap.get(winningRules);
     }
 
+    public double calculateProfitRateBy(PurchaseAmount amount) {
+        long totalPrize = getTotalPrize();
+        int totalAmount = amount.getValue();
+
+        return (double) totalPrize / totalAmount;
+    }
+
+    public long getTotalPrize() {
+        long totalPrize = 0;
+
+        for (WinningRules rule : drawResultMap.keySet()) {
+            int count = drawResultMap.get(rule);
+            int prize = rule.getPrize();
+            totalPrize += (long) count * prize;
+        }
+
+        return totalPrize;
+    }
+
 }

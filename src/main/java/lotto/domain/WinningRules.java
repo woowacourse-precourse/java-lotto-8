@@ -31,4 +31,7 @@ public enum WinningRules {
                 .orElse(NO_WIN);
     }
 
+    public int getPrize() {
+        return prize;
+    }
 }

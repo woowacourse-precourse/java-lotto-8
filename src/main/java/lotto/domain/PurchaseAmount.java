@@ -69,4 +69,8 @@ public class PurchaseAmount {
     public int calculateQuantity() {
         return amount / LottoPolicy.TICKET_PRICE;
     }
+
+    public int getValue() {
+        return amount;
+    }
 }

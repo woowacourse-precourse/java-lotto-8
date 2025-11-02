@@ -60,4 +60,53 @@ public class DrawResultTest {
         assertThat(fifthCount).isEqualTo(1);
         assertThat(noWinCount).isEqualTo(1);
     }
+
+    @Test
+    @DisplayName("총 상금 집계를 정상 수행")
+    void 총_상금_집계를_정상_수행() {
+        DrawResult result = DrawResult.create();
+        for (int i = 0; i < 10; i++) {
+            result.addWinner(WinningRules.FIRST);
+        }
+        result.addWinner(WinningRules.FOURTH);
+        result.addWinner(WinningRules.FIFTH);
+
+        long totalPrize = result.getTotalPrize();
+
+        assertThat(totalPrize).isEqualTo(20_000_055_000L);
+    }
+
+    @Test
+    @DisplayName("총 상금이 0원인 경우 0을 반환")
+    void 총_상금이_0원인_경우_0을_반환() {
+        DrawResult result = DrawResult.create();
+
+        long totalPrize = result.getTotalPrize();
+
+        assertThat(totalPrize).isZero();
+    }
+
+    @Test
+    @DisplayName("총 수익률 계산을 정상 수행")
+    void 총_수익률_계산을_정상_수행() {
+        DrawResult result = DrawResult.create();
+        result.addWinner(WinningRules.FIFTH);
+
+        PurchaseAmount amount = PurchaseAmount.from("10000");
+
+        double profitRae = result.calculateProfitRateBy(amount);
+
+        assertThat(profitRae).isEqualTo(0.5);
+    }
+
+    @Test
+    @DisplayName("총 상금이 0원인 경우 수익률 0을 반환")
+    void 총_상금이_0원인_경우_수익률_0을_반환() {
+        DrawResult result = DrawResult.create();
+        PurchaseAmount amount = PurchaseAmount.from("10000");
+
+        double profitRate = result.calculateProfitRateBy(amount);
+
+        assertThat(profitRate).isZero();
+    }
 }
