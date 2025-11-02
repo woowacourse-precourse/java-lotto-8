@@ -1,5 +1,6 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.*;
@@ -12,6 +13,22 @@ public class Application {
     }
 
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        System.out.println("구입금액을 입력해 주세요");
+        String price = Console.readLine();
+        int loopCount = Integer.parseInt(price)/1000;
+
+        System.out.println("\n" + loopCount + "개를 구매했습니다.");
+        List<List<Integer>> list = new ArrayList<>();
+        for (int i = 0; i < loopCount; i++) {
+            list.add(generateRandomNums());
+            System.out.println(list.get(i));
+        }
+
+//        System.out.println("당첨 번호를 입력해 주세요.");
+//        List<String> winNums = List.of(Console.readLine().split(","));
+//
+//        System.out.println("보너스 번호를 입력해 주세요.");
+//        String additionalNum = Console.readLine();
+
     }
 }
