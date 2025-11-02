@@ -9,17 +9,21 @@ public final class WinningNumbers {
     private final int bonus;
 
     public WinningNumbers(List<Integer> numbers, int bonus) {
-        this.winning = new Lotto(numbers);
+        try {
+            this.winning = new Lotto(numbers);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(e.getMessage().replace("로또 번호", "당첨 번호"));
+        }
         validateBonus(bonus, winning.numbers());
         this.bonus = bonus;
     }
 
     private void validateBonus(int bonus, List<Integer> winningNumbers) {
         if (bonus < 1 || bonus > 45) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
         if (winningNumbers.contains(bonus)) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복되지 않아야 합니다.");
         }
     }
 

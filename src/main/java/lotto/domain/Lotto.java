@@ -21,7 +21,7 @@ public class Lotto {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
         if (hasDuplicate(numbers)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호에는 중복이 없어야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않아야 합니다.");
         }
     }
     private boolean hasOutOfRange(List<Integer> numbers) {
