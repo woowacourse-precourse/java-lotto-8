@@ -37,6 +37,10 @@ public enum LottoRank {
         return matchCount;
     }
 
+    public int getPrize() {
+        return prize;
+    }
+
     public String getMessage() {
         String prizeFormatted = String.format(Constant.RANK_PRIZE_FORMAT, prize);
 

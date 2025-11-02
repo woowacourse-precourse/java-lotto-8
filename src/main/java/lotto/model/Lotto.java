@@ -21,4 +21,9 @@ public class Lotto {
     public Set<Integer> toSet() {
         return new HashSet<>(sort());
     }
+
+    @Override
+    public String toString() {
+        return sort().toString();
+    }
 }

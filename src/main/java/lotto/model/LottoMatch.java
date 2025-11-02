@@ -11,14 +11,14 @@ public class LottoMatch {
         this.bonus = bonus;
     }
 
-    public Map<LottoRank, Integer> getLottoResult(List<Lotto> lottos) {
+    public LottoResult getLottoResult(List<Lotto> lottos) {
         Map<LottoRank, Integer> rankPouch = initRankPouch();
 
         lottos.forEach(lotto -> {
             LottoRank rank  = judgeRank(lotto);
             rankPouch.put(rank, rankPouch.get(rank) + 1);
         });
-        return rankPouch;
+        return new LottoResult(rankPouch);
     }
 
 
@@ -36,9 +36,9 @@ public class LottoMatch {
 
     private Map<LottoRank, Integer> initRankPouch() {
         Map<LottoRank, Integer> rankPouch = new EnumMap<>(LottoRank.class);
-        for (LottoRank rank : LottoRank.values()) {
-            rankPouch.put(rank, 0);
-        }
+        Arrays.stream(LottoRank.values())
+              .forEach(lottoRank ->rankPouch.put(lottoRank, 0));
+
         return rankPouch;
     }
 }
