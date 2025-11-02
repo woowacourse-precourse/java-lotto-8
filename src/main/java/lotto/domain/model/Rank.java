@@ -43,4 +43,8 @@ public enum Rank {
     public String getMessageFormat() {
         return messageFormat;
     }
+
+    public int getPrize() {
+        return prize;
+    }
 }
