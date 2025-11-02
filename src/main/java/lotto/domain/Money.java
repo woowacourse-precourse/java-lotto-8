@@ -25,7 +25,7 @@ public record Money(int amount) {
 
     private void validateThousandUnit(int amount) {
         if (amount % PRICE_PER_TICKET != 0) {
-            throw new IllegalArgumentException("{ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
         }
     }
 }
