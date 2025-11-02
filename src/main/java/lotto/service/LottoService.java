@@ -9,6 +9,7 @@ import lotto.domain.LottoNumber;
 import lotto.domain.PurchaseAmount;
 import lotto.dto.LottoDto;
 import lotto.util.Configs;
+import lotto.util.ExceptionMessages;
 import lotto.util.InputValidator;
 
 public class LottoService {
@@ -44,6 +45,25 @@ public class LottoService {
         } catch (IllegalArgumentException e) {
             throw e;
         }
+    }
+
+    private int checkBonusNumber(String input) {
+        InputValidator.validateNumeric(input);
+        LottoNumber bonusNumber = new LottoNumber(input);
+        return bonusNumber.getNumber();
+    }
+
+    private void checkDuplicateWinningNumbers(LottoDto lottoDto, int bonusNumber) {
+        List<Integer> winningNumbers = lottoDto.getNumbers();
+        if(winningNumbers.contains(bonusNumber)){
+            throw new IllegalArgumentException(ExceptionMessages.BONUS_NUMBER_DUPLICATED.get());
+        }
+    }
+
+    public int enterBonusNumber(LottoDto lottoDto, String input){
+        int bonusNumber = checkBonusNumber(input);
+        checkDuplicateWinningNumbers(lottoDto, bonusNumber);
+        return bonusNumber;
     }
 }
 

@@ -68,4 +68,19 @@ public class LottoServiceTest {
         }
     }
 
+    @DisplayName("보너스 번호 입력 처리 확인")
+    @Nested
+    class bonusNumberTest {
+
+        @DisplayName("입력한 로또 숫자와 겹치는 경우")
+        @Test
+        void duplicateBonusNumber() {
+            LottoDto lottoDto = lottoService.enterWinningNumber("1,2,3,4,5,6");
+            assertThatThrownBy(() -> {
+                lottoService.enterBonusNumber(lottoDto, "2");
+            }).isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining(ExceptionMessages.BONUS_NUMBER_DUPLICATED.get());
+        }
+
+    }
 }
