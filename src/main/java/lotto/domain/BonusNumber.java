@@ -1,11 +1,9 @@
 package lotto.domain;
 
-import java.util.List;
 import lotto.common.ErrorMessage;
 import lotto.common.LottoConstants;
 
 public class BonusNumber {
-    private static final int BONUS_NUMBER_COUNT = 1;
 
     private final int number;
 
