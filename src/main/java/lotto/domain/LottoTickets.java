@@ -1,7 +1,8 @@
 package lotto.domain;
 
+import lotto.exception.InputError;
+import lotto.exception.InvalidInputException;
 import java.util.List;
-import lotto.exception.WinningLottoError;
 
 public class LottoTickets {
 
@@ -22,7 +23,7 @@ public class LottoTickets {
 
     private static void validateLottoAndBonusNumberNotNull(List<Lotto> tickets) {
         if (tickets == null) {
-            throw new IllegalArgumentException(WinningLottoError.LOTTO_NULL_INVALID.getMessage());
+            throw new InvalidInputException(InputError.TICKETS_NULL.getMessage());
         }
     }
 }

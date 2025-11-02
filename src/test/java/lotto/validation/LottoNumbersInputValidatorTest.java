@@ -10,19 +10,21 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class LottoNumbersInputValidatorTest {
 
+    private final LottoNumbersInputValidator inputValidator = new LottoNumbersInputValidator();
+
     // 예외 케이스
     @Test
     @DisplayName("로또 번호 입력에 null이 들어오면 예외가 발생한다.")
     void numbersInput_null_throwsException() {
         // when & then
-        assertThatThrownBy(() -> LottoNumbersInputValidator.validate(null))
+        assertThatThrownBy(() -> inputValidator.validate(null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("로또 번호 입력에 빈 문자열이 들어오면 예외가 발생한다.")
     void numbersInput_empty_throwsException() {
-        assertThatThrownBy(() -> LottoNumbersInputValidator.validate(""))
+        assertThatThrownBy(() -> inputValidator.validate(""))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -30,7 +32,7 @@ public class LottoNumbersInputValidatorTest {
     @ValueSource(strings = {" ", "  ", "   ", "\t", "\n"})
     @DisplayName("로또 번호 입력에 공백만 있는 문자열이 들어오면 예외가 발생한다.")
     void numbersInput_blank_throwsException(String numbersInput) {
-        assertThatThrownBy(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatThrownBy(() -> inputValidator.validate(numbersInput))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -44,7 +46,7 @@ public class LottoNumbersInputValidatorTest {
     })
     @DisplayName("로또 번호 입력에 공백이 섞여 있으면 예외가 발생한다.")
     void numbersInput_containsSpace_throwsException(String numbersInput) {
-        assertThatThrownBy(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatThrownBy(() -> inputValidator.validate(numbersInput))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -58,7 +60,7 @@ public class LottoNumbersInputValidatorTest {
     })
     @DisplayName("로또 번호 입력에 숫자가 아닌 값이 들어오면 예외가 발생한다.")
     void numbersInput_notNumber_throwsException(String numbersInput) {
-        assertThatThrownBy(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatThrownBy(() -> inputValidator.validate(numbersInput))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -72,7 +74,7 @@ public class LottoNumbersInputValidatorTest {
     })
     @DisplayName("로또 번호 입력에 6개가 아닌 개수가 들어오면 예외가 발생한다.")
     void numbersInput_lessThanSix_throwsException(String numbersInput) {
-        assertThatThrownBy(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatThrownBy(() -> inputValidator.validate(numbersInput))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -86,7 +88,7 @@ public class LottoNumbersInputValidatorTest {
     })
     @DisplayName("로또 번호 입력에 1 이상 45 이하가 아닌 값이 들어오면 예외가 발생한다.")
     void numbersInput_outOfRangeOneToFortyFive_throwsException(String numbersInput) {
-        assertThatThrownBy(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatThrownBy(() -> inputValidator.validate(numbersInput))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -100,7 +102,7 @@ public class LottoNumbersInputValidatorTest {
     })
     @DisplayName("로또 번호 입력에 중복된 번호가 들어오면 예외가 발생한다.")
     void numbersInput_duplicate_throwsException(String numbersInput) {
-        assertThatThrownBy(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatThrownBy(() -> inputValidator.validate(numbersInput))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -115,7 +117,7 @@ public class LottoNumbersInputValidatorTest {
     })
     @DisplayName("로또 번호 입력이 정확히 6개면 통과된다")
     void numbersInput_sizeIsSix_passes(String numbersInput) {
-        assertThatCode(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatCode(() -> inputValidator.validate(numbersInput))
                 .doesNotThrowAnyException();
     }
 
@@ -129,7 +131,7 @@ public class LottoNumbersInputValidatorTest {
     })
     @DisplayName("로또 번호 입력에 1 이상 45 이하의 값만 있으면 통과된다")
     void numbersInput_inRangeOneToFortyFive_passes(String numbersInput) {
-        assertThatCode(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatCode(() -> inputValidator.validate(numbersInput))
                 .doesNotThrowAnyException();
     }
 
@@ -143,7 +145,7 @@ public class LottoNumbersInputValidatorTest {
     })
     @DisplayName("로또 번호 입력에 중복된 번호가 없으면 통과된다")
     void numbersInput_notDuplicate_passes(String numbersInput) {
-        assertThatCode(() -> LottoNumbersInputValidator.validate(numbersInput))
+        assertThatCode(() -> inputValidator.validate(numbersInput))
                 .doesNotThrowAnyException();
     }
 }

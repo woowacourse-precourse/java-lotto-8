@@ -17,7 +17,7 @@ public class LottoSettlementServiceTest {
     private static final long ANY_TOTAL_REWARD = 1_000_000L;
     private static final double EXPECTED_YIELD_ZERO = 0.0;
 
-    private final LottoSettlementService lottoSettlementService = new LottoSettlementService();
+    private final LottoGameLogicService gameLogicService = new LottoGameLogicService();
 
     @ParameterizedTest
     @MethodSource("provideRankCounts")
@@ -27,7 +27,7 @@ public class LottoSettlementServiceTest {
             long reward
     ) {
         // when
-        long total = lottoSettlementService.calculateTotalReward(rankCounts);
+        long total = gameLogicService.calculateTotalReward(rankCounts);
         // then
         assertThat(total).isEqualTo(reward);
     }
@@ -41,7 +41,7 @@ public class LottoSettlementServiceTest {
             double expectedYield
     ) {
         // when
-        double yield = lottoSettlementService.calculateYield(purchaseAmount, totalReward);
+        double yield = gameLogicService.calculateYield(purchaseAmount, totalReward);
         // then
         assertThat(yield).isEqualTo(expectedYield);
     }
@@ -50,7 +50,7 @@ public class LottoSettlementServiceTest {
     @DisplayName("구매 금액이 0이면 수익률은 0.0이다")
     void yield_whenPurchaseAmountIsZero_returnsZero() {
         // when
-        double yield = lottoSettlementService.calculateYield(PURCHASE_AMOUNT_ZERO, ANY_TOTAL_REWARD);
+        double yield = gameLogicService.calculateYield(PURCHASE_AMOUNT_ZERO, ANY_TOTAL_REWARD);
         // then
         assertThat(yield).isEqualTo(EXPECTED_YIELD_ZERO);
     }
