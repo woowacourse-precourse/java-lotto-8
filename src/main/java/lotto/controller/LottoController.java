@@ -21,29 +21,36 @@ public class LottoController {
     }
 
     public void run() {
-        try {
-            int purchaseAmount = inputView.inputPurchaseAmount();
-
-            List<Lotto> lottos = lottoService.buy(purchaseAmount);
-            outputView.outputPurchasedLottos(lottos);
-
-            WinningNumbers winningNumbers = getWinningNumbers();
-
-            Result result = lottoService.evaluate(lottos, winningNumbers);
-
-            outputView.outputStatisticsHeader();
-            outputView.outputStatistics(result);
-
-            String profit = lottoService.profitPercent(result, purchaseAmount);
-            outputView.outputProfit(profit);
-        } catch (IllegalArgumentException ex) {
-            outputView.outputError(ex.getMessage());
+        int purchaseAmount;
+        List<Lotto> lottos;
+        while (true) {
+            try {
+                purchaseAmount = inputView.inputPurchaseAmount();
+                lottos = lottoService.buy(purchaseAmount);
+                break;
+            } catch (IllegalArgumentException ex) {
+                outputView.outputError(ex.getMessage());
+            }
         }
-    }
+        outputView.outputPurchasedLottos(lottos);
 
-    private WinningNumbers getWinningNumbers() {
-        List<Integer> winning = inputView.inputWinningNumbers();
-        int bonus = inputView.inputBonusNumber();
-        return new WinningNumbers(winning, bonus);
+        WinningNumbers winningNumbers;
+        while (true) {
+            try {
+                List<Integer> winning = inputView.inputWinningNumbers();
+                int bonus = inputView.inputBonusNumber();
+                winningNumbers = new WinningNumbers(winning, bonus);
+                break;
+            } catch (IllegalArgumentException ex) {
+                outputView.outputError(ex.getMessage());
+            }
+        }
+
+        Result result = lottoService.evaluate(lottos, winningNumbers);
+        outputView.outputStatisticsHeader();
+        outputView.outputStatistics(result);
+
+        String profit = lottoService.profitPercent(result, purchaseAmount);
+        outputView.outputProfit(profit);
     }
 }
