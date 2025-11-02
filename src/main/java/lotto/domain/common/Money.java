@@ -16,10 +16,6 @@ public class Money implements Comparable<Money> {
         return new Money(BigDecimal.valueOf(money));
     }
 
-    public static Money from(double money) {
-        return new Money(BigDecimal.valueOf(money));
-    }
-
     public static Money zero() {
         return new Money(BigDecimal.ZERO);
     }

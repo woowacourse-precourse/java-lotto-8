@@ -18,8 +18,9 @@ public class PurchaseMoney {
         return profit.div(this.money).mul(FIXED_PROFIT_PERCENTAGE);
     }
 
-    public long purchaseAbleLottoTicketCount() {
-        return money.div(FIXED_TICKET_PRICE).longValue();
+    public Quantity purchaseAbleLottoTicketCount() {
+        Money divideMoney = money.div(FIXED_TICKET_PRICE);
+        return Quantity.from(divideMoney.longValue());
     }
 
     private boolean isRemain(Money money) {

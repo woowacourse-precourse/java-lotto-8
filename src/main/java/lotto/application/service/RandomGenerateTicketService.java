@@ -26,7 +26,7 @@ public class RandomGenerateTicketService implements GenerateTicketUseCase {
     @Override
     public long calculatePurchaseAbleLottoCount(long purchaseMoneyValue) {
         PurchaseMoney purchaseMoney = new PurchaseMoney(Money.from(purchaseMoneyValue));
-        return purchaseMoney.purchaseAbleLottoTicketCount();
+        return purchaseMoney.purchaseAbleLottoTicketCount().value();
     }
 
     @Override

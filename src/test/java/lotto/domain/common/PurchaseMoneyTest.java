@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.math.BigDecimal;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -20,8 +22,8 @@ class PurchaseMoneyTest {
     @DisplayName("수익률 계산")
     void 수익률_계산_테스트() {
         // give
-        PurchaseMoney purchaseMoney = createPurchaseMoney(8000);
-        Money profit = Money.from(5000);
+        PurchaseMoney purchaseMoney = createPurchaseMoney(8000L);
+        Money profit = Money.from(5000L);
         Money zero = Money.zero();
 
         // when
@@ -29,7 +31,7 @@ class PurchaseMoneyTest {
         Money calculateDamage = purchaseMoney.calculateProfit(zero);
 
         // then
-        assertThat(calculateProfit).isEqualTo(Money.from(62.5));
+        assertThat(calculateProfit.value().compareTo(BigDecimal.valueOf(62.5)) == 0).isTrue();
         assertThat(calculateDamage).isEqualTo(Money.zero());
     }
 
@@ -41,10 +43,10 @@ class PurchaseMoneyTest {
         PurchaseMoney purchaseMoney = createPurchaseMoney(n);
 
         // when
-        long purchaseAbleLottoTicketCount = purchaseMoney.purchaseAbleLottoTicketCount();
+        Quantity purchaseAbleLottoTicketCount = purchaseMoney.purchaseAbleLottoTicketCount();
 
         // then
-        assertThat(purchaseAbleLottoTicketCount).isEqualTo(n / 1000);
+        assertThat(purchaseAbleLottoTicketCount).isEqualTo(Quantity.from(n / 1000L));
 
     }
 
