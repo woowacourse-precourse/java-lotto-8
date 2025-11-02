@@ -9,6 +9,7 @@ public class LottoController {
     private final OutputView outputView = new OutputView();
     private final AmountCalculator amountCalculator = new AmountCalculator();
     private final LottoNumberParser lottoNumberParser = new LottoNumberParser();
+    private final LottoResult lottoResult = new LottoResult();
 
     public void run() {
         int amount = inputView.inputAmount();
@@ -24,11 +25,15 @@ public class LottoController {
         // 당첨 번호 입력
         String inputLotto = inputView.inputNumbers();
         List<Integer> input = lottoNumberParser.parser(inputLotto);
+        Lotto mylotto = new Lotto(input);
 
         // 보너스 번호 입력
         int bonusNumber = inputView.inputBonusNumber();
 
         // 당첨 통계 출력
+        List<LottoMatchResult> result = lottoResult.getResult(lottos, mylotto, bonusNumber);
+        outputView.result(result);
+
         // 수익률 출력
     }
 }
