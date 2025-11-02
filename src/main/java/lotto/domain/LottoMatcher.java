@@ -7,14 +7,14 @@ public class LottoMatcher {
 
     public static  HashMap<LottoRank, Integer> match(List<Lotto> lottos, WinningLotto winningLotto) {
         HashMap<LottoRank, Integer> result = new HashMap<>();
-        for (int i = 0; i < lottos.size(); i++) {
-            Lotto lotto = lottos.get(i);
+        for (Lotto lotto : lottos) {
             int matchCount = countMatchedNumbers(lotto, winningLotto);
             boolean bonusMatch = false;
             if (matchCount == 5) {
                 bonusMatch = isBonusMatched(lotto, winningLotto.getBonusNumber().getNumber());
             }
-            result.put(LottoRank.of(matchCount, bonusMatch), result.getOrDefault(LottoRank.of(matchCount, bonusMatch), 0) + 1);
+            LottoRank rank = LottoRank.of(matchCount, bonusMatch);
+            result.put(rank, result.getOrDefault(rank, 0) + 1);
         }
         return result;
     }
