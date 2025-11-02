@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * 로또 프로그램의 진입점 (Main 클래스)
- * 전체 실행 흐름:
+ * 전체 실행 흐름 :
  * 1. LottoMachine 생성
  * 2. LottoController 생성 후 run() 호출
  */
