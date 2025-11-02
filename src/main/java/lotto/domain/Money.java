@@ -5,6 +5,7 @@ public class Money {
     int amount;
 
     public Money(int amount) {
+        validate(amount);
         this.amount = amount;
     }
 
