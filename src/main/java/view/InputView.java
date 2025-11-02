@@ -22,13 +22,19 @@ public class InputView {
     private static final int MAX = 45;
 
     public int readPurchaseAmount() {
-        System.out.println(READ_PURCHASE_AMOUNT);
-        String input = Console.readLine();
-        System.out.println();
+        while (true) {
+            try {
+                System.out.println(READ_PURCHASE_AMOUNT);
+                String input = Console.readLine();
+                System.out.println();
 
-        readPurchaseAmountValidate(input);
+                readPurchaseAmountValidate(input);
 
-        return Integer.parseInt(input);
+                return Integer.parseInt(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private void readPurchaseAmountValidate(String input) {
@@ -55,15 +61,21 @@ public class InputView {
     }
 
     public Lotto readWinningLotto() {
-        System.out.println(READ_WINNING_NUMBERS);
-        String input = Console.readLine();
-        System.out.println();
+        while (true) {
+            try {
+                System.out.println(READ_WINNING_NUMBERS);
+                String input = Console.readLine();
+                System.out.println();
 
-        readWinningLottoValidate(input);
+                readWinningLottoValidate(input);
 
-        return new Lotto(Arrays.stream(input.split(DELIMITER))
-                .map(Integer::parseInt)
-                .toList());
+                return new Lotto(Arrays.stream(input.split(DELIMITER))
+                        .map(Integer::parseInt)
+                        .toList());
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private void readWinningLottoValidate(String input) {
@@ -75,13 +87,19 @@ public class InputView {
     }
 
     public int readBonusNumber() {
-        System.out.println(READ_BONUS_NUMBER);
-        String input = Console.readLine();
-        System.out.println();
+        while (true) {
+            try {
+                System.out.println(READ_BONUS_NUMBER);
+                String input = Console.readLine();
+                System.out.println();
 
-        readBonusNumberValidate(input);
+                readBonusNumberValidate(input);
 
-        return Integer.parseInt(input);
+                return Integer.parseInt(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private void readBonusNumberValidate(String input) {
