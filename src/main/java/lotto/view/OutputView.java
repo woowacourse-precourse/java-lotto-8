@@ -11,7 +11,6 @@ public class OutputView {
 
     public void printError(IllegalArgumentException e) {
         System.out.println(e.getMessage());
-        ;
     }
 
     public void printLottoCount(int lottoCount) {
@@ -19,8 +18,7 @@ public class OutputView {
     }
 
     public void printPurchasedLotto(List<Integer> numbers) {
-        System.out.println(numbers
-        );
+        System.out.println(numbers);
     }
 
     public void requestWinningNumber() {
@@ -51,7 +49,6 @@ public class OutputView {
     }
 
     private String formatPrizeMoney(int money) {
-        // "%,d"가 1000단위 쉼표를 찍어줍니다.
         String formattedNumber = String.format("%,d", money);
         return formattedNumber + "원";
     }

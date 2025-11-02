@@ -14,6 +14,7 @@ public class WinningLotto {
         Lotto.validateNumberFormat(bonusNumber);
         int parsedBonusNumber = Integer.parseInt(bonusNumber.trim());
         validateBonusNumber(parsedBonusNumber);
+        
         return parsedBonusNumber;
     }
 
