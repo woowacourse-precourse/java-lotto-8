@@ -1,7 +1,5 @@
 package lotto;
 
-import lotto.ui.InputView;
-import lotto.ui.OutputView;
 import lotto.service.LottoGame;
 
 public class Application {
