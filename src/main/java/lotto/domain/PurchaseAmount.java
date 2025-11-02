@@ -4,6 +4,7 @@ import lotto.exception.ErrorMessage;
 
 public class PurchaseAmount {
     private static final int LOTTO_PRICE = 1_000;
+    private static final int LOTTO_MAX_PRICE = 100_000;
 
     private final int purchaseAmount;
 
@@ -17,6 +18,10 @@ public class PurchaseAmount {
             throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_VALUE.getMessage());
         }
 
+        if (purchaseAmount > LOTTO_MAX_PRICE) {
+            throw new IllegalArgumentException(ErrorMessage.EXCEED_MAX_AMOUNT.getMessage());
+        }
+
         if (purchaseAmount % LOTTO_PRICE != 0) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_VALUE.getMessage());
         }
@@ -27,6 +32,7 @@ public class PurchaseAmount {
     }
 
     public double calculateProfitRate(int totalPrize) {
-        return (double) totalPrize / purchaseAmount * 100;
+        double rate = (double) totalPrize / purchaseAmount * 100;
+        return Math.round(rate * 10) / 10.0;
     }
 }

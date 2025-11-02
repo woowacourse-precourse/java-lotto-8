@@ -16,6 +16,7 @@ public enum ErrorMessage {
 
     //금액 관련
     INVALID_AMOUNT_VALUE("구입 금액은 양수이며 1,000의 배수여야 합니다."),
+    EXCEED_MAX_AMOUNT("구매 최대 금액은 100,000원 입니다."),
     ;
 
 
