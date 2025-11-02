@@ -17,7 +17,6 @@ public class PurchasedLottos {
             List<Integer> numbers = new ArrayList<>(
                     Randoms.pickUniqueNumbersInRange(Lotto.LOTTO_NUMBER_MIN, Lotto.LOTTO_NUMBER_MAX,
                             Lotto.LOTTO_NUMBER_COUNT));
-            numbers.sort(Integer::compareTo);
             lottos.add(new Lotto(numbers));
         }
     }
