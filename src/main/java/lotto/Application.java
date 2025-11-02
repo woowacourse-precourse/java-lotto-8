@@ -2,6 +2,8 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.PurchaseAmount;
+import lotto.view.InputView;
+import lotto.util.Parser;
 
 
 public class Application {
@@ -12,24 +14,12 @@ public class Application {
     private static PurchaseAmount readPurchaseAmount() {
         while (true) {
             try {
-                System.out.println("구입금액을 입력해 주세요.");
-                String line = Console.readLine();
-                int amount = readValidatedAmount(line);
-                return new PurchaseAmount(amount);
+                String line = InputView.readPurchaseAmountLine();
+                int raw = Parser.parseValidatedInt(line);
+                return new PurchaseAmount(raw);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
-        }
-    }
-
-    private static int readValidatedAmount(String input) {
-        String trimmed = input.trim();
-        if (trimmed.isEmpty()) throw new IllegalArgumentException("[ERROR] 숫자만 입력할 수 있습니다.");
-        if (trimmed.contains(".")) throw new IllegalArgumentException("[ERROR] 정수만 입력할 수 있습니다.");
-        try {
-            return Integer.parseInt(trimmed);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자만 입력할 수 있습니다.");
         }
     }
 }
