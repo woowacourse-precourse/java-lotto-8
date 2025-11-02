@@ -9,7 +9,9 @@ public enum ErrorMessages {
     IS_END_WITH_DELIMITER("당첨 번호 형식이 올바르지 않습니다."),
     LOTTO_INVALID_COUNT("로또 번호는 %d개여야 합니다."),
     LOTTO_HAS_DUPLICATES("로또 번호에 중복된 숫자가 있습니다."),
-    LOTTO_OUT_OF_RANGE("로또 번호는 %d이상 %d이하여야 합니다.");
+    LOTTO_OUT_OF_RANGE("로또 번호는 %d이상 %d이하여야 합니다."),
+    BONUS_HAS_DUPLICATES("보너스 번호가 로또 번호와 중복되었습니다."),
+    BONUS_OUT_OF_RANGE("보너스 번호는 %d이상 %d이하여야 합니다.");
 
     private static final String ERROR_MESSAGE_HEADER = "[ERROR] ";
     private final String messageTemplate;
