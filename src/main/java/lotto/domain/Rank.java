@@ -42,6 +42,10 @@ public enum Rank {
         return prizeMoney;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
     private static Rank determineSecondOrThird(boolean matchBonus) {
         if(matchBonus) {
             return SECOND;
