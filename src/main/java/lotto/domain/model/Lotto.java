@@ -13,7 +13,7 @@ public class Lotto {
 
     private static final String MSG_RANGE = "로또 번호는 1부터 45 사이여야 합니다.";
     private static final String MSG_DUPLICATE = "로또 번호는 중복될 수 없습니다.";
-
+    private static final String MSG_SIZE = "로또 번호는 6개여야 합니다.";
 
     private final List<Integer> numbers;
 
@@ -24,7 +24,7 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != REQUIRED_SIZE) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(MSG_SIZE);
         }
     }
 
