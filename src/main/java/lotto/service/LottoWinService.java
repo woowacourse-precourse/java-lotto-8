@@ -60,7 +60,7 @@ public class LottoWinService {
         }
         double rate = sum / money;
 
-        return Math.round(rate * 10) / 10.0;
+        return rate * 100;
     }
 
     private void validateLottoNumbers(int bonusNumber, List<Integer> winningNumbers) {
