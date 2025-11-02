@@ -1,11 +1,12 @@
 package lotto;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import lotto.domain.Lotto;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class LottoTest {
     @Test
@@ -21,5 +22,24 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("매칭되는_로또숫자가_몇개인지_반환한다")
+    @Test
+    void 매칭되는_로또숫자가_몇개인지_반환한다() {
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto otherLotto = new Lotto(List.of(1, 2, 3, 7, 8, 9));
+
+        long count = winningLotto.countMatchingNumbers(otherLotto);
+        assertEquals(3, count);
+    }
+
+    @DisplayName("보너스 번호가 포함되면 true 를 반환한다.")
+    @Test
+    void 보너스_번호가_포함되면_true를_반환한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        int bonusNumber = 6;
+
+        boolean result = lotto.containsBonus(bonusNumber);
+
+        assertEquals(true, result);
+    }
 }
