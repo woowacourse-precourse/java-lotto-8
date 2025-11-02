@@ -1,18 +1,25 @@
 package lotto.controller;
 
+import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.view.InputView;
 import lotto.view.OutputView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LottoController {
 
     private static final int LOTTO_PRICE = 1000;
     private static final String ERROR_INVALID_NUMBER_FORMAT = "구입 금액은 숫자여야 합니다.";
     private static final String ERROR_INVALID_PURCHASE_AMOUNT = "구입 금액은 1,000원 단위여야 합니다.";
+    private static final String ERROR_INVALID_WINNING_NUMBER_FORMAT = "당첨 번호는 숫자여야 합니다.";
+    private static final String DELIMITER = ",";
 
     public void run() {
         int purchaseAmount = inputPurchaseAmount();
         Lottos lottos = issueLottos(purchaseAmount);
+        Lotto winningLotto = inputWinningNumbers();
     }
 
     private int inputPurchaseAmount() {
@@ -51,5 +58,38 @@ public class LottoController {
         OutputView.printPurchaseCount(lottos.getCount());
         OutputView.printLottos(lottos.getLottos());
         return lottos;
+    }
+
+    private Lotto inputWinningNumbers() {
+        while (true) {
+            try {
+                String input = InputView.readWinningNumbers();
+                return parseWinningNumbers(input);
+            } catch (IllegalArgumentException e) {
+                OutputView.printError(e.getMessage());
+            }
+        }
+    }
+
+    private Lotto parseWinningNumbers(String input) {
+        String[] tokens = input.split(DELIMITER);
+        List<Integer> numbers = parseNumbers(tokens);
+        return new Lotto(numbers);
+    }
+
+    private List<Integer> parseNumbers(String[] tokens) {
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : tokens) {
+            numbers.add(parseWinningNumber(token.trim()));
+        }
+        return numbers;
+    }
+
+    private int parseWinningNumber(String token) {
+        try {
+            return Integer.parseInt(token);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ERROR_INVALID_WINNING_NUMBER_FORMAT);
+        }
     }
 }
