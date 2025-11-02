@@ -14,8 +14,8 @@ public class Parser {
 
     public List<Integer> parseNumbers(List<String> rawNumbers) {
         return rawNumbers.stream()
-                         .map(this::parseNumber)
-                         .toList();
+                .map(this::parseNumber)
+                .toList();
     }
 
     public int parseNumber(String rawNumber) {
