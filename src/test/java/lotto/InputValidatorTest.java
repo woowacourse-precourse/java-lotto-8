@@ -75,6 +75,12 @@ class InputValidatorTest {
         assertThat(result).containsExactly("1", "2", "3");
     }
 
+    @Test
+    void parseWithComma_문자_사이_빈칸_정상작동() {
+        List<String> result = InputValidator.parseWithComma("1, 2, 3");
+        assertThat(result).containsExactly("1", "2", "3");
+    }
+
     /**
      * isOutOfRange
      */
