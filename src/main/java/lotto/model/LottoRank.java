@@ -11,19 +11,19 @@ public enum LottoRank {
     FIFTH_PRIZE(3, false, 5000),
     NONE(0, false, 0);
 
-    private final int matchCount;
+    private final int matchesCount;
     private final boolean hasBonusNumber;
     private final int prize;
 
-    LottoRank(int matchCount, boolean hasBonusNumber, int prize) {
-        this.matchCount = matchCount;
+    LottoRank(int matchesCount, boolean hasBonusNumber, int prize) {
+        this.matchesCount = matchesCount;
         this.hasBonusNumber = hasBonusNumber;
         this.prize = prize;
     }
 
-    public static LottoRank of(int matchCount, boolean hasBonusNumber) {
+    public static LottoRank of(int matchesCount, boolean hasBonusNumber) {
         return Arrays.stream(values())
-                .filter(lottoRank -> lottoRank.matchCount == matchCount)
+                .filter(lottoRank -> lottoRank.matchesCount == matchesCount)
                 .filter(lottoRank -> lottoRank.hasBonusNumber == hasBonusNumber)
                 .findAny()
                 .orElse(NONE);
