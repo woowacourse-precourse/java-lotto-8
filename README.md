@@ -10,22 +10,23 @@
   - [x] `List<int> numbers`: 오름차순 정렬된 정수 리스트
     - [x] 각 숫자는 1부터 45 사이의 숫자 인지 검증한다.
     - [x] 길이는 6 인지 검증한다.
-  - [ ] `isInNumbers(int num)`: `num` 이 `numbers` 안에 있는지 검사한다.
-  - [ ] `countMatches(LottoNumbers other)`: `other` 과 `this.numbers` 의 교집합 갯수를 반환한다.
-- [ ] **PurchasedLottoTickets**: 로또 숫자 묶음을 관리한다.
-  - [ ] `List<LottoNumbers> lottoNumbers`: `LottoNumbers` 의 묶음
+  - [x] `isInNumbers(int num)`: `num` 이 `numbers` 안에 있는지 검사한다.
+  - [x] `countMatches(Lotto other)`: `other` 과 `this.numbers` 의 교집합 갯수를 반환한다.
+- [ ] **PurchasedLottoes**: 로또 숫자 묶음을 관리한다.
+  - [x] `List<Lotto> lottoes`: `Lotto` 의 묶음
   - [ ] `checkResults`: 로또 리스트를 순회해서 LottoResult를 반환한다.
-- [ ] **LottoResult**: Lotto 결과를 관리한다. (결과, 총수익률)
-  - [ ] `Map<LottoRank, int> results`: 당첨결과를 짝지어 정리한다.
-  - [ ] 총 수익률을 계산한다.
+- [x] **LottoResult**: Lotto 결과를 관리한다. (결과, 총수익률)
+  - [x] `Map<LottoRank, int> results`: 당첨결과를 짝지어 정리한다.
+  - [x] 총 수익을 계산한다.
+  - [x] 총 수익률을 계산한다.
 - **WinningLottoNumbers**: 당첨번호와 보너스번호를 관리한다.
   - [ ] `LottoNumbers winningNumbers`: 당첨 넘버 리스트 (1줄)
   - [ ] `BonusNumber bonusNumber`: 보너스 넘버
     - [ ] 보너스 넘버는 기존 당첨 넘버 리스트와 중복되면 안됨
   - [ ] `calculateRank(LottoNumbers)` LottoNumbers 를 받아 당첨 결과를 반환한다.
-- [ ] **LottoRank**
-  - [ ] 당첨 랭크별 데이터를 이넘으로 관리한다.
-  - [ ] `determineLottoRank(int matchCount, boolean isBonus)`: LottoRank를 결정한다.
+- [x] **LottoRank**
+  - [x] 당첨 랭크별 데이터를 이넘으로 관리한다.
+  - [x] `valueOf(int matchCount, boolean bonusMatch)`: LottoRank를 결정한다.
 
 - [ ] Parser
 - [ ] Validator

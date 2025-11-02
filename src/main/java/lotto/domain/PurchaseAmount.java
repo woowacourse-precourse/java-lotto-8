@@ -12,7 +12,6 @@ public class PurchaseAmount {
     private PurchaseAmount(int number) {
         validate(number);
         this.amount = number;
-
     }
 
     public static PurchaseAmount from(int number) {
