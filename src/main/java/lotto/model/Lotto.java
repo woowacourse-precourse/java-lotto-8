@@ -1,5 +1,6 @@
-package lotto;
+package lotto.model;
 
+import lotto.util.ErrorMessage;
 import java.util.HashSet;
 import java.util.List;
 
@@ -13,16 +14,12 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_COUNT);
         }
         if (new HashSet<>(numbers).size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호에 중복이 있을 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_LOTTO_NUMBER);
         }
-        for (int number : numbers) {
-            if (number < 1 || number > 45) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 1~45 범위여야 합니다.");
-            }
-        }
+        numbers.forEach(LottoNumber::validate);
     }
 
     public List<Integer> getNumbers() {
