@@ -18,6 +18,11 @@ public class Application {
 
         // 3. 당첨 번호 입력
         Lotto winningNumbers = inputWinningNumbers();
+
+        // 4. 보너스 번호 입력
+        int bonusNumber = inputBonusNumber();
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+
     }
 
     private static PurchaseAmount inputPurchaseAmount() {
@@ -47,5 +52,12 @@ public class Application {
         String input = Console.readLine();
         List<Integer> numbers = parseNumbers(input);
         return new Lotto(numbers);
+    }
+
+    private static int inputBonusNumber() {
+        System.out.println();
+        System.out.println("보너스 번호를 입력해 주세요.");
+        String input = Console.readLine();
+        return Integer.parseInt(input);
     }
 }
