@@ -58,5 +58,4 @@ public class WinningNumbersTest {
         return Stream.of(-1, 0, 47);
     }
 
-
 }
