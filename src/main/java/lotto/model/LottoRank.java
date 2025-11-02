@@ -1,5 +1,7 @@
 package lotto.model;
 
+import lotto.constant.Constant;
+
 import java.util.Arrays;
 
 public enum LottoRank {
@@ -36,15 +38,12 @@ public enum LottoRank {
     }
 
     public String getMessage() {
-        final String originalMessage = "%d개 일치 (%s원) - ";
-        final String secondMessage = "%d개 일치, 보너스 볼 일치 (%s원) - ";
-
-        String prizeFormatted = String.format("%,d", prize);
+        String prizeFormatted = String.format(Constant.RANK_PRIZE_FORMAT, prize);
 
         if (matchBonus) {
-            return String.format(secondMessage, matchCount, prizeFormatted);
+            return String.format(Constant.RANK_SECOND_MESSAGE, matchCount, prizeFormatted);
         }
-        return String.format(originalMessage, matchCount, prizeFormatted);
+        return String.format(Constant.RANK_ORIGINAL_MESSAGE, matchCount, prizeFormatted);
     }
 
 }

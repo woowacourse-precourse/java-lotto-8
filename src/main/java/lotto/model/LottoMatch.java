@@ -6,7 +6,7 @@ public class LottoMatch {
     private final Lotto winningLotto;
     private final int bonus;
 
-    LottoMatch(Lotto winningLotto, int bonus) {
+    public LottoMatch(Lotto winningLotto, int bonus) {
         this.winningLotto = winningLotto;
         this.bonus = bonus;
     }
