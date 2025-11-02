@@ -35,7 +35,7 @@ class ResultTest {
         void 총_상금을_정상적으로_반환한다() {
             Result result = new Result(Map.of(), 2031550000);
 
-            assertThat(result.totalPrize()).isEqualTo(2031550000);
+            assertThat(result.profitPercent(2031550000)).isEqualTo("100.0%");
         }
     }
 }

@@ -59,6 +59,6 @@ public class LottoService {
     }
 
     public String profitPercent(Result result, int purchaseAmount) {
-        return ProfitCalculator.calculate(result.totalPrize(), purchaseAmount);
+        return result.profitPercent(purchaseAmount);
     }
 }

@@ -2,6 +2,7 @@ package lotto.domain;
 
 import java.util.EnumMap;
 import java.util.Map;
+import lotto.common.util.ProfitCalculator;
 
 public class Result {
     private final Map<Rank, Integer> counts;
@@ -22,7 +23,7 @@ public class Result {
         return counts;
     }
 
-    public int totalPrize() {
-        return totalPrize;
+    public String profitPercent(int purchaseAmount) {
+        return ProfitCalculator.calculate(totalPrize, purchaseAmount);
     }
 }

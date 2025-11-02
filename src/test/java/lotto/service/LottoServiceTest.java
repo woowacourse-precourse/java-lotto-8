@@ -65,7 +65,7 @@ class LottoServiceTest {
                     () -> assertThat(counts.getOrDefault(THREE, 0)).isEqualTo(0),
                     () -> assertThat(counts.getOrDefault(ZERO, 0)).isEqualTo(0)
             );
-            assertThat(result.totalPrize()).isEqualTo(2031550000);
+            assertThat(lottoService.profitPercent(result, 2031550000)).isEqualTo("100.0%");
         }
 
         @Test
