@@ -1,6 +1,6 @@
 package lotto;
 
-import java.util.ArrayList;
+import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 import java.util.Map;
 
@@ -8,20 +8,21 @@ public class Application {
 
     private static final LottoService lottoService = new LottoService();
 
+    @SuppressWarnings("SpellingCheckingInspection")
     public static void main(String[] args) {
-        int lottoPrice = InputView.getPurchasePrice();
-        int lottoCount = lottoPrice / 1000;
-        List<Lotto> lottos = new ArrayList<>();
-        for (int i = 0; i < lottoCount; i++) {
-            lottos.add(Lotto.makeLotto());
-        }
-        OutputView.printPurchaseLottos(lottos);
-        Lotto winner = InputView.getWinner();
+        int purchasePrice = InputView.getPurchasePrice();
+        List<Lotto> lottos = lottoService.buyLottos(purchasePrice);
 
+        OutputView.printPurchaseLottos(lottos);
+
+        Lotto winner = InputView.getWinner();
         int bonusNumber = InputView.getBonusNumber(winner);
 
         Map<Rank, Integer> results = lottoService.getResult(lottos, winner, bonusNumber);
+
         OutputView.printLottosResult(results);
-        OutputView.printYield(lottoService.calculateYield(results, lottoPrice));
+        OutputView.printYield(lottoService.calculateYield(results, purchasePrice));
+
+        Console.close();
     }
 }
