@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -41,4 +42,27 @@ class LottoCheckerTest {
         assertThat(results.get(1).isBonusMatch()).isTrue();
     }
 
+    @DisplayName("당첨 통계를 계산한다.")
+    @Test
+    void 당첨_통계를_계산한다() {
+        // given
+        Lotto winning = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningLotto winningLotto = new WinningLotto(winning, 7);
+        LottoChecker checker = new LottoChecker(winningLotto);
+
+        List<Lotto> lottos = List.of(
+                new Lotto(List.of(1, 2, 3, 10, 11, 12)),  // 3개 = 5등
+                new Lotto(List.of(1, 2, 3, 4, 11, 12)),   // 4개 = 4등
+                new Lotto(List.of(1, 2, 3, 4, 5, 7))      // 5개+보너스 = 2등
+        );
+
+        // when
+        Map<Prize, Integer> statistics = checker.calculateStatistics(lottos);
+
+        // then
+        assertThat(statistics.get(Prize.FIFTH)).isEqualTo(1);
+        assertThat(statistics.get(Prize.FOURTH)).isEqualTo(1);
+        assertThat(statistics.get(Prize.SECOND)).isEqualTo(1);
+        assertThat(statistics.get(Prize.FIRST)).isEqualTo(0);
+    }
 }
