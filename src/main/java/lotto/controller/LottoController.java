@@ -14,12 +14,14 @@ public class LottoController {
     private static final String ERROR_INVALID_NUMBER_FORMAT = "구입 금액은 숫자여야 합니다.";
     private static final String ERROR_INVALID_PURCHASE_AMOUNT = "구입 금액은 1,000원 단위여야 합니다.";
     private static final String ERROR_INVALID_WINNING_NUMBER_FORMAT = "당첨 번호는 숫자여야 합니다.";
+    private static final String ERROR_INVALID_BONUS_NUMBER_FORMAT = "보너스 번호는 숫자여야 합니다.";
     private static final String DELIMITER = ",";
 
     public void run() {
         int purchaseAmount = inputPurchaseAmount();
         Lottos lottos = issueLottos(purchaseAmount);
         Lotto winningLotto = inputWinningNumbers();
+        int bonusNumber = inputBonusNumber();
     }
 
     private int inputPurchaseAmount() {
@@ -90,6 +92,25 @@ public class LottoController {
             return Integer.parseInt(token);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ERROR_INVALID_WINNING_NUMBER_FORMAT);
+        }
+    }
+
+    private int inputBonusNumber() {
+        while (true) {
+            try {
+                String input = InputView.readBonusNumber();
+                return parseBonusNumber(input);
+            } catch (IllegalArgumentException e) {
+                OutputView.printError(e.getMessage());
+            }
+        }
+    }
+
+    private int parseBonusNumber(String input) {
+        try {
+            return Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ERROR_INVALID_BONUS_NUMBER_FORMAT);
         }
     }
 }
