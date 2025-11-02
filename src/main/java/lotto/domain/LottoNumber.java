@@ -5,6 +5,8 @@ import java.util.Objects;
 public class LottoNumber {
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
+    private static final String LOTTO_NUMBER_RANGE_OVER_ERROR =
+            "[ERROR] 로또 번호는 " + MIN_NUMBER + " ~ " + MAX_NUMBER + "의 값만 가능합니다.";
 
     private final int number;
 
@@ -15,7 +17,7 @@ public class LottoNumber {
 
     private void validateNumberRange(int number) {
         if (number < MIN_NUMBER || number > MAX_NUMBER) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1 ~ 45 의 값만 가능합니다.");
+            throw new IllegalArgumentException(LOTTO_NUMBER_RANGE_OVER_ERROR);
         }
     }
 
