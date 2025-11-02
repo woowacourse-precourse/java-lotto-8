@@ -1,5 +1,8 @@
 package lotto;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 
@@ -8,7 +11,8 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = new ArrayList<>(numbers);
+        Collections.sort(this.numbers);
     }
 
     public boolean contains(int number) {
@@ -19,6 +23,11 @@ public class Lotto {
         return (int) other.numbers.stream() // stream().count()는 long을 리턴함
                 .filter(numbers::contains)  // number -> this.numbers.contains(number)
                 .count();
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
     }
 
     private void validate(List<Integer> numbers) {
