@@ -14,6 +14,7 @@ public class WinningLotto {
         this.winning = winning;
         this.bonus = bonus;
     }
+    
 
     private void validate(Lotto winning, int bonus) {
         validateBonusDuplicates(winning, bonus);
@@ -27,7 +28,6 @@ public class WinningLotto {
             );
         }
     }
-
 
     private void validateBonusRange(int bonus) {
         if (bonus < MINIMUM_BONUS_BOUNDARY || bonus > MAXIMUM_BONUS_BOUNDARY) {
