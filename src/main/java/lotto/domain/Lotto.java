@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lotto.dto.LottoDTO;
 import lotto.util.ErrorMessages;
 
 public class Lotto {
@@ -36,6 +37,10 @@ public class Lotto {
 
     public List<Integer> getNumbers() {
         return numbers;
+    }
+
+    public LottoDTO toDto() {
+        return new LottoDTO(numbers);
     }
 
     private void validate(List<Integer> numbers) {

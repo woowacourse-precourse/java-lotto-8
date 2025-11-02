@@ -28,6 +28,8 @@ public class Lottos {
     }
 
     public List<LottoDTO> toDto() {
-        
+        return this.lottos.stream()
+                .map(Lotto::toDto)
+                .toList();
     }
 }
