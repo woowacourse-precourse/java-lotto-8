@@ -47,7 +47,7 @@ public class LottoTest {
     @MethodSource("provideLottoSortCase")
     void sort_numbers(List<Integer> input, List<Integer> expected) {
         Lotto lotto = new Lotto(input);
-        List<Integer> actual = lotto.getnumbers();
+        List<Integer> actual = lotto.getNumbers();
 
         Assertions.assertThat(actual).isEqualTo(expected);
     }
