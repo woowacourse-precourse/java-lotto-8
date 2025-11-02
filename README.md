@@ -81,7 +81,7 @@ java-lotto-precourse
       → Commit: `fix(error): 입력 예외 처리 및 테스트 통과`
 
 
-- [ ] **8. Enum 적용 및 클래스 구조 리팩토링**
+- [x] **8. Enum 적용 및 클래스 구조 리팩토링**
 
     - Enum 활용
     - MVC 패턴 적용
@@ -90,11 +90,11 @@ java-lotto-precourse
       → Commit: `refactor(structure): Enum 적용 및 클래스 구조 리팩토링`
 
 
-- [ ] **9. 개인 테스트 추가**
+- [x] **9. 개인 테스트 추가**
 
     - 기본 테스트 이외의 테스트 자체적 추가
 
-      → Commit: ` `
+      → Commit: `test(unit): 개인 테스트 추가`
 
 <details> <summary><strong>상세 요구사항</strong></summary>
 입출력 요구 사항
@@ -120,9 +120,12 @@ java-lotto-precourse
 발행된 로또 개수 및 번호 출력
 
 8개를 구매했습니다.
+
+```
 [8, 21, 23, 41, 42, 43]
 [3, 5, 11, 16, 32, 38]
 ...
+```
 
 당첨 통계 출력
 
