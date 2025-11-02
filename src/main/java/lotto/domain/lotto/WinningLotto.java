@@ -7,9 +7,9 @@ import java.util.Map;
 import java.util.function.IntSupplier;
 
 public class WinningLotto {
+    private static final Map<Boolean, IntSupplier> strategy = Map.of(true, () -> 1, false, () -> 0);
     private final Lotto lotto;
     private final BonusNumber bonusNumber;
-    private static final Map<Boolean, IntSupplier> strategy = Map.of(true, () -> 1, false, () -> 0);
 
     private WinningLotto(Lotto lotto, BonusNumber bonusNumber) {
         this.lotto = lotto;
@@ -35,7 +35,7 @@ public class WinningLotto {
     }
 
     private int bonusNumberHelper(Lotto other) {
-        boolean contains = other.contains(bonusNumber.getNumber());
+        boolean contains = other.contains(bonusNumber.value());
         return strategy.get(contains).getAsInt();
     }
 

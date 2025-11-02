@@ -17,10 +17,6 @@ public enum WinningPlaceMessage {
         this.message = message;
     }
 
-    public String getMessage() {
-        return message;
-    }
-
     public static String findByCode(int code) {
         return Arrays.stream(values())
                 .filter(x -> x.code == code)
@@ -29,4 +25,7 @@ public enum WinningPlaceMessage {
                 .orElseThrow(() -> new IllegalArgumentException("찾는 금액이 없습니다"));
     }
 
+    public String getMessage() {
+        return message;
+    }
 }

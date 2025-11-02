@@ -12,7 +12,7 @@ public class BonusNumber {
         this.number = number;
     }
 
-    public int getNumber() {
+    public int value() {
         return number;
     }
 

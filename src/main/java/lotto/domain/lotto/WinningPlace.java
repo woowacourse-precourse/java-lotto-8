@@ -6,16 +6,16 @@ import lotto.domain.common.Quantity;
 import java.util.Arrays;
 
 public enum WinningPlace {
-    FIRST(6, 6, Money.from(2_000_000_000)),
-    SECOND(5, 6, Money.from(30_000_000)) {
+    FIRST(6, 6, Money.from(2_000_000_000L)),
+    SECOND(5, 6, Money.from(30_000_000L)) {
         @Override
         public boolean matches(int matchCount, int matchedCountWithBonusNumber) {
             return super.matches(matchedCountWithBonusNumber, matchCount);
         }
     },
-    THIRD(4, 5, Money.from(1_500_000)),
-    FOURTH(3, 4, Money.from(50_000)),
-    FIFTH(2, 3, Money.from(5_000)),
+    THIRD(4, 5, Money.from(1_500_000L)),
+    FOURTH(3, 4, Money.from(50_000L)),
+    FIFTH(2, 3, Money.from(5_000L)),
     LAST(0, 0, Money.zero()) {
         @Override
         public boolean isLast() {
