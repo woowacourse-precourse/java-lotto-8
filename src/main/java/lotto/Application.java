@@ -1,11 +1,26 @@
 package lotto;
 
 import lotto.controller.LottoGameController;
+import lotto.io.InputView;
+import lotto.io.OutputFormatter;
+import lotto.io.OutputView;
+import lotto.service.LottoGameService;
 
 public class Application {
-    public static void main(String[] args) {
-        LottoGameController controller = new LottoGameController();
 
-        controller.run();
+    private static LottoGameController gameController;
+
+    public static void main(String[] args) {
+        init();
+        gameController.run();
+    }
+
+    private static void init() {
+        gameController = new LottoGameController(
+                new InputView(),
+                new OutputView(),
+                new OutputFormatter(),
+                new LottoGameService()
+        );
     }
 }
