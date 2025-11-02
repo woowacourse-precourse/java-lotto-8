@@ -52,4 +52,9 @@ public class Lotto {
     private boolean isUnique(List<Integer> numbers) {
         return new TreeSet<>(numbers).size() == 6;
     }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
+    }
 }
