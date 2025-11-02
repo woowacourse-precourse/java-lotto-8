@@ -25,7 +25,14 @@ public class Lotto {
 
     // TODO: 추가 기능 구현
 
+    public int countMatch(List<Integer> winningNumbers) { // 로또 번호
+        return (int)numbers.stream()
+                .filter(winningNumbers::contains)
+                .count();
+    }
 
 
-
+    public boolean hasBonus(int bonus) {
+        return numbers.contains(bonus);
+    }
 }
