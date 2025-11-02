@@ -17,6 +17,6 @@ public class LottoGenerator {
     }
 
     public Lotto generateLottoNumber() {
-        return new Lotto(Randoms.pickUniqueNumbersInRange(Constants.MAX_LOTTO_NUMBER, Constants.MAX_LOTTO_NUMBER, Constants.LOTTO_NUMBERS_SIZE));
+        return new Lotto(Randoms.pickUniqueNumbersInRange(Constants.MIN_LOTTO_NUMBER, Constants.MAX_LOTTO_NUMBER, Constants.LOTTO_NUMBERS_SIZE));
     }
 }
