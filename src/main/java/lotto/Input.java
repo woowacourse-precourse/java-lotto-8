@@ -41,7 +41,7 @@ public class Input {
                     .map(String::trim)
                     .map(Integer::parseInt)
                     .collect(Collectors.toList());
-            validateWinningNumbers(numbers);
+            new Lotto(numbers);
             return numbers;
         } catch (NumberFormatException e) {
             System.out.println("[ERROR] 숫자만 입력 가능합니다.");
@@ -49,20 +49,6 @@ public class Input {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
             return readWinningNumbers(); // 재입력
-        }
-    }
-
-    private void validateWinningNumbers(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
-        }
-        if (numbers.stream().distinct().count() != 6) {
-            throw new IllegalArgumentException("[ERROR] 중복된 번호가 있습니다.");
-        }
-        for (int number : numbers) {
-            if (number < 1 || number > 45) {
-                throw new IllegalArgumentException("[ERROR] 번호는 1부터 45 사이여야 합니다.");
-            }
         }
     }
 

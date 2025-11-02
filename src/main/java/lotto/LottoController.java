@@ -7,21 +7,22 @@ public class LottoController {
     private final LottoStore store = new LottoStore();
 
     public void run() {
-        int purchaseAmount = input.readPurchaseAmount();              // ① 구입 금액 입력
-        List<List<Integer>> purchasedLottos = store.issueLottos(purchaseAmount); // ② 로또 발행
+        int purchaseAmount = input.readPurchaseAmount();
+        List<Lotto> purchasedLottos = store.issueLottos(purchaseAmount);
 
-        List<Integer> winningNumbers = input.readWinningNumbers();    // ③ 당첨 번호 입력
-        int bonusNumber = input.readBonusNumber();                    // ④ 보너스 번호 입력
+        List<Integer> winningNumbers = input.readWinningNumbers();
+        int bonusNumber = input.readBonusNumber();
+        Lotto winningLottoObj = new Lotto(winningNumbers);
 
-        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
-
+        WinningLotto winningLotto = new WinningLotto(winningLottoObj, bonusNumber);
         LottoResult lottoResult = new LottoResult();
-        for (List<Integer> userLotto : purchasedLottos) {
-            Rank rank = winningLotto.match(userLotto);
+
+        for (Lotto lotto : purchasedLottos) {
+            Rank rank = winningLotto.match(lotto);
             lottoResult.addResult(rank);
         }
 
-        lottoResult.printResult();                                    // ⑤ 당첨 통계 출력
+        lottoResult.printResult();
         double rate = lottoResult.calculateProfitRate(purchaseAmount);
         System.out.println("총 수익률은 " + rate + "%입니다.");
     }
