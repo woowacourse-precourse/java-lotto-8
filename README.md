@@ -104,7 +104,7 @@
         - [X]  validatePositiveInt
         - [X]  validateMultipleInt
         - [X]  validateMultiplePositiveInt
-    - [ ]  Randoms
+    - [ ]  RandomsUtil
         - [ ]  pickUniqueNumbersInRange
 
 ## 예외 처리 및 고려 사항
