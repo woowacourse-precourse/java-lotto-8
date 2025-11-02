@@ -4,6 +4,7 @@ import java.util.List;
 
 public class Lotto {
     private final List<Integer> numbers;
+    private static int lottoNumber;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
@@ -17,4 +18,13 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
+
+
+    public static int getLottoNumber() {
+        return lottoNumber;
+    }
+
+    public static void setLottoNumber(int lottoNumber) {
+        Lotto.lottoNumber = lottoNumber / 1000;
+    }
 }
