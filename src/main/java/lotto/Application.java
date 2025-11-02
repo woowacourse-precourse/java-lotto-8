@@ -1,5 +1,6 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Console;
 import lotto.application.LottoService;
 import lotto.application.LottoMachine;
 import lotto.adapter.in.ConsoleInputHandler;
@@ -9,8 +10,14 @@ import lotto.config.AppConfig;
 
 public class Application {
     public static void main(String[] args) {
-        AppConfig appConfig = new AppConfig();
-        LottoStarter lottoStarter = appConfig.lottoStarter();
-        lottoStarter.run();
+        try {
+            AppConfig appConfig = new AppConfig();
+            LottoStarter lottoStarter = appConfig.lottoStarter();
+            lottoStarter.run();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            Console.close();
+        }
     }
 }
