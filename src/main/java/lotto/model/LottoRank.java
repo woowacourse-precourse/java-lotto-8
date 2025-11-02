@@ -6,7 +6,7 @@ public enum LottoRank {
     THIRD(5, false, 1500000),
     FOURTH(4, false, 50000),
     FIFTH(3, false, 5000),
-    MISS(0, false, 0);
+    NONE(0, false, 0);
 
     private final int matchCount;
     private final boolean matchBonus;
@@ -35,6 +35,6 @@ public enum LottoRank {
         if (matchCount == 5) return THIRD;
         if (matchCount == 4) return FOURTH;
         if (matchCount == 3) return FIFTH;
-        return MISS;
+        return NONE;
     }
 }

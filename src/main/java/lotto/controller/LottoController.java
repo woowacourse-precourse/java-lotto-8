@@ -40,11 +40,10 @@ public class LottoController {
     private Lotto inputMyLotto() {
         String inputLotto = inputView.inputNumbers();
         List<Integer> numbers;
-        LottoNumberParser lottoNumberParser = new LottoNumberParser();
 
         while (true) {
             try {
-                numbers = lottoNumberParser.parser(inputLotto);
+                numbers = LottoNumberParser.parser(inputLotto);
                 Lotto myLotto= new Lotto(numbers);
                 Validator.lottoNumberValidate(myLotto);
                 return myLotto;

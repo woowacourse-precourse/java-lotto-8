@@ -1,12 +1,10 @@
 package lotto.model;
 
-import java.util.EnumMap;
 import java.util.Map;
 
 public class ProfitRateCalculator {
     public static double calculateProfitRate(LottoStatistics statistics, int purchaseAmount) {
         if (purchaseAmount == 0) return 0;
-
         long totalPrize = 0;
 
         for (Map.Entry<LottoRank, Integer> entry : statistics.getStatistics().entrySet()) {

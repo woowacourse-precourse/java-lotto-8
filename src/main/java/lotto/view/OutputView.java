@@ -1,7 +1,6 @@
 package lotto.view;
 
 import lotto.model.Lotto;
-import lotto.model.LottoMatchResult;
 import lotto.model.LottoRank;
 import lotto.model.LottoStatistics;
 
