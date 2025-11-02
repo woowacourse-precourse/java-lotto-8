@@ -14,19 +14,19 @@ public class LottoResult {
         return (double) getTotalPrize() / amount * 100;
     }
 
-    public long getTotalPrize(){
+    public Map<LottoRank, Integer> removeNone() {
+        Map<LottoRank, Integer> copy = new EnumMap<>(LottoRank.class);
+        copy.putAll(lottoPouch);
+        copy.remove(LottoRank.NONE);
+        return copy;
+    }
+
+    private long getTotalPrize(){
         long totalPrize = 0;
         for (Map.Entry<LottoRank, Integer> entry : removeNone().entrySet()) {
             totalPrize += (long) entry.getKey().getPrize() * entry.getValue();
         }
 
         return totalPrize;
-    }
-
-    public Map<LottoRank, Integer> removeNone() {
-        Map<LottoRank, Integer> copy = new EnumMap<>(LottoRank.class);
-        copy.putAll(lottoPouch);
-        copy.remove(LottoRank.NONE);
-        return copy;
     }
 }
