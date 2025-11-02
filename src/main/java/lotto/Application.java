@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.domain.PurchaseAmount;
+import lotto.domain.WinningNumbers;
 import lotto.view.InputView;
 import lotto.util.Parser;
 import lotto.domain.LottoGenerator;
@@ -16,7 +17,9 @@ public class Application {
         List<Lotto> tickets = LottoGenerator.generate(amount);
         OutputView.printPurchased(tickets);
 
-        // TODO: 당첨 번호 입력 -> 결과 집계/출력
+        WinningNumbers winning = readWinningNumbers();
+
+        // TODO: 결과 집계/출력
     }
 
     private static PurchaseAmount readPurchaseAmount() {
@@ -25,6 +28,17 @@ public class Application {
                 String line = InputView.readPurchaseAmountLine();
                 int raw = Parser.parseValidatedInt(line);
                 return new PurchaseAmount(raw);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+    private static WinningNumbers readWinningNumbers() {
+        while (true) {
+            try {
+                List<Integer> numbers = Parser.parseToIntList(InputView.readWinningNumbersLine());
+                int bonus = Parser.parseValidatedInt(InputView.readBonusNumberLine());
+                return new WinningNumbers(numbers, bonus);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
