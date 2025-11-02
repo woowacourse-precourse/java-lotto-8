@@ -1,9 +1,11 @@
 package lotto;
 
+import lotto.constant.ErrorMessage;
+
 public class WinningTicket {
     private final WinningNumbers winningNumbers;
     private final BonusNumber bonusNumber;
-
+    
     public WinningTicket(WinningNumbers winningNumbers, BonusNumber bonusNumber) {
         validateBonusNotInWinning(winningNumbers, bonusNumber);
         this.winningNumbers = winningNumbers;

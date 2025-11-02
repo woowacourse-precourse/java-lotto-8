@@ -2,6 +2,7 @@ package lotto;
 
 import java.util.HashSet;
 import java.util.List;
+import lotto.constant.ErrorMessage;
 
 public class WinningNumbers {
     private final List<Integer> numbers;
@@ -10,13 +11,13 @@ public class WinningNumbers {
         validate(numbers);
         this.numbers = numbers;
     }
-
+    
     private static void validate(List<Integer> numbers) {
         validateSize(numbers);
         validateDuplicate(numbers);
         validateRange(numbers);
     }
-
+    
     private static void validateSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException(ErrorMessage.WINNING_INVALID_SIZE.getMessage());

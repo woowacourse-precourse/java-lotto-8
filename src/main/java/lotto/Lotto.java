@@ -4,10 +4,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import lotto.constant.ErrorMessage;
 
 public class Lotto {
     private final List<Integer> numbers;
-
+    
     public Lotto(List<Integer> numbers) {
         validate(numbers);
         this.numbers = numbers;
@@ -38,6 +39,7 @@ public class Lotto {
             }
         }
     }
+
     public List<Integer> getNumbers() {
         List<Integer> sorted = new ArrayList<>(numbers);
         Collections.sort(sorted);

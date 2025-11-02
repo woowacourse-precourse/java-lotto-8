@@ -1,10 +1,11 @@
-package lotto;
+package lotto.constant;
 
 public enum ErrorMessage {
     LOTTO_INVALID_SIZE("로또 번호는 6개여야 합니다."),
     LOTTO_DUPLICATED_NUMBER("로또 번호는 중복될 수 없습니다."),
     LOTTO_INVALID_RANGE("로또 번호는 1부터 45 사이의 숫자여야 합니다."),
     PURCHASE_INVALID_AMOUNT("구입 금액은 1,000원 단위로 입력해야 합니다."),
+    PURCHASE_MINIMUM_AMOUNT("최소 구입 금액은 1,000원입니다."),
     INPUT_EMPTY("입력값이 비어있습니다."),
     INPUT_INVALID_FORMAT("쉼표 사이에 빈 값이 있습니다."),
     INPUT_INVALID_NUMBER("숫자 형식이 아닙니다."),
@@ -20,8 +21,9 @@ public enum ErrorMessage {
     ErrorMessage(String message) {
         this.message = message;
     }
-
+    
     public String getMessage() {
         return PREFIX + message;
     }
 }
+
