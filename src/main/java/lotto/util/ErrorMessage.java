@@ -9,6 +9,7 @@ public enum ErrorMessage {
     // 로또 생성 관련
     INVALID_LOTTO_NUMBER_COUNT("로또 번호는 6개여야 합니다."),
     INVALID_LOTTO_NUMBER_OUT_OF_RANGE("로또 번호는 1부터 45 사이의 숫자여야 합니다."),
+    DUPLICATE_LOTTO_NUMBER("로또 번호에 중복된 숫자가 존재합니다."),
 
     // 구입 금액 관련
     INVALID_PURCHASE_UNIT("구입 금액은 1,000원 단위여야 합니다."),
