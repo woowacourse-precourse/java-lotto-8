@@ -23,30 +23,30 @@ public class OutputView {
     }
 
     public void printResult(Map<LottoRank, Integer> lottoRanking, double rate){
-
         System.out.println("당첨 통계");
         System.out.println("---");
-
-        System.out.printf("3개 일치 (%,d원) - %d개%n",
-                LottoRank.MATCH_4.getReward(),
-                lottoRanking.getOrDefault(LottoRank.MATCH_4, 0));
-
-        System.out.printf("4개 일치 (%,d원) - %d개%n",
-                LottoRank.MATCH_3.getReward(),
-                lottoRanking.getOrDefault(LottoRank.MATCH_3, 0));
-
-        System.out.printf("5개 일치 (%,d원) - %d개%n",
-                LottoRank.MATCH_2.getReward(),
-                lottoRanking.getOrDefault(LottoRank.MATCH_2, 0));
-
-        System.out.printf("5개 일치, 보너스 볼 일치 (%,d원) - %d개%n",
-                LottoRank.MATCH_2_BONUS.getReward(),
-                lottoRanking.getOrDefault(LottoRank.MATCH_2_BONUS, 0));
-
-        System.out.printf("6개 일치 (%,d원) - %d개%n",
-                LottoRank.MATCH_1.getReward(),
-                lottoRanking.getOrDefault(LottoRank.MATCH_1, 0));
-
+        List<LottoRank> ranks = List.of(
+                LottoRank.MATCH_4,
+                LottoRank.MATCH_3,
+                LottoRank.MATCH_2,
+                LottoRank.MATCH_2_BONUS,
+                LottoRank.MATCH_1
+        );
+        for (LottoRank rank : ranks) {
+            printRankResult(rank, lottoRanking.getOrDefault(rank, 0));
+        }
         System.out.printf("총 수익률은 %.1f%%입니다.%n", rate);
+    }
+
+    public void printRankResult(LottoRank rank, int count){
+        String description = rank.getMatchCount() + "개 일치";
+        if(rank.isMatchBonus()){
+            description += ", 보너스 볼 일치";
+        }
+
+        System.out.printf("%s (%,d원) - %d개%n",
+                description,
+                rank.getReward(),
+                count);
     }
 }
