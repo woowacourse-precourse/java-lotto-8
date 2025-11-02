@@ -23,7 +23,9 @@ public class LottoController {
         
         LottoResult result = LottoService.evaluate(lottos, winningNumbers.getNumbers(), bonusNumber);
         OutputHandler.printResult(result);
-
+        
+        double profit = LottoService.calculateProfit(result, money);
+        OutputHandler.printProfit(profit);
     }
     
 }

@@ -36,4 +36,9 @@ public class LottoService {
         }
         return result;
     }
+
+    public static double calculateProfit(LottoResult result, int money){
+        double rawProfit = (double) result.totalPrize() / money * 100;
+        return Math.round(rawProfit * 100.0) / 100.0;
+    }
 }

@@ -16,4 +16,8 @@ public class OutputHandler {
         System.out.println("---");
         System.out.println(result.toSummaryLines());
     }
+
+    public static void printProfit(double profit){
+        System.out.println("총 수익률은 " + String.format("%.1f", profit) + "%입니다.");
+    }
 }
