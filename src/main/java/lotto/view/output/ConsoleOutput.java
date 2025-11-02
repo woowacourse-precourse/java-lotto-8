@@ -22,9 +22,4 @@ public class ConsoleOutput {
         System.out.println(BONUS_INPUT.getMessage());
     }
 
-    public static void printStatistics() {
-        System.out.println(WINNING_STATISTICS.getMessage());
-        System.out.println(LINE.getMessage());
-    }
-
 }

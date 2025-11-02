@@ -10,10 +10,10 @@
         private List<List<Integer>> randomNumbers = new ArrayList<>();
         private final WinningResult result;
 
+
         public void initWinning() {
             result.init();
         }
-
 
         public LottoService(WinningResult result) {
             this.result = result;

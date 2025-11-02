@@ -8,15 +8,14 @@ public enum ConsoleMessage {
     LOTTO_INPUT("당첨 번호를 입력해 주세요."),
     BONUS_INPUT("보너스 번호를 입력해 주세요."),
     WINNING_STATISTICS("당첨 통계"),
-    LINE("---")
-    ;
+    LINE("---");
 
+
+    private final String message;
 
     ConsoleMessage(String message) {
         this.message = message;
     }
-
-    private final String message;
 
     public String getMessage() {
         return message;
