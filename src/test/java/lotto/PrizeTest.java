@@ -72,6 +72,4 @@ class PrizeTest {
 
         assertThat(prize).isEqualTo(Prize.SECOND);
     }
-
-
 }

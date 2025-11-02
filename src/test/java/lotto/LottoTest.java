@@ -42,14 +42,11 @@ class LottoTest {
     @DisplayName("로또 번호가 일치하는지 확인한다.")
     @Test
     void 로또_번호가_일치하는지_확인한다() {
-        // given
         Lotto lotto= new Lotto(List.of(1, 2, 3, 4, 5, 6));
         Lotto otherLotto= new Lotto(List.of(4, 1, 2, 3, 10, 9));
 
-        // when
         int result = lotto.countMatches(otherLotto);
 
-        // then
         assertThat(result).isEqualTo(4);
     }
 }

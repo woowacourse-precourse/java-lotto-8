@@ -41,10 +41,8 @@ class PurchaseAmountTest {
     @DisplayName("로또의 갯수를 반환한다.")
     @Test
     void 로또의_갯수를_반환한다() {
-        // given
         PurchaseAmount purchaseAmount= new PurchaseAmount(3000);
 
-        // when & then
         assertThat(purchaseAmount.getLottoCount()).isEqualTo(3);
     }
 
