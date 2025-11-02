@@ -15,8 +15,8 @@ public class WinningLottoTest {
         Lotto winningNumber = new Lotto(LottoNumbers);
         String bonusNumber = "33";
         WinningLotto winningLotto = new WinningLotto(winningNumber, bonusNumber);
-        Assertions.assertThat(winningLotto.getWinningNumber().getLottoNumbers())
-                .isEqualTo(winningNumber.getLottoNumbers());
+        Assertions.assertThat(winningLotto.getWinningNumber().getNumbers())
+                .isEqualTo(winningNumber.getNumbers());
         Assertions.assertThat(winningLotto.getBonusNumber()).isEqualTo(Integer.parseInt(bonusNumber));
     }
 

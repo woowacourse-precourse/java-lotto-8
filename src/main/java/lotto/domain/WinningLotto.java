@@ -19,7 +19,7 @@ public class WinningLotto {
 
     private void validateBonusNumber(int BonusNumber) {
         Lotto.validateRange(BonusNumber);
-        if (winningNumber.getLottoNumbers().contains(BonusNumber)) {
+        if (winningNumber.getNumbers().contains(BonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호가 당첨 번호와 중복됩니다.");
         }
     }

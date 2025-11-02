@@ -10,12 +10,12 @@ public class Lotto {
     public static final int LOTTO_NUMBER_MIN = 1;
     public static final int LOTTO_NUMBER_MAX = 45;
     public static final int LOTTO_NUMBER_COUNT = 6;
-    private final List<Integer> LottoNumbers;
+    private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
         numbers.sort(Integer::compareTo);
-        this.LottoNumbers = numbers;
+        this.numbers = numbers;
     }
 
     private void validate(List<Integer> numbers) {
@@ -66,8 +66,9 @@ public class Lotto {
         }
     }
 
-    public List<Integer> getLottoNumbers() {
-        return LottoNumbers;
+
+    public List<Integer> getNumbers() {
+        return numbers;
     }
 
 }

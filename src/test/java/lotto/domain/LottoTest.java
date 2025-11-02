@@ -34,7 +34,7 @@ class LottoTest {
     void shouldParseStringToLottoSuccessfully() {
         String numbers = "1,4,9,7,42,23";
         // 정렬된 결과값
-        Assertions.assertThat(Lotto.parseToLotto(numbers).getLottoNumbers()).isEqualTo(List.of(1, 4, 7, 9, 23, 42));
+        Assertions.assertThat(Lotto.parseToLotto(numbers).getNumbers()).isEqualTo(List.of(1, 4, 7, 9, 23, 42));
     }
 
     @Test
