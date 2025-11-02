@@ -26,7 +26,7 @@ class PurchasePriceTest {
         PurchasePrice price = new PurchasePrice(8000);
 
         // then
-        assertThat(price.value()).isEqualTo(8000);
+        assertThat(price.getValue()).isEqualTo(8000);
     }
 
     @Test

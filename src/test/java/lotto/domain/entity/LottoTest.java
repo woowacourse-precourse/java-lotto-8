@@ -22,7 +22,7 @@ class LottoTest {
     }
     @ParameterizedTest(name = "로또 번호가 6개가 아니면 예외: {0}")
     @MethodSource("사이즈_잘못된_케이스")
-    @DisplayName("로또 번호가 6개가 아니면 예외가 발생한다")
+    @DisplayName("로또 번호가 6개가 아니면 예외가 발생한다.")
     void 로또_번호가_6개가_아니면_예외(List<Integer> input) {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> new Lotto(input))
@@ -39,7 +39,7 @@ class LottoTest {
     }
 
     @Test
-    @DisplayName("로또 번호에 중복이 있으면 예외가 발생한다")
+    @DisplayName("로또 번호에 중복이 있으면 예외가 발생한다.")
     void 로또_번호_중복이면_예외() {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> new Lotto(List.of(1, 1, 2, 3, 4, 5)))
@@ -47,7 +47,7 @@ class LottoTest {
     }
 
     @Test
-    @DisplayName("로또 번호는 내부적으로 오름차순 정렬하여 보관한다")
+    @DisplayName("로또 번호는 내부적으로 오름차순 정렬하여 보관한다.")
     void 로또_번호_오름차순_정렬() {
         Lotto lotto = new Lotto(List.of(8, 3, 5, 1, 22, 14));
         assertThat(lotto.getNumbers()).containsExactly(1, 3, 5, 8, 14, 22);
