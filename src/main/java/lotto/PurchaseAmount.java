@@ -29,4 +29,8 @@ public class PurchaseAmount {
     public int calculateLottoCount() {
         return amount / LOTTO_UNIT_PRICE;
     }
+
+    public double calculateRateOfReturn(long totalPrize) {
+        return (double) totalPrize / amount * 100;
+    }
 }
