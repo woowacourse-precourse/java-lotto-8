@@ -39,6 +39,14 @@ class WinningNumbersTest {
                 .hasMessageContaining("[ERROR] 당첨 번호는 1~45 사이여야 합니다.");
     }
 
+    @DisplayName("보너스 번호는 1~45 사이")
+    @Test
+    void 보너스_번호는_1에서45_사이가_아니면_예외_발생한다(){
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 23,34),48))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 보너스 번호는 1~45 사이여야 합니다.");
+    }
+
 
 
 }
