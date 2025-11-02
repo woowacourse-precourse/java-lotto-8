@@ -19,6 +19,14 @@ public class WinningNumber {
         return new WinningNumber(winningNumbers, winningBonusNumber);
     }
 
+    public int countSameNumbers(Lotto lotto) {
+        return lotto.countSameNumbers(winningNumbers);
+    }
+
+    public boolean isBonusNumberContains(Lotto lotto) {
+        return lotto.isBonusNumberContains(winningBonusNumber);
+    }
+
     private static Set<Integer> parseSet(String winningNumbersString) {
         if (winningNumbersString == null || winningNumbersString.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호를 입력하세요.");

@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.List;
+import java.util.Set;
 import java.util.TreeSet;
 
 public class Lotto {
@@ -9,6 +10,22 @@ public class Lotto {
     public Lotto(List<Integer> numbers) {
         validate(numbers);
         this.numbers = numbers;
+    }
+
+    public int countSameNumbers(Set<Integer> numbers) {
+        int count = 0;
+
+        for (int number : numbers) {
+            if (numbers.contains(number)) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public boolean isBonusNumberContains(int number) {
+        return numbers.contains(number);
     }
 
     private void validate(List<Integer> numbers) {

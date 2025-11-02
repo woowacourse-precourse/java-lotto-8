@@ -8,6 +8,14 @@ public class Money {
         this.amount = amount;
     }
 
+    public int amount() {
+        return amount;
+    }
+
+    public int lottoPrice() {
+        return lottoPrice;
+    }
+
     private void validate(int amount) {
         if (amount < lottoPrice) {
             throw new IllegalArgumentException("[ERROR] 로또는 최소 1000원부터입니다.");

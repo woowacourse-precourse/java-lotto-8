@@ -22,6 +22,10 @@ public enum LottoRank {
         this.message = message;
     }
 
+    public long prize() {
+        return prize;
+    }
+
     public static LottoRank of(int sameBallCount, boolean isBonusBallSame) {
         if (sameBallCount == 5 && isBonusBallSame) {
             return SECOND_RANK;
