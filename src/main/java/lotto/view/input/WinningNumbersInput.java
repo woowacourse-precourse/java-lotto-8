@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 public class WinningNumbersInput implements Input {
 
     private static final String LOTTO_INPUT = "^\\d+(,\\d+){5}$";
+    private static final String SPLIT_REGEX = ",";
 
     @Override
     public Lotto readInput() {
@@ -27,7 +28,7 @@ public class WinningNumbersInput implements Input {
     }
 
     public List<Integer> split(String input) {
-        return Arrays.stream(input.split(","))
+        return Arrays.stream(input.split(SPLIT_REGEX))
                 .map(Integer::parseInt)
                 .toList();
 
