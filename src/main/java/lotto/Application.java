@@ -9,9 +9,13 @@ import java.util.HashSet;
 import java.util.List;
 
 public class Application {
+    public static final String ERROR_INVALID_NUMBER = "[ERROR] 올바른 숫자를 입력해 주세요.";
     public static void main(String[] args) {
         System.out.println("구입금액을 입력해 주세요.");
         String input = Console.readLine();
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] 입력값이 없습니다.");
+        }
         List<Lotto> lottoList = new ArrayList<>();
         int amount;
         int LottoCount;
@@ -19,28 +23,31 @@ public class Application {
         try {
             amount = Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 올바른 숫자를 입력해 주세요.");
+            System.out.println(ERROR_INVALID_NUMBER);
+            return;
         }
-        if(amount <= 0 || amount % 1000 != 0) {
+        if (amount <= 0 || amount % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 구입금액은 1000원 단위로 입력해 주세요.");
+        } else if (amount > 100000000) { // 1억원
+            throw new IllegalArgumentException("[ERROR] 구입금액은 1억 원을 초과할 수 없습니다.");
+
         } else {
             LottoCount = amount / 1000;
             System.out.println(LottoCount + "개를 구매했습니다.");
         }
 
         for(int i = 0; i < LottoCount; i++) {
-            HashSet<Integer> set = new HashSet<>();
-            while(set.size() < 6) {
-                set.add(Randoms.pickNumberInRange(1, 45));
-            }
-            List<Integer> numList = new ArrayList<>(set);
-            Collections.sort(numList);
-            lottoList.add(new Lotto(numList));
-            System.out.println(numList);
+            List<Integer> numbers = new ArrayList<> (Randoms.pickUniqueNumbersInRange(1, 45, 6));
+            Collections.sort(numbers);
+            lottoList.add(new Lotto(numbers));
+            System.out.println(numbers);
         }
 
         System.out.println("당첨 번호를 입력해 주세요.");
         String inputWinningNumbers = Console.readLine();
+        if (inputWinningNumbers == null || inputWinningNumbers.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] 입력값이 없습니다.");
+        }
         List<Integer> winningNumbers = new ArrayList<>();
         try {
             for(String winningNumber : inputWinningNumbers.split(",")) {
@@ -51,6 +58,9 @@ public class Application {
         }
         if(winningNumbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 정확히 6개여야 합니다.");
+        }
+        if (new HashSet<>(winningNumbers).size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복될 수 없습니다.");
         }
         System.out.println("보너스 번호를 입력해 주세요.");
         String inputBonusNumber = Console.readLine();
