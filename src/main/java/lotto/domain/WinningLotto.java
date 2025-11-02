@@ -14,7 +14,7 @@ public class WinningLotto {
         this.winning = winning;
         this.bonus = bonus;
     }
-    
+
 
     private void validate(Lotto winning, int bonus) {
         validateBonusDuplicates(winning, bonus);
