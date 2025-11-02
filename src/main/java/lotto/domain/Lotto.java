@@ -10,6 +10,7 @@ import java.util.Set;
 import lotto.constant.LottoPolicy;
 
 public class Lotto {
+
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -40,7 +41,7 @@ public class Lotto {
     }
 
     private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != 6) {
+        if (numbers.size() != LottoPolicy.LOTTO_COUNT) {
             throw new IllegalArgumentException(INVALID_LOTTO_COUNT.getMessage(LottoPolicy.LOTTO_COUNT));
         }
     }

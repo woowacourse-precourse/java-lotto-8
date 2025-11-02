@@ -7,6 +7,7 @@ import static lotto.constant.LottoPolicy.MIN_NUMBER;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import lotto.constant.LottoPolicy;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoRank;
@@ -17,6 +18,8 @@ import lotto.util.NumberUtils;
 import lotto.util.RandomUtils;
 
 public class LottoService {
+
+    private static final int PERCENT = 100;
 
     public int ticketCount(String amount) {
         PurchaseAmount purchaseAmount = PurchaseAmount.of(amount);
@@ -33,7 +36,7 @@ public class LottoService {
     }
 
     public Lotto createLottoFrom(String winning) {
-        List<Integer> numbers = Arrays.stream(winning.split(","))
+        List<Integer> numbers = Arrays.stream(winning.split(LottoPolicy.split))
                 .map(NumberUtils::parsePositiveInt)
                 .toList();
 
@@ -59,6 +62,6 @@ public class LottoService {
 
     public double calculateYieldPercent(LottoResults results, int spent) {
         long totalPrize = results.totalPrice();
-        return (double) totalPrize / spent * 100;
+        return (double) totalPrize / spent * PERCENT;
     }
 }
