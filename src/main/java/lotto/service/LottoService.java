@@ -29,11 +29,24 @@ public class LottoService {
         return issuedLottoDto;
     }
 
-    public LottoDto enterWinningNumber(String input) {
+    public Lotto enterWinningNumber(String input) {
         InputValidator.validateCommaSeparatedNumbers(input);
         List<Integer> lottoNumbers = parseToLottoNumbers(input);
-        Lotto lotto = new Lotto(lottoNumbers);
-        return lotto.toDto();
+        return new Lotto(lottoNumbers);
+    }
+
+    public LottoNumber enterBonusNumber(String input, Lotto winningLotto){
+        InputValidator.validateNumeric(input);
+        LottoNumber bonusNumber = new LottoNumber(input);
+
+        if( winningLotto.getNumbers().contains(bonusNumber.getNumber())){
+            throw new IllegalArgumentException(ExceptionMessages.BONUS_NUMBER_DUPLICATED.get());
+        }
+        return bonusNumber;
+    }
+
+    public double calculateProfitRate(long totalPrize, PurchaseAmount purchaseAmount){
+        return ((double) totalPrize / purchaseAmount.getValue()) * 100.0;
     }
 
     private List<Integer> parseToLottoNumbers(String input) {
@@ -47,23 +60,5 @@ public class LottoService {
         }
     }
 
-    private int checkBonusNumber(String input) {
-        InputValidator.validateNumeric(input);
-        LottoNumber bonusNumber = new LottoNumber(input);
-        return bonusNumber.getNumber();
-    }
-
-    private void checkDuplicateWinningNumbers(LottoDto lottoDto, int bonusNumber) {
-        List<Integer> winningNumbers = lottoDto.getNumbers();
-        if(winningNumbers.contains(bonusNumber)){
-            throw new IllegalArgumentException(ExceptionMessages.BONUS_NUMBER_DUPLICATED.get());
-        }
-    }
-
-    public int enterBonusNumber(LottoDto lottoDto, String input){
-        int bonusNumber = checkBonusNumber(input);
-        checkDuplicateWinningNumbers(lottoDto, bonusNumber);
-        return bonusNumber;
-    }
 }
 
