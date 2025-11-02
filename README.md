@@ -96,9 +96,9 @@
         - [ ]  getRankMatches
 - [ ]  Utils
     - [ ]  ErrorMessages
-    - [ ]  InputParser
-        - [ ]  parseInt
-        - [ ]  parseMultipleInt
+    - [X]  InputParser
+        - [X]  parseInt
+        - [X]  parseMultipleInt
     - [ ]  InputValidator
         - [ ]  validateInt
         - [ ]  validateMultipleInt
