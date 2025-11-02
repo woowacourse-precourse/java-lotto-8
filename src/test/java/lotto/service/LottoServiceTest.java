@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
 import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
+import lotto.domain.LottoRank;
 
 class LottoServiceTest {
 
@@ -41,6 +43,41 @@ class LottoServiceTest {
             List<Integer> nums = lotto.getNumbers();
             assertThat(nums).isSorted();
         }
+    }
+
+    @DisplayName("당첨금이 없는 경우 수익률은 0.0이다.")
+    @Test
+    void 당첨금없으면_수익률_0() {
+        LottoResult result = new LottoResult();
+        int money = 10000;
+        
+        double profit = LottoService.calculateProfit(result, money);
+        
+        assertThat(profit).isEqualTo(0.0);
+    }
+
+    @DisplayName("1등 당첨 시 수익률을 정확히 계산한다.")
+    @Test
+    void 일등_당첨_수익률_계산() {
+        LottoResult result = new LottoResult();
+        result.add(LottoRank.FIRST);
+        int money = 1000;
+        
+        double profit = LottoService.calculateProfit(result, money);
+        
+        assertThat(profit).isEqualTo(200_000_000.0);
+    }
+
+    @DisplayName("수익률이 소수점을 포함하는 경우 소수점 둘째 자리에서 반올림한다.")
+    @Test
+    void 수익률_소수점_반올림_검증() {
+        LottoResult result = new LottoResult();
+        result.add(LottoRank.FIFTH);
+        int money = 3000;
+        
+        double profit = LottoService.calculateProfit(result, money);
+        
+        assertThat(profit).isEqualTo(166.67);
     }
 
     
