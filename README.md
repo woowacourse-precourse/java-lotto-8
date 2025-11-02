@@ -72,7 +72,7 @@ java-lotto-precourse
 
   `예시: 총 수익률은 62.5%입니다.`
 
-→ Commit: ` `
+→ Commit: `feat(result): 수익률 계산 및 출력 기능 추가`
 
 
 - [ ] **7. 예외 처리 및 재입력 로직 보완**

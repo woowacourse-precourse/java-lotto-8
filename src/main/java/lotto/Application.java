@@ -25,7 +25,7 @@ public class Application {
             throw new IllegalArgumentException("[ERROR] 구입금액은 1000원 단위로 입력해 주세요.");
         } else {
             LottoCount = amount / 1000;
-            System.out.println("\n" + LottoCount + "개를 구매했습니다.");
+            System.out.println(LottoCount + "개를 구매했습니다.");
         }
 
         for(int i = 0; i < LottoCount; i++) {
@@ -39,7 +39,7 @@ public class Application {
             System.out.println(numList);
         }
 
-        System.out.println("\n" + "당첨 번호를 입력해 주세요.");
+        System.out.println("당첨 번호를 입력해 주세요.");
         String inputWinningNumbers = Console.readLine();
         List<Integer> winningNumbers = new ArrayList<>();
         try {
@@ -52,7 +52,7 @@ public class Application {
         if(winningNumbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 정확히 6개여야 합니다.");
         }
-        System.out.println("\n" + "보너스 번호를 입력해 주세요.");
+        System.out.println("보너스 번호를 입력해 주세요.");
         String inputBonusNumber = Console.readLine();
         int bonusNumber;
         try {
@@ -95,12 +95,22 @@ public class Application {
             }
         }
 
-        System.out.println("\n" + "당첨 통계");
+        System.out.println("당첨 통계");
         System.out.println("---------");
         System.out.println("3개 일치 (5,000원) - " + map.getOrDefault(5, 0) + "개");
         System.out.println("4개 일치 (50,000원) - " + map.getOrDefault(4, 0) + "개");
         System.out.println("5개 일치 (1,500,000원) - " + map.getOrDefault(3, 0) + "개");
         System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + map.getOrDefault(2, 0) + "개");
         System.out.println("6개 일치 (2,000,000,000원) - " + map.getOrDefault(1, 0) + "개");
+
+        long totalPrize = 0;
+        totalPrize = map.getOrDefault(5, 0) * 5000 +
+                map.getOrDefault(4, 0) * 50000 +
+                map.getOrDefault(3, 0) * 1500000 +
+                map.getOrDefault(2, 0) * 30000000 +
+                map.getOrDefault(1, 0) * 2000000000;
+        double yield = (double) totalPrize / amount * 100;
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", yield);
+
     }
 }
