@@ -5,6 +5,7 @@ import lotto.Service.LottoStore;
 import lotto.View.InputView;
 import lotto.View.OutputView;
 import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
 
 import java.util.List;
 
@@ -19,8 +20,14 @@ public class Application {
         LottoStore lottoStore = new LottoStore(lottoMachine);
 
         int amount = inputView.inputPurchaseAmount();
-        List<Lotto> Lottos = lottoStore.buyLottos(amount);
-        outputView.printLottos(Lottos);
+        List<Lotto> lottos = lottoStore.buyLottos(amount);
+        outputView.printLottos(lottos);
+
+        List<Integer> winningNumbers = inputView.inputWinningNumber();
+        int bonusNumber = inputView.inputBonusNumber(winningNumbers);
+
+        LottoResult lotto = LottoResult.of(lottos, winningNumbers, bonusNumber);
+        outputView.printResult(lotto);
 
     }
 }

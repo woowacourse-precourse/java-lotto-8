@@ -53,5 +53,26 @@
 7. 'Rank'  |  등수 및 그에 대한 당첨금 저장
 8. 'Lotto'  |  로또 객체 
 
+**패키지 구조 예시
+
+lotto
+ ├─ Application.java
+ ├─ domain
+ │   ├─ Lotto.java
+ │   ├─ LottoResult.java
+ │   ├─ Rank.java
+ ├─ service
+ │   ├─ LottoMachine.java
+ │   ├─ LottoStore.java
+ │   ├─ LottoValidator.java
+ └─ view
+     ├─ InputView.java
+     └─ OutputView.java
+     
+     
+## 테스트
+1. 로또 번호가 1~45 범위를 벗어날 시 에외 발생
+2. 보너스 번호 포함 여부 확인
+
 
       - 

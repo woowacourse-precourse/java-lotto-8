@@ -9,7 +9,6 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        Collections.sort(numbers);
         this.numbers = numbers;
     }
 
@@ -34,5 +33,10 @@ public class Lotto {
 
     public boolean hasBonus(int bonus) {
         return numbers.contains(bonus);
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
     }
 }
