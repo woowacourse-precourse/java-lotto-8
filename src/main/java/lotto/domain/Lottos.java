@@ -10,7 +10,7 @@ public class Lottos {
     private static final int MIN_LOTTO_NUMBER = 1;
     private static final int MAX_LOTTO_NUMBER = 45;
     private static final int LOTTO_NUMBER_COUNT = 6;
-    private static final String ERROR_INVALID_PURCHASE_AMOUNT = "[ERROR] 구입 금액은 1,000원 단위여야 합니다.";
+    private static final String ERROR_INVALID_PURCHASE_AMOUNT = "구입 금액은 1,000원 단위여야 합니다.";
 
     private final List<Lotto> lottos;
 
