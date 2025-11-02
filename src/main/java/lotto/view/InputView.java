@@ -1,13 +1,16 @@
 package lotto.view;
 
+import static lotto.global.Constants.LOTTO_LOWER_BOUND;
+import static lotto.global.Constants.LOTTO_UPPER_BOUND;
 import static lotto.global.StringFormats.ERROR_INPUT_NULL_OR_BLANK;
 import static lotto.global.StringFormats.ERROR_NOT_CONVERTIBLE_TO_INTEGER;
+import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_NUMBER_RANGE;
 import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_PURCHASE_AMOUNT;
+import static lotto.global.StringFormats.ERROR_WRONG_PRIZE_NUMBERS_COUNT;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class InputView {
 
@@ -26,8 +29,19 @@ public class InputView {
         String input = Console.readLine();
         validateNotNullOrBlank(input);
 
-        return Arrays.stream(input.split(",")) // TODO: 예외처리 보충하기!
-                .map(Integer::valueOf).collect(Collectors.toList());
+        List<String> candidates = Arrays.stream(input.split(","))
+                .toList();
+
+        validatePrizeNumbersCount(candidates);
+        for (String candidate : candidates) {
+            validateConvertibleToInteger(candidate);
+            int prizeNumber = Integer.parseInt(candidate);
+            validateNumberInLottoRange(prizeNumber);
+        }
+
+        return candidates.stream()
+                .map(Integer::parseInt)
+                .toList();
     }
 
     public int readBonusNumber() {
@@ -35,7 +49,10 @@ public class InputView {
         validateNotNullOrBlank(input);
         validateConvertibleToInteger(input);
 
-        return Integer.parseInt(input);
+        int bonusNumber = Integer.parseInt(input);
+        validateNumberInLottoRange(bonusNumber);
+
+        return bonusNumber;
     }
 
     private void validateNotNullOrBlank(String input) {
@@ -55,6 +72,18 @@ public class InputView {
     private void validateDivisibleBy1000(int input) {
         if (input % 1000 != 0) {
             throw new IllegalArgumentException(ERROR_WRONG_LOTTO_PURCHASE_AMOUNT);
+        }
+    }
+
+    private void validatePrizeNumbersCount(List<String> candidates) {
+        if (candidates.size() != 6) {
+            throw new IllegalArgumentException(ERROR_WRONG_PRIZE_NUMBERS_COUNT);
+        }
+    }
+
+    private void validateNumberInLottoRange(int input) {
+        if (input < LOTTO_LOWER_BOUND || input > LOTTO_UPPER_BOUND) {
+            throw new IllegalArgumentException(ERROR_WRONG_LOTTO_NUMBER_RANGE);
         }
     }
 }
