@@ -1,15 +1,16 @@
 package view;
 
 import camp.nextstep.edu.missionutils.Console;
-import constants.InputErrorMessage;
+import constants.InputMessage;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class InputView {
     public int receivePrice() {
+        System.out.println(InputMessage.ENTER_PRICE_MESSAGE);
+
         int price;
-        // 메세지 출력
         String userInput = Console.readLine();
         Console.close();
 
@@ -22,6 +23,7 @@ public class InputView {
     }
 
     public List<Integer> receiveWinningNumbers() {
+        System.out.println(InputMessage.ENTER_WINNING_NUMBERS_MESSAGE);
         String userInput = Console.readLine();
         Console.close();
 
@@ -33,7 +35,7 @@ public class InputView {
             try {
                 checkIfNumber(number.strip());
             } catch (IllegalArgumentException e) {
-                throw new IllegalArgumentException(InputErrorMessage.WRONG_DELIMITER);
+                throw new IllegalArgumentException(InputMessage.WRONG_DELIMITER);
             }
 
             int newWinningNumber = Integer.parseInt(number.strip());
@@ -43,18 +45,32 @@ public class InputView {
         return winningNumbers;
     }
 
+    public int receiveBounusNumbers() {
+        System.out.println(InputMessage.ENTER_BONUS_NUMBERS_MESSAGE);
+        int bonusNumber;
+        String userInput = Console.readLine();
+        Console.close();
+
+        checkIfBlank(userInput);
+        checkIfNumber(userInput);
+
+        userInput = userInput.strip();
+        bonusNumber = Integer.parseInt(userInput);
+        return bonusNumber;
+    }
+
     private void checkIfNumber(String userInput) {
         try{
             Integer.parseInt(userInput);
         } catch (Exception e) {
-            throw new IllegalArgumentException(InputErrorMessage.INPUT_IS_NOT_INTEGER);
+            throw new IllegalArgumentException(InputMessage.INPUT_IS_NOT_INTEGER);
         }
     }
 
     private void checkIfBlank(String userInput) {
         String strippedInput = userInput.strip();
-        if (userInput.isBlank()){
-            throw new IllegalArgumentException(InputErrorMessage.INPUT_CONTAINS_BLANKS);
+        if (strippedInput.isBlank()){
+            throw new IllegalArgumentException(InputMessage.INPUT_CONTAINS_BLANKS);
         }
     }
 
