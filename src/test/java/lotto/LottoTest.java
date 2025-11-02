@@ -1,11 +1,15 @@
 package lotto;
 
+import lotto.lotto.exception.InvalidLottoNumberSizeException;
+import lotto.lotto.exception.InvalidLottoRangeException;
+import lotto.lotto.model.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatCode;
 
 class LottoTest {
     @Test
@@ -22,4 +26,27 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    @DisplayName("로또 번호의 개수가 6개보다 적으면 예외가 발생한다.")
+    void 로또_번호의_개수가_6개보다_적으면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5)))
+                .isInstanceOf(InvalidLottoNumberSizeException.class);
+    }
+
+    @Test
+    @DisplayName("로또 번호가 1~45 범위를 벗어나면 예외가 발생한다.")
+    void 로또_번호가_범위를_벗어나면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Lotto(List.of(0, 2, 3, 4, 5, 6)))
+                .isInstanceOf(InvalidLottoRangeException.class);
+
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
+                .isInstanceOf(InvalidLottoRangeException.class);
+    }
+
+    @Test
+    @DisplayName("정상적인 로또 번호면 예외가 발생하지 않는다.")
+    void 정상적인_로또_번호면_예외가_발생하지_않는다() {
+        assertThatCode(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6)))
+                .doesNotThrowAnyException();
+    }
 }
