@@ -4,6 +4,7 @@ import lotto.config.constant.LottoConstant;
 import lotto.view.exception.*;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class InputValidate {
@@ -50,6 +51,14 @@ public class InputValidate {
                 throw new DuplicateLottoInputNumberException();
             }
             set.add(Integer.parseInt(str));
+        }
+    }
+
+    public static void validateDuplicateNumber(List<Integer> lottoNumbers, String number){
+        for(int num:lottoNumbers){
+            if(num==Integer.parseInt(number)){
+                throw new DuplicateLottoInputNumberException();
+            }
         }
     }
 }
