@@ -1,6 +1,5 @@
 package lotto.controller;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import lotto.model.Lotto;
@@ -30,8 +29,8 @@ public class LottoController {
         // TODO: 구입한 로또 목록 출력
 
         // TODO: 당첨, 보너스 번호 입력
-        int bonusNumber = 0;
-        List<Integer> winningNumbers = Collections.emptyList();
+        List<Integer> winningNumbers = inputView.getLottoNumbers();
+        int bonusNumber = inputView.getBonusNumbers();
 
         // 로또 당첨 결과 집계
         Map<LottoRank, Integer> lottoResult = lottoWinService.getWinningResult(
