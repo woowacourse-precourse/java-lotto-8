@@ -5,12 +5,12 @@ import lotto.exception.ErrorMessage;
 public class PurchaseInfo {
     private static final int LOTTO_PRICE = 1_000;
     private final long amount;
-    private final int tickerCount;
+    private final int ticketCount;
 
     public PurchaseInfo(long amount) {
         validate(amount);
         this.amount = amount;
-        this.tickerCount = (int) (amount / LOTTO_PRICE);
+        this.ticketCount = (int) (amount / LOTTO_PRICE);
     }
 
     private void validate(long amount) {
@@ -26,7 +26,7 @@ public class PurchaseInfo {
         return amount;
     }
 
-    public int getTickerCount() {
-        return tickerCount;
+    public int getTicketCount() {
+        return ticketCount;
     }
 }

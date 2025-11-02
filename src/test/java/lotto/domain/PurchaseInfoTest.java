@@ -23,7 +23,7 @@ class PurchaseInfoTest {
     void 구입_금액에_따른_로또_개수_유효성_검증() {
         assertSimpleTest(() -> {
             PurchaseInfo purchaseInfo = new PurchaseInfo(3000);
-            assertThat(purchaseInfo.getTickerCount()).isEqualTo(3);
+            assertThat(purchaseInfo.getTicketCount()).isEqualTo(3);
         });
     }
 }
