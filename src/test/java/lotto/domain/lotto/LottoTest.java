@@ -37,4 +37,14 @@ class LottoTest {
 
         assertThat(lotto.matchNumberCount(buylotto)).isEqualTo(6);
     }
+
+    @DisplayName("list에 저장된 로또 번호는 오름차순 정렬이 되어있다.")
+    @Test
+    void test() {
+        Lotto lotto = new Lotto(List.of(45, 44, 20, 10, 5, 1));
+
+        assertThat(lotto.getNumbers())
+                .isSortedAccordingTo(Integer::compareTo)
+                .containsExactly(1, 5, 10, 20, 44, 45);
+    }
 }
