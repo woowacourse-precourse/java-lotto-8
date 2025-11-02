@@ -47,7 +47,7 @@ public class LottoService implements LottoUseCase {
     }
 
     @Override
-    public Result calculateProfitResult(long money, List<LottoRow> lottoRows, WinningLottoRow winningLottoRow) {
+    public Result compute(long money, List<LottoRow> lottoRows, WinningLottoRow winningLottoRow) {
         return calculateProfitUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
     }
 }

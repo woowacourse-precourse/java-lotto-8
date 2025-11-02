@@ -25,15 +25,16 @@ public class LottoController {
 
     public void run() {
         long purchaseMoney = readPurchaseMoney();
-        long purchaseAbleLottoCount = lottoUseCase.calculatePurchaseAbleLottoCount(purchaseMoney);
+        long purchaseAbleLottoCount = purchaseAbleLottoCount(purchaseMoney);
+        lottoOutput.purchaseLottoCountDisplay(purchaseAbleLottoCount);
 
-        List<LottoRow> lottoRows = generateLottoTickets(purchaseAbleLottoCount);
+        List<LottoRow> lottoRows = createLottoTickets(purchaseAbleLottoCount);
         lottoOutput.purchaseLottoTicketsDisplay(lottoRows);
 
-        LottoRow lottoRow = validateWiningNumbers();
-        WinningLottoRow winningLottoRow = validateBonusAndCompose(lottoRow);
+        LottoRow lottoRow = readWinningNumbers();
+        WinningLottoRow winningLottoRow = readBonusAndComposeWinningLotto(lottoRow);
 
-        Result result = lottoUseCase.calculateProfitResult(purchaseMoney, lottoRows, winningLottoRow);
+        Result result = computeResult(purchaseMoney, lottoRows, winningLottoRow);
         lottoOutput.resultDisplay(result);
     }
 
@@ -45,12 +46,15 @@ public class LottoController {
         }, lottoOutput::exceptionDisplay);
     }
 
-    private List<LottoRow> generateLottoTickets(long purchaseAbleLottoCount) {
-        lottoOutput.purchaseLottoCountDisplay(purchaseAbleLottoCount);
+    private long purchaseAbleLottoCount(long purchaseMoney) {
+        return lottoUseCase.calculatePurchaseAbleLottoCount(purchaseMoney);
+    }
+
+    private List<LottoRow> createLottoTickets(long purchaseAbleLottoCount) {
         return retryExecutor.get(() -> lottoUseCase.createLottoTickets(purchaseAbleLottoCount), lottoOutput::exceptionDisplay);
     }
 
-    private LottoRow validateWiningNumbers() {
+    private LottoRow readWinningNumbers() {
         return retryExecutor.get(() -> {
             lottoOutput.askWinningLottoPrompt();
             List<Integer> numbers = lottoInput.askNumbers();
@@ -58,11 +62,15 @@ public class LottoController {
         }, lottoOutput::exceptionDisplay);
     }
 
-    private WinningLottoRow validateBonusAndCompose(LottoRow winningNumbers) {
+    private WinningLottoRow readBonusAndComposeWinningLotto(LottoRow winningNumbers) {
         return retryExecutor.get(() -> {
             lottoOutput.askBonusNumberPrompt();
             int bonusNumber = lottoInput.askBonusNumber();
             return lottoUseCase.validateBonusAndCompose(winningNumbers, bonusNumber);
         }, lottoOutput::exceptionDisplay);
+    }
+
+    private Result computeResult(long purchaseMoney, List<LottoRow> lottoRows, WinningLottoRow winningLottoRow) {
+        return lottoUseCase.compute(purchaseMoney, lottoRows, winningLottoRow);
     }
 }

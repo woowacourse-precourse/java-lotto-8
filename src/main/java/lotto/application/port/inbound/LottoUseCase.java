@@ -17,5 +17,5 @@ public interface LottoUseCase {
 
     WinningLottoRow validateBonusAndCompose(LottoRow lottoRow, int bonusNumber);
 
-    Result calculateProfitResult(long money, List<LottoRow> lottoRows, WinningLottoRow winningLottoRow);
+    Result compute(long money, List<LottoRow> lottoRows, WinningLottoRow winningLottoRow);
 }

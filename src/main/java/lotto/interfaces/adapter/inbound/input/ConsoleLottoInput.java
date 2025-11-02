@@ -34,8 +34,8 @@ public class ConsoleLottoInput implements LottoInput {
     private <T> T parseOrThrow(Supplier<T> supplier) {
         try {
             return supplier.get();
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("정수 입력이 잘못되었습니다 다시 입력해주세요");
+        } catch (NumberFormatException e) { // 이미 NumberFormatException 으로 캐치했는데 다시 예외를 커스텀 할 필요는 없어보임
+            throw new IllegalArgumentException("정수 입력이 잘못되었습니다 다시 입력해주세요.");
         }
     }
 }

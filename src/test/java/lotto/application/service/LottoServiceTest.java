@@ -60,7 +60,7 @@ class LottoServiceTest {
         LottoRow lottoRow = lottoUseCase.validateWinningNumbers(mockLottoInput.askNumbers());
         WinningLottoRow winningLottoRow = lottoUseCase.validateBonusAndCompose(lottoRow, mockLottoInput.askBonusNumber());
 
-        Result result = lottoUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
+        Result result = lottoUseCase.compute(money, lottoRows, winningLottoRow);
 
         // then
         assertThat(money).isEqualTo(8000);
@@ -111,7 +111,7 @@ class LottoServiceTest {
         List<LottoRow> lottoRows = lottoUseCase.createLottoTickets(purchaseAbleLottoCount);
         LottoRow lottoRow = lottoUseCase.validateWinningNumbers(mockLottoInput.askNumbers());
         WinningLottoRow winningLottoRow = lottoUseCase.validateBonusAndCompose(lottoRow, mockLottoInput.askBonusNumber());
-        Result result = lottoUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
+        Result result = lottoUseCase.compute(money, lottoRows, winningLottoRow);
 
         // then
         assertThat(result.totalAmountPercentage().compareTo(BigDecimal.valueOf(375_000)) == 0).isTrue();
@@ -155,7 +155,7 @@ class LottoServiceTest {
         List<LottoRow> lottoRows = lottoUseCase.createLottoTickets(purchaseAbleLottoCount);
         LottoRow lottoRow = lottoUseCase.validateWinningNumbers(mockLottoInput.askNumbers());
         WinningLottoRow winningLottoRow = lottoUseCase.validateBonusAndCompose(lottoRow, mockLottoInput.askBonusNumber());
-        Result result = lottoUseCase.calculateProfitResult(money, lottoRows, winningLottoRow);
+        Result result = lottoUseCase.compute(money, lottoRows, winningLottoRow);
 
         // then
         assertThat(result.totalAmountPercentage().compareTo(BigDecimal.valueOf(18_750)) == 0).isTrue();
