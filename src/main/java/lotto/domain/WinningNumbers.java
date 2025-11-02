@@ -9,11 +9,7 @@ public final class WinningNumbers {
     private final int bonus;
 
     public WinningNumbers(List<Integer> numbers, int bonus) {
-        try {
-            this.winning = new Lotto(numbers);
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException(e.getMessage().replace("로또 번호", "당첨 번호"));
-        }
+        this.winning = new Lotto(numbers);
         validateBonus(bonus);
         this.bonus = bonus;
     }

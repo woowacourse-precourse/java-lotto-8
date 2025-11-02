@@ -38,9 +38,20 @@ public class Application {
         }
     }
     private static WinningNumbers readWinningNumbers() {
+        List<Integer> numbers;
         while (true) {
             try {
-                List<Integer> numbers = Parser.parseToIntList(InputView.readWinningNumbersLine());
+                List<Integer> raw = Parser.parseToIntList(InputView.readWinningNumbersLine());
+                new Lotto(raw);
+                numbers = raw;
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage().replace("로또 번호", "당첨 번호"));
+            }
+        }
+
+        while (true) {
+            try {
                 int bonus = Parser.parseValidatedInt(InputView.readBonusNumberLine());
                 return new WinningNumbers(numbers, bonus);
             } catch (IllegalArgumentException e) {
