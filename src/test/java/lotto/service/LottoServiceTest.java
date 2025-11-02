@@ -16,7 +16,7 @@ public class LottoServiceTest {
     @BeforeEach
     void setUp() {
         NumberGenerator generator = new FixedNumberGenerator();
-        LottoService lottoService = new LottoService(generator);
+        this.lottoService = new LottoService(generator);
     }
 
     @DisplayName("1000원을 내면 하나의 로또를 구매한다.")
