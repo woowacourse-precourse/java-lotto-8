@@ -1,4 +1,4 @@
-package lotto;
+package lotto.validation;
 
 import lotto.io.constant.ErrorMessage;
 import lotto.io.constant.LottoUnit;
@@ -7,7 +7,7 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class PaymentAmountTest {
+public class PaymentAmountInputTest {
 
     private final LottoInputValidator lottoInputValidator = new LottoInputValidator();
 

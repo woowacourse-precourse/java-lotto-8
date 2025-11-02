@@ -21,24 +21,23 @@ public class LottoInputValidator {
     }
 
     public Set<Integer> validateLottoNumbers(String lottoNumbersInput) {
-        try {
-            String[] lottoNumbers = lottoNumbersInput.split(",");
-            Set<Integer> unorderedLottoNumbers = Arrays.stream(lottoNumbers)
-                    .map(this::parsePositiveInteger)
-                    .peek(LottoInputValidator::checkLottoNumberRange)
-                    .collect(Collectors.toSet());
-            if (unorderedLottoNumbers.size() != LOTTO_LENGTH.getUnit())
-                throw new IllegalArgumentException(NUMBER_DUPLICATED_ERROR.getMessage());
-            return unorderedLottoNumbers;
-        } catch (Exception e) {
+        String[] lottoNumbers = lottoNumbersInput.split(",");
+        if(lottoNumbers.length != LOTTO_LENGTH.getUnit())
             throw new IllegalArgumentException(SEPARATOR_ERROR.getMessage());
-        }
+
+        Set<Integer> unorderedLottoNumbers = Arrays.stream(lottoNumbers)
+                .map(this::parsePositiveInteger)
+                .peek(LottoInputValidator::checkLottoNumberRange)
+                .collect(Collectors.toSet());
+        if (unorderedLottoNumbers.size() != LOTTO_LENGTH.getUnit())
+            throw new IllegalArgumentException(NUMBER_DUPLICATED_ERROR.getMessage());
+        return unorderedLottoNumbers;
     }
 
     public int validateBonusNumber(String bonusNumberInput, Set<Integer> myLottoNumbers) {
         int bonusNumber = parsePositiveInteger(bonusNumberInput);
         checkLottoNumberRange(bonusNumber);
-        if(myLottoNumbers.contains(bonusNumber))
+        if (myLottoNumbers.contains(bonusNumber))
             throw new IllegalArgumentException(INVALID_BONUS_NUMBER.getMessage());
         return bonusNumber;
     }

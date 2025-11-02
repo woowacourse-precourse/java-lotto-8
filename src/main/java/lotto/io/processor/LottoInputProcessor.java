@@ -7,25 +7,25 @@ import java.util.Set;
 
 public class LottoInputProcessor {
 
-    private final LottoInputValidator inputVlidator;
+    private final LottoInputValidator inputValidator;
 
     public LottoInputProcessor(LottoInputValidator inputParser) {
-        this.inputVlidator = inputParser;
+        this.inputValidator = inputParser;
     }
 
     public int processPayment(){
         String paymentInput = Console.readLine();
-        return inputVlidator.validatePayment(paymentInput);
+        return inputValidator.validatePayment(paymentInput);
     }
 
     public Set<Integer> processUserLottoNumbers(){
         String userLottoNumbersInput = Console.readLine();
-        return inputVlidator.validateLottoNumbers(userLottoNumbersInput);
+        return inputValidator.validateLottoNumbers(userLottoNumbersInput);
     }
 
     public int processBonusNumber(Set<Integer> myLottoNumbers){
         String bonusNumberInput = Console.readLine();
-        return inputVlidator.validateBonusNumber(bonusNumberInput,myLottoNumbers);
+        return inputValidator.validateBonusNumber(bonusNumberInput,myLottoNumbers);
     }
 
 }
