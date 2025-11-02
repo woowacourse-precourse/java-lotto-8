@@ -2,12 +2,11 @@
 
 ## CheckList
 > **기능 요구사항**
-- [ ] **amountPaid (record)**: 구입 금액을 관리한다.
-  - [ ] `int inputCash`: 구입 금액
-    - [ ] 공백/null/onlyDigit 를 검증한다.
-    - [ ] int 언더/오버플로우를 검증한다.
-    - [ ] 1000 으로 나누어 떨어지는지 검증한다.
-- [ ] **LottoNumbers (record)**: 로또 숫자 리스트를 관리한다.
+- [x] **PurchaseAmount**: 구입 금액을 관리한다.
+  - [x] `int amount`: 구입 금액
+    - [x] 1000 으로 나누어 떨어지는지 검증한다.
+    - [x] Division by Zero 를 검증한다.
+- [ ] **Lotto**: 로또 숫자 리스트를 관리한다.
   - [ ] `List<int> numbers`: 오름차순 정렬된 정수 리스트
     - [ ] 각 숫자는 1부터 45 사이의 숫자 인지 검증한다.
     - [ ] 길이는 6 인지 검증한다.
@@ -27,6 +26,9 @@
 - [ ] **LottoRank**
   - [ ] 당첨 랭크별 데이터를 이넘으로 관리한다.
   - [ ] `determineLottoRank(int matchCount, boolean isBonus)`: LottoRank를 결정한다.
+
+- [ ] Parser
+- [ ] Validator
 
 > **코드 체크리스트**
 
