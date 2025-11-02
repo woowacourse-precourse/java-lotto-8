@@ -10,6 +10,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
     @Test
+    @DisplayName("로또 번호의 개수가 6개가 넘어가면 예외가 발생한다")
     void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
         assertThatThrownBy(() -> Lotto.from(List.of(1, 2, 3, 4, 5, 6, 7)))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -23,6 +24,7 @@ class LottoTest {
     }
 
     @Test
+    @DisplayName("다른 로또 번호와 같은 번호 개수를 비교한다.")
     void 다른_로또_번호와_비교() {
         Lotto lotto = Lotto.from(List.of(1, 2, 3, 4, 5, 6));
         Lotto otherLotto = Lotto.from(List.of(1, 2, 3, 4, 5, 12));
@@ -30,6 +32,7 @@ class LottoTest {
     }
 
     @Test
+    @DisplayName("로또에 알고싶은 번호가 포함되어 있는지 확인한다.")
     void 로또_번호_포함_확인() {
         Lotto lotto = Lotto.from(List.of(1, 2, 3, 4, 5, 6));
         LottoNumber existNumber = new LottoNumber(1);
