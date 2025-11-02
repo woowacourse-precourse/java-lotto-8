@@ -73,4 +73,8 @@ public class Lotto {
         return Objects.hashCode(numbers);
     }
 
+    @Override
+    public String toString() {
+        return numbers.toString();
+    }
 }
