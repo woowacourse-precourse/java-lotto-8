@@ -34,4 +34,14 @@ class WinnerNumberTest {
 
         assertThat(winnerNumber.hasBonusNumber(lotto)).isTrue();
     }
+
+    @Test
+    void 보너스_번호_포함할_경우_2등_확인() {
+        Lotto second = Lotto.from(List.of(1, 2, 3, 4, 5, 7));
+        Lotto lotto = Lotto.from(List.of(1, 2, 3, 4, 5, 17));
+        WinnerNumber winnerNumber = new WinnerNumber(Lotto.from(List.of(1, 2, 3, 4, 5, 6)), new LottoNumber(7));
+
+        assertThat(winnerNumber.findLottoReward(second)).isEqualTo(LottoReward.SECOND);
+        assertThat(winnerNumber.findLottoReward(lotto)).isEqualTo(LottoReward.THIRD);
+    }
 }
