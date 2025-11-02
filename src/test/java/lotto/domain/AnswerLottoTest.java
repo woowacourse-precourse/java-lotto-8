@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
@@ -23,5 +24,16 @@ class AnswerLottoTest {
 
         assertThatThrownBy(() -> new AnswerLotto(answerNumbers, 6))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 사용자_로또를_받아_등수를_계산() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        AnswerLotto answerLotto = new AnswerLotto(lotto, 7);
+
+        Lotto userLotto = new Lotto(List.of(1, 2, 3, 10, 11, 12));
+
+        Rank rank = answerLotto.calculateRank(userLotto);
+        assertThat(rank).isEqualTo(Rank.FIFTH);
     }
 }

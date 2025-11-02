@@ -10,6 +10,14 @@ public class AnswerLotto {
         this.bonusNumber = bonusNumber;
     }
 
+    public Rank calculateRank(Lotto userLotto) {
+        long matchCount = userLotto.getNumbers().stream()
+                .filter(numbers::contains)
+                .count();
+        boolean matchBonus = userLotto.contains(bonusNumber);
+        return Rank.valueOf((int) matchCount, matchBonus);
+    }
+
     private void validate(Lotto lotto, int bonusNumber) {
         if (bonusNumber < 1 || bonusNumber > 45) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");

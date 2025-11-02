@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import lotto.domain.AnswerLotto;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.LottoResult;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -26,6 +27,10 @@ public class LottoController {
         outputView.printLottoList(lottoList);
 
         AnswerLotto answerLotto = defineWinningLotto();
+
+        LottoResult lottoResult = new LottoResult(lottoList, answerLotto);
+
+        outputView.printStatistics(lottoResult);
     }
 
     private <T> T retryOnException(Supplier<T> operation) {
