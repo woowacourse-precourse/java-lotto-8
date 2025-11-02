@@ -29,7 +29,7 @@ class LottoMatcherTest {
         void judge_first() {
             WinningNumbers wn = new WinningNumbers(List.of(1,2,3,4,5,6), 7);
             Lotto ticket = lotto(1,2,3,4,5,6);
-            assertThat(new LottoMatcher().judge(ticket, wn)).isEqualTo(Rank.FIRST);
+            assertThat(new LottoMatcher().judgeRank(ticket, wn)).isEqualTo(Rank.FIRST);
         }
 
         @Test
@@ -37,7 +37,7 @@ class LottoMatcherTest {
         void judge_second() {
             WinningNumbers wn = new WinningNumbers(List.of(1,2,3,4,5,6), 7);
             Lotto ticket = lotto(1,2,3,4,5,7); // 5개 + 보너스
-            assertThat(new LottoMatcher().judge(ticket, wn)).isEqualTo(Rank.SECOND);
+            assertThat(new LottoMatcher().judgeRank(ticket, wn)).isEqualTo(Rank.SECOND);
         }
 
         @Test
@@ -45,16 +45,16 @@ class LottoMatcherTest {
         void judge_third() {
             WinningNumbers wn = new WinningNumbers(List.of(1,2,3,4,5,6), 7);
             Lotto ticket = lotto(1,2,3,4,5,45); // 5개만
-            assertThat(new LottoMatcher().judge(ticket, wn)).isEqualTo(Rank.THIRD);
+            assertThat(new LottoMatcher().judgeRank(ticket, wn)).isEqualTo(Rank.THIRD);
         }
 
         @Test
         @DisplayName("4개 → FOURTH, 3개 → FIFTH, 그 외 → MISS")
         void judge_others() {
             WinningNumbers wn = new WinningNumbers(List.of(1,2,3,4,5,6), 7);
-            assertThat(new LottoMatcher().judge(lotto(1,2,3,4,45,44), wn)).isEqualTo(Rank.FOURTH);
-            assertThat(new LottoMatcher().judge(lotto(1,2,3,45,44,43), wn)).isEqualTo(Rank.FIFTH);
-            assertThat(new LottoMatcher().judge(lotto(1,2,45,44,43,42), wn)).isEqualTo(Rank.MISS);
+            assertThat(new LottoMatcher().judgeRank(lotto(1,2,3,4,45,44), wn)).isEqualTo(Rank.FOURTH);
+            assertThat(new LottoMatcher().judgeRank(lotto(1,2,3,45,44,43), wn)).isEqualTo(Rank.FIFTH);
+            assertThat(new LottoMatcher().judgeRank(lotto(1,2,45,44,43,42), wn)).isEqualTo(Rank.MISS);
         }
     }
 
