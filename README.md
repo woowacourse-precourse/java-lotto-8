@@ -120,7 +120,7 @@
   - 1,000원 단위 검증 (아니면 IllegalArgumentException)
   - 예외 발생 시 에러 출력 후 재입력
 
-- [ ] 로또 발행
+- [x] 로또 발행
   - 검증된 구입 금액으로 Lottos 생성
   - OutputView로 구매 내역 출력
 

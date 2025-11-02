@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import lotto.domain.Lottos;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -11,6 +12,7 @@ public class LottoController {
 
     public void run() {
         int purchaseAmount = inputPurchaseAmount();
+        Lottos lottos = issueLottos(purchaseAmount);
     }
 
     private int inputPurchaseAmount() {
@@ -42,5 +44,12 @@ public class LottoController {
         if (amount % LOTTO_PRICE != 0) {
             throw new IllegalArgumentException(ERROR_INVALID_PURCHASE_AMOUNT);
         }
+    }
+
+    private Lottos issueLottos(int purchaseAmount) {
+        Lottos lottos = new Lottos(purchaseAmount);
+        OutputView.printPurchaseCount(lottos.getCount());
+        OutputView.printLottos(lottos.getLottos());
+        return lottos;
     }
 }
