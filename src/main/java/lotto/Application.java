@@ -11,16 +11,14 @@ import lotto.port.random.NumberPickerPort;
 
 public class Application {
     public static void main(String[] args) {
-        // Adapters
+        createApp().run();
+    }
+
+    static GameOrchestrator createApp() {
         OutputPort out = new ConsoleOutputAdapter();
         StringInputParser parser = new StringInputParser();
         InputPort in = new ConsoleInputAdapter(parser, out);
         NumberPickerPort picker = new MissionUtilsNumberPicker();
-
-        // Orchestrator
-        GameOrchestrator app = new GameOrchestrator(in, out, picker);
-
-        // Run (재입력 정책은 Orchestrator 내부에서 처리)
-        app.run();
+        return new GameOrchestrator(in, out, picker);
     }
 }
