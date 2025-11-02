@@ -1,6 +1,7 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+
 import java.util.*;
 import java.util.regex.Pattern;
 
@@ -9,7 +10,7 @@ public class WinningNumbersInput implements Input {
     private static final String LOTTO_INPUT = "^\\d+(,\\d+){5}$";
 
     @Override
-    public List<Integer>  readInput() {
+    public List<Integer> readInput() {
         String input = Console.readLine();
         validateInputPattern(input);
         return split(input);
@@ -24,16 +25,32 @@ public class WinningNumbersInput implements Input {
     }
 
     public List<Integer> split(String input) {
-        return Arrays.stream(input.split(","))
+        List<Integer> numbers = Arrays.stream(input.split(","))
                 .map(Integer::parseInt)
-                .peek(this::validateNumberRange)
                 .toList();
+
+        validateNumberRange(numbers);
+        validateDuplicate(numbers);
+
+        return numbers;
     }
 
-    public void validateNumberRange(int number) {
+    public void validateNumberRange(List<Integer> numbers) {
 
-        if (number < 1 || number > 45) {
-            throw new IllegalArgumentException("당첨 번호는 1부터 45까지만 입력가능합니다");
+        numbers.stream()
+                .forEach(i -> {
+                    if (i < 1 || i > 45) {
+                        throw new IllegalArgumentException("1부터 45까지의 숫자만 입력 가능합니다.");
+                    }
+                });
+    }
+
+    public void validateDuplicate(List<Integer> numbers) {
+        Set<Integer> unique = new HashSet<>(numbers);
+
+        if (numbers.size() != unique.size()) {
+            throw new IllegalArgumentException("중복된 숫자는 입력이 불가능합니다.");
         }
+
     }
 }
