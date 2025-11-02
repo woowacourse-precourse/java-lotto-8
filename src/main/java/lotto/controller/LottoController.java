@@ -1,7 +1,9 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
 import lotto.domain.Lottos;
+import lotto.domain.Rank;
 import lotto.domain.WinningLotto;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -22,6 +24,8 @@ public class LottoController {
         int purchaseAmount = inputPurchaseAmount();
         Lottos lottos = issueLottos(purchaseAmount);
         WinningLotto winningLotto = createWinningLotto();
+        LottoResult result = calculateResult(lottos, winningLotto, purchaseAmount);
+        printResult(result);
     }
 
     private int inputPurchaseAmount() {
@@ -112,5 +116,20 @@ public class LottoController {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ERROR_INVALID_BONUS_NUMBER_FORMAT);
         }
+    }
+
+    private LottoResult calculateResult(Lottos lottos, WinningLotto winningLotto, int purchaseAmount) {
+        return new LottoResult(lottos, winningLotto, purchaseAmount);
+    }
+
+    private void printResult(LottoResult result) {
+        OutputView.printStatistics(
+                result.getCount(Rank.FIFTH),
+                result.getCount(Rank.FOURTH),
+                result.getCount(Rank.THIRD),
+                result.getCount(Rank.SECOND),
+                result.getCount(Rank.FIRST)
+        );
+        OutputView.printProfitRate(result.getProfitRate());
     }
 }
