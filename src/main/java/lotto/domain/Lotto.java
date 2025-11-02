@@ -66,6 +66,15 @@ public class Lotto {
         }
     }
 
+    public int countMatchingNumbers(Lotto other) {
+        Set<Integer> thisNumbers = new HashSet<>(this.numbers);
+        thisNumbers.retainAll(other.getNumbers());
+        return thisNumbers.size();
+    }
+
+    public boolean contains(int number) {
+        return this.numbers.contains(number);
+    }
 
     public List<Integer> getNumbers() {
         return numbers;

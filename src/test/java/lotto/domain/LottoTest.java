@@ -2,6 +2,7 @@ package lotto.domain;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.ArrayList;
 import java.util.List;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
@@ -55,5 +56,32 @@ class LottoTest {
         assertThatThrownBy(() -> Lotto.parseToLotto(numbers))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 로또 번호는 공백일 수 없습니다.");
+    }
+
+    @Test
+    @DisplayName("로또가 특정 번호를 포함하고 있으면 true 반환")
+    void shouldReturnTrueWhenLottoContainsNumber() {
+        Lotto lotto = new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 5, 6)));
+        int numberToFind = 3;
+
+        Assertions.assertThat(lotto.contains(numberToFind)).isTrue();
+    }
+
+    @Test
+    @DisplayName("로또가 특정 번호를 포함하지 않으면 false 반환")
+    void shouldReturnFalseWhenLottoDoesNotContainNumber() {
+        Lotto lotto = new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 5, 6)));
+        int numberToFind = 40;
+
+        Assertions.assertThat(lotto.contains(numberToFind)).isFalse();
+    }
+
+    @Test
+    @DisplayName("두 로또의 일치하는 번호 개수를 정확히 반환")
+    void shouldReturnCorrectMatchingCount() {
+        Lotto lotto = new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 5, 6)));
+        Lotto otherLotto = new Lotto(new ArrayList<>(List.of(1, 2, 3, 7, 8, 9)));
+
+        Assertions.assertThat(lotto.countMatchingNumbers(otherLotto)).isEqualTo(3);
     }
 }

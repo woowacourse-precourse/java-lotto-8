@@ -24,6 +24,13 @@ public class WinningLotto {
         }
     }
 
+    public LottoRank calculateRank(Lotto purchasedLotto) {
+        int matchCount = purchasedLotto.countMatchingNumbers(this.winningNumber);
+        boolean hasBonusNumber = purchasedLotto.contains(this.bonusNumber);
+
+        return LottoRank.valueOf(matchCount, hasBonusNumber);
+    }
+
 
     public Lotto getWinningNumber() {
         return winningNumber;

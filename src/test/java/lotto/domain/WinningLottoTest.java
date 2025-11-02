@@ -59,4 +59,26 @@ public class WinningLottoTest {
         Assertions.assertThatThrownBy(() -> new WinningLotto(winningNumber, bonusNumber))
                 .isInstanceOf(IllegalArgumentException.class).hasMessage("[ERROR] 보너스 번호가 당첨 번호와 중복됩니다.");
     }
+
+    @Test
+    @DisplayName("6개가 일치하면 1등(FIRST)을 반환")
+    void shouldCalculateFirstRank() {
+        Lotto winningNumber = new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 5, 6)));
+        String bonusNumber = "7";
+        WinningLotto winningLotto = new WinningLotto(winningNumber, bonusNumber);
+        Lotto userLotto = new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 5, 6)));
+
+        Assertions.assertThat(winningLotto.calculateRank(userLotto)).isEqualTo(LottoRank.FIRST);
+    }
+
+    @Test
+    @DisplayName("5개가 일치하고 보너스 번호가 일치하면 2등(SECOND)을 반환")
+    void shouldCalculateSecondRank() {
+        Lotto winningNumber = new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 5, 6)));
+        String bonusNumber = "7";
+        WinningLotto winningLotto = new WinningLotto(winningNumber, bonusNumber);
+        Lotto userLotto = new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 5, 7)));
+
+        Assertions.assertThat(winningLotto.calculateRank(userLotto)).isEqualTo(LottoRank.SECOND);
+    }
 }
