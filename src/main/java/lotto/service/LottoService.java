@@ -1,5 +1,8 @@
 package lotto.service;
 
+import static lotto.constants.LottoConstant.LOTTO_NUMBER_COUNT;
+import static lotto.constants.LottoConstant.MAXIMUM_NUMBER;
+import static lotto.constants.LottoConstant.MINIMUM_NUMBER;
 import static lotto.exception.LottoErrorMessage.INVALID_UNIT_OF_MONEY;
 import static lotto.exception.LottoErrorMessage.TOO_LITTLE_MONEY;
 
@@ -9,8 +12,6 @@ import java.util.List;
 import lotto.model.Lotto;
 
 public class LottoService {
-
-    private final int LOTTO_NUMBER_COUNT = 6;
 
     public List<Lotto> purchases(int money) {
         int tickets = getTicketsForExchageLotto(money);
@@ -39,7 +40,8 @@ public class LottoService {
     }
 
     private Lotto getRandomOne() {
-        List<Integer> randomNumbers = Randoms.pickUniqueNumbersInRange(1, 45, LOTTO_NUMBER_COUNT);
+        List<Integer> randomNumbers = Randoms.pickUniqueNumbersInRange(
+                MINIMUM_NUMBER, MAXIMUM_NUMBER, LOTTO_NUMBER_COUNT);
         return new Lotto(randomNumbers);
     }
 }
