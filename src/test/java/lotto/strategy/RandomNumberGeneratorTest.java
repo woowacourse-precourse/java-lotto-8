@@ -11,7 +11,7 @@ public class RandomNumberGeneratorTest {
     @Test
     void generate_randomNumber() {
         RandomNumberGenerator randomNumberGenerator = new RandomNumberGenerator();
-        List<Integer> numbers = randomNumberGenerator.purchaseLotto();
+        List<Integer> numbers = randomNumberGenerator.generate();
 
         Assertions.assertThat(numbers).hasSize(6);
         Assertions.assertThat(numbers).doesNotHaveDuplicates();
