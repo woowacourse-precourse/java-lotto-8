@@ -1,21 +1,18 @@
 package lotto.ui;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import lotto.domain.Lotto;
 import lotto.domain.LottoRank;
 
 public class OutputView {
-    private OutputView() {
-
-    }
+    private OutputView() {}
 
     public static void printPurchasedCount(int count) {
         System.out.println(count + "개를 구매했습니다.");
     }
 
     public static void printLottos(List<Lotto> lottos) {
-        for(int i=0; i<lottos.size(); i++) {
+        for (int i = 0; i < lottos.size(); i++) {
             System.out.println(formatNumbers(lottos.get(i).getNumbers()));
         }
         System.out.println();
@@ -38,7 +35,11 @@ public class OutputView {
         System.out.printf("총 수익률은 %.1f%%입니다.%n", ratePercent);
     }
 
-    private  static String formatNumbers(List<Integer> numbers) {
+    public static void printError(String message) {
+        System.out.println("[ERROR] " + message);
+    }
+
+    private static String formatNumbers(List<Integer> numbers) {
         return numbers.toString();
     }
 }
