@@ -32,4 +32,8 @@ public class Lottos {
                 .map(Lotto::toDto)
                 .toList();
     }
+
+    public int size() {
+        return this.lottos.size();
+    }
 }
