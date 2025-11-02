@@ -23,6 +23,13 @@ public class LottoController {
     }
 
     public void run() {
+        List<Lotto> lottos = purchaseLottosWithUserInput();
+        PrizeNumbers prizeNumbers = decidePrizeNumbersWithUserInput();
+
+        calculateAndPrintLottoStatistics(lottos, prizeNumbers);
+    }
+
+    private List<Lotto> purchaseLottosWithUserInput() {
         outputView.queryForLottoPurchase();
         int lottoPurchaseAmount = readInputWithRetry(inputView::readLottoPurchaseAmount);
         int lottoCount = lottoPurchaseAmount / LOTTO_PRICE;
@@ -31,22 +38,29 @@ public class LottoController {
         List<Lotto> lottos = purchaseLottos(lottoCount);
         outputView.printLottoNumbers(lottos);
 
+        return lottos;
+    }
+
+    private PrizeNumbers decidePrizeNumbersWithUserInput() {
         outputView.queryForPrizeNumbers();
         PrizeNumbers prizeNumbers = new PrizeNumbers(
-                readInputWithRetry(inputView::readPrizeNumbers)
-        );
+                readInputWithRetry(inputView::readPrizeNumbers));
 
         outputView.queryForBonusNumber();
         int bonusNumber = readInputWithRetry(inputView::readBonusNumber);
         prizeNumbers.addBonusNumber(bonusNumber);
 
+        return prizeNumbers;
+    }
+
+    private void calculateAndPrintLottoStatistics(List<Lotto> lottos, PrizeNumbers prizeNumbers) {
         LottoStatistics lottoStatistics = new LottoStatistics(lottos, prizeNumbers);
         lottoStatistics.calculate();
         outputView.printLottoStatistics(lottoStatistics.getStatistics());
         outputView.printTotalProfitRate(lottoStatistics.getTotalProfitRate());
     }
 
-    public List<Lotto> purchaseLottos(int lottoCount) {
+    private List<Lotto> purchaseLottos(int lottoCount) {
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < lottoCount; i++) {
             List<Integer> lottoNumbers = LottoNumbersGenerator.generateLottoNumbers();
