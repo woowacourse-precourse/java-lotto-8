@@ -39,6 +39,6 @@ public class LottoResult {
                 .stream()
                 .map(entry -> RESULT_MESSAGE.get(entry.getKey()) + " - " + entry.getValue() + "개")
                 .collect(Collectors.joining("\n"))
-                + "\n총 수익률은 " + winningRate + "%입니다";
+                + "\n총 수익률은 " + winningRate + "%입니다.";
     }
 }
