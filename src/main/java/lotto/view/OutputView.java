@@ -27,7 +27,7 @@ public class OutputView {
         System.out.println();
         System.out.printf(MESSAGE_OUTPUT_PURCHASED_COUNT + "\n", lottos.size());
         for (Lotto lotto : lottos) {
-            System.out.println(orderLottos(lotto.getNumbers()));
+            System.out.println(lotto);
         }
         System.out.println();
     }

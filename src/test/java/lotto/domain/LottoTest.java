@@ -24,12 +24,12 @@ class LottoTest {
         @Test
         void 로또_번호는_6개이고_유효한_범위에_존재해야_하며_중복되지_않는다() {
             Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-            List<Integer> numbers = lotto.getNumbers();
 
             assertAll(
-                    () -> assertThat(numbers).hasSize(6),
-                    () -> assertThat(numbers).doesNotHaveDuplicates(),
-                    () -> assertThat(numbers).allMatch(number -> 1 <= number && number <= 45)
+                    () -> assertThat(lotto.matchCountWith(new LottoNumbers(List.of(1, 2, 3, 4, 5, 6)))).isEqualTo(6),
+                    () -> assertThat(lotto.toString()).isEqualTo("[1, 2, 3, 4, 5, 6]"),
+                    () -> assertThat(lotto.contains(3)).isTrue(),
+                    () -> assertThat(lotto.contains(46)).isFalse()
             );
         }
     }

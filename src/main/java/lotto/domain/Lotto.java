@@ -9,7 +9,16 @@ public class Lotto {
         this.numbers = new LottoNumbers(numbers);
     }
 
-    public List<Integer> getNumbers() {
-        return numbers.getNumbers();
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    public int matchCountWith(LottoNumbers otherNumbers) {
+        return numbers.countMatches(otherNumbers);
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
     }
 }

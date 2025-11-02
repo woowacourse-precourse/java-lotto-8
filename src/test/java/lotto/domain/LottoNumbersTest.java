@@ -23,7 +23,7 @@ class LottoNumbersTest {
         void 로또_번호는_정렬하여_보관한다() {
             LottoNumbers lottoNumbers = new LottoNumbers(List.of(6, 1, 3, 2, 5, 4));
 
-            assertThat(lottoNumbers.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
+            assertThat(lottoNumbers).isEqualTo(new LottoNumbers(List.of(1, 2, 3, 4, 5, 6)));
         }
 
         @Test

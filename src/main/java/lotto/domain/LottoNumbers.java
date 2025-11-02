@@ -42,7 +42,12 @@ public record LottoNumbers(List<Integer> numbers) {
         return numbers.contains(number);
     }
 
-    public List<Integer> getNumbers() {
-        return numbers;
+    public int countMatches(LottoNumbers otherNumbers) {
+        return (int) numbers.stream().filter(otherNumbers::contains).count();
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
     }
 }

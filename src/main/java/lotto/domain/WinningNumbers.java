@@ -23,9 +23,8 @@ public class WinningNumbers {
     }
 
     public Rank rankOf(Lotto lotto) {
-        List<Integer> numbers = lotto.getNumbers();
-        int match = (int) numbers.stream().filter(lottoNumbers::contains).count();
-        boolean bonusMatched = numbers.contains(bonusNumber.getBonusNumber());
+        int match = lotto.matchCountWith(lottoNumbers);
+        boolean bonusMatched = lotto.contains(bonusNumber.getBonusNumber());
         return Rank.of(match, bonusMatched);
     }
 }
