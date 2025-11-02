@@ -37,6 +37,10 @@ public class OutputView {
         System.out.printf((OutputMessage.PROFIT_FORMAT) + "%n", profitRate);
     }
 
+    public static void printRankResult(String rankMessage, int count) {
+        System.out.printf((OutputMessage.RANK_RESULT_FORMAT) + "%n", rankMessage, count);
+    }
+
     public static void printError(String message) {
         System.out.println(message);
     }

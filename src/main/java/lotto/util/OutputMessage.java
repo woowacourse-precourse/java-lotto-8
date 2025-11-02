@@ -8,6 +8,7 @@ public final class OutputMessage {
     public static final String STATISTICS_DIVIDER = "---";
     public static final String PROFIT_FORMAT = "총 수익률은 %.1f%%입니다."; // %.1f : 소수점 둘째자리 반올림
     public static final String PURCHASE_COUNT_FORMAT = "%d개를 구매했습니다.";
+    public static final String RANK_RESULT_FORMAT = "%s - %d개";
 
     private OutputMessage() {
     }

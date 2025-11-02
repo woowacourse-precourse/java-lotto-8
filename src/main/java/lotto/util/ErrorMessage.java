@@ -27,10 +27,11 @@ public enum ErrorMessage {
     INVALID_BONUS_NUMBER_OUT_OF_RANGE("보너스 번호는 1부터 45 사이의 숫자여야 합니다."),
     DUPLICATE_BONUS_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
 
+    private static final String ERROR_PREFIX = "[ERROR] ";
     private final String message;
 
     ErrorMessage(String message) {
-        this.message = "[ERROR] " + message;
+        this.message = ERROR_PREFIX + message;
     }
 
     public String getMessage() {
