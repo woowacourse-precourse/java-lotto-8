@@ -19,18 +19,9 @@ public class LottoService {
         List<Lotto> lottos = new ArrayList<>();
         for(int i=0; i<count; i++){
             List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
-            validateNumber(numbers);
             lottos.add(new Lotto(numbers));
         }
         return lottos;
-    }
-
-    public void validateNumbers(List<Integer> numbers){
-        for(Integer number : numbers){
-            if(number < 1 || number > 45){
-                throw new IllegalArgumentException("[ERROR] 로또 번호가 유효한 범위가 아닙니다.");
-            }
-        }
     }
 
     public void validateNumber(int number) {
@@ -46,7 +37,6 @@ public class LottoService {
         if(numbers.size() != winningNumbers.size()){
             throw new IllegalArgumentException("[ERROR] 당첨 번호가 중복되지 않아야합니다.");
         }
-
     }
     public void validateBonusNumber(List<Integer> numbers, int number){
 
