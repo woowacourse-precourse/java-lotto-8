@@ -8,4 +8,8 @@ public class Constant {
     public static final int MIN_BALL_NUMBER = 1;
     public static final int MAX_BALL_NUMBER = 45;
     public static final int BALL_COUNT = 6;
+    public static final String RANK_ORIGINAL_MESSAGE = "%d개 일치 (%s원) - ";
+    public static final String RANK_SECOND_MESSAGE = "%d개 일치, 보너스 볼 일치 (%s원) - ";
+    public static final String RANK_PRIZE_FORMAT = "%,d";
+
 }
