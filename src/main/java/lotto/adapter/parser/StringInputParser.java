@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 import lotto.domain.model.Money;
 
 public final class StringInputParser {
@@ -17,11 +18,10 @@ public final class StringInputParser {
     private static final String MSG_BONUS_RANGE = "보너스 번호는 1부터 45 사이여야 합니다.";
     private static final String MSG_BONUS_DUP = "보너스 번호는 당첨 번호 6개와 중복될 수 없습니다.";
 
-    // 숫자만(선행 0 허용), 공백/부호/콤마 불가
-    private static final String DIGITS_ONLY = "^[0-9]+$";
+    private static final Pattern DIGITS_ONLY = Pattern.compile("^[0-9]+$");
 
     public Money parseMoney(String text) {
-        if (text == null || !text.matches(DIGITS_ONLY)) {
+        if (!isDigits(text)) {
             throw new IllegalArgumentException(MSG_MONEY_INVALID);
         }
         // 선행 0 허용 → 정상화
@@ -44,7 +44,7 @@ public final class StringInputParser {
         Set<Integer> seen = new HashSet<>();
         for (String raw : tokens) {
             String t = raw.trim();
-            if (!t.matches(DIGITS_ONLY)) { // 빈 토큰/문자/부호/콤마 섞임 거부
+            if (!isDigits(text)) { // 빈 토큰/문자/부호/콤마 섞임 거부
                 throw new IllegalArgumentException(MSG_WIN_SIX_FORMAT);
             }
             int n = parseIntStrict(t);
@@ -60,7 +60,7 @@ public final class StringInputParser {
     }
 
     public int parseBonus(String text, List<Integer> winningSix) {
-        if (text == null || !text.matches(DIGITS_ONLY)) {
+        if (!isDigits(text)) {
             throw new IllegalArgumentException(MSG_BONUS_INVALID);
         }
         int bonus = parseIntStrict(stripLeadingZeros(text));
@@ -75,6 +75,10 @@ public final class StringInputParser {
 
     private static String stripLeadingZeros(String s) {
         return s.replaceFirst("^0+(?!$)", "");
+    }
+
+    private static boolean isDigits(String s) {
+        return s != null && DIGITS_ONLY.matcher(s).matches();
     }
 
     private static int parseIntStrict(String s) {
