@@ -1,11 +1,10 @@
 package lotto.config;
 
-import lotto.Lotto;
 import lotto.controller.LottoController;
-import lotto.service.LottoService;
-import lotto.service.LottoShop;
-import lotto.service.WinningResult;
-import lotto.view.*;
+import lotto.domain.LottoService;
+import lotto.domain.LottoShop;
+import lotto.domain.WinningResult;
+import lotto.view.input.*;
 
 public class AppConfig {
 

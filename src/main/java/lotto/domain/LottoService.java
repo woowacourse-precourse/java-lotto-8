@@ -1,6 +1,5 @@
-    package lotto.service;
+    package lotto.domain;
 
-    import lotto.Lotto;
     import java.util.ArrayList;
     import java.util.Collections;
     import java.util.List;

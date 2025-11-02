@@ -1,4 +1,4 @@
-package lotto.service;
+package lotto.domain;
 
 public enum WinningRank {
 

@@ -1,7 +1,6 @@
-package lotto.view;
+package lotto.view.input;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.Lotto;
 
 import java.util.*;
 import java.util.regex.Pattern;

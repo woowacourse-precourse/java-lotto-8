@@ -1,8 +1,8 @@
-package service;
+package domain;
 
-import lotto.Lotto;
-import lotto.service.LottoService;
-import lotto.service.WinningResult;
+import lotto.domain.Lotto;
+import lotto.domain.LottoService;
+import lotto.domain.WinningResult;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

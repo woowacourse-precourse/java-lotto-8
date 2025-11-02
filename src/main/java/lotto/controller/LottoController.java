@@ -1,11 +1,10 @@
 package lotto.controller;
 
-import camp.nextstep.edu.missionutils.Randoms;
-import lotto.Lotto;
-import lotto.service.LottoShop;
+import lotto.domain.Lotto;
+import lotto.domain.LottoShop;
 import lotto.config.AppConfig;
-import lotto.service.LottoService;
-import lotto.view.*;
+import lotto.domain.LottoService;
+import lotto.view.input.Input;
 import lotto.view.output.ConsoleOutput;
 
 import java.util.List;
