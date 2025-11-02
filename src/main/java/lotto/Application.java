@@ -1,7 +1,13 @@
 package lotto;
 
+import lotto.controller.LottoController;
+
+/**
+ * 애플리케이션의 메인 클래스입니다.
+ */
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        LottoController lottoGame = new LottoController();
+        lottoGame.run();
     }
 }

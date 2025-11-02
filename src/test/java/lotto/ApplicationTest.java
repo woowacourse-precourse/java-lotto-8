@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -50,6 +51,96 @@ class ApplicationTest extends NsTest {
     void 예외_테스트() {
         assertSimpleTest(() -> {
             runException("1000j");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("구입 금액 1000원으로 안 나누어 떨어지는 경우")
+    @Test
+    void amountDivideBy1000() {
+        assertSimpleTest(() -> {
+            runException("1500");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("구입 금액 양수가 아닌 경우")
+    @Test
+    void amountNotPositive() {
+        assertSimpleTest(() -> {
+            runException("0");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("당첨 번호 입력이 쉼표,숫자로만 이루어지지 않은 경우")
+    @Test
+    void otherCharAtWinnigLottoInput() {
+        assertSimpleTest(() -> {
+            runException("3000", "1,3;5,4,7,8");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("당첨 번호 입력이 유효하지 않은 숫자 범위인 경우")
+    @Test
+    void invalidRange() {
+        assertSimpleTest(() -> {
+            runException("3000", "1,45");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("당첨 번호 입력에 쉼표 사용이 유효하지 않은 경우")
+    @Test
+    void invalidDelimiterUse() {
+        assertSimpleTest(() -> {
+            runException("3000", ",1,,45,2,3,4,5,");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("당첨 번호 입력이 6개가 아닌 경우")
+    @Test
+    void winningLottoAmountNot6() {
+        assertSimpleTest(() -> {
+            runException("3000", "1,45,2,3,4,5,7");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("당첨 번호 입력이 중복된 경우")
+    @Test
+    void winningLottDuplicateExist() {
+        assertSimpleTest(() -> {
+            runException("3000", "1,45,2,3,4,1");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("보너스 번호 입력이 숫자가 아닌 경우")
+    @Test
+    void bonusNotDecimal() {
+        assertSimpleTest(() -> {
+            runException("3000", "1,2,3,4,5,6", "a");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("보너스 번호 입력이 유효하지 않은 숫자 범위인 경우")
+    @Test
+    void invalidBonusRange() {
+        assertSimpleTest(() -> {
+            runException("3000", "1,2,3,4,5,6", "47");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("보너스 번호 입력이 당첨 번호와 중복되는 경우")
+    @Test
+    void bonusDuplicateWithLottoNumber() {
+        assertSimpleTest(() -> {
+            runException("3000", "1,2,3,4,5,6", "6");
             assertThat(output()).contains(ERROR_MESSAGE);
         });
     }
