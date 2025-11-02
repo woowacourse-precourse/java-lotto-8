@@ -20,6 +20,7 @@ public final class Parser {
     public static List<Integer> parseToIntList(List<String> items) {
         return items.stream()
                 .map(String::trim)
+                .filter(s -> !s.isEmpty())
                 .map(Parser::parseValidatedInt)
                 .collect(Collectors.toList());
     }
