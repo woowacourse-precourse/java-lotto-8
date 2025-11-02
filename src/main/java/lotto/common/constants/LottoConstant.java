@@ -10,5 +10,6 @@ public final class LottoConstant {
 
     public static final int SCALE_DECIMAL = 1;
 
-    private LottoConstant() {}
+    private LottoConstant() {
+    }
 }

@@ -5,7 +5,6 @@ import static lotto.common.constants.ErrorMessage.ERROR_INPUT_INTEGER_OVERFLOW;
 import static lotto.common.constants.ErrorMessage.ERROR_INPUT_NOT_INTEGER;
 import static lotto.common.constants.ErrorMessage.ERROR_INPUT_NULL;
 import static lotto.common.constants.LottoConstant.DELIMITER;
-
 import static lotto.common.exception.ExceptionFactory.illegalArgumentException;
 
 import java.util.ArrayList;
@@ -13,7 +12,8 @@ import java.util.List;
 
 public final class NumberParser {
 
-    private NumberParser() {}
+    private NumberParser() {
+    }
 
     public static int parseInt(String number) {
         validateNotNull(number);

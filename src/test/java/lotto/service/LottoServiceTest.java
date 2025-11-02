@@ -1,5 +1,17 @@
 package lotto.service;
 
+import static lotto.domain.Rank.FIVE;
+import static lotto.domain.Rank.FIVE_BONUS;
+import static lotto.domain.Rank.FOUR;
+import static lotto.domain.Rank.SIX;
+import static lotto.domain.Rank.THREE;
+import static lotto.domain.Rank.ZERO;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertAll;
+
+import java.util.List;
+import java.util.Map;
 import lotto.common.util.RandomNumbersGenerator;
 import lotto.common.util.RandomNumbersGeneratorImpl;
 import lotto.domain.Lotto;
@@ -9,19 +21,6 @@ import lotto.domain.WinningNumbers;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
-import java.util.Map;
-
-import static lotto.domain.Rank.FIVE;
-import static lotto.domain.Rank.FIVE_BONUS;
-import static lotto.domain.Rank.FOUR;
-import static lotto.domain.Rank.SIX;
-import static lotto.domain.Rank.THREE;
-import static lotto.domain.Rank.ZERO;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoServiceTest {
 

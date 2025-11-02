@@ -5,9 +5,8 @@ import static lotto.common.constants.ViewMessage.MESSAGE_INPUT_PURCHASE_AMOUNT;
 import static lotto.common.constants.ViewMessage.MESSAGE_INPUT_WINNING_NUMBERS;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.common.util.NumberParser;
-
 import java.util.List;
+import lotto.common.util.NumberParser;
 
 public class InputView {
 

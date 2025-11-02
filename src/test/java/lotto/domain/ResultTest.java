@@ -1,13 +1,17 @@
 package lotto.domain;
 
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
+import static lotto.domain.Rank.FIVE;
+import static lotto.domain.Rank.FIVE_BONUS;
+import static lotto.domain.Rank.FOUR;
+import static lotto.domain.Rank.SIX;
+import static lotto.domain.Rank.THREE;
+import static lotto.domain.Rank.ZERO;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertAll;
 
 import java.util.Map;
-
-import static lotto.domain.Rank.*;
-import static org.assertj.core.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertAll;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class ResultTest {
 

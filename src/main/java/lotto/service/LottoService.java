@@ -4,17 +4,15 @@ import static lotto.common.constants.ErrorMessage.ERROR_INVALID_PURCHASE;
 import static lotto.common.constants.ErrorMessage.ERROR_PURCHASE_NOT_ZERO;
 import static lotto.common.exception.ExceptionFactory.illegalArgumentException;
 
-import lotto.common.util.ProfitCalculator;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 import lotto.common.util.RandomNumbersGenerator;
 import lotto.domain.Lotto;
 import lotto.domain.Rank;
 import lotto.domain.Result;
 import lotto.domain.WinningNumbers;
-
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
 
 public class LottoService {
 

@@ -6,11 +6,11 @@ import static lotto.common.exception.ExceptionFactory.illegalArgumentException;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import lotto.common.constants.ErrorMessage;
 
 public final class ProfitCalculator {
 
-    private ProfitCalculator() {}
+    private ProfitCalculator() {
+    }
 
     public static String calculate(int totalPrize, int purchaseAmount) {
         validateAmount(purchaseAmount);

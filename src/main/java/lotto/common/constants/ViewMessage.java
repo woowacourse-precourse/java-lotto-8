@@ -18,5 +18,6 @@ public final class ViewMessage {
     public static final String MESSAGE_OUTPUT_STATISTICS_6 = "6개 일치 (2,000,000,000원) - %d개";
     public static final String MESSAGE_OUTPUT_PROFIT = "총 수익률은 %s입니다.";
 
-    private ViewMessage () {}
+    private ViewMessage() {
+    }
 }

@@ -9,11 +9,11 @@ import static lotto.common.constants.ViewMessage.MESSAGE_OUTPUT_STATISTICS_5_BON
 import static lotto.common.constants.ViewMessage.MESSAGE_OUTPUT_STATISTICS_6;
 import static lotto.common.constants.ViewMessage.MESSAGE_OUTPUT_STATISTICS_HEADER;
 import static lotto.common.constants.ViewMessage.MESSAGE_OUTPUT_STATISTICS_SEPARATOR;
-import static lotto.domain.Rank.THREE;
-import static lotto.domain.Rank.FOUR;
 import static lotto.domain.Rank.FIVE;
 import static lotto.domain.Rank.FIVE_BONUS;
+import static lotto.domain.Rank.FOUR;
 import static lotto.domain.Rank.SIX;
+import static lotto.domain.Rank.THREE;
 
 import java.util.List;
 import java.util.Map;

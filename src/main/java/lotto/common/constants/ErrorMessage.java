@@ -13,5 +13,6 @@ public final class ErrorMessage {
     public static final String ERROR_INVALID_PURCHASE = "구입 금액은 천 원 단위여야 합니다.";
     public static final String ERROR_PURCHASE_NOT_ZERO = "구입 금액은 0원이 될 수 없습니다.";
 
-    private ErrorMessage () {}
+    private ErrorMessage() {
+    }
 }
