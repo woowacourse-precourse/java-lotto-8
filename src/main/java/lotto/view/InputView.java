@@ -23,17 +23,24 @@ public class InputView {
     }
 
     public List<Integer> inputWinningNumbers(){
-        System.out.println("당첨 번호를 입력해 주세요.");
-        String input = Console.readLine();
-        String[] inputNumbers = input.trim().split(",");
+        while(true){
+            try{
+                System.out.println("당첨 번호를 입력해 주세요.");
+                String input = Console.readLine();
+                validateWinningNumber(input);
+                String[] inputNumbers = input.trim().split(",");
 
-        List<Integer> Numbers = new ArrayList<>();
-        for(String number : inputNumbers){
-            Numbers.add(Integer.parseInt(number));
+                List<Integer> Numbers = new ArrayList<>();
+                for(String number : inputNumbers){
+                    Numbers.add(Integer.parseInt(number));
+                }
+
+                return Numbers;
+            }catch(IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+            System.out.println();
         }
-
-        System.out.println();
-        return Numbers;
     }
 
     public int inputBonusNumber(){
@@ -45,7 +52,17 @@ public class InputView {
 
     public void validateCost(String cost){
         if(cost == null || cost.isBlank()){
-            throw new IllegalArgumentException("[ERROR] 로또 금액을 잘못 입력했습니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 구입 금액을 잘못 입력했습니다.");
         }
+        if(!cost.matches("\\d+")){
+            throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 숫자만 입력해야 합니다.");
+        }
+    }
+
+    public void validateWinningNumber(String number){
+        if(number == null || number.isBlank()){
+            throw new IllegalArgumentException("[ERROR] 당첨 번호를 잘못 입력했습니다.");
+        }
+
     }
 }
