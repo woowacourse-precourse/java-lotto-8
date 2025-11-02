@@ -9,7 +9,7 @@ import lotto.domain.LottoRank;
 import lotto.domain.Money;
 import lotto.service.LottoService;
 
-public class OutView {
+public class OutputView {
     public void printBoughtLotto(List<Lotto> lottos) {
         System.out.println(lottos.size() + "개를 구매했습니다.");
 
