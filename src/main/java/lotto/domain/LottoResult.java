@@ -18,4 +18,11 @@ public class LottoResult {
     public Map<LottoReward, Integer> getLottoResult() {
         return Collections.unmodifiableMap(lottoResult);
     }
+
+    public LottoPrize calculateTotalPrize() {
+        int totalPrize = lottoResult.entrySet().stream()
+                .mapToInt(value -> value.getKey().getPrizeMoney() * value.getValue())
+                .sum();
+        return new LottoPrize(totalPrize);
+    }
 }

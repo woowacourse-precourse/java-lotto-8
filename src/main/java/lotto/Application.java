@@ -2,6 +2,7 @@ package lotto;
 
 import java.util.List;
 import java.util.Map.Entry;
+import lotto.domain.LottoPrize;
 import lotto.domain.LottoResult;
 import lotto.domain.LottoReward;
 import lotto.domain.Lottos;
@@ -22,5 +23,7 @@ public class Application {
         LottoResult lottoResult = new LottoResult(rewards);
 
         OutputView.printLottoStatistics(lottoResult.getLottoResult());
+        LottoPrize lottoPrize = lottoResult.calculateTotalPrize();
+        System.out.println(lottoPrize.calculateProfit(purchasePrice.getPurchasePrice()));
     }
 }
