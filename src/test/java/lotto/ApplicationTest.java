@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import lotto.exception.ErrorMessage;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -51,6 +52,86 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() -> {
             runException("1000j");
             assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 입력_금액으로_숫자가_아닌_값_입력시_다시_입력() {
+        assertSimpleTest(() -> {
+            run("a", "1000", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(ErrorMessage.INVALID_NUMBER_INPUT.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 입력_금액으로_1000원_미만_입력시_다시_입력() {
+        assertSimpleTest(() -> {
+            run("900", "1000", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(ErrorMessage.MONEY_LESS_THAN_STANDARD.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 입력_금액이_1000원_단위가_아닌_경우_다시_입력() {
+        assertSimpleTest(() -> {
+            run("1200", "1000", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(ErrorMessage.MONEY_NOT_DIVIDABLE.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 당첨_번호로_6개를_입력하지_않은_경우_다시_입력() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(ErrorMessage.INVALID_LOTTO_SIZE.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 당첨_번호로_숫자를_입력하지_않은_경우_다시_입력() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,a", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(ErrorMessage.INVALID_NUMBER_INPUT.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 당첨_번호로_1_부터_45_사이의_숫자가_아닌_값을_입력한_경우_다시_입력() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,100", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(ErrorMessage.NUMBER_NOT_IN_VALID_RANGE.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 당첨_번호로_중복된_숫자_입력시_다시_입력() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,5", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(ErrorMessage.DUPLICATE_IS_NOT_ALLOWED.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 보너스_번호로_1_부터_45_사이의_숫자가_아닌_값을_입력한_경우_다시_입력() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,6", "100", "7");
+            assertThat(output()).contains(ErrorMessage.NUMBER_NOT_IN_VALID_RANGE.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 보너스_번호로_숫자가_아닌_값_입력시_다시_입력() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,6", "a", "7");
+            assertThat(output()).contains(ErrorMessage.INVALID_NUMBER_INPUT.getErrorMessage());
+        });
+    }
+
+    @Test
+    void 보너스_번호로_당첨번호와_중복된_번호_입력시_다시_입력() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,6", "6", "7");
+            assertThat(output()).contains(ErrorMessage.ALREADY_EXIST_IN_WINNING_LOTTO.getErrorMessage());
         });
     }
 
