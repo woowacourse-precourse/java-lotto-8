@@ -1,0 +1,39 @@
+package lotto;
+
+public class WinningNumbers {
+    private final Lotto mainNumbers; // Lotto 생성자에서 검증
+    private final int bonusNumber;
+
+    public WinningNumbers(Lotto mainNumbers, int bonusNumber) {
+        this.mainNumbers = mainNumbers;
+        validate(bonusNumber);
+        this.bonusNumber = bonusNumber;
+    }
+
+    private void validate(int bonusNumber) {
+        validateRange(bonusNumber);
+        validateDuplicate(bonusNumber);
+    }
+
+    private void validateRange(int bonusNumber) {
+        if (bonusNumber < Constants.MIN_LOTTO_NUMBER || bonusNumber > Constants.MAX_LOTTO_NUMBER) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호의 범위는 1~45입니다.");
+        }
+    }
+
+    private void validateDuplicate(int bonusNumber) {
+        if (mainNumbers.containsNumber(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호와 보너스 번호는 중복될 수 없습니다.");
+        }
+    }
+
+    // 보너스 번호 제외, 6개의 숫자 중 일치하는 것이 몇 개인지 카운트
+    public int countMatchedMainNumbers(Lotto userLotto) {
+        return userLotto.countMatches(mainNumbers);
+    }
+
+    // 보너스 번호가 로또 번호에 포함되어 있는지 확인
+    public boolean isBonusNumberMatched(Lotto userLotto) {
+        return userLotto.containsNumber(bonusNumber);
+    }
+}
