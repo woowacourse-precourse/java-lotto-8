@@ -15,7 +15,7 @@ public class LottoShop {
 
     public static void validateAmount(int amount) {
         if (amount % 1000 != 0) {
-            throw new IllegalArgumentException("금액의 단위가 일치하지 않습니다.");
+            throw new IllegalArgumentException("1000원 단위로 구매가 가능합니다.");
         }
     }
 

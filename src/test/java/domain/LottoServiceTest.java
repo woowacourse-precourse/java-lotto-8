@@ -47,8 +47,8 @@ class LottoServiceTest {
 
 
     @Test
-    @DisplayName("로또 번호와 일치하는 숫자 개수만큼 WinningResult 클래스의 HashMap에 저장이 되어야 한다.")
-    void 로또_번호와_일치하는_숫자_개수만큼_WinningResult_클래스의_HashMap에_저장이_되어야_한다1() {
+    @DisplayName("로또 번호가 5개 일치하고 보너스 번호또한 일치할 경우 FIVE_BONUS_MATCH 의 값이 1이여야한다.")
+    void 로또_번호가_5개_일치하고_보너스_번호또한_일치할_경우_FIVE_BONUS_MATCH의_값이_1이여한다() {
 
         //given
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
@@ -62,6 +62,7 @@ class LottoServiceTest {
         //then
         Assertions.assertThat(winningResult.getWinningCount("FIVE_BONUS_MATCH")).isEqualTo(1);
     }
+
 
 
 }
