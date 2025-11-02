@@ -9,7 +9,10 @@ public enum ErrorMessage {
     INVALID_PURCHASE_AMOUNT_MINIMUM("구입 금액은 %d원 이상이어야 합니다."),
     INVALID_INPUT_TYPE_NOT_NUMERIC("입력은 숫자여야 합니다."),
 
-    DUPLICATE_BONUS_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+    DUPLICATE_BONUS_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다."),
+
+    INVALID_NUMBER_FORMAT("올바른 숫자 형식이 아닙니다.");
+
 
     private static final String PREFIX = "[ERROR] ";
     private final String message;
