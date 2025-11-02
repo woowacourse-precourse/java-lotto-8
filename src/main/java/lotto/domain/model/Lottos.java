@@ -46,7 +46,7 @@ public final class Lottos {
         return tickets; // List.copyOf로 이미 불변
     }
 
-    public int size() {
+    public int count() {
         return tickets.size();
     }
 }

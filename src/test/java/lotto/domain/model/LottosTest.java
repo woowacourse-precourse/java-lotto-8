@@ -52,7 +52,7 @@ class LottosTest {
                     lotto(7, 8, 9, 10, 11, 12)
             );
             Lottos lottos = Lottos.of(list);
-            assertThat(lottos.size()).isEqualTo(2);
+            assertThat(lottos.count()).isEqualTo(2);
         }
     }
 
@@ -71,7 +71,7 @@ class LottosTest {
             // 원본 변경 시도
             original.add(lotto(7, 8, 9, 10, 11, 12));
 
-            assertThat(lottos.size()).isEqualTo(1);
+            assertThat(lottos.count()).isEqualTo(1);
             assertThat(lottos.view().size()).isEqualTo(1);
         }
 
