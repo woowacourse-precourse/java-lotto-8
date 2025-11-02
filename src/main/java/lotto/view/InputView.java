@@ -1,9 +1,6 @@
 package lotto.view;
 
-import static lotto.constant.ErrorMessage.INPUT_BLANK;
-
 import camp.nextstep.edu.missionutils.Console;
-import java.util.NoSuchElementException;
 import lotto.input.InputValidator;
 
 public final class InputView {
@@ -28,12 +25,8 @@ public final class InputView {
     }
 
     private String readLine() {
-        try {
-            String input = Console.readLine().strip();
-            InputValidator.validateNotBlank(input);
-            return input;
-        } catch (NoSuchElementException e) {
-            throw new IllegalArgumentException(INPUT_BLANK.getMessage());
-        }
+        String input = Console.readLine().strip();
+        InputValidator.validateNotBlank(input);
+        return input;
     }
 }
