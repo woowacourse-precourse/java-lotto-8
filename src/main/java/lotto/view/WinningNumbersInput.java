@@ -11,7 +11,7 @@ public class WinningNumbersInput implements Input {
     private static final String LOTTO_INPUT = "^\\d+(,\\d+){5}$";
 
     @Override
-    public Lotto readInput() {
+    public List<Integer> readInput() {
         String input = Console.readLine();
         validateInputPattern(input);
         return split(input);
@@ -25,12 +25,11 @@ public class WinningNumbersInput implements Input {
         }
     }
 
-    public Lotto split(String input) {
-        List<Integer> numbers = Arrays.stream(input.split(","))
+    public List<Integer> split(String input) {
+        return Arrays.stream(input.split(","))
                 .map(Integer::parseInt)
                 .toList();
 
-        return new Lotto(numbers);
     }
 
 }

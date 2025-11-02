@@ -1,6 +1,9 @@
 package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import lotto.Lotto;
+
+import java.util.List;
 
 public class LottoShop {
 
@@ -24,6 +27,10 @@ public class LottoShop {
 
     public void useTickets(int count) {
         lottoService.generateTickets(count, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
+    }
+
+    public Lotto generateLotto(List<Integer> numbers) {
+        return new Lotto(numbers);
     }
 
 }
