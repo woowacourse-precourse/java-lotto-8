@@ -19,6 +19,7 @@ public class LottoService {
 
         for (int ticket = 0; ticket < tickets; ticket++) {
             Lotto lotto = getRandomOne();
+            lotto.sort();
             lottoTickets.add(lotto);
         }
         return lottoTickets;

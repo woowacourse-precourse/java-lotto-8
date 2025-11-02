@@ -20,8 +20,7 @@ public class Lotto {
         }
     }
 
-    public List<Integer> sort(List<Integer> numbers) {
+    public void sort() {
         numbers.sort(Integer::compareTo);
-        return numbers;
     }
 }
