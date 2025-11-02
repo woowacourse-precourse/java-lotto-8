@@ -49,6 +49,7 @@ public class InputView {
             }catch(IllegalArgumentException e){
                 System.out.println(e.getMessage());
             }
+            System.out.println();
         }
     }
 
@@ -82,6 +83,9 @@ public class InputView {
     public void validateBonusNumber(String number){
         if(number == null || number.isBlank()){
             throw new IllegalArgumentException("[ERROR] 보너스 번호를 잘못 입력했습니다.");
+        }
+        if(!number.matches("\\d+")){
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자만 입력해야 합니다.");
         }
     }
 }
