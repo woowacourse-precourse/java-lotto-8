@@ -101,7 +101,9 @@
         - [X]  parseMultipleInt
     - [ ]  InputValidator
         - [ ]  validateInt
+        - [ ]  validatePositiveInt
         - [ ]  validateMultipleInt
+        - [ ]  validateMultiplePositiveInt
     - [ ]  Randoms
         - [ ]  pickUniqueNumbersInRange
 
