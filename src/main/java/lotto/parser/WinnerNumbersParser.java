@@ -4,16 +4,18 @@ import java.util.Arrays;
 import java.util.List;
 
 public class WinnerNumbersParser {
+    private static final String DELIMITER = ",";
+
     public static List<Integer> parse(String input) {
         validateNotEmpty(input);
-        return splitTextByComma(input).stream()
+        return splitTextByDelimiter(input).stream()
                 .peek(WinnerNumbersParser::validateNumeric)
                 .map(Integer::parseInt)
                 .toList();
     }
 
-    private static List<String> splitTextByComma(String input) {
-        return Arrays.stream(input.split(","))
+    private static List<String> splitTextByDelimiter(String input) {
+        return Arrays.stream(input.split(DELIMITER))
                 .map(String::trim)
                 .toList();
     }
@@ -24,8 +26,8 @@ public class WinnerNumbersParser {
         }
     }
 
-    private static void validateNumeric(String input) {
-        if (!isDigits(input)) {
+    private static void validateNumeric(String element) {
+        if (!isDigits(element)) {
             throw new IllegalArgumentException("[ERROR] 입력값은 정수여야 합니다.");
         }
     }
