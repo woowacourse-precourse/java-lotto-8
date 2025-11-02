@@ -49,7 +49,22 @@ public class Application {
         //printResult(stats, resultPrice, yield);
     }
 
-
+    static void printResult(int[] stats, int[] resultPrice, double yield){
+        for(int i = 0; i < stats.length; i++){
+            DecimalFormat df = new DecimalFormat("###,###");
+            String format = df.format(resultPrice[i]);
+            if(i == 3){
+                System.out.printf("5개 일치, 보너스 볼 일치 (%s원) - %d개\n", format, stats[i]);
+                continue;
+            }
+            else if(i == 4){
+                System.out.printf("6개 일치 (%s원) - %d개\n", format, stats[i]);
+                continue;
+            }
+            System.out.printf("%d개 일치 (%s원) - %d개\n", i+3, format, stats[i]);
+        }
+        System.out.printf("총 수익률은 %.1f%%입니다\n", yield);
+    }
 
     public static void main(String[] args) {
         System.out.println("구입금액을 입력해 주세요");
