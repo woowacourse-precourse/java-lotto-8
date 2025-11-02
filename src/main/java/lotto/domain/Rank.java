@@ -21,6 +21,10 @@ public enum Rank {
         this.reward = reward;
     }
 
+    public int getMatchedCount() {
+        return matchedCount;
+    }
+
     public int getReward() {
         return reward;
     }
