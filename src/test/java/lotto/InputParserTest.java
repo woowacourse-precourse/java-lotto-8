@@ -1,5 +1,6 @@
 package lotto;
 
+import lotto.parser.InputParser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
