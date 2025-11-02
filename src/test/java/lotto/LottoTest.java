@@ -1,16 +1,26 @@
 package lotto;
 
+import java.util.stream.IntStream;
+import lotto.domain.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
-    @Test
-    void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
-        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6, 7)))
+
+    @DisplayName("로또 번호의 개수가 6개 미만/초과인 경우 예외가 발생한다.")
+    @ParameterizedTest
+    @ValueSource(ints = {0, 1, 7, 8})
+    void 로또_번호의_개수가_6개_미만_초과인_경우_예외가_발생한다(int size) {
+        List<Integer> numbers = IntStream.rangeClosed(1, size)
+                .boxed().toList();
+
+        assertThatThrownBy(()->new Lotto(numbers))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -21,5 +31,10 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("로또 번호의 숫자 범위가 1-45가 아닐 경우 예외가 발생한다.")
+    @Test
+    void 로또_번호의_숫자_범위가_올바르지_않을_경우_예외가_발생한다() {
+        assertThatThrownBy(()-> new Lotto(List.of(1, 2, 3, 4, 5, 99)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
