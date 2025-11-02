@@ -69,7 +69,7 @@ public class TotalAmountTest {
         var lottos = new Lottos(
                 ticketNumbers.stream()
                         .map(Lotto::new)
-                        .collect(Collectors.toList())
+                        .toList()
         );
         var winningNumbers = new WinningNumbers(win, bonus);
 
