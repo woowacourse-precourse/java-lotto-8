@@ -32,6 +32,9 @@ public class OutputView {
     }
 
     public void printResult(LottoResult lottoResult, int lottoPrice){
+
+        String roundedProfitRate = lottoResult.calculateProfitRate(lottoPrice);
+
         System.out.println("당첨 통계");
         System.out.println("---");
 
@@ -41,7 +44,8 @@ public class OutputView {
         System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + lottoResult.getSecondPrize() + "개");
         System.out.println("6개 일치 (2,000,000,000원) - " + lottoResult.getFirstPrize() + "개");
 
-        System.out.println("총 수익률은 " + lottoResult.calculateProfitRate(lottoPrice) + "%입니다.");
+        System.out.println("총 수익률은 " + roundedProfitRate + "%입니다.");
+
     }
 
 }

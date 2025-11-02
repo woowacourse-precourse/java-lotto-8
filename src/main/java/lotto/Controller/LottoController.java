@@ -26,8 +26,8 @@ public class LottoController {
 
         outputView.printLottoCount(lottos);
 
-        generateWinningNumbers();
-        generateBonusNumber();
+        inputWinningNumbers();
+        inputBonusNumber();
 
         LottoResult lottoResult = new LottoResult();
         LottoChecker lottoChecker = new LottoChecker();
@@ -44,7 +44,7 @@ public class LottoController {
         }
     }
 
-    private void generateWinningNumbers(){
+    private void inputWinningNumbers(){
         while (true) {
             try {
                 String winningNumbers = inputView.pickWinningNumbers();
@@ -56,7 +56,7 @@ public class LottoController {
         }
     }
 
-    private void generateBonusNumber(){
+    private void inputBonusNumber(){
         while (true) {
             try {
                 String bonusNumber = inputView.pickBonusNumber();
