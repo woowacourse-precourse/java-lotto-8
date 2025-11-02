@@ -29,7 +29,7 @@ public class InputView {
                 .map(Integer::parseInt)
                 .toList();
 
-        validateLottoNumber(numbers);
+
         return numbers;
     }
 
