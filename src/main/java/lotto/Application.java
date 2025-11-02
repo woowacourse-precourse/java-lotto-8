@@ -10,6 +10,7 @@ import lotto.domain.WinningNumbers;
 import lotto.input.InputManager;
 import lotto.input.PurchasePriceReader;
 import lotto.input.WinningNumbersReader;
+import lotto.output.LottoResultPrinter;
 import lotto.output.LottosPrinter;
 import lotto.output.PurchaseCountPrinter;
 
@@ -26,7 +27,7 @@ public class Application {
         BonusNumber bonusNumber = inputBonusNumber(winningNumbers);
 
         LottoResult lottoResult = calculateLottoResult(lottos, winningNumbers, bonusNumber);
-        System.out.println(lottoResult);
+        printLottoResult(lottoResult);
     }
 
     private static PurchasePrice inputPurchasePrice() {
@@ -57,5 +58,9 @@ public class Application {
                                                     BonusNumber bonusNumber) {
 
         return new LottoResultCalculator().calculate(lottos, winningNumbers, bonusNumber);
+    }
+
+    private static void printLottoResult(LottoResult lottoResult) {
+        LottoResultPrinter.print(lottoResult);
     }
 }

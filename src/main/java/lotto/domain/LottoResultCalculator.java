@@ -1,6 +1,6 @@
 package lotto.domain;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class LottoResultCalculator {
@@ -38,7 +38,7 @@ public class LottoResultCalculator {
 
     private Map<Integer, Integer> initResults() {
 
-        Map<Integer, Integer> results = new HashMap<>();
+        Map<Integer, Integer> results = new LinkedHashMap<>();
         results.put(THREE_MATCH, 0);
         results.put(FOUR_MATCH, 0);
         results.put(FIVE_MATCH, 0);
