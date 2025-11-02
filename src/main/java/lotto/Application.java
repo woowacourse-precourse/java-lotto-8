@@ -52,7 +52,6 @@ public class Application {
     private static Map<Rank, Integer> evaluate(List<Lotto> tickets, WinningNumbers winning) {
         Map<Rank, Integer> counts = new EnumMap<>(Rank.class);
         for (Rank r : Rank.values()) counts.put(r, 0);
-
         for (Lotto t : tickets) {
             int match = winning.matchCount(t);
             boolean bonus = winning.isBonusMatched(t);
