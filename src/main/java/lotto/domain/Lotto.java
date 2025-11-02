@@ -3,7 +3,11 @@ package lotto.domain;
 import java.util.HashSet;
 import java.util.List;
 
-public class Lotto {
+public final class Lotto {
+    private static final int LOTTO_SIZE = 6;
+    private static final int MIN_NUMBER = 1;
+    private static final int MAX_NUMBER = 45;
+
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -14,7 +18,7 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers == null || numbers.size() != 6) {
+        if (numbers == null || numbers.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
         if (hasOutOfRange(numbers)) {
@@ -25,7 +29,7 @@ public class Lotto {
         }
     }
     private boolean hasOutOfRange(List<Integer> numbers) {
-        return numbers.stream().anyMatch(number -> number < 1 || number > 45);
+        return numbers.stream().anyMatch(number -> number < MIN_NUMBER || number > MAX_NUMBER);
     }
     private boolean hasDuplicate(List<Integer> numbers) {
         return new HashSet<>(numbers).size() != numbers.size();
