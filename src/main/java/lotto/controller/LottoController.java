@@ -11,8 +11,8 @@ public class LottoController {
     private final LottoNumberParser lottoNumberParser = new LottoNumberParser();
 
     public void run() {
-        int amount = inputView.inputAmount();
-        int count = amountCalculator.calculateLottoCount(amount);
+        int purchaseAmount = inputView.inputAmount();
+        int count = amountCalculator.calculateLottoCount(purchaseAmount);
 
         // 구매한 복권 수 출력
         outputView.printLottoCount(count);
@@ -37,5 +37,7 @@ public class LottoController {
         outputView.printResult(statistics);
 
         // 수익률 출력
+        double profitRate = ProfitRateCalculator.calculateProfitRate(statistics, purchaseAmount);
+        outputView.printProfitRate(profitRate);
     }
 }
