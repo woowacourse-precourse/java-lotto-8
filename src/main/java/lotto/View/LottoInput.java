@@ -11,11 +11,11 @@ public class LottoInput {
         return readLine();
     }
 
-    public List<String> readLottoNums(int purchaseNum){
-        System.out.println(purchaseNum+"개를 구매했습니다.");
+    public List<String> readLottoNums(int amount){
+        System.out.println(amount+"개를 구매했습니다.");
         List<String> input = new ArrayList<String>();
 
-        for(int i = 0; i < purchaseNum; i++){
+        for(int i = 0; i < amount; i++){
             input.add(readLine());
         }
 
