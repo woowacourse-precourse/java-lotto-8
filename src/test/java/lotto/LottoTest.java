@@ -39,7 +39,7 @@ class LottoTest {
     }
 
     @Test
-    @DisplayName("로또 번호의 개수가 6개 이하면 예외가 발생한다.")
+    @DisplayName("로또 번호의 개수가 6개 미만이면 예외가 발생한다.")
     void lottoNumbers_lessThanSix_throwsException() {
         // When / Then
         assertThatThrownBy(() -> new Lotto(LOTTO_NUMBERS_SIZE_IS_LESS_THAN_SIX_INVALID)).
