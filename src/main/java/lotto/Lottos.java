@@ -3,6 +3,7 @@ package lotto;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Lottos {
     private final List<Lotto> lottos;
@@ -29,5 +30,12 @@ public class Lottos {
             counts.putIfAbsent(r, 0);
         }
         return new LottoSummary(counts);
+    }
+
+    @Override
+    public String toString() {
+        return lottos.stream()
+                .map(Lotto::toString)
+                .collect(Collectors.joining(System.lineSeparator()));
     }
 }

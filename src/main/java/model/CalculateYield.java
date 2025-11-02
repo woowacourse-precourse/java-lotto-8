@@ -4,7 +4,10 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public class CalculateYield {
-    static double calculateYield(long investment,long prize){
+    private static final int PRICE_PER_TICKET = 1_000;
+
+    public static double calculateYield(long investment,int ticketCount){
+        long prize = ticketCount * PRICE_PER_TICKET;
         BigDecimal inv   = BigDecimal.valueOf(investment);
         BigDecimal finalAmt = BigDecimal.valueOf(prize);
 

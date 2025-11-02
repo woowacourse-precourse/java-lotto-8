@@ -28,6 +28,12 @@ public class Lotto {
         Rank rank = calculateRank(winningNumbers);
         return rank.prize();
     }
-    // TODO: 추가 기능 구현
 
+    @Override
+    public String toString() {
+        return numbers.stream()
+                .sorted()
+                .map(String::valueOf)
+                .collect(java.util.stream.Collectors.joining(", ", "[", "]"));
+    }
 }
