@@ -17,4 +17,10 @@ public class MoneyTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
     }
+
+    @Test
+    void 구입금액에_따라_로또_장수를_계산() {
+        Money money = Money.from(8000);
+        assertThat(money.calculateTicketCount()).isEqualTo(8);
+    }
 }
