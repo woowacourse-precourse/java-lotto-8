@@ -32,8 +32,7 @@ public class WinningLotto {
 
     public LottoPrize judge(Lotto lotto) {
         int correctCount = lotto.compare(winnningLotto);
-        boolean bonus = lotto.contains(bonusNumber);
-
-        return null;
+        boolean isBonus = lotto.contains(bonusNumber);
+        return LottoPrize.getPrize(correctCount, isBonus);
     }
 }

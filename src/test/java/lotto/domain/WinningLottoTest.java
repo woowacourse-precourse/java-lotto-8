@@ -64,6 +64,7 @@ class WinningLottoTest {
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 45)), LottoPrize.SECOND_PRIZE),
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 11)), LottoPrize.THIRD_PRIZE),
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 11, 12)), LottoPrize.FOURTH_PRIZE),
+                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 11, 45)), LottoPrize.FOURTH_PRIZE), // 보너스 번호가 포함돼도 4등
                 Arguments.arguments(new Lotto(List.of(1, 2, 3, 11, 12, 13)), LottoPrize.FIFTH_PRIZE),
                 Arguments.arguments(new Lotto(List.of(1, 2, 11, 12, 13, 14)), LottoPrize.NONE),
                 Arguments.arguments(new Lotto(List.of(1, 11, 12, 13, 14, 15)), LottoPrize.NONE),

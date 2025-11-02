@@ -1,5 +1,8 @@
 package lotto.domain;
 
+import java.util.Arrays;
+import java.util.Comparator;
+
 public enum LottoPrize {
 
     FIRST_PRIZE(6, false, 2_000_000_000),
@@ -10,12 +13,26 @@ public enum LottoPrize {
     NONE(0, false, 0);
 
     private final int correctCount;
-    private final boolean isBonus;
+    private final boolean needBonus;
     private final int reward;
 
-    LottoPrize(int correctCount, boolean isBonus, int reward) {
+    LottoPrize(int correctCount, boolean needBonus, int reward) {
         this.correctCount = correctCount;
-        this.isBonus = isBonus;
+        this.needBonus = needBonus;
         this.reward = reward;
+    }
+
+    /**
+     * 조건에 맞는 LottoPrize 중 가장 당첨금이 큰 LottoPrize 찾아서 반환
+     * @param correct 당첨 번호 맞힌 개수
+     * @param isBonus 보너스 번호 맞췄는지
+     * @return 당첨 조건에 맞는 LottoPrize 반환. 순위 외: NONE 반환
+     */
+    public static LottoPrize getPrize(int correct, boolean isBonus) {
+        return Arrays.stream(values())
+                .filter(p -> p.correctCount == correct)     // 맞춘 개수가 동일한 경우만 통과
+                .filter(p -> !(p.needBonus && !isBonus))    // needBonus면 isBonus가 true여야 통과
+                .max(Comparator.comparingInt((LottoPrize p) -> p.reward))
+                .orElse(NONE);
     }
 }
