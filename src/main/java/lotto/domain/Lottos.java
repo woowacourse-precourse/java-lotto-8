@@ -13,4 +13,15 @@ public class Lottos {
     public int getLottoCount() {
         return lottos.size();
     }
+
+    public DrawResult drawBy(WinningNumbers winningNumbers) {
+        DrawResult drawResult = DrawResult.create();
+
+        for (Lotto lotto : lottos) {
+            WinningRules winningRules = winningNumbers.checkWin(lotto);
+            drawResult.addWinner(winningRules);
+        }
+
+        return drawResult;
+    }
 }
