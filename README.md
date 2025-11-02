@@ -4,47 +4,51 @@
 
 ## Domain
 
-### Lotto
+### Lotto 
 
--[ ] Lotto 번호는 오름차순으로 정렬하여 관리한다.
--[ ] Lotto가 특정 번호를 포함하는지 확인하는 기능을 구현한다.
--[ ] Lotto가 다른 로또와 몇 개의 번호가 일치하는지 계산하는 기능을 구현한다.
+-[x] Lotto가 특정 번호를 포함하는지 확인하는 기능을 구현한다.
+-[x] Lotto가 다른 로또와 몇 개의 번호가 일치하는지 계산하는 기능을 구현한다.
+-[x] 생성 시점에 번호가 6개가 아닌 경우 IllegalArgumentException을 발생시킨다.
+-[x] 생성 시점에 번호가 1~45의 범위를 벗어어나는 경우 IllegalArgumentException을 발생시킨다.
+-[x] 생성 시점에 번호가 중복되는 경우 IllegalArgumentException을 발생시킨다.
 
-### 당첨 로또
+### WinningLotto
 
--[ ] Lotto 객체(당첨 번호 6개)와 int bonusNumber(보너스 번호 1개)를 가진다.
--[ ] 생성 시점에 보너스 번호가 1~45의 범위를 벗어나는 경우 IllegalArgumentException을 발생시킨다.
--[ ] 생성 시점에 보너스 번호가 당첨 번호 6개와 중복되는 경우 IllegalArgumentException을 발생시킨다.
--[ ] 사용자 로또를 받아 당첨 등수를 반환하는 기능을 구현한다.
+-[x] Lotto 객체(당첨 번호 6개)와 int bonusNumber(보너스 번호 1개)를 가진다.
+-[x] 생성 시점에 보너스 번호가 1~45의 범위를 벗어나는 경우 IllegalArgumentException을 발생시킨다.
+-[x] 생성 시점에 보너스 번호가 당첨 번호 6개와 중복되는 경우 IllegalArgumentException을 발생시킨다.
+-[x] Lotto 객체가 보너스 번호를 포함하는지 확인하는 기능을 구현한다.
 
-### 구매한 로또 묶음
+### Lottos
 
--[ ] Lottos 클래스는 List<Lotto>를 통해 구매한 로또 전체를 관리한다.
--[ ] 생성 시점에 구매한 로또가 1장 이상인지 검증한다.
+-[x] Lottos 클래스는 List<Lotto>를 통해 구매한 로또 전체를 관리한다.
+-[x] 생성 시점에 구매한 로또가 1장 이상인지 검증한다.
+-[x] 가격과 랜덤 번호 생성을 통해 여러 장의 로또를 구매하는 정적 팩토리 메서드를 구현한다.
+-[x] 구매한 로또 전체에 대해 당첨 통계를 계산하는 기능을 구현한다.
+-[x] 0원 보다 작거나 가격이 1,000원 단위가 아닌 경우 IllegalArgumentException을 발생시킨다.
 
-### 당첨 등수
+### Rank
 
--[ ] 1등부터 5등, 그리고 꽝(MISS)까지의 당첨 기준과 상금을 enum으로 정의한다.
--[ ] 일치 개수와 보너스 일치 여부를 받아 Rank를 반환하는 정적 팩토리 메서드를 구현한다.
+-[x] 1등부터 5등, 그리고 꽝(MISS)까지의 당첨 기준과 상금을 enum으로 정의한다.
+-[x] 일치 개수와 보너스 일치 여부를 받아 Rank를 반환하는 정적 팩토리 메서드를 구현한다.
 
-### LottoResult (당첨 통계)
+### LottoResult
 
--[ ] Map<Rank, Integer>를 통해 각 등수별 당첨 횟수를 저장한다.
--[ ] 총 구매 금액 대비 총 당첨 금액을 계산하여 수익률을 계산하는 기능을 구현한다.
+-[x] Map<Rank, Integer>를 통해 각 등수별 당첨 횟수를 저장한다.
 
-### LottoNumberGenerator (로또 번호 생성기)
+### LottoNumberGenerator
 
--[ ] 1~45 범위의 중복되지 않는 6개 숫자를 생성하는 기능을 구현한다.
+-[x] 1~45 범위의 중복되지 않는 6개 숫자를 생성하는 기능을 구현한다.
 
 ## View
 
-### 입력
+### ConsoleInput
 
 -[ ] 로또 구입 금액을 입력받는 기능을 구현한다.
 -[ ] 당첨 번호 6개를 쉼표(,)로 구분하여 입력받는 기능을 구현한다.
 -[ ] 보너스 번호 1개를 입력받는 기능을 구현한다.
 
-### 출력
+### ConsoleOutput
 
 -[ ] 각 기능별 안내 메시지(구입 금액 입력, 당첨 번호 입력, 보너스 번호 입력)를 출력한다.
 -[ ] 구매한 로또의 개수를 출력한다. (예: "8개를 구매했습니다.")
@@ -62,22 +66,3 @@
 -[ ] 구매 개수만큼 LottoNumberGenerator를 호출하여 Lottos 객체를 생성한다.
 -[ ] Lottos 객체와 WinningLotto 객체를 이용해 LottoResult를 생성한다.
 -[ ] LottoResult를 ConsoleOutput에 전달하여 최종 결과를 출력한다.
-
-## validation
-
--[ ] 구입 금액:
-    -[ ] null 또는 빈 문자열인지 검증한다.
-    -[ ] 숫자가 아닌 값이 포함되었는지 검증한다.
-    -[ ] 1,000원 단위가 아닌 경우 IllegalArgumentException을 발생시킨다.
-    -[ ] 0원 이하의 금액이 입력된 경우 IllegalArgumentException을 발생시킨다.
-
-
--[ ] 당첨 번호:
-    -[ ] null 또는 빈 문자열인지 검증한다.
-    -[ ] 쉼표(,)로 구분되지 않는 형식이거나 숫자가 아닌 값이 포함된 경우 IllegalArgumentException을 발생시킨다.
-    -[ ] Lotto 클래스의 유효성 검증(6개, 1~45 범위, 중복 없음)을 통과하지 못하면 IllegalArgumentException을 발생시킨다.
-
--[ ] 보너스 번호:
-    -[ ] null 또는 빈 문자열인지 검증한다.
-    -[ ] 숫자가 아닌 값이 포함되었는지 검증한다.
-    -[ ] 당첨번호 클래스의 유효성 검증(1~45 범위, 당첨 번호와 중복 없음)을 통과하지 못하면 IllegalArgumentException을 발생시킨다.
