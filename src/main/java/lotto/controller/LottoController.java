@@ -1,7 +1,10 @@
 package lotto.controller;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import lotto.domain.AnswerLotto;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
 import lotto.view.InputView;
@@ -21,6 +24,8 @@ public class LottoController {
     public void run() {
         List<Lotto> lottoList = purchaseLottoList();
         outputView.printLottoList(lottoList);
+
+        AnswerLotto answerLotto = defineWinningLotto();
     }
 
     private <T> T retryOnException(Supplier<T> operation) {
@@ -30,6 +35,46 @@ public class LottoController {
             } catch (IllegalArgumentException e) {
                 outputView.printMessage(e.getMessage());
             }
+        }
+    }
+
+    private AnswerLotto defineWinningLotto() {
+        Lotto answerLotto = getWinningLotto();
+        int bonusNumber = getBonusNumber();
+        return new AnswerLotto(answerLotto, bonusNumber);
+    }
+
+    private Lotto getWinningLotto() {
+        return retryOnException(() -> {
+            String input = inputView.readWinningNumbers();
+            List<Integer> numbers = parseWinningNumbers(input);
+            return new Lotto(numbers);
+        });
+    }
+
+    private int getBonusNumber() {
+        return retryOnException(() -> {
+            String input = inputView.readBonusNumber();
+            return parseBonusNumber(input);
+        });
+    }
+
+    public int parseBonusNumber(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
+        }
+    }
+
+    private List<Integer> parseWinningNumbers(String input) {
+        try {
+            return Arrays.stream(input.split(","))
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .collect(Collectors.toList());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 쉼표(,)를 기준으로 구분된 숫자 6개를 입력해주세요.");
         }
     }
 

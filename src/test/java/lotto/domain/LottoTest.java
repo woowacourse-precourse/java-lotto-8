@@ -29,4 +29,13 @@ class LottoTest {
 
         assertThat(lotto.toString()).isEqualTo("[1, 2, 3, 4, 5, 6]");
     }
+
+    @Test
+    void Lotto_객체가_특정_번호를_포함하고_있는가() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        assertThat(lotto.contains(3)).isTrue();
+        assertThat(lotto.contains(4)).isTrue();
+        assertThat(lotto.contains(5)).isTrue();
+    }
 }
