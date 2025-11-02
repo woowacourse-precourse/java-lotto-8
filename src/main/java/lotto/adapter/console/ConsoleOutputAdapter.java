@@ -6,13 +6,14 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 import lotto.domain.model.Lotto;
 import lotto.domain.model.Rank;
 import lotto.port.output.OutputPort;
 
 public final class ConsoleOutputAdapter implements OutputPort {
     private static final String ERROR_PREFIX = "[ERROR] ";
-    private static final NumberFormat WON = NumberFormat.getInstance(Locale.KOREA);
     private static final String MSG_PURCHASED = "개를 구매했습니다.";
     private static final String MSG_STATS_HEADER = "당첨 통계";
     private static final String MSG_DIVIDER = "---";
@@ -31,6 +32,8 @@ public final class ConsoleOutputAdapter implements OutputPort {
         LABEL.put(Rank.FIRST, "6개 일치");
     }
 
+    private static final NumberFormat WON = NumberFormat.getInstance(Locale.KOREA);
+
     @Override
     public void printPrompt(String message) {
         System.out.println(message);
@@ -44,8 +47,14 @@ public final class ConsoleOutputAdapter implements OutputPort {
     @Override
     public void printPurchaseResult(int count, List<Lotto> tickets) {
         System.out.println(count + MSG_PURCHASED);
-        for (Lotto t : tickets) {
-            System.out.println(t.numbersView());
+        final String lines = Objects.requireNonNull(tickets, "tickets must not be null")
+                .stream()
+                .map(Lotto::numbersView)
+                .map(Object::toString)
+                .collect(Collectors.joining(System.lineSeparator()));
+
+        if (!lines.isEmpty()) {
+            System.out.println(lines);
         }
     }
 
