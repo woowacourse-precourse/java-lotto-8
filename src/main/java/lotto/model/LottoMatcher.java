@@ -27,7 +27,7 @@ public class LottoMatcher {
 
     private void validateWinningNumbers(List<Integer> numbers) {
         boolean isOutOfRange = numbers.stream()
-                .anyMatch(number -> number <= MAXIMUM_NUMBER && number >= MINIMUM_NUMBER);
+                .anyMatch(number -> number > MAXIMUM_NUMBER || number < MINIMUM_NUMBER);
         if (isOutOfRange) {
             throw new IllegalArgumentException(WINNING_NUMBER_OUT_OF_RANGE.getMessage());
         }
