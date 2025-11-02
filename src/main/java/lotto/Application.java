@@ -1,28 +1,39 @@
 package lotto;
+
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Application {
+    int lottoCount;
+    List<List<Integer>> lottoList = new ArrayList<>();
+    
     public static void main(String[] args) {
-        //로또에 쓸 돈 입력받기(따로 빼기)
-        public int inputMoney() {
-            System.out.println("구입금액을 입력해 주세요.");
-            String moneyinput = Console.readLine();
+        // TODO: 프로그램 구현
+    }
 
-            int money = Integer.parseInt(moneyinput);
-            int lottoCount = money/1000;
+    public int inputMoney() {
+        System.out.println("구입금액을 입력해 주세요.");
+        String moneyinput = Console.readLine();
 
-            return lottoCount;
+        int money = Integer.parseInt(moneyinput);
+        this.lottoCount = money/1000;
+
+        return lottoCount;
+    }
+
+    public void randomLotto() {
+        System.out.println(lottoCount + "개를 구매했습니다.");
+
+        for(int i = 0; i < lottoCount; i++) {
+            List<Integer> oneLotto = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            lottoList.add(oneLotto);
         }
 
-        //로또번호 입력받기(따로 빼기)
-        String correctNums = Console.readLine();
-        String [] listCorrectNum = correctNums.split(",");
-
-        //보너스숫자 입력받기(따로 빼기)
-        String bonus = Console.readLine();
-        int bonusNumber = Integer.parseInt(bonus);
-
-
-        // TODO: 프로그램 구현
+        for (int i = 0; i < lottoCount; i++) {
+            System.out.println(lottoList.get(i));
+        }
     }
 }
