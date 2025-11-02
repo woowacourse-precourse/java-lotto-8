@@ -71,8 +71,8 @@
 - [ ]  View
     - [ ]  printAndGetInput
     - [ ]  printError
-    - [ ]  InputView
-        - [ ]  readText
+    - [X]  InputView
+        - [X]  readText
     - [ ]  OutputView
         - [ ]  printText
         - [ ]  printError
