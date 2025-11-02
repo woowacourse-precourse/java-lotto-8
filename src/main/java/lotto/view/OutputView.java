@@ -1,16 +1,16 @@
 package lotto.view;
 
-import static lotto.global.StringFormats.FIFTH_PRIZE_FORMAT;
-import static lotto.global.StringFormats.FIRST_PRIZE_FORMAT;
-import static lotto.global.StringFormats.FOURTH_PRIZE_FORMAT;
-import static lotto.global.StringFormats.LOTTO_COUNT_FORMAT;
-import static lotto.global.StringFormats.LOTTO_STATISTICS_MESSAGE;
+import static lotto.global.StringFormats.FORMAT_FIFTH_PRIZE;
+import static lotto.global.StringFormats.FORMAT_FIRST_PRIZE;
+import static lotto.global.StringFormats.FORMAT_FOURTH_PRIZE;
+import static lotto.global.StringFormats.FORMAT_LOTTO_COUNT;
+import static lotto.global.StringFormats.FORMAT_SECOND_PRIZE;
+import static lotto.global.StringFormats.FORMAT_THIRD_PRIZE;
+import static lotto.global.StringFormats.FORMAT_TOTAL_PROFIT_RATE;
+import static lotto.global.StringFormats.MESSAGE_LOTTO_STATISTICS;
 import static lotto.global.StringFormats.QUERY_FOR_BONUS_NUMBER;
 import static lotto.global.StringFormats.QUERY_FOR_PRIZE_NUMBERS;
 import static lotto.global.StringFormats.QUERY_FOR_PURCHASE_AMOUNT;
-import static lotto.global.StringFormats.SECOND_PRIZE_FORMAT;
-import static lotto.global.StringFormats.THIRD_PRIZE_FORMAT;
-import static lotto.global.StringFormats.TOTAL_PROFIT_RATE_FORMAT;
 import static lotto.model.LottoRank.FIFTH_PRIZE;
 import static lotto.model.LottoRank.FIRST_PRIZE;
 import static lotto.model.LottoRank.FOURTH_PRIZE;
@@ -46,20 +46,20 @@ public class OutputView {
 
     public void printLottoCount(int lottoCount) {
         System.out.println();
-        System.out.printf(LOTTO_COUNT_FORMAT, lottoCount);
+        System.out.printf(FORMAT_LOTTO_COUNT, lottoCount);
     }
 
     public void printLottoStatistics(Map<LottoRank, Integer> lottoStatistics) {
         System.out.println();
-        System.out.printf(LOTTO_STATISTICS_MESSAGE);
-        System.out.printf(FIFTH_PRIZE_FORMAT, lottoStatistics.getOrDefault(FIFTH_PRIZE, 0));
-        System.out.printf(FOURTH_PRIZE_FORMAT, lottoStatistics.getOrDefault(FOURTH_PRIZE, 0));
-        System.out.printf(THIRD_PRIZE_FORMAT, lottoStatistics.getOrDefault(THIRD_PRIZE, 0));
-        System.out.printf(SECOND_PRIZE_FORMAT, lottoStatistics.getOrDefault(SECOND_PRIZE, 0));
-        System.out.printf(FIRST_PRIZE_FORMAT, lottoStatistics.getOrDefault(FIRST_PRIZE, 0));
+        System.out.printf(MESSAGE_LOTTO_STATISTICS);
+        System.out.printf(FORMAT_FIFTH_PRIZE, lottoStatistics.getOrDefault(FIFTH_PRIZE, 0));
+        System.out.printf(FORMAT_FOURTH_PRIZE, lottoStatistics.getOrDefault(FOURTH_PRIZE, 0));
+        System.out.printf(FORMAT_THIRD_PRIZE, lottoStatistics.getOrDefault(THIRD_PRIZE, 0));
+        System.out.printf(FORMAT_SECOND_PRIZE, lottoStatistics.getOrDefault(SECOND_PRIZE, 0));
+        System.out.printf(FORMAT_FIRST_PRIZE, lottoStatistics.getOrDefault(FIRST_PRIZE, 0));
     }
 
     public void printTotalProfitRate(double totalProfitRate) {
-        System.out.printf(TOTAL_PROFIT_RATE_FORMAT, totalProfitRate);
+        System.out.printf(FORMAT_TOTAL_PROFIT_RATE, totalProfitRate);
     }
 }

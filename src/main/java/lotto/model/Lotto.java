@@ -1,7 +1,7 @@
 package lotto.model;
 
-import static lotto.global.StringFormats.ERROR_LOTTO_NUMBERS_NOT_DISTINCT;
-import static lotto.global.StringFormats.ERROR_LOTTO_WRONG_NUMBERS_COUNT;
+import static lotto.global.StringFormats.ERROR_NOT_DISTINCT_LOTTO_NUMBERS;
+import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_NUMBERS_COUNT;
 
 import java.util.List;
 
@@ -31,7 +31,7 @@ public class Lotto {
 
     private void validateNumbersSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException(ERROR_LOTTO_WRONG_NUMBERS_COUNT);
+            throw new IllegalArgumentException(ERROR_WRONG_LOTTO_NUMBERS_COUNT);
         }
     }
 
@@ -41,7 +41,7 @@ public class Lotto {
                 .count();
 
         if (numbers.size() != distinctNumbersCount) {
-            throw new IllegalArgumentException(ERROR_LOTTO_NUMBERS_NOT_DISTINCT);
+            throw new IllegalArgumentException(ERROR_NOT_DISTINCT_LOTTO_NUMBERS);
         }
     }
 

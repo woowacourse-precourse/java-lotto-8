@@ -2,7 +2,7 @@ package lotto.view;
 
 import static lotto.global.StringFormats.ERROR_INPUT_NULL_OR_BLANK;
 import static lotto.global.StringFormats.ERROR_NOT_CONVERTIBLE_TO_INTEGER;
-import static lotto.global.StringFormats.ERROR_PURCHASE_AMOUNT_NOT_DIVISIBLE;
+import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_PURCHASE_AMOUNT;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
@@ -54,7 +54,7 @@ public class InputView {
 
     private void validateDivisibleBy1000(int input) {
         if (input % 1000 != 0) {
-            throw new IllegalArgumentException(ERROR_PURCHASE_AMOUNT_NOT_DIVISIBLE);
+            throw new IllegalArgumentException(ERROR_WRONG_LOTTO_PURCHASE_AMOUNT);
         }
     }
 }
