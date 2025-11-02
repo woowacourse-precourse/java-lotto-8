@@ -30,9 +30,10 @@ public class WinningLotto {
         }
     }
 
-    public LottoResult judge(Lotto lotto) {
+    public LottoPrize judge(Lotto lotto) {
         int correctCount = lotto.compare(winnningLotto);
         boolean bonus = lotto.contains(bonusNumber);
-        return new LottoResult(correctCount, bonus);
+
+        return null;
     }
 }
