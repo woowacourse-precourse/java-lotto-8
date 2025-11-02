@@ -7,7 +7,6 @@ import lotto.domain.LottoService;
 import lotto.view.input.Input;
 import lotto.view.output.ConsoleOutput;
 
-import java.util.List;
 
 public class LottoController {
 
@@ -30,7 +29,7 @@ public class LottoController {
         lottoShop.useTickets(count);
 
         ConsoleOutput.printLottoInputNumber();
-        Lotto lotto = lottoShop.generateLotto((List<Integer>) getInputValue(AppConfig.getWinningNumberInput()));
+        Lotto lotto = (Lotto) getInputValue(AppConfig.getWinningNumberInput());
 
         ConsoleOutput.printBonusNumber();
         int bonusNum = (Integer) getInputValue(AppConfig.getBonusNumberInput());

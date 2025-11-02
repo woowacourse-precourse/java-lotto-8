@@ -1,6 +1,7 @@
 package lotto.view.input;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.domain.Lotto;
 
 import java.util.*;
 import java.util.regex.Pattern;
@@ -10,10 +11,11 @@ public class WinningNumbersInput implements Input {
     private static final String LOTTO_INPUT = "^\\d+(,\\d+){5}$";
 
     @Override
-    public List<Integer> readInput() {
+    public Lotto readInput() {
         String input = Console.readLine();
         validateInputPattern(input);
-        return split(input);
+        Lotto lotto = makeLotto(split(input));
+        return lotto;
     }
 
     public void validateInputPattern(String input) {
@@ -29,6 +31,10 @@ public class WinningNumbersInput implements Input {
                 .map(Integer::parseInt)
                 .toList();
 
+    }
+
+    public Lotto makeLotto(List<Integer> numbers) {
+        return new Lotto(numbers);
     }
 
 }

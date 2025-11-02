@@ -28,8 +28,4 @@ public class LottoShop {
         lottoService.generateTickets(count, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
     }
 
-    public Lotto generateLotto(List<Integer> numbers) {
-        return new Lotto(numbers);
-    }
-
 }
