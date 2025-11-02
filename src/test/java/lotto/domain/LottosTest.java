@@ -3,6 +3,7 @@ package lotto.domain;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -57,5 +58,33 @@ class LottosTest {
         // then
         assertThat(lottos.getCount()).isEqualTo(1);
     }
-}
 
+    @DisplayName("당첨 통계를 정확히 계산해야 한다.")
+    @Test
+    void calculateStatisticsShouldReturnCorrectResult() {
+        // given
+        // 1등 1개, 3등 1개, 꽝 1개
+        Lottos lottos = new Lottos(List.of(
+                new Lotto(List.of(1, 2, 3, 4, 5, 6)),  // 1등
+                new Lotto(List.of(1, 2, 3, 4, 5, 7)),  // 2등
+                new Lotto(List.of(1, 2, 3, 10, 11, 12)), // 5등
+                new Lotto(List.of(1, 2, 10, 11, 13, 14)) // Miss
+        ));
+
+        Lotto winningNumbers = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, 7); // 보너스 7
+
+        // when
+        LottoResult result = lottos.calculateStatistics(winningLotto);
+        Map<Rank, Integer> statistics = result.getStatistics();
+
+        // then
+        assertThat(statistics)
+                .containsEntry(Rank.FIRST, 1)
+                .containsEntry(Rank.SECOND, 1)
+                .containsEntry(Rank.FIFTH, 1)
+                .doesNotContainKey(Rank.THIRD)
+                .doesNotContainKey(Rank.FOURTH)
+                .containsEntry(Rank.MISS, 1);
+    }
+}
