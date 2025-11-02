@@ -8,10 +8,18 @@ import java.util.List;
 public class InputView {
 
     public int printCost(){
-        System.out.println("구입금액을 입력해 주세요.");
-        String input = Console.readLine();
-        System.out.println();
-        return Integer.parseInt(input);
+        while(true){
+            try{
+                System.out.println("구입금액을 입력해 주세요.");
+                String input = Console.readLine();
+                validateCost(input);
+                int cost = Integer.parseInt(input);
+                return cost;
+            }catch(IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+            System.out.println();
+        }
     }
 
     public List<Integer> inputWinningNumbers(){
@@ -33,5 +41,11 @@ public class InputView {
         String inputBonus = Console.readLine();
         System.out.println();
         return Integer.parseInt(inputBonus);
+    }
+
+    public void validateCost(String cost){
+        if(cost == null || cost.isBlank()){
+            throw new IllegalArgumentException("[ERROR] 로또 금액을 잘못 입력했습니다.");
+        }
     }
 }
