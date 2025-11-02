@@ -5,18 +5,22 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class InputParser {
-
+    
     public static List<Integer> parseWinningNumbers(String input) {
         validateInput(input);
         return parseNumberList(input);
     }
-
+    
     public static int parseBonusNumber(String input) {
         validateInput(input);
         return parseSingleNumber(input.strip());
     }
 
-    // 입력값이 비어있는지 확인
+    public static int parsePayment(String input) {
+        validateInput(input);
+        return parseSingleNumber(input.strip());
+    }
+    
     private static void validateInput(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException(ErrorMessage.INPUT_EMPTY.getMessage());
@@ -34,14 +38,13 @@ public class InputParser {
         validateNotBlank(value);
         return parseInteger(value);
     }
-
-    // 쉼표 사이에 빈 값이 있는지 확인
+    
     private static void validateNotBlank(String value) {
         if (value.isBlank()) {
             throw new IllegalArgumentException(ErrorMessage.INPUT_INVALID_FORMAT.getMessage());
         }
     }
-
+    
     private static int parseInteger(String value) {
         try {
             return Integer.parseInt(value);
