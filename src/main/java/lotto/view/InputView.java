@@ -39,11 +39,17 @@ public class InputView {
     }
 
     public int inputBonusNumber(){
-        System.out.println("보너스 번호를 입력해 주세요.");
-        String inputBonus = Console.readLine();
-        validateBonusNumber(inputBonus);
-        System.out.println();
-        return Integer.parseInt(inputBonus);
+        while(true){
+            try{
+                System.out.println("보너스 번호를 입력해 주세요.");
+                String inputBonus = Console.readLine();
+                validateBonusNumber(inputBonus);
+                System.out.println();
+                return Integer.parseInt(inputBonus);
+            }catch(IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     public void validateCost(String cost){
