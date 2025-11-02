@@ -1,0 +1,37 @@
+package lotto.domain;
+
+import java.util.List;
+
+public class WinningLotto {
+
+    private final Lotto winningNumbers; // Lotto 클래스 재활용
+    private final int bonusNumber;
+
+    public WinningLotto(Lotto winningNumbers, int bonusNumber) {
+        validate(winningNumbers, bonusNumber);
+        this.winningNumbers = winningNumbers;
+        this.bonusNumber = bonusNumber;
+    }
+
+    private void validate(Lotto winningNumbers, int bonusNumber) {
+        // 1. 보너스 번호 범위 검증
+        if (bonusNumber < 1 || bonusNumber > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+
+        // 2. 보너스 번호가 당첨 번호와 중복되는지 검증
+        if (winningNumbers.getNumbers().contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
+
+    // TODO: 당첨 여부 비교 메서드 추가 필요
+
+    public Lotto getWinningNumbers() {
+        return winningNumbers;
+    }
+
+    public int getBonusNumber() {
+        return bonusNumber;
+    }
+}

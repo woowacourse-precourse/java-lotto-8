@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.domain.Lotto;
+import lotto.domain.WinningLotto; // WinningLotto 임포트
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -25,6 +26,22 @@ public class Application {
         outputView.printPurchaseCount(lottoCount);
         outputView.printLottos(lottos);
 
-        // TODO: 3단계에서 당첨 번호 입력 및 결과 출력 흐름 추가
+        // 4. 당첨 번호 입력
+        Lotto winningNumbers = inputView.readWinningNumbers();
+
+        // 5. 보너스 번호 입력
+        // WinningLotto 생성을 Application에서 하지 않고, Service(혹은 Controller)에서 하도록
+        // 캡슐화하는 것이 더 좋은 설계일 수 있으나, 우선은 흐름대로 진행합니다.
+        WinningLotto winningLotto = null;
+        while (winningLotto == null) {
+            try {
+                int bonusNumber = inputView.readBonusNumber();
+                winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        // TODO: 당첨 통계 계산 및 출력 흐름 추가 필요
     }
 }
