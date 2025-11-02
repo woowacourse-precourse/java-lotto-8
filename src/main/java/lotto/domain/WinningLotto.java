@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.exception.ErrorCode;
+
 public class WinningLotto {
 
     private final Lotto winnningLotto;
@@ -17,10 +19,15 @@ public class WinningLotto {
     }
 
     private void validateBonusNumber(Integer bonusNumber) {
+        if (bonusNumber < 1 || bonusNumber > 45) {
+            throw new IllegalArgumentException(ErrorCode.INVALID_BONUS_NUMBER.getMessage());
+        }
     }
 
     private void validateWinningLottoContainsBonus(Lotto winningLotto, Integer bonusNumber) {
-
+        if (winningLotto.contains(bonusNumber)) {
+            throw new IllegalArgumentException(ErrorCode.DUPLICATED_BONUS_NUMBER.getMessage());
+        }
     }
 
     public LottoResult judge(Lotto lotto) {
