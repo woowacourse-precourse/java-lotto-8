@@ -12,6 +12,6 @@ public class ProfitRateCalculator {
 
         if (purchaseAmount == 0) return 0;
         double rate = ((double) totalPrize / purchaseAmount) * 100;
-        return Math.round(rate * 10) / 10.0;  // 소수점 1자리 반올림
+        return Math.round(rate * 10.0) / 10.0;
     }
 }

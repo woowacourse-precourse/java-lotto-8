@@ -29,6 +29,6 @@ public class OutputView {
     }
 
     public void printProfitRate(double profitRate) {
-        System.out.println("총 수익률은 " + profitRate + "%입니다.");
+        System.out.printf("총 수익률은 %.1f%%입니다.", profitRate);
     }
 }
