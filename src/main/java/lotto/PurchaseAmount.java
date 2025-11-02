@@ -20,4 +20,8 @@ public class PurchaseAmount {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위로 나누어떨어져야 합니다.");
         }
     }
+
+    public int getLottoCount() {
+        return amount / LOTTO_PRICE;
+    }
 }
