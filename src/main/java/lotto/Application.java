@@ -20,8 +20,7 @@ public class Application {
         int purchaseAmount = Input.readPurchaseAmount();
         System.out.println();
 
-        LottoMachine lottoMachine = new LottoMachine();
-        List<Lotto> lottos = lottoMachine.buy(purchaseAmount);
+        List<Lotto> lottos = LottoMachine.buy(purchaseAmount);
         LottoPrinter.printPurchasedLottos(lottos);
         System.out.println();
 

@@ -7,8 +7,7 @@ import lotto.common.LottoConstants;
 
 public class LottoMachine {
 
-    // TODO: 나중에 static화 생각해보기
-    public List<Lotto> buy(int price) {
+    public static List<Lotto> buy(int price) {
         int count = price / LottoConstants.LOTTO_PRICE;
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < count; i++) {
@@ -17,7 +16,10 @@ public class LottoMachine {
         return lottos;
     }
 
-    private Lotto makeLotto() {
-        return new Lotto(Randoms.pickUniqueNumbersInRange(LottoConstants.LOTTO_MIN_NUMBER, LottoConstants.LOTTO_MAX_NUMBER, LottoConstants.LOTTO_COUNT));
+    private static Lotto makeLotto() {
+        return new Lotto(Randoms.pickUniqueNumbersInRange(
+                LottoConstants.LOTTO_MIN_NUMBER,
+                LottoConstants.LOTTO_MAX_NUMBER,
+                LottoConstants.LOTTO_COUNT));
     }
 }
