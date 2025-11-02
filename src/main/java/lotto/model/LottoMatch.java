@@ -11,14 +11,14 @@ public class LottoMatch {
         this.bonus = bonus;
     }
 
-    public LottoResult getLottoResult(List<Lotto> lottos) {
+    public Map<LottoRank, Integer> getLottoResult(List<Lotto> lottos) {
         Map<LottoRank, Integer> rankPouch = initRankPouch();
 
         lottos.forEach(lotto -> {
             LottoRank rank  = judgeRank(lotto);
             rankPouch.put(rank, rankPouch.get(rank) + 1);
         });
-        return new LottoResult(rankPouch);
+        return rankPouch;
     }
 
 
