@@ -1,15 +1,12 @@
 package lotto;
 
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-
 public class WinningNumbers {
     private final Set<Integer> normals;
     private final int bonus;
-
 
     public WinningNumbers(List<Integer> normals, int bonus) {
         LottoValidator.validateSixNumbers(normals);
@@ -27,7 +24,6 @@ public class WinningNumbers {
         this.normals = set;
         this.bonus = bonus;
     }
-
 
     public int bonus() {
         return bonus;

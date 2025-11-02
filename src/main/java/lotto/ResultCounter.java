@@ -1,22 +1,18 @@
 package lotto;
 
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.EnumMap;
 import java.util.Map;
 
-
 public class ResultCounter {
     private final Map<Rank, Integer> table = new EnumMap<>(Rank.class);
-
 
     private ResultCounter() {
         for (Rank r : Rank.ordered()) {
             table.put(r, 0);
         }
     }
-
 
     public static ResultCounter from(Tickets tickets, WinningNumbers target) {
         ResultCounter c = new ResultCounter();
@@ -31,11 +27,9 @@ public class ResultCounter {
         return c;
     }
 
-
     public int count(Rank r) {
         return table.get(r);
     }
-
 
     public long totalPrize() {
         long sum = 0L;
@@ -44,7 +38,6 @@ public class ResultCounter {
         }
         return sum;
     }
-
 
     public String profitRate(int amount) {
         if (amount <= 0) {

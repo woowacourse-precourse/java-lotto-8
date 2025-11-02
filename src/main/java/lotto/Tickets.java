@@ -1,19 +1,15 @@
 package lotto;
 
-
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class Tickets {
-    private static final int PRICE = 1000;
+    public static final int PRICE = 1000;
     private final List<Lotto> values;
-
 
     private Tickets(List<Lotto> values) {
         this.values = values;
     }
-
 
     public static Tickets buy(int amount, LottoNumberGenerator generator) {
         int count = amount / PRICE;
@@ -23,7 +19,6 @@ public class Tickets {
         }
         return new Tickets(list);
     }
-
 
     public int size() {
         return values.size();

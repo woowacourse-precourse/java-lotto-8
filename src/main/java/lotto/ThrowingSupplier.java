@@ -1,4 +1,6 @@
 package lotto;
 
-public class ThrowingSupplier {
+@FunctionalInterface
+interface ThrowingSupplier<T> {
+    T get();
 }
