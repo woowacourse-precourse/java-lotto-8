@@ -27,8 +27,8 @@ public class LottoController {
         Integer bonusNumber = getBonusNumber();
 
         WinningResult winningResult = lottoOrder.getWinningResult(winningNumbers, bonusNumber);
-
         showWinningStatistics(winningResult);
+
         closeConsole();
     }
 }

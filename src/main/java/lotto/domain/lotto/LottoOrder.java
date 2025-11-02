@@ -5,6 +5,7 @@ import java.util.Map;
 import lotto.domain.numberpicker.NumberPicker;
 import lotto.domain.winning.WinningRank;
 import lotto.domain.winning.WinningResult;
+import lotto.exception.InvalidPurchaseAmountException;
 
 public class LottoOrder {
     private static final Integer LOTTO_PRICE = 1000;
@@ -21,7 +22,7 @@ public class LottoOrder {
 
     private void validate(Integer purchaseAmount) {
         if (purchaseAmount % LOTTO_PRICE != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원으로 나누어 떨어져야 합니다.");
+            throw new InvalidPurchaseAmountException();
         }
     }
 

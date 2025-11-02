@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import lotto.domain.winning.WinningRank;
+import lotto.exception.DuplicateLottoNumberException;
+import lotto.exception.InvalidLottoSizeException;
 
 public class Lotto {
     private static final Long MATCH_COUNT_FOR_BONUS_CHECK = 5L;
@@ -18,12 +20,12 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new InvalidLottoSizeException();
         }
 
         Set<Integer> distinctNumbers = new HashSet<>(numbers);
         if (distinctNumbers.size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 숫자가 중복되었습니다.");
+            throw new DuplicateLottoNumberException();
         }
     }
 

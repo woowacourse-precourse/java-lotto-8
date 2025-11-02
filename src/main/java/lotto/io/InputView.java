@@ -3,6 +3,7 @@ package lotto.io;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
+import lotto.exception.InvalidNumberFormatException;
 
 public class InputView {
 
@@ -27,7 +28,7 @@ public class InputView {
                     .map(Integer::parseInt)
                     .toList();
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("당첨 번호는 숫자만 가능합니다.");
+            throw new InvalidNumberFormatException();
         }
         return numbers;
     }
