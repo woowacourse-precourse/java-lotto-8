@@ -34,5 +34,42 @@ public final class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    /**
+     * 당첨 로또에 포함된 번호의 수 반환
+     *
+     * @param winningLotto
+     * @return
+     */
+    public int retainAll(Lotto winningLotto) {
+        return (int) numbers.stream()
+                .filter(winningLotto::contains)
+                .count();
+    }
+
+    /**
+     * 해당 번호 포함 여부 반환
+     *
+     * @param number
+     * @return
+     */
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Lotto lotto = (Lotto) object;
+        return Objects.equals(numbers, lotto.numbers);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(numbers);
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
+    }
 }
