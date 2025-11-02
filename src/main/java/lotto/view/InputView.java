@@ -17,35 +17,53 @@ public class InputView {
     private final String bonusNumberInputMessage = "보너스 번호를 입력해 주세요.";
 
     public int getMoney() {
-        System.out.println(moneyInputMessage);
-        String input = Console.readLine();
+        while (true) {
+            System.out.println(moneyInputMessage);
+            try {
+                String input = Console.readLine();
 
-        validateNumerical(input);
+                validateNumerical(input);
 
-        return Integer.parseInt(input);
+                return Integer.parseInt(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     public List<Integer> getLottoNumbers() {
-        System.out.println(lottoNumbersInputMessage);
-        String input = Console.readLine();
+        while (true) {
+            try {
+                System.out.println(lottoNumbersInputMessage);
+                String input = Console.readLine();
 
-        List<String> splits = splitWithDelimiter(input, ",");
-        List<Integer> lottoNumbers = parsedNumbers(splits);
+                List<String> splits = splitWithDelimiter(input, ",");
+                List<Integer> lottoNumbers = parsedNumbers(splits);
 
-        validateLottoNumbers(lottoNumbers);
-        return lottoNumbers;
+                validateLottoNumbers(lottoNumbers);
+                return lottoNumbers;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     public int getBonusNumbers() {
-        System.out.println(bonusNumberInputMessage);
-        String input = Console.readLine();
+        while (true) {
+            try {
+                System.out.println(bonusNumberInputMessage);
+                String input = Console.readLine();
 
-        validateNumerical(input);
+                validateNumerical(input);
 
-        int bonusNumber = Integer.parseInt(input);
-        validateRangeOfLottoNumber(bonusNumber);
+                int bonusNumber = Integer.parseInt(input);
+                validateRangeOfLottoNumber(bonusNumber);
 
-        return bonusNumber;
+                return bonusNumber;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private void validateLottoNumbers(List<Integer> lottoNumbers) {
