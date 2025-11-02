@@ -64,7 +64,7 @@ public class InputView {
             throw new IllegalArgumentException("[ERROR] 당첨 번호를 잘못 입력했습니다.");
         }
         if(!number.matches("^\\d+(,\\d+)*$")){
-            throw new IllegalArgumentException("[ERROR] 당첨 번호의 구분자는 쉼표(,)로 입력해야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 쉼표(,)로 구분된 숫자만 입력해야 합니다.");
         }
 
     }
