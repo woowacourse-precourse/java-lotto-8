@@ -10,14 +10,9 @@ import lotto.config.AppConfig;
 
 public class Application {
     public static void main(String[] args) {
-        try {
-            AppConfig appConfig = new AppConfig();
-            LottoStarter lottoStarter = appConfig.lottoStarter();
-            lottoStarter.run();
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            Console.close();
-        }
+        AppConfig appConfig = new AppConfig();
+        LottoStarter lottoStarter = appConfig.lottoStarter();
+        lottoStarter.run();
+        Console.close();
     }
 }
