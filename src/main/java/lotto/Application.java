@@ -14,7 +14,11 @@ public class Application {
         NumberGenerator lottoNumberGenerator = new LottoNumberGenerator();
         LottoController lottoController = new LottoController(consoleInput, consoleOutput, lottoNumberGenerator);
 
-        lottoController.run();
-    }
+        try {
+            lottoController.run();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
 
+    }
 }
