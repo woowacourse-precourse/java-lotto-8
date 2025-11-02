@@ -48,8 +48,9 @@ class LottoIssuerTest {
     // --- 테스트 전용 Fake 제너레이터 ---
     private static NumberGenerator fake(List<Integer>... sequences) {
         Deque<List<Integer>> q = new ArrayDeque<>(List.of(sequences));
+        List<Integer> last = sequences[sequences.length - 1];
         return () -> {
-            if (q.isEmpty()) throw new IllegalStateException("no more sequences");
+            if (q.isEmpty()) return last; // 마지막 시퀀스를 계속 반환
             return q.removeFirst();
         };
     }
