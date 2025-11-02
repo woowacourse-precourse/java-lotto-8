@@ -37,26 +37,23 @@
 
 - 발행된 로또들과 당첨 번호를 비교하여 당첨 내역 계산
 - 당첨은 1등부터 5등까지, 당첨 기준과 금액은
-    - 1등: 6개 번호 일치 / 2,000,000,000원
-    - 2등: 5개 번호 + 보너스 번호 일치 / 30,000,000원
-    - 3등: 5개 번호 일치 / 1,500,000원
-    - 4등: 4개 번호 일치 / 50,000원
-    - 5등: 3개 번호 일치 / 5,000원
-- `LottoResultCalculator`
+  - 1등: 6개 번호 일치 / 2,000,000,000원
+  - 2등: 5개 번호 + 보너스 번호 일치 / 30,000,000원
+  - 3등: 5개 번호 일치 / 1,500,000원
+  - 4등: 4개 번호 일치 / 50,000원
+  - 5등: 3개 번호 일치 / 5,000원
+- 당첨 내역을 출력
+- `OutputView` ,`LottoResultCalculator` , `LottoRank`
 
 ### 5. 수익률 계산
 
 - 총 당첨 금액을 구입 금액으로 나누어 수익률을 계산
 - 수익률은 소수점 둘째 자리에서 반올림
-- `ProfitCalculator`
-
-### 6. 결과 출력
-
-- 당첨 내역을 출력
+- 수익률 출력
 - 수익률 출력은 소수점 둘째 자리에서 반올림해서 `%` 단위로 표시
-- `OutputView`
+- `OutputView` , `ProfitCalculator`
 
-### 7. 전체 제어
+### 6. 전체 제어
 
 - 프로그램의 전체 실행 흐름(입력 → 처리 → 출력)을 제어
 - `LottoController`, `Application`
@@ -66,15 +63,16 @@
 ## 파일 구조
 
 ```jsx
-src
- ┣ main
- ┃ ┗ Application.java
+main.lotto
+ ┣ Application.java
  ┣ controller
  ┃ ┗ LottoController.java
  ┣ domain
+ ┃ ┣ ErrorMessages.java
  ┃ ┣ Lotto.java
  ┃ ┣ Lottos.java
  ┃ ┣ LottoGenerator.java
+ ┃ ┣ LottoRank.java
  ┃ ┣ LottoResultCalculator.java
  ┃ ┗ ProfitCalculator.java
  ┣ view
