@@ -36,4 +36,7 @@ public class Lotto {
         return new LottoDto(this.numbers);
     }
 
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
 }

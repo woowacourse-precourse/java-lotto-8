@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
+import lotto.domain.Lotto;
 import lotto.domain.PurchaseAmount;
 import lotto.dto.LottoDto;
 import lotto.util.ExceptionMessages;
@@ -75,9 +76,9 @@ public class LottoServiceTest {
         @DisplayName("입력한 로또 숫자와 겹치는 경우")
         @Test
         void duplicateBonusNumber() {
-            LottoDto lottoDto = lottoService.enterWinningNumber("1,2,3,4,5,6");
+            Lotto lotto = lottoService.enterWinningNumber("1,2,3,4,5,6");
             assertThatThrownBy(() -> {
-                lottoService.enterBonusNumber(lottoDto, "2");
+                lottoService.enterBonusNumber("2", lotto);
             }).isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining(ExceptionMessages.BONUS_NUMBER_DUPLICATED.get());
         }
