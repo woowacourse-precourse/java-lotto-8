@@ -1,7 +1,10 @@
 package lotto.view.validate;
 
-import lotto.view.exception.InsufficientPurchaseAmountException;
-import lotto.view.exception.NotNumberInputException;
+import lotto.config.constant.LottoConstant;
+import lotto.view.exception.*;
+
+import java.util.HashSet;
+import java.util.Set;
 
 public class InputValidate {
     public static void validateIsNumber(String number) {
@@ -15,6 +18,38 @@ public class InputValidate {
     public static void validateInsufficientPurchaseAmountNumber(int number) {
         if (number < 1000) {
             throw new InsufficientPurchaseAmountException();
+        }
+    }
+
+    public static void validateIsCorrectRange(String number){
+        String result[] = number.split(",");
+        for(String str:result){
+            try {
+                int val = Integer.parseInt(str);
+                if (val < LottoConstant.LOTTO_START_NUMBER || val > LottoConstant.LOTTO_END_NUMBER) {
+                    throw new InvalidLottoInputRangeException();
+                }
+            } catch (NumberFormatException e) {
+                throw new NotNumberInputException();
+            }
+        }
+    }
+
+    public static void validateIsCorrectSizeInput(String number){
+        String result[] = number.split(",");
+        if(result.length!=LottoConstant.LOTTO_TOTAL_NUMBERS){
+            throw new InvalidLottotInputNumberSizeException();
+        }
+    }
+
+    public static void validateDuplicateNumber(String number){
+        Set<Integer> set = new HashSet<>();
+        String result[] = number.split(",");
+        for(String str:result){
+            if(set.contains(Integer.parseInt(str))){
+                throw new DuplicateLottoInputNumberException();
+            }
+            set.add(Integer.parseInt(str));
         }
     }
 }

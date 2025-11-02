@@ -26,4 +26,14 @@ public class ConsoleLottoService implements LottoService {
         }
         return lottos;
     }
+
+    @Override
+    public List<Integer> convertToList(String number){
+        String numbers[] = number.split(",");
+        List<Integer> numberLIst = new ArrayList<>();
+        for(String num:numbers){
+            numberLIst.add(Integer.parseInt(num));
+        }
+        return numberLIst;
+    }
 }
