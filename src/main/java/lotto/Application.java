@@ -1,7 +1,8 @@
 package lotto;
 
 import java.util.List;
-import lotto.domain.Lotto;
+import java.util.Map.Entry;
+import lotto.domain.LottoResult;
 import lotto.domain.LottoReward;
 import lotto.domain.Lottos;
 import lotto.domain.PurchasePrice;
@@ -18,11 +19,10 @@ public class Application {
         WinnerNumber winnerNumber = InputView.inputWinnerNumber();
 
         List<LottoReward> rewards = lottos.compareWinnerNumbers(winnerNumber);
-        for (LottoReward lottoReward : rewards) {
-            if (!lottoReward.equals(LottoReward.NONE)) {
-                System.out.println(
-                        lottoReward.getMatchCount() + "개 맞음, 상금은 : " + lottoReward.getPrizeMoney() + "원 입니다.");
-            }
+        LottoResult lottoResult = new LottoResult(rewards);
+
+        for (Entry<LottoReward, Integer> entrySet : lottoResult.getLottoResult().entrySet()) {
+            System.out.println(entrySet.getKey() + " : " + entrySet.getValue());
         }
     }
 }
