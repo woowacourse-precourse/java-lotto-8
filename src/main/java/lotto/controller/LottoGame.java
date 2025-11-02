@@ -3,8 +3,11 @@ package lotto.controller;
 import lotto.domain.LottoMachine;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
+import lotto.domain.WinningLotto;
 import lotto.view.InputView;
 import lotto.view.OutputView;
+
+import java.util.List;
 
 public class LottoGame {
 
@@ -24,5 +27,22 @@ public class LottoGame {
         Lottos userLottos = lottoMachine.buyLottos(purchaseAmount);
         outputView.printLottoCount(userLottos);
         outputView.printLottos(userLottos);
+
+        WinningLotto winningLotto = getWinningLottoWithBonus();
+    }
+
+    private WinningLotto getWinningLottoWithBonus() {
+
+        List<Integer> winningNumbers = inputView.getWinningNumbers();
+
+        while (true) {
+            try {
+                int bonusNumber = inputView.getBonusNumber();
+
+                return new WinningLotto(winningNumbers, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                outputView.printError(e);
+            }
+        }
     }
 }

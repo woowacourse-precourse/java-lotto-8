@@ -16,4 +16,8 @@ public class OutputView {
         }
         System.out.println();
     }
+
+    public void printError(Exception e) {
+        System.out.println(e.getMessage());
+    }
 }
