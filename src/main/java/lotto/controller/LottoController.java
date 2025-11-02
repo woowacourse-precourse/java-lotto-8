@@ -28,8 +28,7 @@ public class LottoController {
 
             Output.printResult(result.removeNone(), result.revenue(amount));
         } catch (IllegalArgumentException e) {
-            System.err.println(e.getMessage());
-            throw e;
+            System.out.println(e.getMessage());
         }
     }
 
