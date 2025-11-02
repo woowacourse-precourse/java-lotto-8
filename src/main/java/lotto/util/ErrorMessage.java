@@ -6,6 +6,10 @@ public enum ErrorMessage {
     EMPTY_INPUT("입력값이 비어있습니다. 값을 입력해주세요."),
     NOT_NUMBER("숫자만 입력 가능합니다."),
 
+    // 로또 생성 관련
+    INVALID_LOTTO_NUMBER_COUNT("로또 번호는 6개여야 합니다."),
+    INVALID_LOTTO_NUMBER_OUT_OF_RANGE("로또 번호는 1부터 45 사이의 숫자여야 합니다."),
+
     // 구입 금액 관련
     INVALID_PURCHASE_UNIT("구입 금액은 1,000원 단위여야 합니다."),
     INVALID_PURCHASE_MINIMUM("구입 금액은 1,000원 이상이어야 합니다."),

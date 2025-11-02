@@ -15,7 +15,7 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != LottoConstants.LOTTO_NUMBER_SIZE) {
-            throw new IllegalArgumentException(ErrorMessage.INVALID_WINNING_NUMBER_COUNT.getMessage());
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
         }
     }
 
