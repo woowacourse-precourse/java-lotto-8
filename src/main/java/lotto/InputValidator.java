@@ -28,7 +28,7 @@ public class InputValidator {
     }
 
     public static List<String> parseWithComma(String input) {
-        String[] result = input.split(",");
+        String[] result = input.replace(" ", "").split(",");
         return Arrays.asList(result);
     }
 
