@@ -29,4 +29,8 @@ public class Lotto {
 
         return WinningRank.from(correctCount, correctBonusNumber);
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
 }

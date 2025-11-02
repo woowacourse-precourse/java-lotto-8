@@ -7,13 +7,20 @@ import java.util.Map;
 import lotto.enums.WinningRank;
 
 public class LottoStatistics {
-    private Map<WinningRank, Long> winningCount = new HashMap<>();
+    private final long purchase;
+    private final Map<WinningRank, Long> winningCount;
 
-    public LottoStatistics(Map<WinningRank, Long> winningCount) {
-        this.winningCount = winningCount;
+    public LottoStatistics(Long purchase) {
+        this.purchase = purchase;
+        this.winningCount = Arrays.stream(WinningRank.values())
+                .collect(Collectors.toMap(rank -> rank, rank -> 0L));
     }
 
-    public String calculateYield(Long purchase) {
+    public void record(WinningRank rank) {
+        winningCount.merge(rank, 1L, Long::sum);
+    }
+
+    public String calculateYield() {
         long totalPrize = calculateTotalPrize();
 
         return BigDecimal.valueOf(totalPrize)
@@ -26,5 +33,9 @@ public class LottoStatistics {
         return winningCount.entrySet().stream()
                 .mapToLong(entry -> (long) entry.getKey().getPrize() * entry.getValue())
                 .sum();
+    }
+
+    public Map<WinningRank, Long> getWinningCount() {
+        return Collections.unmodifiableMap(winningCount);
     }
 }
