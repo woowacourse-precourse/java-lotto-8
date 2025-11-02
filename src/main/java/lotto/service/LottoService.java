@@ -13,19 +13,18 @@ public class LottoService {
     private final int LOTTO_NUMBER_COUNT = 6;
 
     public List<Lotto> purchases(int money) {
-        int tickets = getTickets(money);
+        int tickets = getTicketsForExchageLotto(money);
 
-        List<Lotto> lottoTickets = new ArrayList<>();
-
+        List<Lotto> lottos = new ArrayList<>();
         for (int ticket = 0; ticket < tickets; ticket++) {
             Lotto lotto = getRandomOne();
             lotto.sort();
-            lottoTickets.add(lotto);
+            lottos.add(lotto);
         }
-        return lottoTickets;
+        return lottos;
     }
 
-    private int getTickets(int money) {
+    private int getTicketsForExchageLotto(int money) {
         isValidatePurchasingMoney(money);
         return money / 1000;
     }
