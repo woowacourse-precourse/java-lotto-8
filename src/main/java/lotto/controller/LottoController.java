@@ -80,6 +80,7 @@ public class LottoController {
         LottoResult lottoResult = purchasedLottos.calculateStatistics(winningLotto);
         outputView.printLottoStatistics(lottoResult.getRankCounts());
         Double profitRate = lottoResult.calculateProfitRate(purchaseAmount);
+        outputView.printProfitRate(profitRate);
     }
 
 }

@@ -55,5 +55,9 @@ public class OutputView {
         String formattedNumber = String.format("%,d", money);
         return formattedNumber + "원";
     }
+
+    public void printProfitRate(Double profitRate) {
+        System.out.printf("총 수익률은 %.1f%%입니다.\n", profitRate);
+    }
 }
 
