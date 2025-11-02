@@ -22,10 +22,42 @@ class LottoTest {
     }
 
     @Test
-    @DisplayName("문자열 로또로 변환")
+    @DisplayName("로또 번호가 범위안에 없을 때 예외 발생")
+    void failOnRangeLottoNum() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
+                .isInstanceOf(IllegalArgumentException.class).hasMessage("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+
+    }
+
+    @Test
+    @DisplayName("문자열 로또로 변환 성공")
     void parseToLotto() {
         String numbers = "1,4,9,7,42,23";
         // 정렬된 결과값
         Assertions.assertThat(Lotto.parseToLotto(numbers).getLottoNumbers()).isEqualTo(List.of(1, 4, 7, 9, 23, 42));
+    }
+
+    @Test
+    @DisplayName("문자열 로또 변환시 숫자가 아닌 값이 포함되어있으면 예외 발생")
+    void failOnNonNumericInput() {
+        // given
+        String numbers = "1,2,a,4,5,6";
+
+        // when & then
+        assertThatThrownBy(() -> Lotto.parseToLotto(numbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 로또 번호는 숫자만 입력해야 합니다.");
+    }
+
+    @Test
+    @DisplayName("문자열 로또 변환시  빈 값(,,)이 포함되어있으면 예외 발생")
+    void failOnEmptyPart() {
+        // given
+        String numbers = "1,2,,4,5,6";
+
+        // when & then
+        assertThatThrownBy(() -> Lotto.parseToLotto(numbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 번호 입력 중 공백이 포함될 수 없습니다.");
     }
 }
