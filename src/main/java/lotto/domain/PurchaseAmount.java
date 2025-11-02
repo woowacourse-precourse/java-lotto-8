@@ -25,6 +25,10 @@ public class PurchaseAmount {
         return purchaseAmount;
     }
 
+    public int quantity() {
+        return purchaseAmount / PURCHASE_AMOUNT_UNIT;
+    }
+
     private static void validateNotNull(Integer amount) {
         if (amount == null) {
             throw new IllegalArgumentException(ErrorMessage.MONEY_NOT_NUMBER.message());
