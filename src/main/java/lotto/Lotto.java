@@ -19,7 +19,7 @@ public class Lotto {
 
     private void checkNumberCount(List<Integer> numbers) {
         if (numbers.size() != LottoSettingConstants.LOTTO_NUMBER_COUNT) {
-            throw new IllegalArgumentException(LottoErrorMessage.NOT_SIX_NUMBERS);
+            throw new IllegalArgumentException(LottoErrorMessage.NOT_LOTTO_NUMBER_COUNT);
         }
     }
 
