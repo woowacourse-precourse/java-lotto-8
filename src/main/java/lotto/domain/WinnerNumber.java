@@ -22,6 +22,10 @@ public class WinnerNumber {
         return LottoReward.findByMatchCount(winnerNumbers.countMatchNumber(lotto));
     }
 
+    public boolean hasBonusNumber(Lotto lotto) {
+        return lotto.hasNumber(bonusNumber);
+    }
+
     public Lotto getWinnerNumbers() {
         return winnerNumbers;
     }
