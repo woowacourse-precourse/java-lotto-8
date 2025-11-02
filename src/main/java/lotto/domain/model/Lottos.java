@@ -41,12 +41,19 @@ public final class Lottos {
         }
     }
 
-    /** 외부 수정 불가한 읽기 전용 뷰 (UnsupportedOperationException) */
+    /**
+     * 외부 수정 불가한 읽기 전용 뷰 (UnsupportedOperationException)
+     */
     public List<Lotto> view() {
         return tickets; // List.copyOf로 이미 불변
     }
 
     public int count() {
         return tickets.size();
+    }
+
+    @Deprecated
+    public int size() {
+        return count();
     }
 }
