@@ -1,6 +1,7 @@
 package data;
 
 import constants.LottoBatchErrorMessage;
+import constants.LottoSettingConstants;
 import data.strategy.LottoNumberGeneratingStrategy;
 import lotto.Lotto;
 
@@ -19,14 +20,14 @@ public class LottoBatch {
 
     public LottoBatch(int money, LottoNumberGeneratingStrategy numberGenerator) {
         validatePrice(money);
-        for (int i = 0; i < money / 1000; i++) {
+        for (int i = 0; i < money / LottoSettingConstants.LOTTO_PRICE; i++) {
             batch.add(new Lotto(numberGenerator.generate()));
         }
         this.numberGenerator = numberGenerator;
     }
 
     private void validatePrice(int money) {
-        if (money % 1000 != 0){
+        if (money % LottoSettingConstants.LOTTO_PRICE != 0){
             throw new IllegalArgumentException(LottoBatchErrorMessage.PRICE_IS_NOT_RIGHT);
         }
     }

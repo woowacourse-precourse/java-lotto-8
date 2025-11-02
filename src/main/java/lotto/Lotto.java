@@ -1,6 +1,7 @@
 package lotto;
 
 import constants.LottoErrorMessage;
+import constants.LottoSettingConstants;
 
 import java.util.*;
 
@@ -17,7 +18,7 @@ public class Lotto {
     }
 
     private void checkNumberCount(List<Integer> numbers) {
-        if (numbers.size() != 6) {
+        if (numbers.size() != LottoSettingConstants.LOTTO_NUMBER_COUNT) {
             throw new IllegalArgumentException(LottoErrorMessage.NOT_SIX_NUMBERS);
         }
     }
@@ -33,7 +34,7 @@ public class Lotto {
 
     private void checkNumbersInRange(List<Integer> numbers) {
         for (int number: numbers) {
-            if (number < 1 || number > 45) {
+            if (number < LottoSettingConstants.LOTTO_NUMBER_MIN || number > LottoSettingConstants.LOTTO_NUMBER_MAX) {
                 throw new IllegalArgumentException(LottoErrorMessage.NUMBER_OUT_OF_RANGE);
             }
         }
