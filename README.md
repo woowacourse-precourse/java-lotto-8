@@ -73,9 +73,9 @@
     - [ ]  printError
     - [X]  InputView
         - [X]  readText
-    - [ ]  OutputView
-        - [ ]  printText
-        - [ ]  printError
+    - [X]  OutputView
+        - [X]  printText
+        - [X]  printError
 - [ ]  Controller
     - [ ]  run
     - [ ]  getMoney
