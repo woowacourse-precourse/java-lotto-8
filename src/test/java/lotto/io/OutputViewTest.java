@@ -25,7 +25,7 @@ public class OutputViewTest extends NsTest {
     private static final String MESSAGE_STATISTICS_SEPARATOR = "---";
     private static final String BRACKET_LEFT = "[";
     private static final String BRACKET_RIGHT = "]";
-    private static final String YIELD_PERCENT_FORMAT = "%.2f%%";
+    private static final String YIELD_PERCENT_FORMAT = "%.1f%%";
     private static final int HEADER_LINE_INDEX = 0;
     private static final int START_INDEX = 1;
 
