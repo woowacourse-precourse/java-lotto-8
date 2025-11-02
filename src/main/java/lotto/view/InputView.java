@@ -40,7 +40,7 @@ public class InputView {
                 }).toList();
 
         int filteredSize = (int) lottoNumbers.stream()
-                .filter(number -> number > MAXIMUM_NUMBER || number < MINIMUM_NUMBER)
+                .filter(number -> number <= MAXIMUM_NUMBER && number >= MINIMUM_NUMBER)
                 .distinct()
                 .count();
 
