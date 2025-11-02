@@ -1,6 +1,7 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.PurchasedLottos;
 import lotto.domain.WinningLotto;
@@ -22,7 +23,9 @@ public class LottoController {
         PurchasedLottos purchasedLottos = getPurchasedLottos(purchaseAmount);
         showPurchasedLottos(purchasedLottos);
         WinningLotto winningLotto = getWinningLotto();
+        calculateLottoResult(purchaseAmount, purchasedLottos, winningLotto);
     }
+
 
     private PurchaseAmount getPurchaseAmount() {
         while (true) {
@@ -70,6 +73,11 @@ public class LottoController {
     private String getBonusNumber() {
         outputView.requestBonusNumber();
         return inputView.inputBonusNumber();
+    }
+
+    private void calculateLottoResult(PurchaseAmount purchaseAmount, PurchasedLottos purchasedLottos,
+                                      WinningLotto winningLotto) {
+        LottoResult lottoResult = purchasedLottos.calculateStatistics(winningLotto);
     }
 
 }
