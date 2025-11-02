@@ -39,9 +39,20 @@ public class LottoController {
 
     private Lotto inputMyLotto() {
         String inputLotto = inputView.inputNumbers();
+        List<Integer> numbers;
         LottoNumberParser lottoNumberParser = new LottoNumberParser();
-        List<Integer> numbers = lottoNumberParser.parser(inputLotto);
-        return new Lotto(numbers);
+
+        while (true) {
+            try {
+                numbers = lottoNumberParser.parser(inputLotto);
+                Lotto myLotto= new Lotto(numbers);
+                Validator.lottoNumberValidate(myLotto);
+                return myLotto;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+                inputLotto = inputView.inputNumbers();
+            }
+        }
     }
 
     private List<LottoMatchResult> getLottoResults(Lottos lottos, Lotto winningLotto, int bonusNumber) {
