@@ -29,7 +29,11 @@ public enum Rank {
         return Optional.empty();
     }
 
-    public long prize() {
+    public int getMatch() {
+        return match;
+    }
+
+    public long getPrize() {
         return prize;
     }
 }

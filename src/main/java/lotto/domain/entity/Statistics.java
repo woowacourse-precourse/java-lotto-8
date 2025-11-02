@@ -19,7 +19,7 @@ public class Statistics {
     public long totalPrize() {
         long sum = 0L;
         for (Map.Entry<Rank, Integer> e : counts.entrySet()) {
-            sum += e.getKey().prize() * e.getValue();
+            sum += e.getKey().getPrize() * e.getValue();
         }
         return sum;
     }
