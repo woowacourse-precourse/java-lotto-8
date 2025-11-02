@@ -50,7 +50,7 @@ java-lotto-precourse
     → Commit: `feat(result): 당첨 결과 계산 기능 추가`
 
 
-- [ ] **5. 당첨 내역 출력 기능 구현**
+- [x] **5. 당첨 내역 출력 기능 구현**
 
   - 순위별 당첨 개수 출력
     ```
@@ -62,7 +62,7 @@ java-lotto-precourse
     6개 일치 (2,000,000,000원) - 0개
     ```
 
-→ Commit: ` `
+→ Commit: `feat(output): 당첨 결과 출력 기능 구현`
 
 
 - [ ] **6. 수익률 계산 기능 구현**
