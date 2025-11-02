@@ -1,80 +1,57 @@
 package lotto.validation;
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import lotto.exception.InputError;
+import lotto.exception.InvalidInputException;
 import java.util.List;
-import java.util.Set;
-import lotto.exception.LottoError;
 
-public class LottoNumbersInputValidator {
-    private static final String NUMBER_DELIMITER = ",";
+public class LottoNumbersInputValidator extends AbstractInputValidator {
+    private static final String DELIMITER = ",";
     private static final int LOTTO_NUMBER_MIN = 1;
     private static final int LOTTO_NUMBER_MAX = 45;
     private static final int LOTTO_NUMBER_SIZE = 6;
 
-    private LottoNumbersInputValidator() {
+    public LottoNumbersInputValidator() {
     }
 
-    public static void validate(String numbersInput) {
-        validateNotNull(numbersInput);
-        validateNotBlank(numbersInput);
-        List<String> tokens = toTokensFromInput(numbersInput);
+    public void validate(String input) {
+        validateNotNull(input, InputError.LOTTO_NULL);
+        validateNotBlank(input, InputError.LOTTO_BLANK);
+        List<String> tokens = List.of(input.split(DELIMITER));
         validateSizeIsSix(tokens);
         validateAllDigits(tokens);
-        List<Integer> numbers = toNumbersFromTokens(tokens);
+        List<Integer> numbers = tokens.stream().map(Integer::parseInt).toList();
         validateRange(numbers);
         validateNoDuplicate(numbers);
     }
 
-    private static void validateNotNull(String numbersInput) {
-        if (numbersInput == null) {
-            throw new IllegalArgumentException("[ERROR]");
-        }
-    }
 
-    private static void validateNotBlank(String numbersInput) {
-        if (numbersInput.isBlank()) {
-            throw new IllegalArgumentException("[ERROR]");
-        }
-    }
-
-    private static List<String> toTokensFromInput(String numbersInput) {
-        return List.of(numbersInput.split(NUMBER_DELIMITER));
-    }
-
-    private static void validateSizeIsSix(List<String> tokens) {
+     void validateSizeIsSix(List<String> tokens) {
         if (tokens.size() != LOTTO_NUMBER_SIZE) {
-            throw new IllegalArgumentException("[ERROR]");
+            throw new InvalidInputException(InputError.LOTTO_SIZE.getMessage());
         }
     }
 
-    private static void validateAllDigits(List<String> tokens) {
+    private void validateAllDigits(List<String> tokens) {
         if (tokens.stream()
                 .anyMatch(token -> token.chars()
                         .anyMatch(ch -> !Character.isDigit(ch)))) {
-            throw new IllegalArgumentException("");
+            throw new InvalidInputException(InputError.LOTTO_NON_DIGIT.getMessage());
         }
     }
 
-    private static List<Integer> toNumbersFromTokens(List<String> tokens) {
-        return tokens.stream()
-                .map(Integer::parseInt)
-                .toList();
-    }
-
-    private static void validateRange(List<Integer> numbers) {
-        if (numbers.stream()
-                .anyMatch(n -> n < LOTTO_NUMBER_MIN || n > LOTTO_NUMBER_MAX)) {
-            throw new IllegalArgumentException("");
+    private void validateRange(List<Integer> numbers) {
+        if (numbers.stream().anyMatch(n -> n < LOTTO_NUMBER_MIN || n > LOTTO_NUMBER_MAX)) {
+            throw new InvalidInputException(InputError.LOTTO_RANGE.getMessage());
         }
     }
 
-    private static void validateNoDuplicate(List<Integer> numbers) {
+    private void validateNoDuplicate(List<Integer> numbers) {
         java.util.Set<Integer> seen = new java.util.HashSet<>();
         for (Integer number : numbers) {
             if (!seen.add(number)) {
-                throw new IllegalArgumentException("");
+                throw new InvalidInputException(InputError.LOTTO_DUPLICATE.getMessage());
             }
         }
     }
 }
+

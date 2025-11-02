@@ -10,27 +10,29 @@ public final class InputView {
     private static final String MESSAGE_INPUT_WINNING_NUMBERS = "당첨 번호를 입력해 주세요.";
     private static final String MESSAGE_INPUT_BONUS_NUMBER = "보너스 번호를 입력해 주세요.";
 
+    private final PurchaseInputValidator inputValidator = new PurchaseInputValidator();
+
     public InputView() {
     }
 
     public String readPurchaseAmount() {
         System.out.println(MESSAGE_INPUT_PURCHASE_AMOUNT);
         String purchaseInput = Console.readLine();
-        PurchaseInputValidator.validate(purchaseInput);
+        inputValidator.validate(purchaseInput);
         return purchaseInput;
     }
 
     public String readWinningNumbers() {
         System.out.println(MESSAGE_INPUT_WINNING_NUMBERS);
         String numbersInput = Console.readLine();
-        LottoNumbersInputValidator.validate(numbersInput);
+        inputValidator.validate(numbersInput);
         return numbersInput;
     }
 
     public String readBonusNumber() {
         System.out.println(MESSAGE_INPUT_BONUS_NUMBER);
         String bonusInput = Console.readLine();
-        BonusNumberInputValidator.validate(bonusInput);
+        inputValidator.validate(bonusInput);
         return bonusInput;
     }
 }

@@ -1,43 +1,26 @@
 package lotto.validation;
 
-import java.util.List;
+import lotto.exception.InputError;
+import lotto.exception.InvalidInputException;
 
-public class BonusNumberInputValidator {
+public class BonusNumberInputValidator extends AbstractInputValidator {
     private static final int BONUS_NUMBER_MIN = 1;
     private static final int BONUS_NUMBER_MAX = 45;
 
-    private BonusNumberInputValidator() {
+    public BonusNumberInputValidator() {
     }
 
-    public static void validate(String numbersInput) {
-        validateNotNull(numbersInput);
-        validateNotBlank(numbersInput);
-        validateDigitsOnly(numbersInput);
-        validateRange(numbersInput);
+    public void validate(String input) {
+        validateNotNull(input, InputError.BONUS_NULL);
+        validateNotBlank(input, InputError.BONUS_BLANK);
+        validateDigitsOnly(input, InputError.BONUS_NON_DIGIT);
+        validateRange(input);
     }
 
-    private static void validateNotNull(String numbersInput) {
-        if (numbersInput == null) {
-            throw new IllegalArgumentException("[ERROR]");
-        }
-    }
-
-    private static void validateNotBlank(String numbersInput) {
-        if (numbersInput.isBlank()) {
-            throw new IllegalArgumentException("[ERROR]");
-        }
-    }
-
-    private static void validateDigitsOnly(String numbersInput) {
-        if (!numbersInput.chars().allMatch(Character::isDigit)) {
-            throw new IllegalArgumentException("[ERROR]");
-        }
-    }
-
-    private static void validateRange(String numbersInput) {
-        int number = Integer.parseInt(numbersInput);
+    private void validateRange(String input) {
+        int number = Integer.parseInt(input);
         if (number < BONUS_NUMBER_MIN || number > BONUS_NUMBER_MAX) {
-            throw new IllegalArgumentException("[ERROR]");
+            throw new InvalidInputException(InputError.BONUS_RANGE.getMessage());
         }
     }
 }
