@@ -23,6 +23,14 @@ class LottoTest {
     }
 
 
+    @DisplayName("로또 번호가 1부터 45까지의 숫자가 아니면 예외가 발생한다.")
+    @Test
+    void 로또_번호가_1부터_45가지의_숫자가_아니면_예외가_발생한다() {
+        Assertions.assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+
     @Test
     @DisplayName("로또 번호와 일치하는 숫자 개수를 반환해야한다.")
     void 로또_번호와_일치하는_숫자_개수를_반환해야한다() {

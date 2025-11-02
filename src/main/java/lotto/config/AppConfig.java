@@ -1,7 +1,9 @@
 package lotto.config;
 
+import lotto.Lotto;
 import lotto.controller.LottoController;
 import lotto.service.LottoService;
+import lotto.service.LottoShop;
 import lotto.service.WinningResult;
 import lotto.view.*;
 
@@ -12,7 +14,8 @@ public class AppConfig {
     public AppConfig() {
         WinningResult winningResult = new WinningResult();
         LottoService lottoService = new LottoService(winningResult);
-        lottoController = new LottoController(lottoService);
+        LottoShop lottoShop = new LottoShop(lottoService);
+        lottoController = new LottoController(lottoService, lottoShop);
 
     }
 

@@ -2,42 +2,40 @@ package lotto.controller;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.Lotto;
-import lotto.LottoUtil;
+import lotto.service.LottoShop;
 import lotto.config.AppConfig;
 import lotto.service.LottoService;
 import lotto.view.*;
 import lotto.view.output.ConsoleOutput;
 
-import java.util.List;
-
 public class LottoController {
 
     private final LottoService lottoService;
+    private final LottoShop lottoShop;
 
-    public LottoController(LottoService lottoService) {
+    public LottoController(LottoService lottoService, LottoShop lottoShop) {
         this.lottoService = lottoService;
+        this.lottoShop = lottoShop;
 
     }
-
 
     public void run() {
 
         ConsoleOutput.printPurchaseAmount();
         int totalPrice = (Integer)getInputValue(AppConfig.getPurchaseAmountInput());
 
-        int ticketCount = LottoUtil.purchaseLotto(totalPrice);
-        ConsoleOutput.printPurchaseCount(ticketCount);
-
-        lottoService.generateTickets(ticketCount, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
+        int count = LottoShop.purchaseLotto(totalPrice);
+        ConsoleOutput.printPurchaseCount(count);
+        lottoShop.useTickets(count);
 
         ConsoleOutput.printLottoInputNumber();
         Lotto lotto = (Lotto)getInputValue(AppConfig.getWinningNumberInput());
 
-
         ConsoleOutput.printBonusNumber();
         int bonusNum = (Integer) getInputValue(AppConfig.getBonusNumberInput());
-        lottoService.initWinning();
 
+
+        lottoService.initWinning();
         lottoService.evaluateWinningResults(bonusNum, lotto);
         lottoService.print(totalPrice);
     }
