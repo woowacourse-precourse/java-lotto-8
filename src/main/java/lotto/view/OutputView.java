@@ -19,9 +19,7 @@ public class OutputView {
     public void purchasedLottos(List<Lotto> lottos) {
         System.out.println(lottos.size() + purchasedLottoMessage);
 
-        lottos.forEach((lotto -> {
-            System.out.println(lotto.get());
-        }));
+        lottos.forEach((lotto -> System.out.println(lotto.get())));
     }
 
     public void showWinningResult(Map<LottoRank, Integer> lottoResult) {
@@ -35,15 +33,12 @@ public class OutputView {
                 bonusMessage = ", 보너스 볼 일치";
             }
             if (lottoResult.get(rank) == null) {
-                System.out.println(
-                        rank.getMatchingCount() + "개 일치" + bonusMessage + " (" + rank.getPrizeToStrong() + "원) - " + 0
-                                + "개");
+                System.out.printf("%d개 일치%s (%s원) - 0개%n",
+                        rank.getMatchingCount(), bonusMessage, rank.getPrizeToStrong());
                 continue;
             }
-            System.out.println(
-                    rank.getMatchingCount() + "개 일치" + bonusMessage + " (" + rank.getPrizeToStrong() + "원) - "
-                            + lottoResult.get(
-                            rank) + "개");
+            System.out.printf("%d개 일치%s (%s원) - %d개%n",
+                    rank.getMatchingCount(), bonusMessage, rank.getPrizeToStrong(), lottoResult.get(rank));
         }
     }
 
