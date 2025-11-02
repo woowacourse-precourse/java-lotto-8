@@ -42,10 +42,9 @@ public class LottoController {
     }
 
     private PrizeNumbers decidePrizeNumbersWithUserInput() {
-        PrizeNumbers prizeNumbers = new PrizeNumbers(
-                readInputWithRetry(inputView::readPrizeNumbers, outputView::queryForPrizeNumbers));
-
-        int bonusNumber = readInputWithRetry(inputView::readBonusNumber, outputView::queryForBonusNumber);
+        List<Integer> prizes = readInputWithRetry(inputView::readPrizeNumbers, outputView::queryForPrizeNumbers);
+        PrizeNumbers prizeNumbers = new PrizeNumbers(prizes);
+        int bonusNumber = readInputWithRetry(() -> inputView.readBonusNumber(prizes), outputView::queryForBonusNumber);
         prizeNumbers.addBonusNumber(bonusNumber);
 
         return prizeNumbers;

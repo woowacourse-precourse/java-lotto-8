@@ -4,6 +4,7 @@ import static lotto.global.Constants.LOTTO_LOWER_BOUND;
 import static lotto.global.Constants.LOTTO_UPPER_BOUND;
 import static lotto.global.StringFormats.ERROR_INPUT_NULL_OR_BLANK;
 import static lotto.global.StringFormats.ERROR_NOT_CONVERTIBLE_TO_INTEGER;
+import static lotto.global.StringFormats.ERROR_WRONG_BONUS_NUMBER;
 import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_NUMBER_RANGE;
 import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_PURCHASE_AMOUNT;
 import static lotto.global.StringFormats.ERROR_WRONG_PRIZE_NUMBERS_COUNT;
@@ -44,13 +45,14 @@ public class InputView {
                 .toList();
     }
 
-    public int readBonusNumber() {
+    public int readBonusNumber(List<Integer> prizeNumbers) {
         String input = Console.readLine();
         validateNotNullOrBlank(input);
         validateConvertibleToInteger(input);
 
         int bonusNumber = Integer.parseInt(input);
         validateNumberInLottoRange(bonusNumber);
+        validateBonusNumberNotOverlaps(prizeNumbers, bonusNumber);
 
         return bonusNumber;
     }
@@ -84,6 +86,12 @@ public class InputView {
     private void validateNumberInLottoRange(int input) {
         if (input < LOTTO_LOWER_BOUND || input > LOTTO_UPPER_BOUND) {
             throw new IllegalArgumentException(ERROR_WRONG_LOTTO_NUMBER_RANGE);
+        }
+    }
+
+    private void validateBonusNumberNotOverlaps(List<Integer> prizeNumbers, int bonusNumber) {
+        if (prizeNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException(ERROR_WRONG_BONUS_NUMBER);
         }
     }
 }
