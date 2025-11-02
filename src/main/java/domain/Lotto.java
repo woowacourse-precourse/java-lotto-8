@@ -1,6 +1,8 @@
-package lotto;
+package domain;
 
-import java.util.List;
+import java.util.*;
+
+import static domain.DomainError.*;
 
 public final class Lotto {
 
