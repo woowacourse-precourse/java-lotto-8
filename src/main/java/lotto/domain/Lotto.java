@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Lotto {
@@ -21,6 +22,21 @@ public class Lotto {
         }
     }
 
+    public static Lotto parseToLotto(String numbers) {
+        List<Integer> parsedNumbers = parseNumbers(numbers);
+        return new Lotto(parsedNumbers);
+    }
+
+    private static List<Integer> parseNumbers(String numbers) {
+        List<String> splitNumbers = List.of(numbers.split(",", -1));
+        List<Integer> parsedNumbers = new ArrayList<>();
+
+        for (String part : splitNumbers) {
+            String trimmedPart = part.trim();
+            parsedNumbers.add(Integer.parseInt(trimmedPart));
+        }
+        return parsedNumbers;
+    }
 
     public List<Integer> getLottoNumbers() {
         return LottoNumbers;

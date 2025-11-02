@@ -3,6 +3,7 @@ package lotto.domain;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -20,5 +21,11 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    @DisplayName("문자열 로또로 변환")
+    void parseToLotto() {
+        String numbers = "1,4,9,7,42,23";
+        // 정렬된 결과값
+        Assertions.assertThat(Lotto.parseToLotto(numbers).getLottoNumbers()).isEqualTo(List.of(1, 4, 7, 9, 23, 42));
+    }
 }
