@@ -9,9 +9,21 @@ public enum LottoResult {
     NO_WIN(0,0,0);
 
 
-    int matchCount;
-    int neededBonusMatchCount;
-    int prizeMoney;
+    private int matchCount;
+    private int neededBonusMatchCount;
+    private int prizeMoney;
+
+    public int getMatchCount() {
+        return this.matchCount;
+    }
+
+    public int getNeededBonusMatchCount() {
+        return this.neededBonusMatchCount;
+    }
+
+    public int getPrizeMoney() {
+        return this.prizeMoney;
+    }
 
     LottoResult(int matchCount, int neededBonusMatchCount, int prizeMoney) {
         this.matchCount= matchCount;
