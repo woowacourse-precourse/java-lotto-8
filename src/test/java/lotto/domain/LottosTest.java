@@ -11,5 +11,4 @@ class LottosTest {
         Lottos lottos = new Lottos(purchasePrice.calculateLottoCount());
         assertThat(lottos.getLottos().size()).isEqualTo(8);
     }
-
 }
