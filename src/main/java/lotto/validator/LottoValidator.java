@@ -41,7 +41,7 @@ public class LottoValidator {
         checkDuplication(numbers);
         numbers.forEach(number -> {
             if (number == bonus) {
-                throw new IllegalArgumentException(Error.DUPLICATE_BALL_NUMBER.getMessage());
+                throw new IllegalArgumentException(Error.INVALID_BONUS_BALL.getMessage());
             }
         });
     }

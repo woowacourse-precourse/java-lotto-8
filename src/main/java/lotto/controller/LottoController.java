@@ -69,7 +69,7 @@ public class LottoController {
     private int validateBonus() {
         return InputValidator.of(Input.readBonus())
                              .checkEmpty()
-                             .checkNumeric()
+                             .checkNumeric(Error.INVALID_BONUS_NUMERIC.getMessage())
                              .asInt();
     }
 }

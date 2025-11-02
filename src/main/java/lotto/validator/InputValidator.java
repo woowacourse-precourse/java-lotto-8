@@ -20,7 +20,7 @@ public class InputValidator {
 
     public InputValidator checkEmpty() {
         if (input.isEmpty()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(Error.EMPTY.getMessage());
         }
         return this;
     }
