@@ -1,6 +1,7 @@
 package lotto.model;
 
 import java.util.List;
+import lotto.validator.LottoNumberValidator;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -14,6 +15,7 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+        LottoNumberValidator.validate(numbers);
     }
 
     public List<Integer> getNumbers() {
