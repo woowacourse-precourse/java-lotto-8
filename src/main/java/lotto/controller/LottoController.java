@@ -31,8 +31,8 @@ public class LottoController {
         lottoService.generateTickets(ticketCount, () -> Randoms.pickUniqueNumbersInRange(1,45,6));
 
         ConsoleOutput.printLottoInputNumber();
-        List<Integer> numbers =  (List<Integer>)getInputValue(AppConfig.getWinningNumberInput());
-        Lotto lotto = new Lotto(numbers);
+        Lotto lotto = (Lotto)getInputValue(AppConfig.getWinningNumberInput());
+
 
         ConsoleOutput.printBonusNumber();
         int bonusNum = (Integer) getInputValue(AppConfig.getBonusNumberInput());
