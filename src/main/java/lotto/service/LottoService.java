@@ -25,7 +25,7 @@ public class LottoService {
         return lottos;
     }
 
-    public void validateNumber(List<Integer> numbers){
+    public void validateNumbers(List<Integer> numbers){
         for(Integer number : numbers){
             if(number < 1 || number > 45){
                 throw new IllegalArgumentException("[ERROR] 로또 번호가 유효한 범위가 아닙니다.");
@@ -35,14 +35,14 @@ public class LottoService {
 
     public void validateNumber(int number) {
         if (number < 1 || number > 45) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호가 유효한 범위가 아닙니다.");
+            throw new IllegalArgumentException("[ERROR] 보너스 번호가 유효한 범위가 아닙니다.");
         }
     }
 
     public void validateWinningNumbers(List<Integer> winningNumbers){
         Set<Integer> numbers = new HashSet<>(winningNumbers);
 
-        validateNumber(winningNumbers);
+        validateNumbers(winningNumbers);
         if(numbers.size() != winningNumbers.size()){
             throw new IllegalArgumentException("[ERROR] 당첨 번호가 중복되지 않아야합니다.");
         }
