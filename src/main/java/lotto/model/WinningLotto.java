@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-public class WinningNumbers { //당첨 번호
+public class WinningLotto { //당첨 번호
     private static final int LOTTO_MIN = 1;
     private static final int LOTTO_MAX = 45;
     private static final int LOTTO_SIZE = 6;
@@ -12,7 +12,7 @@ public class WinningNumbers { //당첨 번호
     private final int bonusNumber; //보너스 번호. 왜 private final?
 
 
-    public WinningNumbers(List<Integer> winningNumbers, int bonusNumber) {
+    public WinningLotto(List<Integer> winningNumbers, int bonusNumber) {
         validateSize(winningNumbers,bonusNumber);
         validateDuplicateWinningNumbers(winningNumbers);
         validateDuplicateBonusNum(winningNumbers,bonusNumber);
