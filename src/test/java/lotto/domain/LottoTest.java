@@ -40,24 +40,20 @@ class LottoTest {
     @Test
     @DisplayName("문자열 로또 변환시 숫자가 아닌 값이 포함되어있으면 예외 발생")
     void failOnNonNumericInput() {
-        // given
         String numbers = "1,2,a,4,5,6";
 
-        // when & then
         assertThatThrownBy(() -> Lotto.parseToLotto(numbers))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 로또 번호는 숫자만 입력해야 합니다.");
     }
 
     @Test
-    @DisplayName("문자열 로또 변환시  빈 값(,,)이 포함되어있으면 예외 발생")
+    @DisplayName("문자열 로또 변환시 빈 값(,,)이 포함되어있으면 예외 발생")
     void failOnEmptyPart() {
-        // given
         String numbers = "1,2,,4,5,6";
 
-        // when & then
         assertThatThrownBy(() -> Lotto.parseToLotto(numbers))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 번호 입력 중 공백이 포함될 수 없습니다.");
+                .hasMessageContaining("[ERROR] 로또 번호는 공백일 수 없습니다.");
     }
 }

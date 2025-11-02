@@ -31,7 +31,7 @@ public class Lotto {
         }
     }
 
-    private void validateRange(int number) {
+    public static void validateRange(int number) {
         if (number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX) {
             throw new IllegalArgumentException(
                     "[ERROR] 로또 번호는 " + LOTTO_NUMBER_MIN + "부터 " + LOTTO_NUMBER_MAX + " 사이의 숫자여야 합니다.");
@@ -55,9 +55,9 @@ public class Lotto {
         return parsedNumbers;
     }
 
-    private static void validateNumberFormat(String part) {
+    public static void validateNumberFormat(String part) {
         if (part.isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 번호 입력 중 공백이 포함될 수 없습니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 공백일 수 없습니다.");
         }
         try {
             Integer.parseInt(part);

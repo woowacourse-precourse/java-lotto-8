@@ -7,8 +7,23 @@ public class WinningLotto {
 
     public WinningLotto(Lotto winningNumber, String bonusNumber) {
         this.winningNumber = winningNumber;
-        this.bonusNumber = Integer.parseInt(bonusNumber);
+        this.bonusNumber = parseBonusNumber(bonusNumber);
     }
+
+    private int parseBonusNumber(String bonusNumber) {
+        Lotto.validateNumberFormat(bonusNumber);
+        int parsedBonusNumber = Integer.parseInt(bonusNumber.trim());
+        validateBonusNumber(parsedBonusNumber);
+        return parsedBonusNumber;
+    }
+
+    private void validateBonusNumber(int BonusNumber) {
+        Lotto.validateRange(BonusNumber);
+        if (winningNumber.getLottoNumbers().contains(BonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호가 당첨 번호와 중복됩니다.");
+        }
+    }
+
 
     public Lotto getWinningNumber() {
         return winningNumber;
@@ -17,4 +32,5 @@ public class WinningLotto {
     public int getBonusNumber() {
         return bonusNumber;
     }
+
 }
