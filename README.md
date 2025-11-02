@@ -114,7 +114,7 @@
 ## 4. 컨트롤러 기능
 
 ### 4.1 LottoController
-- [ ] 구입 금액 입력 처리
+- [x] 구입 금액 입력 처리
   - InputView로 입력 받기
   - 문자열을 정수로 파싱
   - 1,000원 단위 검증 (아니면 IllegalArgumentException)
