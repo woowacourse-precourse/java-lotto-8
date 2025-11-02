@@ -97,7 +97,7 @@
   - 보관 중인 모든 Lotto 객체 반환
 
 ### 3.5 LottoResult
-- [ ] 당첨 통계 생성
+- [x] 당첨 통계 생성
   - Lottos와 WinningLotto를 받아 각 로또의 등수 판정
   - Map<Rank, Integer> 형태로 등수별 당첨 개수 저장
 
