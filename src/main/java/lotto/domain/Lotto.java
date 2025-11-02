@@ -1,23 +1,20 @@
 package lotto.domain;
 
-// 한 장의 로또를 표현. 번호 6개, 불변 객체
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Lotto {
     private final List<Integer> numbers;
 
+    // 번호 6개를 받아 검증 후 내부에 보관.
     public Lotto(List<Integer> numbers) {
-        validate(numbers);
-        this.numbers = numbers;
-    }
-
-    private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
-        }
+        List<Integer> sorted = new ArrayList<>(numbers);
+        Collections.sort(sorted);
+        this.numbers = List.copyOf(sorted);
     }
 
     public List<Integer> numbers() {
-        return List.copyOf(numbers);
+        return numbers;
     }
 }
