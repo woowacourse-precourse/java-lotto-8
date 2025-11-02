@@ -1,7 +1,6 @@
 package utils;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Judge {
     private List<Integer> winningNumbers;
@@ -13,7 +12,21 @@ public class Judge {
     }
 
     public List<Integer> winningNumberCountsOfBatch(List<List<Integer>> batchMatrix) {
-        return new ArrayList<>();
+        List<Integer> winningNumberPerLotto = new ArrayList<>();
+
+        for (List<Integer> lottoNumbers: batchMatrix) {
+            int count = winningNumberCountsOfLotto(lottoNumbers);
+            winningNumberPerLotto.add(count);
+        }
+
+        return winningNumberPerLotto;
+    }
+
+    private int winningNumberCountsOfLotto(List<Integer> singleLotto) {
+        Set<Integer> lottoNumbers = new HashSet<>(singleLotto);
+        lottoNumbers.retainAll(this.winningNumbers);
+
+        return lottoNumbers.size();
     }
 
     public List<Integer> bonusNumberCountsOfBatch(List<List<Integer>> batchMatrix) {
