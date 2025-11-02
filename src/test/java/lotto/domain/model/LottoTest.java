@@ -54,7 +54,7 @@ class LottoTest {
         @DisplayName("내부 보관은 오름차순 정렬을 보장")
         void numbers_are_sorted_ascending() {
             Lotto lotto = new Lotto(List.of(45, 1, 10, 7, 3, 20));
-            assertThat(lotto.numbersView()).isEqualTo(List.of(1, 3, 7, 10, 20, 45));
+            assertThat(lotto.numbers()).isEqualTo(List.of(1, 3, 7, 10, 20, 45));
         }
 
         @Test
@@ -67,14 +67,14 @@ class LottoTest {
             original.set(0, 45);
 
             // 내부는 변하지 않아야 함 (정렬까지 적용되어 있음)
-            assertThat(lotto.numbersView()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+            assertThat(lotto.numbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
         }
 
         @Test
         @DisplayName("외부에 노출되는 컬렉션은 변경 불가능해야 한다(불변/방어적 복사)")
         void exposed_collection_is_unmodifiable() {
             Lotto lotto = new Lotto(List.of(3, 1, 2, 5, 4, 6));
-            List<Integer> view = lotto.numbersView();
+            List<Integer> view = lotto.numbers();
 
             // 변경 시도 시 UnsupportedOperationException 기대
             assertThatThrownBy(() -> view.add(7))

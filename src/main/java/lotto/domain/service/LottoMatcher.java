@@ -14,7 +14,7 @@ import lotto.domain.model.WinningNumbers;
 public final class LottoMatcher {
 
     public Rank judge(Lotto ticket, WinningNumbers winning) {
-        List<Integer> t = ticket.numbersView();
+        List<Integer> t = ticket.numbers();
         List<Integer> w = winning.numbersView();
         int match = countMatches(t, w);
         boolean bonus = t.contains(winning.bonus());

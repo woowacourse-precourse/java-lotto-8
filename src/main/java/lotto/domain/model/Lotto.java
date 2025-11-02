@@ -1,6 +1,5 @@
 package lotto.domain.model;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -17,9 +16,10 @@ public class Lotto {
 
     private final List<Integer> numbers;
 
-    public Lotto(List<Integer> numbers) {
-        validate(numbers);
-        this.numbers = toValidatedImmutableSorted(numbers);
+    public Lotto(List<Integer> inputNumbers) {
+        List<Integer> copy = List.copyOf(inputNumbers);
+        validate(copy);
+        this.numbers = validateAndSort(copy);
     }
 
     private void validate(List<Integer> numbers) {
@@ -28,39 +28,30 @@ public class Lotto {
         }
     }
 
-    /**
-     * 생성 인자로 전달된 번호 목록에 대해:
-     * 1) 각 번호가 1~45 범위인지 검사
-     * 2) 중복 금지 검사
-     * 3) 오름차순 정렬
-     * 4) 불변 리스트로 고정(List.copyOf)
-     */
-    private List<Integer> toValidatedImmutableSorted(List<Integer> source) {
-        List<Integer> copy = new ArrayList<>(source);
+    private static List<Integer> validateAndSort(List<Integer> numbers) {
         Set<Integer> seen = new HashSet<>();
 
-        for (Integer n : copy) {
-            requireInRange(n);
-            if (!seen.add(n)) {
-                throw new IllegalArgumentException(MSG_DUPLICATE);
-            }
-        }
+        // 유효성 검사 + 중복 검사 + 정렬
 
-        copy.sort(Comparator.naturalOrder());
-        return List.copyOf(copy);
+        return numbers.stream()
+                .peek(Lotto::requireInRange)
+                .filter(n -> {
+                    if (!seen.add(n)) {
+                        throw new IllegalArgumentException(MSG_DUPLICATE);
+                    }
+                    return true;
+                })
+                .sorted(Comparator.naturalOrder())
+                .toList();
     }
 
-    private void requireInRange(Integer n) {
+    private static void requireInRange(Integer n) {
         if (n == null || n < MIN || n > MAX) {
             throw new IllegalArgumentException(MSG_RANGE);
         }
     }
 
-    /**
-     * 읽기 전용 뷰(불변 리스트) 반환.
-     * 내부 상태는 List.copyOf로 이미 불변이므로 그대로 반환해도 외부 수정 불가.
-     */
-    public List<Integer> numbersView() {
+    public List<Integer> numbers() {
         return numbers;
     }
 }

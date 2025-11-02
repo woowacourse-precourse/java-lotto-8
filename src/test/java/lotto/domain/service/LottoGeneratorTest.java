@@ -52,7 +52,7 @@ class LottoGeneratorTest {
 
             assertThat(lottos.count()).isEqualTo(3);
             for (Lotto t : lottos.view()) {
-                assertThat(t.numbersView()).hasSize(6);
+                assertThat(t.numbers()).hasSize(6);
             }
         }
 
@@ -76,7 +76,7 @@ class LottoGeneratorTest {
 
         Lottos lottos = gen.generate(1);
 
-        assertThat(lottos.view().getFirst().numbersView())
+        assertThat(lottos.view().getFirst().numbers())
                 .containsExactly(8, 21, 23, 41, 42, 43);
     }
 }

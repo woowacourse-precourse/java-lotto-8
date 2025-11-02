@@ -49,7 +49,7 @@ public final class ConsoleOutputAdapter implements OutputPort {
         System.out.println(count + MSG_PURCHASED);
         final String lines = Objects.requireNonNull(tickets, "tickets must not be null")
                 .stream()
-                .map(Lotto::numbersView)
+                .map(Lotto::numbers)
                 .map(Object::toString)
                 .collect(Collectors.joining(System.lineSeparator()));
 
