@@ -99,11 +99,11 @@
     - [X]  InputParser
         - [X]  parseInt
         - [X]  parseMultipleInt
-    - [ ]  InputValidator
-        - [ ]  validateInt
-        - [ ]  validatePositiveInt
-        - [ ]  validateMultipleInt
-        - [ ]  validateMultiplePositiveInt
+    - [X]  InputValidator
+        - [X]  validateInt
+        - [X]  validatePositiveInt
+        - [X]  validateMultipleInt
+        - [X]  validateMultiplePositiveInt
     - [ ]  Randoms
         - [ ]  pickUniqueNumbersInRange
 
