@@ -1,9 +1,6 @@
 package lotto.controller;
 
-import lotto.domain.LottoMachine;
-import lotto.domain.Lottos;
-import lotto.domain.PurchaseAmount;
-import lotto.domain.WinningLotto;
+import lotto.domain.*;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -29,6 +26,8 @@ public class LottoGame {
         outputView.printLottos(userLottos);
 
         WinningLotto winningLotto = getWinningLottoWithBonus();
+
+        Statistics statistics = new Statistics(userLottos, winningLotto);
     }
 
     private WinningLotto getWinningLottoWithBonus() {

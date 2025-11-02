@@ -46,6 +46,16 @@ public class Lotto {
         }
     }
 
+    public int countMatch(Lotto other) {
+        return (int) this.numbers.stream()
+                .filter(other.numbers::contains)
+                .count();
+    }
+
+    public boolean contains(int number) {
+        return this.numbers.contains(number);
+    }
+
     public List<Integer> getNumbers() {
         return numbers;
     }
