@@ -2,6 +2,7 @@ package lotto.domain;
 
 import java.util.List;
 import java.util.Map;
+import lotto.dto.LottoDTO;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -24,5 +25,19 @@ public class LottosTest {
         Assertions.assertThat(statistics.get(Rank.SECOND)).isEqualTo(1);
         Assertions.assertThat(statistics.get(Rank.MISS)).isEqualTo(2);
         Assertions.assertThat(statistics.get(Rank.THIRD)).isEqualTo(0);
+    }
+
+    @DisplayName("Lottos 객체를 List<LottoDTO>로 전달한다.")
+    @Test
+    void convert_to_dtoList() {
+        Lotto lotto1 = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto2 = new Lotto(List.of(11, 12, 13, 14, 15, 16));
+
+        Lottos lottos = new Lottos(List.of(lotto1, lotto2));
+        List<LottoDTO> dtoList = lottos.toDto();
+
+        Assertions.assertThat(dtoList).hasSize(2);
+        Assertions.assertThat(dtoList.get(0).numbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+        Assertions.assertThat(dtoList.get(1).numbers()).isEqualTo(List.of(11, 12, 13, 14, 15, 16));
     }
 }
