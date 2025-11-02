@@ -8,20 +8,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 import lotto.Application;
-import lotto.domain.Lotto;
-import lotto.domain.LottoBundle;
+import lotto.domain.LottoTickets;
 import lotto.domain.Rank;
-import lotto.domain.generator.RandomNumberGenerator;
 import lotto.service.LottoGenerateService;
-import lotto.service.LottoSettlementService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import camp.nextstep.edu.missionutils.test.NsTest;
 
-import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomUniqueNumbersInRangeTest;
-import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
@@ -46,9 +41,9 @@ public class OutputViewTest extends NsTest {
     @ParameterizedTest
     @MethodSource("provideLottoBundles")
     @DisplayName("구매한 로또 목록을 포맷해서 출력하면 기대한 줄 형식으로 출력된다.")
-    void lottoLines_printsAsExpected(LottoBundle lottoBundle, int expectedLines) {
+    void lottoLines_printsAsExpected(LottoTickets lottoTickets, int expectedLines) {
         // given & when
-        outputView.printLines(outputFormatter.toLottoLines(lottoBundle));
+        outputView.printLines(outputFormatter.toLottoLines(lottoTickets));
         String[] lines = output().split(System.lineSeparator());
         int totalLines = lines.length;
         // then
@@ -92,17 +87,17 @@ public class OutputViewTest extends NsTest {
     }
 
     private static Stream<Arguments> provideLottoBundles() {
-        LottoGenerateService generateService = new LottoGenerateService(new RandomNumberGenerator());
+        LottoGenerateService generateService = new LottoGenerateService();
         return Stream.of(
-                Arguments.of(generateService.generateLottoBundle(1), 2),
-                Arguments.of(generateService.generateLottoBundle(2), 3),
-                Arguments.of(generateService.generateLottoBundle(3), 4),
-                Arguments.of(generateService.generateLottoBundle(4), 5),
-                Arguments.of(generateService.generateLottoBundle(5), 6),
-                Arguments.of(generateService.generateLottoBundle(6), 7),
-                Arguments.of(generateService.generateLottoBundle(7), 8),
-                Arguments.of(generateService.generateLottoBundle(8), 9),
-                Arguments.of(generateService.generateLottoBundle(9), 10)
+                Arguments.of(generateService.fromRandom(1), 2),
+                Arguments.of(generateService.fromRandom(2), 3),
+                Arguments.of(generateService.fromRandom(3), 4),
+                Arguments.of(generateService.fromRandom(4), 5),
+                Arguments.of(generateService.fromRandom(5), 6),
+                Arguments.of(generateService.fromRandom(6), 7),
+                Arguments.of(generateService.fromRandom(7), 8),
+                Arguments.of(generateService.fromRandom(8), 9),
+                Arguments.of(generateService.fromRandom(9), 10)
         );
     }
 

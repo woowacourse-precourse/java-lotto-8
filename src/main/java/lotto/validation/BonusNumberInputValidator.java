@@ -18,26 +18,26 @@ public class BonusNumberInputValidator {
 
     private static void validateNotNull(String numbersInput) {
         if (numbersInput == null) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
     private static void validateNotBlank(String numbersInput) {
         if (numbersInput.isBlank()) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
     private static void validateDigitsOnly(String numbersInput) {
         if (!numbersInput.chars().allMatch(Character::isDigit)) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
     private static void validateRange(String numbersInput) {
         int number = Integer.parseInt(numbersInput);
         if (number < BONUS_NUMBER_MIN || number > BONUS_NUMBER_MAX) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 }

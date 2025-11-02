@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import lotto.domain.Lotto;
-import lotto.domain.LottoBundle;
+import lotto.domain.LottoTickets;
 import lotto.domain.Rank;
 
 public class OutputFormatter {
@@ -29,14 +29,14 @@ public class OutputFormatter {
         return String.format(MESSAGE_PURCHASED_COUNT_FORMAT, count);
     }
 
-    public List<String> toLottoLines(LottoBundle lottoBundle) {
-        return toLottoLines(lottoBundle.getLottoBundle());
+    public List<String> toLottoLines(LottoTickets lottoTickets) {
+        return toLottoLines(lottoTickets.getTickets());
     }
 
-    public List<String> toLottoLines(List<Lotto> lottos) {
+    public List<String> toLottoLines(List<Lotto> tickets) {
         List<String> lines = new ArrayList<>();
-        lines.add(String.format(MESSAGE_PURCHASED_COUNT_FORMAT, lottos.size()));
-        lottos.forEach(lotto ->
+        lines.add(String.format(MESSAGE_PURCHASED_COUNT_FORMAT, tickets.size()));
+        tickets.forEach(lotto ->
                 lines.add(lotto.getNumbers().stream()
                         .map(String::valueOf)
                         .collect(Collectors.joining(JOIN_DELIMITER, BRACKET_LEFT, BRACKET_RIGHT)
@@ -54,7 +54,6 @@ public class OutputFormatter {
                 .filter(entry -> entry.getKey().getMatchedCount() > NO_MATCHED_COUNT)
                 .sorted(Comparator
                         .comparingInt((Map.Entry<Rank, Integer> e) -> e.getKey().getReward())
-                        .reversed()
                 )
                 .forEach(entry -> {
                     Rank rank = entry.getKey();

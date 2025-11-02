@@ -28,13 +28,13 @@ public class LottoNumbersInputValidator {
 
     private static void validateNotNull(String numbersInput) {
         if (numbersInput == null) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
     private static void validateNotBlank(String numbersInput) {
         if (numbersInput.isBlank()) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
@@ -44,7 +44,7 @@ public class LottoNumbersInputValidator {
 
     private static void validateSizeIsSix(List<String> tokens) {
         if (tokens.size() != LOTTO_NUMBER_SIZE) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 

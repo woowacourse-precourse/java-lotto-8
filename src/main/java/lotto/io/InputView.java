@@ -20,14 +20,14 @@ public final class InputView {
         return purchaseInput;
     }
 
-    public static String readWinningNumbers() {
+    public String readWinningNumbers() {
         System.out.println(MESSAGE_INPUT_WINNING_NUMBERS);
         String numbersInput = Console.readLine();
         LottoNumbersInputValidator.validate(numbersInput);
         return numbersInput;
     }
 
-    public static String readBonusNumber() {
+    public String readBonusNumber() {
         System.out.println(MESSAGE_INPUT_BONUS_NUMBER);
         String bonusInput = Console.readLine();
         BonusNumberInputValidator.validate(bonusInput);

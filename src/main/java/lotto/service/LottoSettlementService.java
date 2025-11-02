@@ -16,7 +16,7 @@ public class LottoSettlementService {
         if (purchaseAmount <= 0) {
             return 0.0;
         }
-        return Math.round(((double) totalReward / purchaseAmount) * 100) / 100.0;
+        return ((double) totalReward / purchaseAmount) * 100.0;
     }
 
     public Map<Rank, Integer> createEmptyRankCounts() {

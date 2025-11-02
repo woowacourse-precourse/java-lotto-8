@@ -16,31 +16,31 @@ public class PurchaseInputValidator {
 
     private static void validateNotNull(String purchaseInput) {
         if (purchaseInput == null) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
     private static void validateNotBlank(String purchaseInput) {
         if (purchaseInput.isBlank()) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
     private static void validateDigitsOnly(String purchaseInput) {
         if (!purchaseInput.chars().allMatch(Character::isDigit)) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
     private static void validateMinimumAmount(String purchaseInput) {
         if (Integer.parseInt(purchaseInput) < UNIT) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
     private static void validateAmountByUnit(String purchaseInput) {
         if ((Integer.parseInt(purchaseInput) % UNIT) != 0) {
-            throw new IllegalArgumentException("");
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 }
