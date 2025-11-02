@@ -16,9 +16,6 @@ public class PurchaseAmount {
         if (amount % LOTTO_PRICE != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위로 나누어떨어져야 합니다.");
         }
-        if (amount % LOTTO_PRICE != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위로 나누어떨어져야 합니다.");
-        }
     }
 
     public int getLottoCount() {
@@ -27,5 +24,10 @@ public class PurchaseAmount {
 
     public int getAmount() {
         return amount;
+    }
+
+    public double calculateProfitRate(int totalPrize) {
+        double rate = (double) totalPrize / amount * 100;
+        return Math.round(rate * 10) / 10.0;  // 소수점 둘째 자리에서 반올림
     }
 }
