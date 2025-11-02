@@ -42,13 +42,14 @@ public class LottoController {
     }
 
     private WinningNumbers readWinningNumbers() {
-        List<Integer> winningNumbers;
+        List<Integer> winningNumbers = null;
         int bonus;
 
         while (true) {
             try {
                 String input = Input.readLottoNumbers();
                 winningNumbers = parseNumberList(input);
+                new Lotto(winningNumbers);
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
@@ -59,9 +60,7 @@ public class LottoController {
             try {
                 String input = Input.readBonusNumber();
                 bonus = parseNumber(input);
-
                 return new WinningNumbers(winningNumbers, bonus);
-
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }

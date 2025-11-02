@@ -7,8 +7,11 @@ public class WinningNumbers {
     private final int bonusNumber;
 
     public WinningNumbers(List<Integer> numbers, int bonusNumber) {
-        this.winningLotto = new Lotto(numbers);
+        if (numbers.size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        }
         validateBonus(bonusNumber, numbers);
+        this.winningLotto = new Lotto(numbers);
         this.bonusNumber = bonusNumber;
     }
 
