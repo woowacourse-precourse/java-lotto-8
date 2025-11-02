@@ -8,34 +8,43 @@ import java.util.List;
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
-        // 1. 구입 금액 입력
-        PurchaseAmount purchaseAmount = inputPurchaseAmount();
+        try {
+            // 1. 구입 금액 입력
+            PurchaseAmount purchaseAmount = inputPurchaseAmount();
 
-        // 2. 로또 생성
-        LottoMachine lottoMachine = new LottoMachine(purchaseAmount.getLottoCount());
-        List<Lotto> purchasedLottos = lottoMachine.getLottos();
-        printPurchasedLottos(purchasedLottos);
+            // 2. 로또 생성
+            LottoMachine lottoMachine = new LottoMachine(purchaseAmount.getLottoCount());
+            List<Lotto> purchasedLottos = lottoMachine.getLottos();
+            printPurchasedLottos(purchasedLottos);
 
-        // 3. 당첨 번호 입력
-        Lotto winningNumbers = inputWinningNumbers();
+            // 3. 당첨 번호 입력
+            Lotto winningNumbers = inputWinningNumbers();
 
-        // 4. 보너스 번호 입력
-        int bonusNumber = inputBonusNumber();
-        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+            // 4. 보너스 번호 입력
+            int bonusNumber = inputBonusNumber();
+            WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
 
-        // 5. 당첨 통계 계산
-        LottoChecker checker = new LottoChecker(winningLotto);
-        LottoStatistics statistics = checker.calculateStatistics(purchasedLottos);
+            // 5. 당첨 통계 계산
+            LottoChecker checker = new LottoChecker(winningLotto);
+            LottoStatistics statistics = checker.calculateStatistics(purchasedLottos);
 
-        // 6. 결과 출력
-        printStatistics(statistics);
-        printProfitRate(purchaseAmount, statistics);
+            // 6. 결과 출력
+            printStatistics(statistics);
+            printProfitRate(purchaseAmount, statistics);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
     }
 
     private static PurchaseAmount inputPurchaseAmount() {
         System.out.println("구입금액을 입력해 주세요.");
         String input = Console.readLine();
-        return new PurchaseAmount(Integer.parseInt(input));
+        if (!input.matches("\\d+")) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
+        }
+        int amount = Integer.parseInt(input);
+        return new PurchaseAmount(amount);
     }
 
     private static void printPurchasedLottos(List<Lotto> lottos) {
@@ -65,6 +74,9 @@ public class Application {
         System.out.println();
         System.out.println("보너스 번호를 입력해 주세요.");
         String input = Console.readLine();
+        if (!input.matches("\\d+")) {
+            throw new IllegalArgumentException("[ERROR] 보너스숫자는 숫자여야 합니다.");
+        }
         return Integer.parseInt(input);
     }
 
