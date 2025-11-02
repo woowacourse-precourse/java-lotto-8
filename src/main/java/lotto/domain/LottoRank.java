@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Map;
 
 public enum LottoRank {
@@ -26,6 +28,10 @@ public enum LottoRank {
         return prize;
     }
 
+    public String message() {
+        return message;
+    }
+
     public static LottoRank of(int sameBallCount, boolean isBonusBallSame) {
         if (sameBallCount == 5 && isBonusBallSame) {
             return SECOND_RANK;
@@ -37,6 +43,13 @@ public enum LottoRank {
         }
 
         return NOTHING;
+    }
+
+    public static LottoRank[] print(){
+        return Arrays.stream(values())
+            .filter(lottoRank -> lottoRank!=NOTHING)
+            .sorted(Comparator.comparingInt(a -> a.sameBallCount))
+            .toArray(LottoRank[]::new);
     }
 
     private static final Map<Integer, LottoRank> BASIC = Map.of(
