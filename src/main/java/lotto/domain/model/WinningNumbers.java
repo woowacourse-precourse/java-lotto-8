@@ -27,6 +27,10 @@ public final class WinningNumbers {
         this.bonus = requireValidBonus(bonus, this.numbers);
     }
 
+    public static WinningNumbers of(List<Integer> numbers, int bonus) {
+        return new WinningNumbers(numbers, bonus);
+    }
+
     private void requireSize(List<Integer> numbers) {
         if (numbers.size() != REQUIRED_SIZE) {
             throw new IllegalArgumentException(MSG_SIZE);
