@@ -26,4 +26,12 @@ class WinnerNumberTest {
 
         assertThat(winnerNumber.findLottoReward(lotto)).isEqualTo(LottoReward.FIRST);
     }
+
+    @Test
+    void 보너스_번호_포함_여부_확인() {
+        Lotto lotto = Lotto.from(List.of(1, 2, 3, 4, 5, 7));
+        WinnerNumber winnerNumber = new WinnerNumber(Lotto.from(List.of(1, 2, 3, 4, 5, 6)), new LottoNumber(7));
+
+        assertThat(winnerNumber.hasBonusNumber(lotto)).isTrue();
+    }
 }
