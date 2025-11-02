@@ -18,42 +18,47 @@ import lotto.util.RandomUtils;
 
 public class LottoService {
 
-    public List<Lotto> buyLotto(String amount) {
+    public int ticketCount(String amount) {
         PurchaseAmount purchaseAmount = PurchaseAmount.of(amount);
-        int ticketCount = purchaseAmount.getTicketCount();
-
-        List<Lotto> purchasedLottos = new ArrayList<>();
-        for (int i = 0; i < ticketCount; i++) {
-            List<Integer> numbers = RandomUtils.generateUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_COUNT);
-            purchasedLottos.add(new Lotto(numbers));
-        }
-        return List.copyOf(purchasedLottos);
+        return purchaseAmount.getTicketCount();
     }
 
-    public WinningLotto createWinningLotto(String winning, String bonus) {
+    public List<Lotto> purchaseLottos(int ticketCount) {
+        List<Lotto> tickets = new ArrayList<>();
+        for (int i = 0; i < ticketCount; i++) {
+            List<Integer> numbers = RandomUtils.generateUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_COUNT);
+            tickets.add(new Lotto(numbers));
+        }
+        return List.copyOf(tickets);
+    }
+
+    public Lotto createLottoFrom(String winning) {
         List<Integer> numbers = Arrays.stream(winning.split(","))
                 .map(NumberUtils::parsePositiveInt)
                 .toList();
 
-        Lotto lotto = new Lotto(numbers);
-        BonusNumber bonusNumber = BonusNumber.of(bonus);
-        return WinningLotto.of(lotto, bonusNumber);
+        return new Lotto(numbers);
     }
 
-    public LottoResults calculateResult(WinningLotto winningLotto, List<Lotto> lottos) {
-        List<LottoRank> results = new ArrayList<>();
+    public BonusNumber createBonusNumberFrom(String bonus) {
+        return BonusNumber.of(bonus);
+    }
+
+    public WinningLotto assembleWinningLotto(Lotto lotto, BonusNumber bonus) {
+        return WinningLotto.of(lotto, bonus);
+    }
+
+    public LottoResults calculateResults(WinningLotto winningLotto, List<Lotto> lottos) {
+        List<LottoRank> ranks = new ArrayList<>();
         for (Lotto target : lottos) {
             winningLotto.calculateRank(target)
-                    .ifPresent(results::add);
+                    .ifPresent(ranks::add);
         }
-        return new LottoResults(results);
+        return new LottoResults(ranks);
     }
 
-    public double calculateYield(LottoResults results, String amount) {
-        PurchaseAmount purchaseAmount = PurchaseAmount.of(amount);
-        int purchase = purchaseAmount.getValue();
-        long total = results.totalPrice();
-
-        return (double) total / purchase * 100;
+    public double calculateYieldPercent(LottoResults results, int spent) {
+        long totalPrize = results.totalPrice();
+        return (double) totalPrize / spent * 100;
     }
 }

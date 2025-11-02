@@ -43,4 +43,8 @@ public final class OutputView {
     public void printEmptyLine() {
         System.out.println();
     }
+
+    public void printError(String errorMessage) {
+        System.out.println(errorMessage);
+    }
 }
