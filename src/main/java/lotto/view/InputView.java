@@ -12,6 +12,7 @@ public class InputView {
     private static final String LOTTO_PURCHASE_MESSAGE = "구입금액을 입력해 주세요.";
     private static final String INPUT_WINNING_NUMBER_MESSAGE = "당첨 번호를 입력해 주세요.";
     private static final String INPUT_BONUS_NUMBER_MESSAGE = "보너스 번호를 입력해 주세요.";
+    private static final String NUMBER_FORMAT_ERROR = "[ERROR] 숫자값만 입력 가능합니다.";
 
     public static PurchasePrice inputPurchasePrice() {
         System.out.println(LOTTO_PURCHASE_MESSAGE);
@@ -57,7 +58,7 @@ public class InputView {
         try {
             return Integer.parseInt(inputValue());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자값만 입력 가능합니다.");
+            throw new IllegalArgumentException(NUMBER_FORMAT_ERROR);
         }
     }
 
