@@ -1,4 +1,4 @@
-package lotto.view;
+package lotto.adapter.in;
 
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import static lotto.validation.Validation.*;
-import static lotto.view.InputParser.*;
+import static lotto.adapter.in.InputParser.*;
 
 public class ConsoleInputHandler {
 

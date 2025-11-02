@@ -1,8 +1,8 @@
 package lotto.controller;
 
 import lotto.domain.*;
-import lotto.view.ConsoleInputHandler;
-import lotto.view.ConsoleOutputHandler;
+import lotto.adapter.in.ConsoleInputHandler;
+import lotto.adapter.out.ConsoleOutputHandler;
 
 import java.util.List;
 

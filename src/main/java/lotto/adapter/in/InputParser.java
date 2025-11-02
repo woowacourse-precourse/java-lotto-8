@@ -1,4 +1,4 @@
-package lotto.view;
+package lotto.adapter.in;
 
 import java.util.Arrays;
 import java.util.List;

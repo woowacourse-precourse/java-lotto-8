@@ -1,4 +1,4 @@
-package lotto.view;
+package lotto.adapter.in;
 
 import camp.nextstep.edu.missionutils.Console;
 
