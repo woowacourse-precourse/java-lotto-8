@@ -1,4 +1,5 @@
 package lotto.controller;
+
 import lotto.model.*;
 import lotto.view.*;
 
@@ -7,36 +8,48 @@ import java.util.List;
 public class LottoController {
     private final InputView inputView = new InputView();
     private final OutputView outputView = new OutputView();
-    private final AmountCalculator amountCalculator = new AmountCalculator();
-    private final LottoNumberParser lottoNumberParser = new LottoNumberParser();
 
     public void run() {
         int purchaseAmount = inputView.inputAmount();
-        int count = amountCalculator.calculateLottoCount(purchaseAmount);
+        int count = calculateLottoCount(purchaseAmount);
 
-        // 구매한 복권 수 출력
-        outputView.printLottoCount(count);
-
-        // 복권 번호 출력
-        Lottos lottos = new Lottos(count);
-        outputView.printLottos(lottos.getLottos());
-
-        // 당첨 번호 입력
-        String inputLotto = inputView.inputNumbers();
-        List<Integer> input = lottoNumberParser.parser(inputLotto);
-        Lotto mylotto = new Lotto(input);
-
-        // 보너스 번호 입력
+        Lottos lottos = createLottos(count);
+        Lotto mylotto = inputMyLotto();
         int bonusNumber = inputView.inputBonusNumber();
-
-        // 당첨 통계 출력
-        LottoResult lottoResult = new LottoResult();
-        List<LottoMatchResult> results = lottoResult.getResult(lottos, mylotto, bonusNumber);
+        List<LottoMatchResult> results = getLottoResults(lottos, mylotto, bonusNumber);
 
         LottoStatistics statistics = new LottoStatistics(results);
         outputView.printResult(statistics);
 
-        // 수익률 출력
+        printProfitRate(statistics, purchaseAmount);
+    }
+
+    private int calculateLottoCount(int purchaseAmount) {
+        AmountCalculator amountCalculator = new AmountCalculator();
+        int count = amountCalculator.calculateLottoCount(purchaseAmount);
+        outputView.printLottoCount(count);
+        return count;
+    }
+
+    private Lottos createLottos(int count) {
+        Lottos lottos = new Lottos(count);
+        outputView.printLottos(lottos.getLottos());
+        return lottos;
+    }
+
+    private Lotto inputMyLotto() {
+        String inputLotto = inputView.inputNumbers();
+        LottoNumberParser lottoNumberParser = new LottoNumberParser();
+        List<Integer> numbers = lottoNumberParser.parser(inputLotto);
+        return new Lotto(numbers);
+    }
+
+    private List<LottoMatchResult> getLottoResults(Lottos lottos, Lotto winningLotto, int bonusNumber) {
+        LottoResult lottoResult = new LottoResult();
+        return lottoResult.getResult(lottos, winningLotto, bonusNumber);
+    }
+
+    private void printProfitRate(LottoStatistics statistics, int purchaseAmount) {
         double profitRate = ProfitRateCalculator.calculateProfitRate(statistics, purchaseAmount);
         outputView.printProfitRate(profitRate);
     }
