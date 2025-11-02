@@ -27,5 +27,16 @@ class InputHandlerTest {
                 .withMessage("[ERROR] 당첨 번호는 숫자여야 합니다."));
     }
 
+    @DisplayName("보너스 번호 입력이 단일 숫자가 아닌 경우 예외가 발생한다")
+    @Test
+    void throwExceptionWhenBonusNumberIsNotSingleNumber() {
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> inputHandler.validateIsSingleNumber("1,2"))
+                .withMessage("[ERROR] 보너스 번호는 단일 숫자여야 합니다.");
+
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> inputHandler.validateIsSingleNumber("1,2,3"))
+                .withMessage("[ERROR] 보너스 번호는 단일 숫자여야 합니다.");
+    }
 }
 

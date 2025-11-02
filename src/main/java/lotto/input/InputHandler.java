@@ -1,6 +1,7 @@
 package lotto.input;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.domain.BonusNumber;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningNumbers;
 import lotto.exception.ErrorMessage;
@@ -11,6 +12,7 @@ import java.util.stream.Stream;
 public class InputHandler {
     private static final String PURCHASE_AMOUNT_PROMPT = "구입금액을 입력해 주세요.";
     private static final String WINNING_NUMBERS_PROMPT = "당첨 번호를 입력해 주세요.";
+    private static final String BONUS_NUMBER_PROMPT = "보너스 번호를 입력해 주세요.";
 
     public PurchaseAmount readPurchaseAmount() {
         System.out.println(PURCHASE_AMOUNT_PROMPT);
@@ -27,9 +29,13 @@ public class InputHandler {
     }
 
     Integer parseToInteger(String input) {
-        validateIsNotNull(input, ErrorMessage.MONEY_NOT_NUMBER);
-        validateIsNotEmpty(input, ErrorMessage.MONEY_NOT_NUMBER);
-        return parseInteger(input);
+        return parseToInteger(input, ErrorMessage.MONEY_NOT_NUMBER);
+    }
+
+    Integer parseToInteger(String input, ErrorMessage errorMessage) {
+        validateIsNotNull(input, errorMessage);
+        validateIsNotEmpty(input, errorMessage);
+        return parseInteger(input, errorMessage);
     }
 
     private void validateIsNotNull(String input, ErrorMessage errorMessage) {
@@ -44,11 +50,11 @@ public class InputHandler {
         }
     }
 
-    private Integer parseInteger(String input) {
+    private Integer parseInteger(String input, ErrorMessage errorMessage) {
         try {
             return Integer.parseInt(input.trim());
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException(ErrorMessage.MONEY_NOT_NUMBER.message());
+            throw new IllegalArgumentException(errorMessage.message());
         }
     }
 
@@ -87,6 +93,28 @@ public class InputHandler {
                     .collect(Collectors.toList());
         } catch (NumberFormatException exception) {
             throw new IllegalArgumentException(ErrorMessage.WINNING_NUMBERS_NOT_NUMBER.message());
+        }
+    }
+
+    public BonusNumber readBonusNumber(WinningNumbers winningNumbers) {
+        System.out.println(BONUS_NUMBER_PROMPT);
+        return requestBonusNumber(winningNumbers);
+    }
+
+    private BonusNumber requestBonusNumber(WinningNumbers winningNumbers) {
+        try {
+            String input = Console.readLine();
+            validateIsSingleNumber(input);
+            return BonusNumber.from(parseToInteger(input, ErrorMessage.BONUS_NUMBER_NOT_NUMBER), winningNumbers);
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+            return requestBonusNumber(winningNumbers);
+        }
+    }
+
+    void validateIsSingleNumber(String input) {
+        if (input != null && input.contains(",")) {
+            throw new IllegalArgumentException(ErrorMessage.BONUS_NUMBER_NOT_SINGLE.message());
         }
     }
 }

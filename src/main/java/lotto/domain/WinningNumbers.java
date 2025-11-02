@@ -24,6 +24,10 @@ public class WinningNumbers {
         return winningNumbers;
     }
 
+    public List<Integer> numbers() {
+        return numbers;
+    }
+
     private void validateNotNull() {
         if (numbers == null) {
             throw new IllegalArgumentException(ErrorMessage.WINNING_NUMBERS_NOT_NUMBER.message());
