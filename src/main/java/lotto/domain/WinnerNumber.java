@@ -25,12 +25,4 @@ public class WinnerNumber {
     public boolean hasBonusNumber(Lotto lotto) {
         return lotto.hasNumber(bonusNumber);
     }
-
-    public Lotto getWinnerNumbers() {
-        return winnerNumbers;
-    }
-
-    public LottoNumber getBonusNumber() {
-        return bonusNumber;
-    }
 }

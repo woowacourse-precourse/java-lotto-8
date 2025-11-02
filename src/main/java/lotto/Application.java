@@ -24,6 +24,6 @@ public class Application {
 
         OutputView.printLottoStatistics(lottoResult.getLottoResult());
         LottoPrize lottoPrize = lottoResult.calculateTotalPrize();
-        System.out.println(lottoPrize.calculateProfit(purchasePrice.getPurchasePrice()));
+        OutputView.printLottoProfit(lottoPrize.calculateProfit(purchasePrice.getPurchasePrice()));
     }
 }

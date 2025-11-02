@@ -3,7 +3,6 @@ package lotto.view;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
 import lotto.domain.LottoReward;
@@ -13,6 +12,7 @@ public class OutputView {
     private static final String PRINT_LOTTO_STATISTICS = "\n당첨 통계\n---";
     private static final String PRINT_LOTTO_RESULT = "%d개 일치 (%,d원) - %d개\n";
     private static final String PRINT_LOTTO_SECOND_RESULT = "%d개 일치, 보너스 볼 일치 (%,d원) - %d개\n";
+    private static final String PRINT_LOTTO_PROFIT = "총 수익률은 %.1f%%입니다.";
 
     public static void printPurchaseCount(int purchaseCount) {
         System.out.printf(PRINT_PURCHASE_COUNT, purchaseCount);
@@ -55,5 +55,9 @@ public class OutputView {
             return;
         }
         System.out.printf(PRINT_LOTTO_RESULT, lottoReward.getMatchCount(), lottoReward.getPrizeMoney(), count);
+    }
+
+    public static void printLottoProfit(double lottoProfit) {
+        System.out.printf(PRINT_LOTTO_PROFIT, lottoProfit);
     }
 }
