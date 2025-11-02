@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 
@@ -42,7 +43,7 @@ public class Application {
         String inputWinningNumbers = Console.readLine();
         List<Integer> winningNumbers = new ArrayList<>();
         try {
-            for(String winningNumber : inputWinningNumbers.split(" ")) {
+            for(String winningNumber : inputWinningNumbers.split(",")) {
                 winningNumbers.add(Integer.parseInt(winningNumber));
             }
         } catch (NumberFormatException e) {
@@ -65,6 +66,32 @@ public class Application {
         for(int number : winningNumbers) {
             if(number == bonusNumber) {
                 throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            }
+        }
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for(Lotto lotto : lottoList) {
+            int matchCount = 0;
+            for (int number : lotto.getNumbers()) {
+                if (winningNumbers.contains(number)) {
+                    matchCount++;
+                }
+            }
+            boolean hasBonus = lotto.getNumbers().contains(bonusNumber);
+
+            int rank = 0;
+            if (matchCount == 6)
+                rank = 1;
+            else if (matchCount == 5 && hasBonus)
+                rank = 2;
+            else if (matchCount == 5)
+                rank = 3;
+            else if (matchCount == 4)
+                rank = 4;
+            else if (matchCount == 3)
+                rank = 5;
+
+            if (rank > 0) {
+                map.put(rank, map.getOrDefault(rank, 0) + 1);
             }
         }
     }
