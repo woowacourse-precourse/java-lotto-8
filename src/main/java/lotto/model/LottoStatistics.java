@@ -2,8 +2,13 @@ package lotto.model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import lotto.enums.WinningRank;
 
 public class LottoStatistics {
@@ -12,8 +17,15 @@ public class LottoStatistics {
 
     public LottoStatistics(Long purchase) {
         this.purchase = purchase;
-        this.winningCount = Arrays.stream(WinningRank.values())
-                .collect(Collectors.toMap(rank -> rank, rank -> 0L));
+        List<WinningRank> reversedRanks = new ArrayList<>(Arrays.asList(WinningRank.values()));
+        Collections.reverse(reversedRanks);
+        this.winningCount = reversedRanks.stream()
+                .collect(Collectors.toMap(
+                        rank -> rank,
+                        rank -> 0L,
+                        (a, b) -> a,
+                        LinkedHashMap::new
+                ));
     }
 
     public void record(WinningRank rank) {
