@@ -19,7 +19,7 @@ public class WinnerNumber {
     }
 
     public LottoReward findLottoReward(Lotto lotto) {
-        return LottoReward.findByMatchCount(winnerNumbers.countMatchNumber(lotto));
+        return LottoReward.of(lotto.countMatchNumber(winnerNumbers), hasBonusNumber(lotto));
     }
 
     public boolean hasBonusNumber(Lotto lotto) {
