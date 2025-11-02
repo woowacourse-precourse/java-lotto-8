@@ -1,4 +1,4 @@
-package lotto.view;
+package lotto.adapter.in;
 
 import java.util.Arrays;
 import java.util.List;
@@ -10,13 +10,13 @@ public class InputParser {
         return Integer.valueOf(amount);
     }
 
-    public static List<Integer> parseWinningNumbers(String winning_lotto) {
-        return Arrays.stream(winning_lotto.split(","))
+    public static List<Integer> parseWinningNumbers(String winningLottoNumbers) {
+        return Arrays.stream(winningLottoNumbers.split(","))
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
     }
 
-    public static Integer parseBonusNumber(String bonus_number) {
-        return Integer.valueOf(bonus_number);
+    public static Integer parseBonusNumber(String bonusNumber) {
+        return Integer.valueOf(bonusNumber);
     }
 }

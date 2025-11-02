@@ -1,9 +1,9 @@
-package lotto.model;
+package lotto.domain;
 
 import java.util.List;
 
-import static lotto.model.LottoConstants.LOTTO_LAST_NUMBER;
-import static lotto.model.LottoConstants.LOTTO_START_NUMBER;
+import static lotto.domain.LottoConstants.LOTTO_LAST_NUMBER;
+import static lotto.domain.LottoConstants.LOTTO_START_NUMBER;
 import static lotto.validation.Validation.*;
 
 public class Lotto {

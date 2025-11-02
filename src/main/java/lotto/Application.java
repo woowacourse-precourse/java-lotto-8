@@ -1,13 +1,16 @@
 package lotto;
 
-import lotto.controller.LottoController;
-import lotto.model.LottoMachine;
-import lotto.view.ConsoleInputHandler;
-import lotto.view.ConsoleOutputHandler;
+import lotto.application.LottoService;
+import lotto.application.LottoMachine;
+import lotto.adapter.in.ConsoleInputHandler;
+import lotto.adapter.out.ConsoleOutputHandler;
+import lotto.application.provided.LottoStarter;
+import lotto.config.AppConfig;
 
 public class Application {
     public static void main(String[] args) {
-        LottoController lottoController = new LottoController(new ConsoleInputHandler(), new ConsoleOutputHandler(), new LottoMachine());
-        lottoController.run();
+        AppConfig appConfig = new AppConfig();
+        LottoStarter lottoStarter = appConfig.lottoStarter();
+        lottoStarter.run();
     }
 }

@@ -1,7 +1,7 @@
-package lotto.model;
+package lotto.domain;
 
-import static lotto.model.LottoConstants.LOTTO_LAST_NUMBER;
-import static lotto.model.LottoConstants.LOTTO_START_NUMBER;
+import static lotto.domain.LottoConstants.LOTTO_LAST_NUMBER;
+import static lotto.domain.LottoConstants.LOTTO_START_NUMBER;
 import static lotto.validation.ErrorMessage.BONUS_NUMBER_DUPLICATED_ERROR;
 import static lotto.validation.Validation.validateNumberInRange;
 

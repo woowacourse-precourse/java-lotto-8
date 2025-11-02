@@ -1,18 +1,17 @@
-package lotto.view;
+package lotto.adapter.in;
 
-import lotto.model.BonusNumber;
-import lotto.model.Lotto;
-import lotto.model.PayAmount;
+import lotto.application.required.InputHandler;
+import lotto.domain.BonusNumber;
+import lotto.domain.Lotto;
+import lotto.domain.PayAmount;
 
 import java.util.List;
 import java.util.function.Supplier;
 
-import static lotto.model.LottoConstants.LOTTO_LAST_NUMBER;
-import static lotto.model.LottoConstants.LOTTO_START_NUMBER;
 import static lotto.validation.Validation.*;
-import static lotto.view.InputParser.*;
+import static lotto.adapter.in.InputParser.*;
 
-public class ConsoleInputHandler {
+public class ConsoleInputHandler implements InputHandler {
 
     private ConsoleInputView consoleInputView;
 
@@ -38,12 +37,12 @@ public class ConsoleInputHandler {
         });
     }
 
-    public BonusNumber readBonusNumber(Lotto golden_lotto) {
+    public BonusNumber readBonusNumber(Lotto winningLotto) {
         return retryUntilSuccess(() -> {
             String input = consoleInputView.readBonusNumber();
             validateStringToInteger(input);
             Integer bonus_number = parseBonusNumber(input);
-            return BonusNumber.of(bonus_number, golden_lotto);
+            return BonusNumber.of(bonus_number, winningLotto);
         });
     }
 

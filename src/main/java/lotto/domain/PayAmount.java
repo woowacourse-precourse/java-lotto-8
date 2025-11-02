@@ -1,6 +1,6 @@
-package lotto.model;
+package lotto.domain;
 
-import static lotto.model.LottoConstants.LEAST_PAY_AMOUNT;
+import static lotto.domain.LottoConstants.LEAST_PAY_AMOUNT;
 import static lotto.validation.Validation.validateMultipleNumber;
 
 public record PayAmount(Integer value) {
