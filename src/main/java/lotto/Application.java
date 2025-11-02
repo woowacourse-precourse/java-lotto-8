@@ -1,7 +1,14 @@
 package lotto;
 
+import lotto.config.LottoConfigurator;
+import lotto.controller.LottoController;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        LottoConfigurator configurator = new LottoConfigurator();
+
+        LottoController lottoController = configurator.createLottoController();
+
+        lottoController.run();
     }
 }
