@@ -36,4 +36,10 @@ public class WinningNumbers {
     public boolean isBonusNumberMatched(Lotto userLotto) {
         return userLotto.containsNumber(bonusNumber);
     }
+
+    public Rank compare(Lotto userLotto) {
+        int matchCount = countMatchedMainNumbers(userLotto);
+        boolean matchesBonus = isBonusNumberMatched(userLotto);
+        return Rank.rank(matchCount, matchesBonus);
+    }
 }
