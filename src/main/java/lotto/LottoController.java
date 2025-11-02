@@ -42,7 +42,7 @@ class LottoController {
         // 2. 로또 구매 및 출력
         purchasedLottos = lottoMachine.buyLottos(purchaseAmount);
         ResultView.printLottos(purchasedLottos);
-/*
+
         // 3. 당첨 번호 입력
         List<Integer> winningNumbers = new ArrayList<>();
         while (true) {
@@ -63,7 +63,7 @@ class LottoController {
                 System.out.println("[ERROR] " + e.getMessage());
             }
         }
-
+/*
         // 4. 보너스 번호 입력
         int bonusNumber = 0;
         while (true) {
