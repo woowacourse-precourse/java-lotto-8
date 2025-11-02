@@ -30,6 +30,16 @@ public class Judge {
     }
 
     public List<Integer> bonusNumberCountsOfBatch(List<List<Integer>> batchMatrix) {
-        return new ArrayList<>();
+        List<Integer> bonusNumberIncludedPerLotto= new ArrayList<>();
+
+        for (List<Integer> lottoNumbers: batchMatrix) {
+            if (lottoNumbers.contains(this.bonusNumber)) {
+                bonusNumberIncludedPerLotto.add(1);
+            } else {
+                bonusNumberIncludedPerLotto.add(0);
+            }
+        }
+
+        return bonusNumberIncludedPerLotto;
     }
 }

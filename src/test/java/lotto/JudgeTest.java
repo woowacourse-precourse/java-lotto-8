@@ -78,7 +78,7 @@ public class JudgeTest {
                 List.of(1,2,3,4,5,6)
         );
 
-        assertThat(testJudge.winningNumberCountsOfBatch(testBatchMatrix))
-                .containsExactly(0,1);
+        assertThat(testJudge.bonusNumberCountsOfBatch(testBatchMatrix))
+                .containsExactly(1,0);
     }
 }
