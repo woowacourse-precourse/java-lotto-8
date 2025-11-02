@@ -24,10 +24,10 @@ public final class OutputView {
 
     private String getTemplate(LottoRank rank, int count) {
         if (rank.isMatchBonus()) {
-            return rank.getMatchCount() + "개 일치, 보너스 볼 일치 (" + String.format("%,d", rank.getWinnings()) + ") - " + count + "개\n";
+            return rank.getMatchCount() + "개 일치, 보너스 볼 일치 (" + String.format("%,d", rank.getWinnings()) + "원) - " + count + "개\n";
         }
 
-        return rank.getMatchCount() + "개 일치 (" + String.format("%,d", rank.getWinnings()) + ") - " + count + "개\n";
+        return rank.getMatchCount() + "개 일치 (" + String.format("%,d", rank.getWinnings()) + "원) - " + count + "개\n";
     }
 
     private String getTotalYieldTemplate(LottoResult result, int amount) {
