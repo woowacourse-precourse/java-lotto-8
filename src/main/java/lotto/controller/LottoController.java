@@ -19,7 +19,8 @@ public class LottoController {
     }
 
     public void run() {
-        purchaseLottoList();
+        List<Lotto> lottoList = purchaseLottoList();
+        outputView.printLottoList(lottoList);
     }
 
     private <T> T retryOnException(Supplier<T> operation) {
