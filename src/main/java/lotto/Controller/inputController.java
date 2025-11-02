@@ -1,10 +1,12 @@
 package lotto.Controller;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
+import static lotto.Controller.printController.printLottoMoney;
+import static lotto.Controller.printController.printMoney;
 import static lotto.Lotto.setLottoNumber;
 import static lotto.Service.totalvalidate.totalValidateMoney;
 
-public class inputLottoMoney {
+public class inputController {
 
     public static void inputMoney() {
         while (true) {
@@ -12,18 +14,12 @@ public class inputLottoMoney {
             String lottoMoney = readLine();
             try {
                 setLottoNumber(totalValidateMoney(lottoMoney));
-
-
-
+                printMoney();
+                printLottoMoney();
                 break;
-
             } catch (Exception e) {
                 System.err.println("[ERROR] " + e.getMessage());
             }
-
-
         }
-
     }
-
 }
