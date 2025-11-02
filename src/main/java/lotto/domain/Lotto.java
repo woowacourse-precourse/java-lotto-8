@@ -3,14 +3,15 @@ package lotto.domain;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lotto.config.LottoConfig;
 import lotto.exception.ErrorMessage;
 
 public class Lotto {
     private final List<Integer> numbers;
 
-    private static final int LOTTO_NUMBER_COUNT = 6;
-    private static final int MIN_LOTTO_NUMBER = 1;
-    private static final int MAX_LOTTO_NUMBER = 45;
+    private static final int LOTTO_NUMBER_COUNT = LottoConfig.LOTTO_SIZE.getValue();
+    private static final int MIN_LOTTO_NUMBER = LottoConfig.MIN_NUMBER.getValue();
+    private static final int MAX_LOTTO_NUMBER = LottoConfig.MAX_NUMBER.getValue();
 
     public Lotto(List<Integer> numbers) {
         validateLotto(numbers);
