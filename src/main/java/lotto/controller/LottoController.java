@@ -30,8 +30,8 @@ public class LottoController {
     }
 
     private List<Lotto> purchaseLottosWithUserInput() {
-        outputView.queryForLottoPurchase();
-        int lottoPurchaseAmount = readInputWithRetry(inputView::readLottoPurchaseAmount);
+        int lottoPurchaseAmount =
+                readInputWithRetry(inputView::readLottoPurchaseAmount, outputView::queryForLottoPurchase);
         int lottoCount = lottoPurchaseAmount / LOTTO_PRICE;
 
         outputView.printLottoCount(lottoCount);
@@ -42,12 +42,10 @@ public class LottoController {
     }
 
     private PrizeNumbers decidePrizeNumbersWithUserInput() {
-        outputView.queryForPrizeNumbers();
         PrizeNumbers prizeNumbers = new PrizeNumbers(
-                readInputWithRetry(inputView::readPrizeNumbers));
+                readInputWithRetry(inputView::readPrizeNumbers, outputView::queryForPrizeNumbers));
 
-        outputView.queryForBonusNumber();
-        int bonusNumber = readInputWithRetry(inputView::readBonusNumber);
+        int bonusNumber = readInputWithRetry(inputView::readBonusNumber, outputView::queryForBonusNumber);
         prizeNumbers.addBonusNumber(bonusNumber);
 
         return prizeNumbers;
@@ -71,9 +69,10 @@ public class LottoController {
         return lottos;
     }
 
-    private <T> T readInputWithRetry(Supplier<T> supplier) {
+    private <T> T readInputWithRetry(Supplier<T> supplier, Runnable runner) {
         while (true) {
             try {
+                runner.run();
                 return supplier.get();
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
