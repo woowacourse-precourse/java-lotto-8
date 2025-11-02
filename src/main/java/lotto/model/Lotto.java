@@ -5,6 +5,9 @@ import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
+    private static final int LOTTO_SIZE = 6;
+    private static final int LOTTO_MIN = 1;
+    private static final int LOTTO_MAX = 45;
     private final List<Integer> numbers; //불변 속성
 
     public Lotto(List<Integer> numbers) {//생성자?
@@ -16,14 +19,14 @@ public class Lotto {
 
     private void validateRange(List<Integer> numbers) {
         for(int number : numbers) {
-            if(number<1||number>45){
+            if(number<LOTTO_MIN||number>LOTTO_MAX) {
                 throw new IllegalArgumentException("[ERROR] 로또 번호는 1~45 사이여야 합니다.");
             }
         }
     }
     private void validateSize(List<Integer> numbers) {
         //중복 제거
-        if (numbers.size() != 6) {
+        if (numbers.size() != LOTTO_SIZE) { //매직 넘버화
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
