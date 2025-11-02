@@ -21,7 +21,7 @@ class BonusNumberTest {
         void 보너스_번호_값을_정상적으로_반환한다() {
             BonusNumber bonusNumber = new BonusNumber(45);
 
-            assertThat(bonusNumber.getBonusNumber()).isEqualTo(45);
+            assertThat(bonusNumber.bonusNumber()).isEqualTo(45);
         }
     }
 

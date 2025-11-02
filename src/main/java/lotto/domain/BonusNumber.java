@@ -12,8 +12,4 @@ public record BonusNumber(int bonusNumber) {
             throw illegalArgumentException(ERROR_RANGE);
         }
     }
-
-    public int getBonusNumber () {
-        return bonusNumber;
-    }
 }

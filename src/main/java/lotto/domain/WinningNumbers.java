@@ -17,14 +17,14 @@ public class WinningNumbers {
     }
 
     private void validateBonus() {
-        if (lottoNumbers.contains(bonusNumber.getBonusNumber())) {
+        if (lottoNumbers.contains(bonusNumber.bonusNumber())) {
             throw illegalArgumentException(ERROR_DUPLICATED);
         }
     }
 
     public Rank rankOf(Lotto lotto) {
         int match = lotto.matchCountWith(lottoNumbers);
-        boolean bonusMatched = lotto.contains(bonusNumber.getBonusNumber());
+        boolean bonusMatched = lotto.contains(bonusNumber.bonusNumber());
         return Rank.of(match, bonusMatched);
     }
 }
