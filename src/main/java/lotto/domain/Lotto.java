@@ -15,7 +15,7 @@ public class Lotto {
     public int countSameNumbers(Set<Integer> numbers) {
         int count = 0;
 
-        for (int number : numbers) {
+        for (int number : this.numbers) {
             if (numbers.contains(number)) {
                 count++;
             }
