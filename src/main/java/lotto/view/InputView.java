@@ -1,6 +1,7 @@
 package lotto.view;
 
 import static lotto.global.Constants.LOTTO_LOWER_BOUND;
+import static lotto.global.Constants.LOTTO_PRICE;
 import static lotto.global.Constants.LOTTO_UPPER_BOUND;
 import static lotto.global.StringFormats.ERROR_INPUT_NULL_OR_BLANK;
 import static lotto.global.StringFormats.ERROR_NOT_CONVERTIBLE_TO_INTEGER;
@@ -98,7 +99,7 @@ public class InputView {
     }
 
     private void validatePurchaseAmount(int input) {
-        if (input < 1000) {
+        if (input < LOTTO_PRICE) {
             throw new IllegalArgumentException(ERROR_WRONG_PURCHASE_AMOUNT);
         }
     }
