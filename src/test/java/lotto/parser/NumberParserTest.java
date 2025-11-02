@@ -7,21 +7,20 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-public class AmountParserTest {
-
+public class NumberParserTest {
     @DisplayName("입력값이 비어 있거나 null 값이라면 예외가 발생한다.")
     @ParameterizedTest
     @NullAndEmptySource
     void 입력값이_비어_있거나_null_값이라면_예외가_발생한다(String input) {
-        assertThatThrownBy(() -> AmountParser.parse(input))
+        assertThatThrownBy(() -> NumberParser.parse(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @DisplayName("입력값이 정수가 아니라면 예외가 발생한다.")
     @ParameterizedTest
-    @ValueSource(strings = {"abc", "^#$", "1000원"})
+    @ValueSource(strings = {"abc", "^#$", "하나"})
     void 입력값이_정수가_아니라면_예외가_발생한다(String input) {
-        assertThatThrownBy(() -> AmountParser.parse(input))
+        assertThatThrownBy(() -> NumberParser.parse(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

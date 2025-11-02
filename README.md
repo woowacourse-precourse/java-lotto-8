@@ -48,7 +48,8 @@
 
 ## 고민거리
 
-- 
+- AmountParser와 BonusNumberParser의 로직이 겹친다.
+  - 범용으로 사용할 수 있는 파서 클래스로 합치자.
 
 ## 실행 결과 예시
 

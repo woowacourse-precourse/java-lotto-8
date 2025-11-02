@@ -1,6 +1,6 @@
 package lotto.parser;
 
-public class BonusNumberParser {
+public class NumberParser {
     public static int parse(String input) {
         validate(input);
         return Integer.parseInt(input);
