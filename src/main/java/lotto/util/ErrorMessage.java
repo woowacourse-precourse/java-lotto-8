@@ -12,6 +12,7 @@ public enum ErrorMessage {
     DUPLICATE_LOTTO_NUMBER("로또 번호에 중복된 숫자가 존재합니다."),
 
     // 구입 금액 관련
+    LOTTO_TICKETS_EMPTY("로또는 1장 이상 구매해야 합니다."),
     INVALID_PURCHASE_UNIT("구입 금액은 1,000원 단위여야 합니다."),
     INVALID_PURCHASE_MINIMUM("구입 금액은 1,000원 이상이어야 합니다."),
     INVALID_ZERO_AMOUNT("구입 금액은 0보다 커야 합니다."),
