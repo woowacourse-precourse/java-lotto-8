@@ -10,7 +10,7 @@ import static lotto.validation.ErrorMessage.*;
 public class Validation {
 
     public static void validateStringToInteger(String string) {
-        if ( string.isBlank() || !string.chars().allMatch(Character::isDigit)) {
+        if ( string.trim().isBlank() || !string.trim().chars().allMatch(Character::isDigit)) {
             throw new IllegalArgumentException(STRING_TO_INTEGER_ERROR.getMessage());
         }
     }
@@ -27,7 +27,7 @@ public class Validation {
         }
         List<String> list = Arrays.asList(string.split(","));
         for (String str : list) {
-            validateStringToInteger(str.trim());
+            validateStringToInteger(str);
         }
     }
 
