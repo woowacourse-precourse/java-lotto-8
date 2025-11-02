@@ -1,5 +1,7 @@
 package lotto;
 
+import lotto.service.LottoMatchService;
+import lotto.service.LottoMatchServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +25,7 @@ class LottoMatchServiceTest {
         WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber(7);
         WinningTicket winningTicket = new WinningTicket(winningNumbers, bonusNumber);
-        LottoMatchService service = new LottoMatchService();
+        LottoMatchService service = new LottoMatchServiceImpl();
 
         Map<Rank, Integer> result = service.matchAll(lottos, winningTicket);
 
@@ -41,7 +43,7 @@ class LottoMatchServiceTest {
         WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber(7);
         WinningTicket winningTicket = new WinningTicket(winningNumbers, bonusNumber);
-        LottoMatchService service = new LottoMatchService();
+        LottoMatchService service = new LottoMatchServiceImpl();
 
         Rank rank = service.match(lotto, winningTicket);
 
@@ -55,7 +57,7 @@ class LottoMatchServiceTest {
         WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber(7);
         WinningTicket winningTicket = new WinningTicket(winningNumbers, bonusNumber);
-        LottoMatchService service = new LottoMatchService();
+        LottoMatchService service = new LottoMatchServiceImpl();
 
         Rank rank = service.match(lotto, winningTicket);
 
@@ -69,7 +71,7 @@ class LottoMatchServiceTest {
         WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber(7);
         WinningTicket winningTicket = new WinningTicket(winningNumbers, bonusNumber);
-        LottoMatchService service = new LottoMatchService();
+        LottoMatchService service = new LottoMatchServiceImpl();
 
         Rank rank = service.match(lotto, winningTicket);
 
@@ -83,7 +85,7 @@ class LottoMatchServiceTest {
         WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber(7);
         WinningTicket winningTicket = new WinningTicket(winningNumbers, bonusNumber);
-        LottoMatchService service = new LottoMatchService();
+        LottoMatchService service = new LottoMatchServiceImpl();
 
         Rank rank = service.match(lotto, winningTicket);
 
@@ -97,7 +99,7 @@ class LottoMatchServiceTest {
         WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber(7);
         WinningTicket winningTicket = new WinningTicket(winningNumbers, bonusNumber);
-        LottoMatchService service = new LottoMatchService();
+        LottoMatchService service = new LottoMatchServiceImpl();
 
         Rank rank = service.match(lotto, winningTicket);
 
@@ -111,7 +113,7 @@ class LottoMatchServiceTest {
         WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber(7);
         WinningTicket winningTicket = new WinningTicket(winningNumbers, bonusNumber);
-        LottoMatchService service = new LottoMatchService();
+        LottoMatchService service = new LottoMatchServiceImpl();
 
         Rank rank = service.match(lotto, winningTicket);
 
