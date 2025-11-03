@@ -25,37 +25,37 @@ public class LottoController {
     }
 
     public void run() {
-        Money money = getMoney();
+        Money money = readPurchaseAmount();
+
         PurchasedLottos purchasedLottos = lottoMachine.issue(money);
         outputView.printPurchasedLottos(purchasedLottos);
 
-        Lotto winningNumbers = getWinningNumbers();
-        WinningLotto winningLotto = getWinningLotto(winningNumbers);
+        WinningLotto winningLotto = readWinningLotto();
 
         LottosStatistic statistic = purchasedLottos.calculateStatistic(winningLotto);
         outputView.printStatistics(statistic, money);
-
     }
 
-    private Money getMoney() {
+    private Money readPurchaseAmount() {
         return retryUntilValid(() -> {
             int purchaseAmount = inputView.readPurchaseAmount();
             return new Money(purchaseAmount);
         });
     }
 
-    private Lotto getWinningNumbers() {
-        return retryUntilValid(() -> {
-            String rawNumbers = inputView.readWinningNumbers();
-            return LottoParser.parse(rawNumbers);
-        });
-    }
-
-    private WinningLotto getWinningLotto(Lotto winningNumbers) {
+    private WinningLotto readWinningLotto() {
+        Lotto winningNumbers = readWinningNumbers();
         return retryUntilValid(() -> {
             int number = inputView.readBonusNumber();
             LottoNumber bonusNumber = new LottoNumber(number);
             return new WinningLotto(winningNumbers, bonusNumber);
+        });
+    }
+
+    private Lotto readWinningNumbers() {
+        return retryUntilValid(() -> {
+            String rawNumbers = inputView.readWinningNumbers();
+            return LottoParser.parse(rawNumbers);
         });
     }
 
