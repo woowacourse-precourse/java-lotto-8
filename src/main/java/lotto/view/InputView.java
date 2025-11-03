@@ -2,9 +2,6 @@ package lotto.view;
 
 import static lotto.util.ListUtil.parsedNumbers;
 import static lotto.util.ListUtil.splitWithDelimiter;
-import static lotto.validator.LottoValidator.validateDuplicatedLottoNumber;
-import static lotto.validator.LottoValidator.validateLottoCount;
-import static lotto.validator.LottoValidator.validateRangeOfLottoNumber;
 import static lotto.validator.NumberValidator.validateNumerical;
 
 import camp.nextstep.edu.missionutils.Console;
@@ -57,7 +54,7 @@ public class InputView {
                 validateNumerical(input);
 
                 int bonusNumber = Integer.parseInt(input);
-                validateRangeOfLottoNumber(bonusNumber);
+                LottoValidator.validateRangeOfLottoNumber(bonusNumber);
 
                 return bonusNumber;
             } catch (IllegalArgumentException e) {
@@ -67,10 +64,10 @@ public class InputView {
     }
 
     private void validateLottoNumbers(List<Integer> lottoNumbers) {
-        validateLottoCount(lottoNumbers.size());
+        LottoValidator.validateLottoCount(lottoNumbers.size());
 
-        lottoNumbers.forEach(LottoValidator::validateRangeOfLottoNumber);
+        LottoValidator.validateRangeOfLottoNumbers(lottoNumbers);
 
-        validateDuplicatedLottoNumber(lottoNumbers);
+        LottoValidator.validateDuplicatedLottoNumber(lottoNumbers);
     }
 }

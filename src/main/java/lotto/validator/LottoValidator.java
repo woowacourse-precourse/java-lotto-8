@@ -16,6 +16,10 @@ public class LottoValidator {
         }
     }
 
+    public static void validateRangeOfLottoNumbers(List<Integer> list) {
+        list.forEach(LottoValidator::validateRangeOfLottoNumber);
+    }
+
     public static void validateLottoCount(int size) {
         if (size != LOTTO_NUMBER_COUNT) {
             throw new IllegalArgumentException(INVALID_LOTTO_SIZE.getMessage());
