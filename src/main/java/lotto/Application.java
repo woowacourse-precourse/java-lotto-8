@@ -17,47 +17,48 @@ public class Application {
     }
 
     public static void main(String[] args) {
-        int money = 0;
-        List<Integer> winningNumbers = null;
-        int bonusNumber = 0;
-
-        /// 구입 금액 입력
-        while (true) {
-            try {
-                String input = IoHandler.readMoney();
-                money = LottoValidator.validateMoney(input);
-                break;
-            } catch (IllegalArgumentException e) {
-                handleInputError(e);
-            }
-        }
-
+        int money = inputMoney();
         List<Lotto> publishedLottos = LottoMachine.publishLottos(money);
         IoHandler.printLotto(publishedLottos.size(), publishedLottos);
 
-        /// 당첨 번호 입력
-        while(true){
-            try {
-                String inputWinningNumbers = IoHandler.readWinningNumbers();
-                winningNumbers = LottoValidator.validateWinningNumbers(inputWinningNumbers);
-                break;
-            } catch (IllegalArgumentException e) {
-                handleInputError(e);
-            }
-        }
-
-        /// 보너스 번호 입력
-        while(true){
-            try {
-                String input = IoHandler.readBonusWinningNumber();
-                bonusNumber = LottoValidator.validateBonusNumber(input, winningNumbers);
-                break;
-            } catch (IllegalArgumentException e) {
-                handleInputError(e);
-            }
-        }
+        List<Integer> winningNumbers = inputWinningNumbers();
+        int bonusNumber = inputBonusNumber(winningNumbers);
 
         LottoResult result = new LottoResult(publishedLottos, winningNumbers, bonusNumber);
         result.calculateProfit(money);
+        IoHandler.printStatistics(result);
+    }
+
+    private static int inputMoney() {
+        while (true) {
+            try {
+                String input = IoHandler.readMoney();
+                return LottoValidator.validateMoney(input);
+            } catch (IllegalArgumentException e) {
+                handleInputError(e);
+            }
+        }
+    }
+
+    private static List<Integer> inputWinningNumbers() {
+        while (true) {
+            try {
+                String input = IoHandler.readWinningNumbers();
+                return LottoValidator.validateWinningNumbers(input);
+            } catch (IllegalArgumentException e) {
+                handleInputError(e);
+            }
+        }
+    }
+
+    private static int inputBonusNumber(List<Integer> winningNumbers) {
+        while (true) {
+            try {
+                String input = IoHandler.readBonusWinningNumber();
+                return LottoValidator.validateBonusNumber(input, winningNumbers);
+            } catch (IllegalArgumentException e) {
+                handleInputError(e);
+            }
+        }
     }
 }
