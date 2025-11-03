@@ -26,5 +26,9 @@ public class WinningLotto {
         }
     }
 
-
+    public Rank determineRank(Lotto userLotto) {
+        int matchCount = winningNumbers.countMatches(userLotto);
+        boolean bonusMatch = userLotto.contains(bonusNumber.getNumber());
+        return Rank.from(matchCount, bonusMatch);
+    }
 }
