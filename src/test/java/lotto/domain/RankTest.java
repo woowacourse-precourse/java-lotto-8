@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -53,5 +54,13 @@ class RankTest {
     void null_rank_test(int matchCount, boolean isBonus) {
         Rank rank = Rank.of(matchCount, isBonus);
         assertThat(rank).isEqualTo(Rank.MISS);
+    }
+
+    @Test
+    @DisplayName("1등 상금 계산 테스트")
+    void calculatePrizeFirst() {
+        Rank first = Rank.FIRST;
+        Money prize = first.calculatePrize(1);
+        assertThat(prize).isEqualTo(Money.from(2_000_000_000));
     }
 }
