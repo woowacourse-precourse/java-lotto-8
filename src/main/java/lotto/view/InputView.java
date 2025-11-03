@@ -22,9 +22,8 @@ public class InputView {
     public WinningNumber inputWinningAndBonusNumber() {
         Set<Integer> winningNumbers = inputWinningNumber();
         while (true) {
-            System.out.println("보너스 번호를 입력해 주세요.");
             try {
-                int bonusNumber = ParseAny.parseInt(Console.readLine().trim());
+                int bonusNumber = inputBonusNumber();
 
                 return new WinningNumber(winningNumbers, bonusNumber);
             } catch (IllegalArgumentException e) {
@@ -42,6 +41,17 @@ public class InputView {
                 LottoValidator.validateWinningNumbers(numbers);
 
                 return numbers;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private int inputBonusNumber() {
+        while (true) {
+            System.out.println("보너스 번호를 입력해 주세요.");
+            try {
+                return ParseAny.parseInt(Console.readLine().trim());
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
