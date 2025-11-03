@@ -87,7 +87,7 @@
         - [ ]  getRank
     - [ ]  Lottos
         - [ ]  getRanks
-    - [ ]  Rank
+    - [X]  Rank
     - [ ]  WinningLotto
         - [ ]  getWinningNumbers
         - [ ]  getBonusNumber
