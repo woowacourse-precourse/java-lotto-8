@@ -48,9 +48,7 @@ public class OutputView {
     }
 
     public void printStatistics(LottoResult lottoResult) {
-        System.out.println();
-        System.out.println(WINNING_RESULT_TITLE);
-        System.out.println(WINNING_RESULT_CONTOUR);
+        printStatisticsHeader();
         for (Ranking ranking : ORDER) {
             System.out.printf(RANK_LINE_FMT,
                     LABELS.get(ranking),
@@ -59,5 +57,11 @@ public class OutputView {
             );
         }
         System.out.printf(TOTAL_YIELD_FMT, ONE_DECIMAL.format(lottoResult.yieldPercent()));
+    }
+
+    public void printStatisticsHeader() {
+        System.out.println();
+        System.out.println(WINNING_RESULT_TITLE);
+        System.out.println(WINNING_RESULT_CONTOUR);
     }
 }
