@@ -14,7 +14,7 @@ public class OutputWriter {
     }
 
     public void printLottos(List<Lotto> lottos) {
-        System.out.println(lottos.size() + "개를 구매했습니다.");
+        System.out.println(String.format(LottoConstant.MESSAGE_PURCHASE_RESULT, lottos.size()));
         for (Lotto lotto : lottos) {
             System.out.println(lotto.getNumbers());
         }
