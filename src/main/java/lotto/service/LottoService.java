@@ -25,5 +25,15 @@ public class LottoService {
         return tickets;
     }
 
+    public Result judge(List<Lotto> tickets, WinningNumbers winning) {
+        Result result = new Result();
+        for (Lotto ticket : tickets) {
+            int matches = winning.countMatches(ticket);
+            boolean bonus = winning.isBonusMatched(ticket);
+            Rank rank = Rank.of(matches, bonus);
+            if (rank != Rank.NONE) result.add(rank);
+        }
+        return result;
+    }
 
 }
