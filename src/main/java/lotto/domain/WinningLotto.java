@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import lotto.exception.ErrorCode;
+import lotto.util.constant.LottoConstant;
 
 public class WinningLotto {
 
@@ -19,7 +20,7 @@ public class WinningLotto {
     }
 
     private void validateBonusNumber(Integer bonusNumber) {
-        if (bonusNumber < 1 || bonusNumber > 45) {
+        if (bonusNumber < LottoConstant.MINIMUM_LOTTO_NUMBER || bonusNumber > LottoConstant.MAXIMUM_LOTTO_NUMBER) {
             throw new IllegalArgumentException(ErrorCode.INVALID_BONUS_NUMBER.getMessage());
         }
     }
