@@ -3,8 +3,8 @@ package lotto.domain;
 import lotto.common.ErrorMessage;
 
 public class WinningLotto {
-    private WinningNumber winningNumber;
-    private BonusNumber bonusNumber;
+    private final WinningNumber winningNumber;
+    private final BonusNumber bonusNumber;
 
     public WinningLotto(WinningNumber winningNumber, BonusNumber bonusNumber) {
         validate(winningNumber, bonusNumber);
