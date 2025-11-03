@@ -14,7 +14,7 @@ public class RepeatProcesser {
             if (processResult.isSuccess()) {
                 return processResult.getResult();
             }
-            ErrorView.renderError(processResult.getMessage());
+            ErrorView.renderError(processResult.getMessage(), processResult.getArgs());
         }
     }
 }

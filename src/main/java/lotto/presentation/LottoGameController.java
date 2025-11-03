@@ -35,7 +35,7 @@ public final class LottoGameController {
                 () -> this.inputBonus(lotto));
 
         MatchedResult matchedResult = lottos.matchAll(winningLottos);
-        OutputView.renderStatistics(matchedResult,matchedResult.calcProfitRate(purchaseResult.amount()));
+        OutputView.renderStatistics(matchedResult, matchedResult.calcProfitRate(purchaseResult.amount()));
     }
 
     private ProcessResult<PurchaseResult> buyLottos() {
@@ -43,14 +43,11 @@ public final class LottoGameController {
             int amount = InputView.readAmount();
             return ProcessResult.success(new PurchaseResult(amount, lottoIssuer.issue(amount)));
         } catch (NotMultipleOfLottoPriceException e) {
-            String message = ErrorMessages.NOT_MULTIPLE_OF_LOTTO_PRICE.toMessage(e.getLottoPrice());
-            return ProcessResult.error(message);
+            return ProcessResult.error(ErrorMessages.NOT_MULTIPLE_OF_LOTTO_PRICE, e.getLottoPrice());
         } catch (InsufficientAmountException e) {
-            String message = ErrorMessages.INSUFFICIENT_AMOUNT.toMessage(e.getLottoPrice());
-            return ProcessResult.error(message);
+            return ProcessResult.error(ErrorMessages.INSUFFICIENT_AMOUNT, e.getLottoPrice());
         } catch (InvalidNumberInputException e) {
-            String message = ErrorMessages.INVALID_NUMBER_INPUT.toMessage();
-            return ProcessResult.error(message);
+            return ProcessResult.error(ErrorMessages.INVALID_NUMBER_INPUT);
         }
     }
 
@@ -59,15 +56,12 @@ public final class LottoGameController {
             List<LottoNumber> numbers = InputView.readWinningLottoNumbers();
             return ProcessResult.success(new Lotto(numbers));
         } catch (InvalidNumberInputException e) {
-            String message = ErrorMessages.INVALID_NUMBER_INPUT.toMessage();
-            return ProcessResult.error(message);
+            return ProcessResult.error(ErrorMessages.INVALID_NUMBER_INPUT);
         } catch (InvalidLottoSizeException e) {
-            String message = ErrorMessages.INVALID_LOTTO_SIZE.toMessage(Lotto.LOTTO_SIZE);
-            return ProcessResult.error(message);
+            return ProcessResult.error(ErrorMessages.INVALID_LOTTO_SIZE, Lotto.LOTTO_SIZE);
         } catch (LottoNumberOutOfRangeException e) {
-            String message = ErrorMessages.LOTTO_NUMBER_OUT_RANGE.toMessage(LottoNumber.MIN_LOTTO_NUMBER,
+            return ProcessResult.error(ErrorMessages.LOTTO_NUMBER_OUT_RANGE, LottoNumber.MIN_LOTTO_NUMBER,
                     LottoNumber.MAX_LOTTO_NUMBER);
-            return ProcessResult.error(message);
         }
     }
 
@@ -76,15 +70,12 @@ public final class LottoGameController {
             int bounderNumber = InputView.readBonusNumber();
             return ProcessResult.success(new WinningLottos(winningLotto, new LottoNumber(bounderNumber)));
         } catch (LottoNumberOutOfRangeException e) {
-            String message = ErrorMessages.LOTTO_NUMBER_OUT_RANGE.toMessage(LottoNumber.MIN_LOTTO_NUMBER,
+            return ProcessResult.error(ErrorMessages.LOTTO_NUMBER_OUT_RANGE, LottoNumber.MIN_LOTTO_NUMBER,
                     LottoNumber.MAX_LOTTO_NUMBER);
-            return ProcessResult.error(message);
         } catch (InvalidNumberInputException e) {
-            String message = ErrorMessages.INVALID_BOUNDER_NUMBER_INPUT.toMessage();
-            return ProcessResult.error(message);
+            return ProcessResult.error(ErrorMessages.INVALID_BOUNDER_NUMBER_INPUT);
         } catch (DuplicateBonusNumberException e) {
-            String message = ErrorMessages.DUPLICATE_BONUS_NUMBER.toMessage();
-            return ProcessResult.error(message);
+            return ProcessResult.error(ErrorMessages.DUPLICATE_BONUS_NUMBER);
         }
     }
 }

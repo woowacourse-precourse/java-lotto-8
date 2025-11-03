@@ -1,22 +1,24 @@
 package lotto.presentation;
 
-public class ProcessResult<T>{
+public class ProcessResult<T> {
     private final T result;
     private final boolean success;
-    private final String message;
+    private final ErrorMessages message;
+    private final Object[] args;
 
-    private ProcessResult(T result, String message) {
+    public ProcessResult(T result, ErrorMessages message, Object[] args) {
         this.result = result;
-        this.success = message == null;
+        this.success = result != null;
         this.message = message;
+        this.args = args;
     }
 
     public static <T> ProcessResult<T> success(T result) {
-        return new ProcessResult<>(result, null);
+        return new ProcessResult<>(result, null, null);
     }
 
-    public static <T> ProcessResult<T> error(String message) {
-        return new ProcessResult<>(null, message);
+    public static <T> ProcessResult<T> error(ErrorMessages message, Object... args) {
+        return new ProcessResult<>(null, message, args);
     }
 
     public T getResult() {
@@ -27,7 +29,11 @@ public class ProcessResult<T>{
         return success;
     }
 
-    public String getMessage() {
+    public ErrorMessages getMessage() {
         return message;
+    }
+
+    public Object[] getArgs() {
+        return args;
     }
 }
