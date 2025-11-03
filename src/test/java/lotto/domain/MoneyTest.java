@@ -8,10 +8,12 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 class MoneyTest {
     private static final String ERROR_TAG = "[ERROR]";
+    private static final int MONEY_PER_LOTTO = 1_000;
     private static final int VALID_AMOUNT = 1_000;
     private static final int INVALID_NEGATIVE = -VALID_AMOUNT;
     private static final int INVALID_NOT_MULTIPLE = 1_500;
-
+    private static final int TOTAL_AMOUNT = 5_000;
+    private static final int AMOUNT_COUNT = TOTAL_AMOUNT / MONEY_PER_LOTTO;
 
     @Test
     @DisplayName("정상 생성 테스트")
@@ -30,6 +32,14 @@ class MoneyTest {
     @DisplayName("금액 단위(1000) 예외 발생")
     void failNotMultipleOf1000() {
         assertMoneyException(INVALID_NOT_MULTIPLE);
+    }
+
+    @Test
+    @DisplayName("금액으로 구매 가능한 로또 개수 계산 기능")
+    void countOfBuyLotto() {
+        Money money = Money.from(TOTAL_AMOUNT);
+        int count = money.countOfBuyLotto();
+        assertThat(count).isEqualTo(AMOUNT_COUNT);
     }
 
     private void assertMoneyException(int amount) {
