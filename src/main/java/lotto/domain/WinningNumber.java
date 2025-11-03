@@ -27,6 +27,12 @@ public class WinningNumber {
         return lotto.isBonusNumberContains(winningBonusNumber);
     }
 
+    public static void requireRange(int number) {
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+    }
+
     private void validate(Set<Integer> winningNumbers, int winningBonusNumber) {
         for (int n : winningNumbers) {
             requireRange(n);
@@ -35,12 +41,6 @@ public class WinningNumber {
 
         if (winningNumbers.contains(winningBonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호와 보너스 번호는 동일할 수 없습니다.");
-        }
-    }
-
-    private void requireRange(int number) {
-        if (number < 1 || number > 45) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
 }

@@ -19,7 +19,7 @@ public class LottoController {
         List<Lotto> lottos = lottoService.buyLotto(money);
         outputView.printBoughtLotto(lottos);
 
-        WinningNumber winningNumber = inputView.inputWinningNumber();
+        WinningNumber winningNumber = inputView.inputWinningAndBonusNumber();
         outputView.printStats(lottoService.winnerConfirm(lottos, winningNumber), money);
     }
 }

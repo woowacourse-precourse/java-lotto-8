@@ -1,6 +1,7 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.Set;
 import lotto.domain.Money;
 import lotto.domain.WinningNumber;
 import lotto.util.ParseAny;
@@ -17,28 +18,39 @@ public class InputView {
         }
     }
 
-    public WinningNumber inputWinningNumber() {
-        String winningNumbers = inputWinningNumberString();
-        int bonusNumber = inputBonusNumber();
+    public WinningNumber inputWinningAndBonusNumber() {
+        Set<Integer> winningNumbers = inputWinningNumber();
+        int bonusNumber = inputBonusNumber(winningNumbers);
 
-        try {
-            return WinningNumber.of(winningNumbers, bonusNumber);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return inputWinningNumber();
+        return new WinningNumber(winningNumbers, bonusNumber);
+    }
+
+    private Set<Integer> inputWinningNumber() {
+        while (true) {
+            System.out.println("당첨 번호를 입력해 주세요.");
+            String winningNumbers = Console.readLine().trim();
+            try {
+                Set<Integer> numbers = ParseAny.parseSet(winningNumbers);
+                for (int winningNumber : numbers) {
+                    WinningNumber.requireRange(winningNumber);
+                }
+                return numbers;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 
-    private String inputWinningNumberString() {
-        System.out.println("당첨 번호를 입력해 주세요.");
-        return Console.readLine().trim();
-    }
-
-    private int inputBonusNumber() {
-        System.out.println("보너스 번호를 입력해 주세요.");
+    private int inputBonusNumber(Set<Integer> winningNumbers) {
         while (true) {
+            System.out.println("보너스 번호를 입력해 주세요.");
             try {
-                return ParseAny.parseInt(Console.readLine().trim());
+                int bonusNumber = ParseAny.parseInt(Console.readLine().trim());
+                WinningNumber.requireRange(bonusNumber);
+                if (winningNumbers.contains(bonusNumber)) {
+                    throw new IllegalArgumentException("[ERROR] 당첨 번호와 보너스 번호는 동일할 수 없습니다.");
+                }
+                return bonusNumber;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
