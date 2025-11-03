@@ -4,8 +4,9 @@ import lotto.model.Lotto;
 
 import java.util.List;
 
+import static lotto.model.LottoConstant.LOTTO_DELIMITER;
+
 public class OutputView {
-    private static final String DELIMITER = ", ";
     private static final String LOTTO_START_SIGN = "[";
     private static final String LOTTO_END_SIGN = "]";
 
@@ -32,7 +33,7 @@ public class OutputView {
 
     private void printDelimiter(int i, int numberSize) {
         if (i < numberSize - 1) {
-            System.out.print(DELIMITER);
+            System.out.print(LOTTO_DELIMITER+" ");
         }
     }
 
