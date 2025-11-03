@@ -2,8 +2,8 @@ package lotto.model;
 
 import java.util.List;
 
-import static lotto.model.LottoConstant.LOTTO_END_NUMBER;
-import static lotto.model.LottoConstant.LOTTO_START_NUMBER;
+import static lotto.model.lotto.LottoConstant.LOTTO_END_NUMBER;
+import static lotto.model.lotto.LottoConstant.LOTTO_START_NUMBER;
 
 public class BonusNumber {
     private final int number;

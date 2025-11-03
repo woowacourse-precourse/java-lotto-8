@@ -1,10 +1,10 @@
 package lotto.view;
 
-import lotto.model.Lotto;
+import lotto.model.lotto.Lotto;
 
 import java.util.List;
 
-import static lotto.model.LottoConstant.LOTTO_DELIMITER;
+import static lotto.model.lotto.LottoConstant.LOTTO_DELIMITER;
 
 public class OutputView {
     private static final String LOTTO_START_SIGN = "[";
