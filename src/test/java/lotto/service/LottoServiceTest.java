@@ -63,14 +63,13 @@ class LottoServiceTest {
 
         long totalPurchaseAmount = 3 * LottoConstants.LOTTO_PRICE; // 3000
         long expectedPrize = Rank.THIRD.getPrize() + Rank.FIFTH.getPrize(); // 1,505,000
-        double rawRate = (double) expectedPrize / totalPurchaseAmount * 100;
-        double expectedProfitRate = Math.round(rawRate * 100) / 100.0; // 501.67
+        double rawRate = (double) expectedPrize / totalPurchaseAmount * 100; // 501.66...
 
         LottoResult result = lottoService.calculateResult(lottos, winningNumbers, bonusNumber);
 
         assertThat(result.getWinningCounts()).containsEntry(Rank.THIRD, 1L);
         assertThat(result.getWinningCounts()).containsEntry(Rank.FIFTH, 1L);
 
-        assertThat(result.getProfitRate()).isEqualTo(expectedProfitRate);
+        assertThat(result.getProfitRate()).isEqualTo(rawRate);
     }
 }

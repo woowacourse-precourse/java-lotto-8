@@ -42,7 +42,7 @@ public class LottoResult {
         }
 
         double rawRate = (double) totalPrize / totalPurchaseAmount * 100;
-        return Math.round(rawRate * 100) / 100.0;
+        return rawRate;
     }
 
     private long calculateTotalPrize() {
