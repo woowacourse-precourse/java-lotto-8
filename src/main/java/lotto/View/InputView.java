@@ -10,7 +10,6 @@ public class InputView {
     private static final String DELIMITER = ",";
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
-    private static final int LOTTO_NUMBER_COUNT = 6;
 
     public int readPurchaseAmount() {
         System.out.println("구입금액을 입력해 주세요.");
@@ -21,9 +20,7 @@ public class InputView {
         System.out.println("\n당첨 번호를 입력해 주세요.");
         String input = Console.readLine();
         List<Integer> numbers = parseWinningNumbers(input);
-        validateSize(numbers);
         numbers.forEach(InputView::validateRange);
-        validateDuplicate(numbers);
         return numbers;
     }
 
@@ -57,18 +54,6 @@ public class InputView {
     private static void validateRange(int number) {
         if (number < MIN_NUMBER || number > MAX_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
-        }
-    }
-
-    private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != LOTTO_NUMBER_COUNT) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
-        }
-    }
-
-    private void validateDuplicate(List<Integer> numbers) {
-        if (numbers.size() != new HashSet<>(numbers).size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }
     }
 
