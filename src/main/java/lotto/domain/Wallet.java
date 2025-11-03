@@ -20,7 +20,7 @@ public class Wallet {
         Money lottoPrice = new Money(ONE_LOTTO_TICKET_COST);
         Money purchaseCost = lottoPrice.multiply(purchaseCount);
 
-        if (this.currentBalance.getAmount().compareTo(purchaseCost.getAmount()) < 0) {
+        if (isEnoughToBuy(purchaseCost)) {
             throw new IllegalStateException("잔액이 부족합니다");
         }
 
@@ -35,5 +35,9 @@ public class Wallet {
 
     public Money getInitialInvestment() {
         return this.initialInvestment;
+    }
+
+    private boolean isEnoughToBuy(Money purchaseCost) {
+        return this.currentBalance.getAmount().compareTo(purchaseCost.getAmount()) < 0;
     }
 }
