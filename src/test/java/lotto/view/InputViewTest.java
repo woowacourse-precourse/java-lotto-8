@@ -19,6 +19,15 @@ public class InputViewTest extends NsTest {
     }
 
     @Test
+    void 입력금액_공백문자_예외처리(){
+        assertSimpleTest(() -> {
+            run("   1000   ");
+            assertThat(output()).contains("구입금액을 입력해 주세요.");
+            assertThat(res).isEqualTo(1000);
+        });
+    }
+
+    @Test
     void 입력금액_음수_예외(){
         assertSimpleTest(() -> {
             run("-1000", "1000");
