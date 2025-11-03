@@ -31,7 +31,7 @@ public class LottoResult {
         return counts.get(rank);
     }
 
-    public long getProfitRate(long purchasePrice){
-        return totalPrize() / purchasePrice * PERCENT;
+    public double getProfitRate(long purchasePrice){
+        return (double) totalPrize() / purchasePrice * PERCENT;
     }
 }
