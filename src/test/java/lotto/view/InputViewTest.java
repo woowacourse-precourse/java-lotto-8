@@ -60,7 +60,7 @@ class InputViewTest {
     @DisplayName("[ERROR] 로또 구입 금액이 범위를 넘어서면 오류가 발생한다.")
     void purchase_amount_range() {
         // given
-        InputStrategy strategy = new TestStrategy("124534675765876867243634759212345", "1,2,3,4,5,6", "7");
+        InputStrategy strategy = new TestStrategy("1_000_000_000", "1,2,3,4,5,6", "7");
         InputView inputView = new InputView(strategy);
 
         // when & then

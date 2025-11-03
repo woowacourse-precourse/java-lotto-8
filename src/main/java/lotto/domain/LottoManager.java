@@ -7,14 +7,14 @@ import lotto.strategy.RandomNumberFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-import static lotto.view.InputView.UNIT;
 
-public class LottosManager {
+public class LottoManager {
     private final NumberFactory factory;
     private final List<Lotto> lottos = new ArrayList<>();
     private final long purchaseAmount;
+    private long UNIT;
 
-    public LottosManager(long purchaseAmount) {
+    public LottoManager(long purchaseAmount) {
         this.factory = new RandomNumberFactory();
         this.purchaseAmount = purchaseAmount;
 

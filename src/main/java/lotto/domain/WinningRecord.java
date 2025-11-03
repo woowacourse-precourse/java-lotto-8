@@ -19,8 +19,8 @@ public class WinningRecord {
         }
     }
 
-    public void match(WinningNumber winningNumber, LottosManager lottosManager) {
-        List<MatchCount> matchResults = lottosManager.check(winningNumber);
+    public void match(WinningNumber winningNumber, LottoManager lottoManager) {
+        List<MatchCount> matchResults = lottoManager.check(winningNumber);
         matchResults.stream()
                 .map(WinningRecordStandard::of)
                 .forEach(record -> records.merge(record, 1, Integer::sum));
