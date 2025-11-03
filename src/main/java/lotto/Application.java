@@ -7,8 +7,10 @@ public class Application {
         OutputView outputView = new OutputView();
         LottoGenerator lottoGenerator = new LottoGenerator();
         LottoService lottoService = new LottoService(lottoGenerator);
+        StatisticsMapper statisticsMapper = new StatisticsMapper();
 
-        LottoController lottoController = new LottoController(inputView, parser, outputView, lottoService);
+        LottoController lottoController = new LottoController(inputView, parser, outputView, lottoService,
+                statisticsMapper);
 
         lottoController.run();
     }
