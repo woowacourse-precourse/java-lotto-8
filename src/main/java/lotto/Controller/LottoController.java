@@ -22,6 +22,9 @@ public class LottoController {
         int purchaseAmount = readWithRetry(inputView::readPurchaseAmount);
         List<Lotto> lottos = lottoMachine.purchase(purchaseAmount);
         outputView.printLottos(lottos);
+
+        List<Integer> winningNumbers = readWithRetry(inputView::readWinningNumbers);
+        int bonusNumber = readWithRetry(() -> inputView.readBonusNumber(winningNumbers));
     }
 
     private <T> T readWithRetry(Supplier<T> supplier) {
