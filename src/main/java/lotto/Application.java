@@ -3,8 +3,7 @@ package lotto;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Application {
     public static void main(String[] args) {
@@ -36,8 +35,28 @@ public class Application {
 
         System.out.println("보너스 번호를 입력해주세요.");
         String bonusNumberInput = Console.readLine();
-        int bonusNumber = Integer.parseInt(bonusNumberInput);
+        int bonusNumberFromUser = Integer.parseInt(bonusNumberInput);
 
+        long correctNumberCount = 0;
+        int correctLottoCount = 0;
+        boolean bonusNumberCorrect = false;
 
+        Map<LottoResult, Integer> results = new EnumMap<>(LottoResult.class);
+        for (LottoResult result : LottoResult.values()) {
+            results.put(result, 0);
+        }
+
+        for (Lotto lotto : lottos) {
+            correctNumberCount = lotto.getNumbers().stream()
+                    .filter(lottoNumbers::contains)
+                    .count();
+
+            bonusNumberCorrect = lotto.getNumbers().contains(bonusNumberFromUser);
+
+            LottoResult result = LottoResult.of(correctNumberCount, bonusNumberCorrect);
+            if (result != null) {
+                results.put(result, results.get(result) + 1);
+            }
+        }
     }
 }
