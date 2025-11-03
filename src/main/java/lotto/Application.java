@@ -9,12 +9,12 @@ public class Application {
 
     public static void main(String[] args) {
         int purchaseAmount = readPurchaseAmount();
-        List<Integer> userInputLottoNumbers = readLottoNumber();
-        int bonusNumber = readBonusNumber(userInputLottoNumbers);
-        Lotto userLotto = new Lotto(userInputLottoNumbers);
         List<Lotto> lottos = generateLottos(purchaseAmount);
         System.out.println(purchaseAmount + "개를 구매했습니다.");
         printLottos(lottos);
+        List<Integer> userInputLottoNumbers = readLottoNumber();
+        int bonusNumber = readBonusNumber(userInputLottoNumbers);
+        Lotto userLotto = new Lotto(userInputLottoNumbers);
     }
 
 
@@ -22,6 +22,7 @@ public class Application {
         for (Lotto l : lottos) {
             System.out.println(l.getLottoNumbersToString());
         }
+        System.out.println();
     }
 
     private static List<Lotto> generateLottos(int amount) {
@@ -35,9 +36,10 @@ public class Application {
     private static int readPurchaseAmount() {
         while (true) {
             try {
-                System.out.println("구입 금액을 입력해 주세요.");
+                System.out.println("구입금액을 입력해 주세요.");
                 String purchaseAmountInput = Console.readLine();
                 int amount = Validation.validateAmount(purchaseAmountInput);
+                System.out.println();
                 return amount;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
@@ -48,9 +50,10 @@ public class Application {
     private static List<Integer> readLottoNumber() {
         while (true) {
             try {
-                System.out.println("\n당첨 번호를 입력해 주세요");
+                System.out.println("당첨 번호를 입력해 주세요.");
                 String userLottoNumbers = Console.readLine();
                 List<Integer> userNumbers = Validation.validateUserNumbers(userLottoNumbers);
+                System.out.println();
                 return userNumbers;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
@@ -61,9 +64,10 @@ public class Application {
     private static int readBonusNumber(List<Integer> userNumbers) {
         while (true) {
             try {
-                System.out.println("\n보너스 번호를 입력해 주세요.");
+                System.out.println("보너스 번호를 입력해 주세요.");
                 String userBonusNumber = Console.readLine();
                 int bonusNumber = Validation.validateBonusNumber(userBonusNumber, userNumbers);
+                System.out.println();
                 return bonusNumber;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
