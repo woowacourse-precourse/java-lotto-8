@@ -1,11 +1,13 @@
 package lotto;
 
+import lotto.domain.Lotto;
+import lotto.exception.ErrorMessage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 
 class LottoTest {
     @Test
@@ -22,4 +24,25 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    void 정상_생성_테스트() {
+        Lotto lotto = new Lotto(List.of(1,2,4,3,5,6));
+
+       assertThat(lotto.getNumbers()).isEqualTo(List.of(1,2,3,4,5,6));
+    }
+
+    @Test
+    void 범위_예외_테스트() {
+        assertThatThrownBy(() -> new Lotto(List.of(1,2,3,47,5,6)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ErrorMessage.OUT_OF_RANGE.getMessage());
+    }
+
+    @Test
+    void 일치하는_번호_테스트() {
+        Lotto lotto = new Lotto(List.of(1,2,3,4,5,42));
+        int count = lotto.matchCount(List.of(1,7,8,9,10,11));
+
+        assertThat(count).isEqualTo(1);
+    }
 }
