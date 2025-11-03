@@ -28,9 +28,13 @@ public class Lotto {
 
     private void validateRange(List<Integer> numbers) {
         for (Integer number : numbers) {
-            if (number < LottoConstants.MIN_LOTTO_NUMBER || number > LottoConstants.MAX_LOTTO_NUMBER) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
-            }
+            validateNumberInRange(number);
+        }
+    }
+
+    private void validateNumberInRange(Integer number) {
+        if (number < LottoConstants.MIN_LOTTO_NUMBER || number > LottoConstants.MAX_LOTTO_NUMBER) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
 
@@ -51,13 +55,9 @@ public class Lotto {
     }
 
     public int countMatchingNumbers(Lotto winningLotto) {
-        int matchCount = 0;
-        for (Integer number : numbers) {
-            if (winningLotto.numbers.contains(number)) {
-                matchCount++;
-            }
-        }
-        return matchCount;
+        return (int) numbers.stream()
+                .filter(winningLotto.numbers::contains)
+                .count();
     }
 
     public boolean containsNumber(int number) {
