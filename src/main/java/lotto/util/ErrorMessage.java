@@ -19,7 +19,7 @@ public enum ErrorMessage {
         this.message = message;
     }
 
-    public String message() {
+    public String getMessage() {
         return message;
     }
 

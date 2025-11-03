@@ -2,7 +2,6 @@ package lotto.view;
 
 import lotto.domain.Lotto;
 import lotto.domain.Rank;
-
 import java.util.List;
 import java.util.Map;
 
@@ -32,9 +31,9 @@ public class OutputView {
 
     private String buildLine(Rank rank, int count) {
         if (rank == Rank.SECOND) {
-            return String.format("5개 일치, 보너스 볼 일치 (%s원) - %d개", formatMoney(rank.prize()), count);
+            return String.format("5개 일치, 보너스 볼 일치 (%s원) - %d개", formatMoney(rank.getPrize()), count);
         }
-        return String.format("%d개 일치 (%s원) - %d개", rank.matchCount(), formatMoney(rank.prize()), count);
+        return String.format("%d개 일치 (%s원) - %d개", rank.getMatchCount(), formatMoney(rank.getPrize()), count);
     }
 
     private String formatMoney(int amount) {

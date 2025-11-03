@@ -21,10 +21,10 @@ public class Money {
 
     private void validate(int amount) {
         if (amount < ticket_price) {
-            throw new IllegalArgumentException(ErrorMessage.AMOUNT_MIN_1000.message());
+            throw new IllegalArgumentException(ErrorMessage.AMOUNT_MIN_1000.getMessage());
         }
         if (amount % ticket_price != 0) {
-            throw new IllegalArgumentException(ErrorMessage.AMOUNT_UNIT_1000.message());
+            throw new IllegalArgumentException(ErrorMessage.AMOUNT_UNIT_1000.getMessage());
         }
     }
 

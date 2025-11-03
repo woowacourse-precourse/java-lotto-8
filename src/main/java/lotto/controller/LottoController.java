@@ -4,7 +4,6 @@ import lotto.domain.*;
 import lotto.util.InputParser;
 import lotto.view.InputView;
 import lotto.view.OutputView;
-
 import java.util.EnumMap;
 import java.util.List;
 import java.util.ArrayList;
@@ -46,7 +45,6 @@ public class LottoController {
         outputView.printProfitRate(profitRate);
     }
 
-
     private Money readValidMoney() {
         while (true) {
             try {
@@ -85,8 +83,6 @@ public class LottoController {
         }
     }
 
-
-
     private Map<Rank, Integer> calculateResults(List<Lotto> tickets, WinningNumbers winning) {
         Map<Rank, Integer> result = new EnumMap<>(Rank.class);
         for (Lotto ticket : tickets) {
@@ -98,8 +94,8 @@ public class LottoController {
 
     private double calculateProfitRate(Map<Rank, Integer> counts, Money money) {
         long totalPrize = 0L;
-        for (Map.Entry<Rank, Integer> e : counts.entrySet()) {
-            totalPrize += (long) e.getKey().prize() * e.getValue();
+        for (Map.Entry<Rank, Integer> entry : counts.entrySet()) {
+            totalPrize += (long) entry.getKey().getPrize() * entry.getValue();
         }
         return (totalPrize * 100.0) / money.totalAmount();
     }

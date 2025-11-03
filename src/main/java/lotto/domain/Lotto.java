@@ -1,7 +1,6 @@
 package lotto.domain;
 
 import lotto.util.ErrorMessage;
-
 import java.util.*;
 
 public class Lotto {
@@ -16,12 +15,12 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException(ErrorMessage.WIN_SIZE_6.message());
+            throw new IllegalArgumentException(ErrorMessage.WIN_SIZE_6.getMessage());
         }
 
         Set<Integer> set = new HashSet<>(numbers);
         if (set.size() != 6) {
-            throw new IllegalArgumentException(ErrorMessage.LOTTO_DUPLICATE.message());
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_DUPLICATE.getMessage());
         }
     }
 

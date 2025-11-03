@@ -18,10 +18,6 @@ public enum Rank {
         this.prize = prize;
     }
 
-    public int matchCount() { return matchCount; }
-    public int prize() { return prize; }
-    public boolean needsBonus() { return needsBonus; }
-
     public static Rank of(long matchCount, boolean bonusMatched) {
         if (matchCount == 6) return FIRST;
         if (matchCount == 5 && bonusMatched) return SECOND;
@@ -29,5 +25,13 @@ public enum Rank {
         if (matchCount == 4) return FOURTH;
         if (matchCount == 3) return FIFTH;
         return MISS;
+    }
+
+    public int getPrize() {
+        return prize;
+    }
+
+    public int getMatchCount() {
+        return matchCount;
     }
 }

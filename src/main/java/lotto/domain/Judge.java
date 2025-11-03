@@ -6,7 +6,7 @@ import java.util.Set;
 
 public class Judge {
     public static Rank judge(Lotto lotto, WinningNumbers winning) {
-        Set<Integer> win = new HashSet<>(winning.main());
+        Set<Integer> win = new HashSet<>(winning.getMain());
 
         int match = 0;
         List<Integer> nums = lotto.getNumbers();
@@ -16,7 +16,7 @@ public class Judge {
             }
         }
 
-        boolean bonusMatched = (match == 5) && nums.contains(winning.bonus());
+        boolean bonusMatched = (match == 5) && nums.contains(winning.getBonus());
         return Rank.of(match, bonusMatched);
     }
 }
