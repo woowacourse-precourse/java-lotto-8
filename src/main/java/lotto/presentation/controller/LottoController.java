@@ -2,6 +2,7 @@ package lotto.presentation.controller;
 
 import lotto.application.service.LottoService;
 import lotto.domain.model.PurchasedLotto;
+import lotto.presentation.dto.LottoNumbersDTO;
 import lotto.presentation.dto.PurchaseAmountDTO;
 import lotto.presentation.view.LottoInputView;
 import lotto.presentation.view.LottoOutputView;
@@ -23,7 +24,8 @@ public class LottoController {
         PurchasedLotto purchasedLotto = lottoService.getPurChasedLotto();
         LottoOutputView.printPurchasedLottos(purchasedLotto);
 
-
+        // 당첨 번호 및 보너스 번호를 입력
+        LottoNumbersDTO lottoNumbersDTO = LottoInputView.inputLottoNumbers();
 
     }
 
