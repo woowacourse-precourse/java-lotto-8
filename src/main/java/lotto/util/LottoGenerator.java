@@ -1,4 +1,4 @@
-package lotto.controller;
+package lotto.util;
 
 import static lotto.util.Constants.LOTTO_NUMBER_COUNT;
 import static lotto.util.Constants.LOTTO_PRICE;
