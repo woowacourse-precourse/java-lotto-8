@@ -22,7 +22,10 @@ public class WinningNumbers {
      */
     public LottoRank match(Lotto lotto) {
         int matchCount = countMatch(lotto);
-        boolean matchBonus = checkBonusMatch(lotto);
+        boolean matchBonus = false;
+        if (matchCount == 5) {
+            matchBonus = checkBonusMatch(lotto);
+        }
         return LottoRank.valueOf(matchCount, matchBonus);
     }
 
