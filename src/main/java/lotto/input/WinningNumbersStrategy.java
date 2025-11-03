@@ -1,4 +1,4 @@
-package lotto.Input;
+package lotto.input;
 
 import lotto.common.ErrorMessage;
 

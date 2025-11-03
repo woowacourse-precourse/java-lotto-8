@@ -1,4 +1,4 @@
-package lotto.Input;
+package lotto.input;
 
 public interface InputStrategy<T>{
     T parseInput(String input);
