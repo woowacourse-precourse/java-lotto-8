@@ -18,7 +18,7 @@ public class LottoResultCalculator {
     }
 
     public Map<LottoRank, Integer> calculateStatistics(List<Lotto> lottos){
-        Map<LottoRank, Integer> statistics = new EnumMap<>(LottoRank.class);
+        Map<LottoRank, Integer> statistics = createDefaultEnumMap();
         for (Lotto lotto : lottos) {
             LottoRank lottoRank = lotto.calculateLottoRank(winningNumbers, bonusNumber);
             statistics.merge(lottoRank, 1, Integer::sum);
@@ -32,5 +32,13 @@ public class LottoResultCalculator {
                 .mapToInt(s-> s.getKey().getWinningAmount() * s.getValue())
                 .sum();
         return (double)totalPrize / purchaseAmount * 100;
+    }
+    
+    private Map<LottoRank, Integer> createDefaultEnumMap(){
+        Map<LottoRank, Integer> statistics = new EnumMap<>(LottoRank.class);
+        for (LottoRank rank : LottoRank.values()) {
+            statistics.put(rank, 0);
+        }
+        return statistics;
     }
 }
