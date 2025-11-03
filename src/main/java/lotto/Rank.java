@@ -22,11 +22,11 @@ public enum Rank {
         return prize;
     }
 
-    public int getMatchCount() {  // <- 여기 추가
+    public int getMatchCount() {
         return matchCount;
     }
 
-    public boolean isMatchBonus() { // <- 필요하면 추가
+    public boolean isMatchBonus() {
         return matchBonus;
     }
 
