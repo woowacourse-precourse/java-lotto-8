@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.domain.LottoMachine;
+import lotto.domain.WinningNumbers;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -18,6 +19,8 @@ public class Application {
         int amount = inputView.readLottoCount();
         List<Lotto> lottoList = lottoMachine.generateLottos(amount);
         outputView.printMyLottos(lottoList);
+
+        WinningNumbers winningNumbers = inputView.readWinningNumbersAndBonus();
 
 
 
