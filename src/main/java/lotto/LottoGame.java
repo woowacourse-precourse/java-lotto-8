@@ -77,4 +77,7 @@ public class LottoGame {
         return number;
     }
 
+    public void setBonusNumber(int bonusNumber) {
+        this.bonusNumber = bonusNumber;
+    }
 }
