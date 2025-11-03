@@ -30,6 +30,14 @@ public class InputView {
         return numbers;
     }
 
+    public int readBonusNumber(List<Integer> winningNumbers) {
+        System.out.println("\n보너스 번호를 입력해 주세요.");
+        int bonusNumber = parseInteger(Console.readLine());
+        validateRange(bonusNumber);
+        validateDuplicateBonus(winningNumbers, bonusNumber);
+        return bonusNumber;
+    }
+
     private int parseInteger(String input) {
         try {
             return Integer.parseInt(input.trim());
@@ -73,6 +81,12 @@ public class InputView {
     private void validateDuplicate(List<Integer> numbers) {
         if (numbers.size() != new HashSet<>(numbers).size()) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+        }
+    }
+
+    private void validateDuplicateBonus(List<Integer> winningNumbers, int bonusNumber) {
+        if (winningNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 }
