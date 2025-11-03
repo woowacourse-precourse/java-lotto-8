@@ -68,15 +68,15 @@ public class Round {
         }
     }
 
-    static class Checker {
+    private static class Checker {
         private final Set<Integer> winningNumbers;
         private final int bonusNumber;
-        final Map<Rank, Integer> results;
-        long sum;
-        double rateOfReturn;
-        boolean calculated;
+        private final Map<Rank, Integer> results;
+        private long sum;
+        private double rateOfReturn;
+        private boolean calculated;
 
-        Checker(Round round) {
+        private Checker(Round round) {
             this.winningNumbers = round.winningNumbers;
             this.bonusNumber = round.bonusNumber;
             this.results = Arrays.stream(Rank.values()).collect(Collectors.toMap(rank -> rank, value -> 0));
@@ -86,7 +86,7 @@ public class Round {
         }
 
         public void printResult() {
-            if (!calculated) {
+            if (!calculated) { // 발생할 수 없음
                 throw new IllegalStateException("[ERROR] 당첨 결과를 확인 후 결과를 출력해주세요");
             }
 
@@ -97,7 +97,7 @@ public class Round {
         }
 
         public void calculateResult(List<Lotto> lottos) {
-            if (calculated) {
+            if (calculated) { // 발생할 수 없음
                 throw new IllegalStateException("[ERROR] 이미 당첨 결과를 확인했습니다.");
             }
             checkLottos(lottos);
