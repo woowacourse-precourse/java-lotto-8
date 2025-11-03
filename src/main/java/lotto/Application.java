@@ -18,18 +18,20 @@ public class Application {
         return list;
     }
 
-    static List<Integer> setWinNums(){
+    static List<Integer> setWinNums(List<Integer> checkNums){
         String[] nums = Console.readLine().split(",");
         List<Integer> list = new ArrayList<>();
         for (int i = 0; i < nums.length; i++){
-            list.add(Integer.parseInt(nums[i]));
+            int n = validateNum(nums[i], checkNums);
+            list.add(n);
         }
         return list;
     }
 
-    static Integer setAddtionalNum(){
+    static Integer setAddtionalNum(List<Integer> checkNums){
         String num = Console.readLine();
-        return Integer.parseInt(num);
+        int n = validateNum(num, checkNums);
+        return n;
     }
 
     static void gameResult(List<List<Integer>> list, List<Integer> winNums, Integer addtionalNum){
@@ -57,7 +59,7 @@ public class Application {
                 System.out.printf("5개 일치, 보너스 볼 일치 (%s원) - %d개\n", format, stats[i]);
                 continue;
             }
-            else if(i == 4){
+            if(i == 4){
                 System.out.printf("6개 일치 (%s원) - %d개\n", format, stats[i]);
                 continue;
             }
@@ -66,19 +68,51 @@ public class Application {
         System.out.printf("총 수익률은 %.1f%%입니다\n", yield);
     }
 
+    static int validatePrice(){
+        try{
+            String price = Console.readLine();
+            int n = Integer.parseInt(price);
+            if (n % 1000 != 0){
+                throw new IllegalArgumentException("[ERROR] 1000의 배수만 가능합니다.");
+            }
+            return Integer.parseInt(price)/1000;
+        }
+        catch(IllegalArgumentException e){
+            throw new IllegalArgumentException("[ERROR] 정수 값만 허용 됩니다.");
+        }
+    }
+
+    static int validateNum(String num, List<Integer> checkNums){
+        int n;
+        try{
+            n = Integer.parseInt(num);
+        }
+        catch(IllegalArgumentException e){
+            throw new IllegalArgumentException("[ERROR] 정수 값만 허용 됩니다.");
+        }
+        if (n < 0 || n > 45){
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+        if (checkNums.contains(n)){
+            throw new IllegalArgumentException("[ERROR] 당첨번호들과 보너스 번호는 서로 달라야 합니다.");
+        }
+        checkNums.add(n);
+        return n;
+    }
+
     public static void main(String[] args) {
         System.out.println("구입금액을 입력해 주세요");
-        String price = Console.readLine();
-        int loopCount = Integer.parseInt(price)/1000;
+        int loopCount = validatePrice();
 
         System.out.println("\n" + loopCount + "개를 구매했습니다.");
         List<List<Integer>> list = generateRandomNums(loopCount);
 
+        List<Integer> checkNums = new ArrayList<>();
         System.out.println("\n당첨 번호를 입력해 주세요.");
-        List<Integer> winNums = setWinNums();
+        List<Integer> winNums = setWinNums(checkNums);
 
         System.out.println("\n보너스 번호를 입력해 주세요.");
-        Integer additionalNum = setAddtionalNum();
+        Integer additionalNum = setAddtionalNum(checkNums);
 
         System.out.println("\n당첨 통계\n---");
         gameResult(list, winNums, additionalNum);
