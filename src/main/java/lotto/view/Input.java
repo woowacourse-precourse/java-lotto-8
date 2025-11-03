@@ -19,7 +19,6 @@ public class Input {
         return Integer.parseInt(Console.readLine());
     }
 
-    // TODO: 해당 로직이 컨트롤러에 있는게 맞을지 Input 클래스에 있는게 맞을지 생각해보기
     private static List<Integer> parseWinningNumbers(String[] input) {
         return Arrays.stream(input)
                 .map(String::trim)
