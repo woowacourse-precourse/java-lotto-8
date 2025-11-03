@@ -33,4 +33,10 @@ public class Lotto {
     public String getLottoNumbersToString() {
         return getSortedLottoNumbers().toString();
     }
+
+    public int countMatchingNumbers(List<Integer> winningNumbers) {
+        return (int) numbers.stream()
+                .filter(winningNumbers::contains)
+                .count();
+    }
 }

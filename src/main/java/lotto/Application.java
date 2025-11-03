@@ -15,8 +15,12 @@ public class Application {
         List<Integer> userInputLottoNumbers = readLottoNumber();
         int bonusNumber = readBonusNumber(userInputLottoNumbers);
         Lotto userLotto = new Lotto(userInputLottoNumbers);
+
+        WinLottery winLottery = new WinLottery();
+        int totalPrize = winLottery.getTotalPrize();
+        double profitRate = winLottery.getProfitRate(purchaseAmount);
     }
-    
+
     static void printLottos(List<Lotto> lottos) {
         for (Lotto l : lottos) {
             System.out.println(l.getLottoNumbersToString());
