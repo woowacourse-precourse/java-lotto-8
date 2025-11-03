@@ -1,14 +1,15 @@
 package lotto;
 
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+
 enum Messages {
     PURCHASEABLE_INPUT_MESSAGE("구입금액을 입력해 주세요."),
-    ANSWER_INPUT_MESSAGE("당첨 번호를 입력해 주세요.");
+    ANSWER_INPUT_MESSAGE("당첨 번호를 입력해 주세요."),
+    BONUS_INPUT_MESSAGE("보너스 번호를 입력해 주세요.");
 
     private final String description;
 
@@ -38,6 +39,9 @@ public class Application {
 
         // 당첨번호 입력받기
         Lotto lotto = new Lotto(getJackpotInput());
+
+        // 보너스 번호 입력받기
+        int bonusNum = lotto.addBonusNumbers(getBonusNumber());
 
     }
 
@@ -126,5 +130,23 @@ public class Application {
             throw new IllegalArgumentException("로또 번호는 1부터 45 사이여야 합니다.");
         }
     }
+
+    // 보너스 번호 입력받기
+    public static Integer getBonusNumber() {
+        printBonumInputMessage();
+        String input = camp.nextstep.edu.missionutils.Console.readLine().trim();
+        validateNumericInput(input);
+        int number = Integer.parseInt(input);
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("보너스 번호는 1부터 45 사이여야 합니다.");
+        }
+        return number;
+    }
+
+    // 보너스 번호입력 메시지 출력기능
+    public static void printBonumInputMessage(){
+        System.out.println(Messages.BONUS_INPUT_MESSAGE.getDescription());
+    }
+
 
 }

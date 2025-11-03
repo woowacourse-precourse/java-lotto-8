@@ -17,6 +17,10 @@ public class Lotto {
         validateRange(numbers);
     }
 
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
     private void validateSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("로또 번호는 6개여야 합니다.");
@@ -34,4 +38,22 @@ public class Lotto {
             throw new IllegalArgumentException("로또 번호는 1부터 45 사이여야 합니다.");
         }
     }
+
+    // 보너스 번호 생성
+    public int addBonusNumbers(int bonusNumber) {
+        validateBonusNumber(bonusNumber);
+        return bonusNumber;
+    }
+
+    // 보너스 번호 검증기능
+    private void validateBonusNumber(int bonusNumber) {
+        if (numbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+        if (bonusNumber < 1 || bonusNumber > 45) {
+            throw new IllegalArgumentException("보너스 번호는 1부터 45 사이여야 합니다.");
+        }
+    }
+
+
 }
