@@ -20,9 +20,8 @@ public class WinningLotto {
         validateDuplicate(winningLotto, bonusBall);
     }
 
-    public boolean isMatchBonusBall() {
-        List<Integer> winningNumbers = winningLotto.getNumbers();
-        return winningNumbers.contains(bonusBall.getNumber());
+    public boolean isMatchBonusBall(List<Integer> userNumbers) {
+        return userNumbers.contains(bonusBall.getNumber());
     }
 
     private void validateLottoNull(Lotto winningLotto) {

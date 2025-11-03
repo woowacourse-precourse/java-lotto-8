@@ -64,8 +64,9 @@ public class WinningLottoCalculator {
 
     private LottoRank determineLottoRank(LottoInfo lottoInfo, WinningLotto winningLotto) {
         Lotto winning = winningLotto.winningLotto;
-        int matchCount = countMatch(lottoInfo.lottoNumbers(), winning.getNumbers());
-        boolean matchBonus = winningLotto.isMatchBonusBall();
+        List<Integer> userLottoNumbers = lottoInfo.lottoNumbers();
+        int matchCount = countMatch(userLottoNumbers, winning.getNumbers());
+        boolean matchBonus = winningLotto.isMatchBonusBall(userLottoNumbers);
         return LottoRank.matchRank(matchCount, matchBonus);
     }
 
