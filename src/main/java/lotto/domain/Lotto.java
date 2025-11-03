@@ -51,7 +51,7 @@ public class Lotto {
         validateNumberRange(numbers);
     }
 
-    private boolean contains(int number) {
+    public boolean contains(int number) {
         return this.numbers.contains(number);
     }
 
