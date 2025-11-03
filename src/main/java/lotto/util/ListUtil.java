@@ -16,10 +16,10 @@ public class ListUtil {
     static public List<Integer> parsedNumbers(List<String> list) {
         return list.stream()
                 .map(number -> {
-                    if (NumberUtil.isNumerical(number)) {
-                        return Integer.parseInt(number);
+                    if (!NumberUtil.isNumerical(number)) {
+                        throw new IllegalArgumentException(NOT_NUMERIC_VALUE.getMessage());
                     }
-                    throw new IllegalArgumentException(NOT_NUMERIC_VALUE.getMessage());
+                    return Integer.parseInt(number);
                 }).toList();
     }
 }
