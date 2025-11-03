@@ -46,7 +46,6 @@ public class Validator {
 
     private Set<Integer> checkDuplicatesAndSize(String[] splitInputs) {
         Set<Integer> winningDigits = new HashSet<>();
-
         for (String splitInput : splitInputs) {
             Integer parseInt = Integer.parseInt(splitInput);
             if (winningDigits.contains(parseInt)) {
