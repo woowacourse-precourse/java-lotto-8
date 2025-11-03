@@ -17,4 +17,6 @@ public final class ErrorMessage {
 
     public static final String ERROR_NOT_A_NUMBER = "입력 값은 숫자여야 합니다.";
     public static final String ERROR_INVALID_WINNING_NUMBERS_FORMAT = "당첨 번호 입력 형식이 잘못되었습니다.";
+
+    public static final String ERROR_UNDEFINED_RANK = "정의되지 않은 당첨 등급입니다.";
 }
