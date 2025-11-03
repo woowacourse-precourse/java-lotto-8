@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -50,6 +51,69 @@ class ApplicationTest extends NsTest {
     void 예외_테스트() {
         assertSimpleTest(() -> {
             runException("1000j");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("구입 금액이 1000원 단위가 아니면 예외 발생")
+    @Test
+    void purchaseAmount_notUnit1000_then_throw() {
+        assertSimpleTest(() -> {
+            runException("1500");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("당첨 번호 입력에 숫자/콤마 외 문자가 있으면 예외 발생")
+    @Test
+    void prizeInput_containsInvalidChar_then_throw() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,a");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("당첨 번호가 범위(1~45) 밖이면 예외 발생")
+    @Test
+    void prizeNumber_outOfRange_then_throw() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,46");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("당첨 번호에 중복이 있으면 예외 발생")
+    @Test
+    void prizeNumber_duplicated_then_throw() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,5");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("보너스 번호가 숫자가 아니면 예외 발생")
+    @Test
+    void bonus_notDigit_then_throw() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6", "7j");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("보너스 번호가 범위(1~45) 밖이면 예외 발생")
+    @Test
+    void bonus_outOfRange_then_throw() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6", "46");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @DisplayName("보너스 번호가 당첨 번호와 중복이면 예외 발생")
+    @Test
+    void bonus_duplicatedWithPrize_then_throw() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6", "6");
             assertThat(output()).contains(ERROR_MESSAGE);
         });
     }
