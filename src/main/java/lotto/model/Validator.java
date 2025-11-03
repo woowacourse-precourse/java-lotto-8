@@ -20,7 +20,7 @@ public class Validator {
     public List<Integer> winningNumber(String winningNumber) {
         String[] split = canSeparate(winningNumber);
         List<Integer> digit = isAllDigit(split);
-        //isNotDuplicate(digit);
+        isNotDuplicate(digit);
 
         for (Integer number : digit) {
             isOverRange(number);
@@ -50,12 +50,12 @@ public class Validator {
         }
     }
 
-    /*private void isNotDuplicate(List<Integer> digit) {
+    private void isNotDuplicate(List<Integer> digit) {
         Set<Integer> deduplication = new HashSet<>(digit);
         if (digit.size() != deduplication.size()) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복된 값이 입력될 수 없습니다.");
         }
-    }*/
+    }
 
     private List<Integer> isAllDigit(String[] split) {
         return Arrays.stream(split)
