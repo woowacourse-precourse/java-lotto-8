@@ -7,6 +7,8 @@ import lotto.domain.model.Rank;
 import lotto.domain.result.LottoResult;
 import lotto.config.constants.OutputMessage;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 public class OutputView {
@@ -17,7 +19,10 @@ public class OutputView {
         System.out.printf(OutputMessage.OUTPUT_PURCHASED_LOTTOS + "\n", lottos.getCount());
 
         for (Lotto lotto : lottos.getLottos()) {
-            System.out.println(lotto.getNumbers());
+            List<Integer> numbers = lotto.getNumbers();
+            List<Integer> sortedNumbers = new java.util.ArrayList<>(numbers);
+            Collections.sort(sortedNumbers);
+            System.out.println(sortedNumbers);
         }
     }
 
