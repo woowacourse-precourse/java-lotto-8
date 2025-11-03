@@ -11,4 +11,7 @@ public final class ErrorMessage {
     public static final String ERROR_LOTTO_NUMBER_RANGE = "로또 번호는 1부터 45 사이의 숫자여야 합니다.";
 
     public static final String ERROR_BONUS_DUPLICATE = "보너스 번호는 당첨 번호와 중복될 수 없습니다.";
+
+    public static final String ERROR_PURCHASE_AMOUNT_POSITIVE = "구입 금액은 0보다 커야 합니다.";
+    public static final String ERROR_PURCHASE_AMOUNT_UNIT = "구입 금액은 로또 금액(" + LottoConstants.LOTTO_PRICE + "원) 단위여야 합니다.";
 }
