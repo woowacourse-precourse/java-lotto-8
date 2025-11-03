@@ -1,5 +1,6 @@
 package lotto;
 
+import java.util.Collections;
 import java.util.List;
 
 public class Lotto {
@@ -33,5 +34,29 @@ public class Lotto {
                 .anyMatch(number -> number < 1 || number > 45);
     }
 
-    // TODO: 추가 기능 구현
+    // --- 추가된 기능 ---
+
+    /**
+     * 로또 번호를 오름차순으로 정렬된 새 리스트로 반환합니다.
+     *
+     * @return 정렬된 로또 번호 리스트
+     */
+    public List<Integer> getSortedNumbers() {
+        // 원본 리스트(this.numbers)는 final이므로 수정하지 않고,
+        // 정렬된 새 리스트를 생성하여 반환합니다.
+        List<Integer> sortedList = numbers.stream()
+                .sorted()
+                .toList();
+        return Collections.unmodifiableList(sortedList);
+    }
+
+    /**
+     * 이 로또가 특정 번호를 포함하는지 확인합니다.
+     *
+     * @param number 확인할 번호
+     * @return 포함 여부 (true/false)
+     */
+    public boolean containsNumber(int number) {
+        return numbers.contains(number);
+    }
 }
