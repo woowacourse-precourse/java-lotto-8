@@ -5,10 +5,13 @@ import java.util.List;
 import java.util.Map;
 
 public class WinningResult {
+    private static final int LOTTO_PRICE = 1000;
     private final Map<WinningRank, Integer> rankCount;
+    private final int purchaseAmount;
 
-    public WinningResult(List<Lotto> lottos, Lotto winningLotto, int bonusNumber) {
+    public WinningResult(List<Lotto> lottos, Lotto winningLotto, int bonusNumber, int purchaseAmount) {
         this.rankCount = calculateRankCount(lottos, winningLotto, bonusNumber);
+        this.purchaseAmount = purchaseAmount;
     }
 
     private Map<WinningRank, Integer> calculateRankCount(List<Lotto> lottos, Lotto winningLotto, int bonusNumber) {
@@ -44,6 +47,14 @@ public class WinningResult {
             totalPrize += rank.getPrize() * rankCount.get(rank);
         }
         return totalPrize;
+    }
+
+    public double calculateReturnRate() {
+        if (purchaseAmount == 0) {
+            return 0.0;
+        }
+        int totalPrize = calculateTotalPrize();
+        return Math.round((double) totalPrize / purchaseAmount * 10000.0) / 100.0;
     }
 }
 
