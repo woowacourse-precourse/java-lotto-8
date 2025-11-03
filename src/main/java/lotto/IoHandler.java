@@ -2,7 +2,6 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
-import java.util.Map;
 
 public class IoHandler {
     public static int getMoney(){
@@ -11,11 +10,11 @@ public class IoHandler {
         try {
             int money = Integer.parseInt(input);
             if (money % 1000 != 0) {
-                throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+                throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다. 다시 시도해주세요.");
             }
             return money;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.");
+            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다. 다시 시도해주세요.");
         }
     }
 
@@ -37,11 +36,11 @@ public class IoHandler {
         try {
             int number = Integer.parseInt(input);
             if (number < 1 || number > 45) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다. 다시 시도해주세요.");
             }
             return number;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.");
+            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다. 다시 시도해주세요.");
         }
     }
 }

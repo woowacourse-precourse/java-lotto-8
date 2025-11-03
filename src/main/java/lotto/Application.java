@@ -1,7 +1,52 @@
 package lotto;
 
 public class Application {
+    private static final int MAX_ERROR = 3;
+    private static int errorCounts = 0;
+
+    private static void handleInputError(IllegalArgumentException e) {
+        errorCounts++;
+        System.out.println(e.getMessage());
+
+        if (errorCounts >= MAX_ERROR) {
+            System.out.println("[ERROR] 입력 오류가 3회 발생하여 프로그램을 종료합니다.");
+            throw e;
+        }
+    }
+
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        int money = 0;
+        String winningNumbers = null;
+        int bonusNumber = 0;
+
+        /// 구입 금액 입력
+        while (true) {
+            try {
+                money = IoHandler.getMoney();
+                break;
+            } catch (IllegalArgumentException e) {
+                handleInputError(e);
+            }
+        }
+
+        /// 당첨 번호 입력
+        while(true){
+            try {
+                winningNumbers = IoHandler.readWinningNumbers();
+                break;
+            } catch (IllegalArgumentException e) {
+                handleInputError(e);
+            }
+        }
+
+        /// 보너스 번호 입력
+        while(true){
+            try {
+                bonusNumber = IoHandler.readBonusWinningNumber();
+                break;
+            } catch (IllegalArgumentException e) {
+                handleInputError(e);
+            }
+        }
     }
 }
