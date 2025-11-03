@@ -1,12 +1,8 @@
 package lotto.service;
 
-import static lotto.constants.LottoConstant.LOTTO_NUMBER_COUNT;
-import static lotto.constants.LottoConstant.MAXIMUM_NUMBER;
-import static lotto.constants.LottoConstant.MINIMUM_NUMBER;
 import static lotto.exception.LottoErrorMessage.INVALID_UNIT_OF_MONEY;
 import static lotto.exception.LottoErrorMessage.TOO_LITTLE_MONEY;
 
-import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
 import lotto.model.Lotto;
@@ -18,8 +14,7 @@ public class LottoService {
 
         List<Lotto> lottos = new ArrayList<>();
         for (int ticket = 0; ticket < tickets; ticket++) {
-            Lotto lotto = getRandomOne();
-            lotto.sort();
+            Lotto lotto = Lotto.ofRandomNumbers();
             lottos.add(lotto);
         }
         return lottos;
@@ -37,11 +32,5 @@ public class LottoService {
         if (money % 1000 > 0) {
             throw new IllegalArgumentException(INVALID_UNIT_OF_MONEY.getMessage());
         }
-    }
-
-    private Lotto getRandomOne() {
-        List<Integer> randomNumbers = Randoms.pickUniqueNumbersInRange(
-                MINIMUM_NUMBER, MAXIMUM_NUMBER, LOTTO_NUMBER_COUNT);
-        return new Lotto(new ArrayList<>(randomNumbers));
     }
 }
