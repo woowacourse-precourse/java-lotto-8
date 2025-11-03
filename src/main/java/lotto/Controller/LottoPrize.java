@@ -8,6 +8,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static lotto.Controller.PrintController.printDraw;
+
 
 public class LottoPrize {
     private static int Bonus = LottoNumber.getBonusNumber();
@@ -18,6 +20,7 @@ public class LottoPrize {
         for (int row = 0; row < LottoNumbers.length; row++) {
             DrawPrize(lotto, row);
         }
+        printDraw(prizes);
     }
 
     private static void DrawPrize(Lotto lotto, int row) {
