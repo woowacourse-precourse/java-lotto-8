@@ -4,22 +4,53 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
+    private static final String ERROR_TAG = "[ERROR]";
+
+    private static final int LOTTO_SIZE = 6;
+    private static final int START_NUMBER = 1;
+    private static final List<Integer> TOO_MANY_NUMBERS = range(START_NUMBER, LOTTO_SIZE + 1);
+    private static final List<Integer> TOO_FEW_NUMBERS = range(START_NUMBER, LOTTO_SIZE - 1);
+    private static final List<Integer> DUPLICATE_NUMBERS = List.of(1, 2, 3, 4, 5, 5);
+    private static final List<Integer> VALID_NUMBERS = range(START_NUMBER, LOTTO_SIZE);
+
     @Test
-    void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
-        assertThatThrownBy(() -> Lotto.of(List.of(1, 2, 3, 4, 5, 6, 7)))
-                .isInstanceOf(IllegalArgumentException.class);
+    @DisplayName("정상 로또 생성")
+    void lottoNormal() {
+        Lotto lotto = Lotto.of(VALID_NUMBERS);
+        assertThat(lotto).isEqualTo(Lotto.of(VALID_NUMBERS));
     }
 
-    @DisplayName("로또 번호에 중복된 숫자가 있으면 예외가 발생한다.")
     @Test
-    void 로또_번호에_중복된_숫자가_있으면_예외가_발생한다() {
-        assertThatThrownBy(() -> Lotto.of(List.of(1, 2, 3, 4, 5, 5)))
-                .isInstanceOf(IllegalArgumentException.class);
+    @DisplayName("로또 번호 개수가 6개를 초과하면 예외 발생")
+    void lottoSizeOver() {
+        assertLottoException(TOO_MANY_NUMBERS);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    @DisplayName("로또 번호 개수가 6개 미만이면 예외 발생")
+    void lottoSizeUnder() {
+        assertLottoException(TOO_FEW_NUMBERS);
+    }
+
+    @Test
+    @DisplayName("로또 번호 중복이 있으면 예외 발생")
+    void lottoDuplicate() {
+        assertLottoException(DUPLICATE_NUMBERS);
+    }
+
+    private static List<Integer> range(int start, int end) {
+        return IntStream.rangeClosed(start, end).boxed().toList();
+    }
+
+    private void assertLottoException(List<Integer> numbers) {
+        assertThatThrownBy(() -> Lotto.of(numbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageStartingWith(ERROR_TAG);
+    }
 }
