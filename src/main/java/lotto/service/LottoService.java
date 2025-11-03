@@ -24,8 +24,7 @@ public class LottoService {
         return lottos;
     }
 
-    public Lotto createLotto(List<Integer> numbers, int bonus) {
-        validateLotto(numbers, bonus);
+    public Lotto createLotto(List<Integer> numbers) {
         return new Lotto(numbers);
     }
 
@@ -34,8 +33,19 @@ public class LottoService {
         return amount / Constant.MIN_AMOUNT;
     }
 
-    private Lotto createLotto(List<Integer> numbers) {
-        return new Lotto(numbers);
+    public void validateBonus(Lotto lotto, int bonus) {
+        validator.checkDuplication(lotto.sort(), bonus);
+        validator.checkBallNumber(bonus);
+    }
+
+    public void validateAmount(int amount) {
+        validator.checkAmountUnits(amount);
+        validator.checkSizeOfAmount(amount);
+    }
+
+    public void validateLotto(List<Integer> numbers) {
+        validator.checkBallCount(numbers);
+        validator.checkBallNumber(numbers);
     }
 
     private List<Integer> pickNumbers() {
@@ -43,15 +53,5 @@ public class LottoService {
                 Constant.BALL_COUNT);
     }
 
-    private void validateAmount(int amount) {
-        validator.checkAmountUnits(amount);
-        validator.checkSizeOfAmount(amount);
-    }
 
-    private void validateLotto(List<Integer> numbers, int bonus) {
-        validator.checkBallCount(numbers);
-        validator.checkDuplication(numbers, bonus);
-        validator.checkBallNumber(numbers);
-        validator.checkBallNumber(bonus);
-    }
 }
