@@ -29,7 +29,7 @@
 - [x] **LottoRank**
   - [x] 당첨 랭크별 데이터를 이넘으로 관리한다.
   - [x] `valueOf(int matchCount, boolean bonusMatch)`: LottoRank를 결정한다.
-- [ ] I/O
+- [x] I/O
   - [x] `구입금액을 입력해 주세요.`
   - [x] `%d개를 구매했습니다.`
   - [x] `[8, 21, 23, 41, 42, 43]`

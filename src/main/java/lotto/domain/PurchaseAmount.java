@@ -27,7 +27,7 @@ public class PurchaseAmount {
             number,
             MIN_AMOUNT,
             MAX_AMOUNT,
-            ErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE.getMessage(MIN_AMOUNT, MAX_AMOUNT)
+            ErrorMessage.PURCHASE_AMOUNT_INVALID.getMessage(PRICE_OF_A_LOTTO_TICKET)
         );
         Validator.validateDivisible(
             number,

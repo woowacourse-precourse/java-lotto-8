@@ -7,10 +7,13 @@ public enum ErrorMessage {
 
     INPUT_IS_EMPTY("입력값이 비어있습니다."),
     INPUT_NOT_A_NUMBER("입력 형식이 올바르지 않습니다."),
+    INPUT_NOT_A_INT("잘못된 입력 입니다."),
 
     DIVISION_BY_ZERO("0으로 나눌 수 없습니다."),
     PURCHASE_AMOUNT_INVALID("구매 금액은 %d원 단위여야 합니다.");
 
+
+    private static final String PREFIX = "[ERROR] ";
     private final String message;
 
     ErrorMessage(String message) {
@@ -18,11 +21,11 @@ public enum ErrorMessage {
     }
 
     public String getMessage() {
-        return message;
+        return PREFIX + message;
     }
 
     public String getMessage(Object... args) {
-        return String.format(message, args);
+        return PREFIX + String.format(message, args);
     }
 }
 

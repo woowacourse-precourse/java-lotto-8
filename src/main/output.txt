@@ -1,0 +1,719 @@
+```
+_r.sh
+java
+output.txt
+
+./java:
+lotto
+
+./java/lotto:
+Application.java
+controller
+domain
+util
+view
+
+./java/lotto/controller:
+LottoController.java
+
+./java/lotto/domain:
+BonusNumber.java
+Lotto.java
+LottoGenerator.java
+LottoRank.java
+LottoResults.java
+PurchaseAmount.java
+PurchasedLottoes.java
+WinningLotto.java
+
+./java/lotto/util:
+ErrorMessage.java
+NumberGenerator.java
+Parser.java
+Validator.java
+
+./java/lotto/view:
+Input.java
+Output.java
+```
+
+```
+./java/lotto/Application.java
+
+package lotto;
+
+import lotto.controller.LottoController;
+
+public class Application {
+    public static void main(String[] args) {
+        LottoController.run();
+    }
+}
+
+
+```
+
+```
+./java/lotto/util/Parser.java
+
+package lotto.util;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Parser {
+    private static final String DELIMTER = ",";
+
+    private Parser() {}
+
+    public static int parseInteger(String rawInput) {
+        int amount;
+        try {
+            amount = Integer.parseInt(rawInput);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE.getMessage(
+                    1, 45));
+        }
+        return amount;
+    }
+
+    public static List<Integer> parseNumbers(String rawInput) {
+        String[] parts = rawInput.split(DELIMTER);
+        List<Integer> numbers = new ArrayList<>();
+
+        for (String part : parts) {
+            try {
+                numbers.add(Integer.parseInt(part.trim()));
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(ErrorMessage.INPUT_NOT_A_NUMBER.getMessage());
+            }
+        }
+        return numbers;
+    }
+}
+
+```
+
+```
+./java/lotto/util/NumberGenerator.java
+
+package lotto.util;
+
+import java.util.List;
+import camp.nextstep.edu.missionutils.Randoms;
+
+public class NumberGenerator {
+    private final static int START_RANDOM_NUMBER = 45;
+    private final static int END_RANDOM_NUMBER = 1;
+    private final static int NUMBER_LEN = 6;
+
+    private NumberGenerator() {}
+
+    public static List<Integer> getRandomNumbers() {
+        return Randoms.pickUniqueNumbersInRange(START_RANDOM_NUMBER, END_RANDOM_NUMBER, NUMBER_LEN);
+    }
+}
+
+```
+
+```
+./java/lotto/util/Validator.java
+
+package lotto.util;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
+public class Validator {
+    private Validator() {}
+
+    public static void validateSize (int currentSize, int expectedSize, String errorMessage) {
+        if (currentSize != expectedSize) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+
+    public static void validateStringEmpty(String value, String errorMessage) {
+        if (Objects.isNull(value) || value.isBlank()) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+
+    public static void validateDuplicates(List<Integer> numbers, String errorMessage) {
+        Set<Integer> uniqueNumbers = new HashSet<>(numbers);
+        if (uniqueNumbers.size() != numbers.size()) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+
+    public static void validateStringDigit(String value, String errorMessage) {
+        if (!value.chars().allMatch(Character::isDigit))
+            throw new IllegalArgumentException(errorMessage);
+    }
+
+    public static void validateDivisible(int dividend, int divisor, String errorMessage) {
+        if (divisor == 0) {
+            throw new IllegalArgumentException(ErrorMessage.DIVISION_BY_ZERO.getMessage());
+        }
+        if (dividend % divisor > 0) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+
+    public static void validateNumberRange(int number, int min, int max, String errorMessage) {
+        if (number < min || number > max) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+}
+
+```
+
+```
+./java/lotto/util/ErrorMessage.java
+
+package lotto.util;
+
+public enum ErrorMessage {
+    LOTTO_SIZE_INVALID("로또 번호는 %d개여야 합니다."),
+    LOTTO_NUMBER_OUT_OF_RANGE("로또 번호는 %d와 %d 사이여야 합니다."),
+    LOTTO_NUMBER_DUPLICATE("로또 번호에 중복된 숫자가 있습니다."),
+
+    INPUT_IS_EMPTY("입력값이 비어있습니다."),
+    INPUT_NOT_A_NUMBER("입력 형식이 올바르지 않습니다."),
+    INPUT_NOT_A_INT("잘못된 입력 입니다."),
+
+    DIVISION_BY_ZERO("0으로 나눌 수 없습니다."),
+    PURCHASE_AMOUNT_INVALID("구매 금액은 %d원 단위여야 합니다.");
+
+
+    private static final String PREFIX = "[ERROR] ";
+    private final String message;
+
+    ErrorMessage(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return PREFIX + message;
+    }
+
+    public String getMessage(Object... args) {
+        return PREFIX + String.format(message, args);
+    }
+}
+
+
+```
+
+```
+./java/lotto/controller/LottoController.java
+
+package lotto.controller;
+
+import java.util.ArrayList;
+import java.util.List;
+import lotto.domain.Lotto;
+import lotto.domain.LottoGenerator;
+import lotto.domain.LottoResults;
+import lotto.domain.PurchaseAmount;
+import lotto.domain.PurchasedLottoes;
+import lotto.domain.WinningLotto;
+import lotto.util.Parser;
+import lotto.view.Input;
+import lotto.view.Output;
+
+public class LottoController {
+    private LottoController() {}
+
+    public static void run() {
+        String userInput = Input.readPurchaseAmount();
+        int rawAmount = Parser.parseInteger(userInput);
+        PurchaseAmount amount = PurchaseAmount.from(rawAmount);
+        Output.printPurchaseConfirmation(amount.getLottoCount());
+
+        List<List<Integer>> numberLists = LottoGenerator.getLottoTickets(amount.getLottoCount());
+        List<Lotto> lottoes = new ArrayList<>();
+        for (List<Integer> numbers : numberLists) {
+            Lotto lotto = new Lotto(numbers);
+            lottoes.add(lotto);
+        }
+        PurchasedLottoes purchasedLottes = PurchasedLottoes.from(lottoes);
+        System.out.println(purchasedLottes.toString());
+
+        String userWinningNumbersInput = Input.readWinningNumbers();
+        List<Integer> userWinningNumbers = Parser.parseNumbers(userWinningNumbersInput);
+        String userBonusNumberInput = Input.readBonusNumber();
+        Integer userBonusNumber = Parser.parseInteger(userBonusNumberInput);
+        WinningLotto winningLotto = WinningLotto.from(userWinningNumbers, userBonusNumber);
+
+        LottoResults lottoResults = purchasedLottes.checkResults(winningLotto);
+        double profitRate = lottoResults.calculateProfitRate(rawAmount);
+
+        Output.printWinningStatistics(lottoResults);
+        Output.printTotalReturnRate(profitRate);
+    }
+}
+
+```
+
+```
+./java/lotto/view/Output.java
+
+package lotto.view;
+
+import java.util.List;
+import java.util.Map;
+import lotto.domain.LottoRank;
+import lotto.domain.LottoResults;
+
+public class Output {
+    private static final String CONFIRM_PURCHASE_MESSAGE = "\n%d개를 구매했습니다.";
+    private static final String RESULTS_HEADER = "\n당첨 통계";
+    private static final String SEPARATOR = "---";
+    private static final String RESULT_FORMAT = "%d개 일치 (%,d원) - %d개";
+    private static final String RESULT_BONUS_FORMAT = "%d개 일치, 보너스 볼 일치 (%,d원) - %d개";
+    private static final String TOTAL_RETURN_RATE_MESSAGE = "총 수익률은 %.1f%%입니다.";
+    private static final String ERROR_PREFIX = "[ERROR] ";
+
+    private Output() { }
+
+    public static void printPurchaseConfirmation(int count) {
+        System.out.println(String.format(CONFIRM_PURCHASE_MESSAGE, count));
+    }
+
+    public static void printLottoTickets(List<List<Integer>> tickets) {
+        for (List<Integer> ticket : tickets) {
+            System.out.println(ticket);
+        }
+    }
+
+     public static void printWinningStatistics(LottoResults lottoResults) {
+         System.out.println(RESULTS_HEADER);
+         System.out.println(SEPARATOR);
+
+         Map<LottoRank, Integer> results = lottoResults.getResults();
+         LottoRank[] ranks = {LottoRank.FIFTH, LottoRank.FOURTH, LottoRank.THIRD, LottoRank.SECOND, LottoRank.FRIST};
+
+         for (LottoRank rank : ranks) {
+             if (rank == LottoRank.SECOND) {
+                 System.out.println(String.format(RESULT_BONUS_FORMAT, rank.getMatchCount(), rank.getPrizeMoney(),
+                        results.getOrDefault(rank, 0)));
+             }
+             else if (rank != LottoRank.MISS) {
+                 System.out.println(String.format(
+                         RESULT_FORMAT,
+                         rank.getMatchCount(),
+                         rank.getPrizeMoney(),
+                         results.getOrDefault(rank, 0)));
+             }
+         }
+     }
+
+     public static void printTotalReturnRate(Double rate) {
+         System.out.println(String.format(TOTAL_RETURN_RATE_MESSAGE, rate));
+     }
+
+
+
+
+
+
+
+    public static void printErrorMessage(String message) {
+        System.out.println(ERROR_PREFIX + message);
+    }
+}
+```
+
+```
+./java/lotto/view/Input.java
+
+package lotto.view;
+
+import camp.nextstep.edu.missionutils.Console;
+
+public class Input {
+    private static final String PROMPT_PURCHASE_AMOUNT = "구입금액을 입력해 주세요.";
+    private static final String PROMPT_WINNING_NUMBERS = "\n당첨 번호를 입력해 주세요.";
+    private static final String PROMPT_BONUS_NUMBER = "\n보너스 번호를 입력해 주세요.";
+
+    private Input() {}
+
+    public static String readPurchaseAmount() {
+        System.out.println(PROMPT_PURCHASE_AMOUNT);
+        return Console.readLine();
+    }
+
+    public static String readWinningNumbers() {
+        System.out.println(PROMPT_WINNING_NUMBERS);
+        return Console.readLine();
+    }
+
+    public static String readBonusNumber() {
+        System.out.println(PROMPT_BONUS_NUMBER);
+        return Console.readLine();
+    }
+}
+```
+
+```
+./java/lotto/domain/LottoRank.java
+
+package lotto.domain;
+
+import java.util.Arrays;
+
+public enum LottoRank {
+    // (일치 갯수 , 보너스 필요 여부, 당첨금)
+    FRIST(6, false, 2_000_000_000L),
+    SECOND(5, true, 30_000_000L),
+    THIRD(5, false, 1_500_000L),
+    FOURTH(4, false, 50_000L),
+    FIFTH(3, false, 5_000L),
+    MISS(0, false, 0L);
+
+    private final int matchCount;
+    private final boolean needsBonus;
+    private final long prizeMoney;
+
+    LottoRank(int matchCount, boolean needsBonus, long prizeMoney) {
+        this.matchCount = matchCount;
+        this.needsBonus = needsBonus;
+        this.prizeMoney = prizeMoney;
+    }
+
+    public int getMatchCount() {
+        return matchCount;
+    }
+
+    public long getPrizeMoney() {
+        return prizeMoney;
+    }
+
+    public boolean getNeedsBonus() {
+        return needsBonus;
+    }
+
+    public static LottoRank valueOf(int matchCount, boolean bonusMatch) {
+        if (matchCount == SECOND.getMatchCount() && bonusMatch) {
+            return SECOND;
+        }
+        for (LottoRank rank : LottoRank.values()) {
+            if (rank.matchCount == matchCount && !rank.needsBonus) {
+                return rank;
+            }
+        }
+        return MISS;
+    }
+}
+
+```
+
+```
+./java/lotto/domain/PurchaseAmount.java
+
+package lotto.domain;
+
+import lotto.util.Validator;
+import lotto.util.ErrorMessage;
+
+public class PurchaseAmount {
+    private static final int PRICE_OF_A_LOTTO_TICKET = 1000;
+    private static final int MIN_AMOUNT = 1000;
+    private static final int MAX_AMOUNT = Integer.MAX_VALUE;
+    private final int amount; // 금액
+
+    private PurchaseAmount(int number) {
+        validate(number);
+        this.amount = number;
+    }
+
+    public static PurchaseAmount from(int number) {
+        return new PurchaseAmount(number);
+    }
+
+    public int getLottoCount() {
+        return this.amount / PRICE_OF_A_LOTTO_TICKET;
+    }
+
+    private static void validate(int number) {
+        Validator.validateNumberRange(
+            number,
+            MIN_AMOUNT,
+            MAX_AMOUNT,
+            ErrorMessage.PURCHASE_AMOUNT_INVALID.getMessage(PRICE_OF_A_LOTTO_TICKET)
+        );
+        Validator.validateDivisible(
+            number,
+            PRICE_OF_A_LOTTO_TICKET,
+            ErrorMessage.PURCHASE_AMOUNT_INVALID.getMessage(PRICE_OF_A_LOTTO_TICKET)
+        );
+    }
+}
+
+```
+
+```
+./java/lotto/domain/PurchasedLottoes.java
+
+package lotto.domain;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import lotto.util.ErrorMessage;
+import java.util.stream.Collectors;
+
+public class PurchasedLottoes {
+    private final List<Lotto> lottoes;
+
+    private PurchasedLottoes(List<Lotto> lottoes) {
+        validate(lottoes);
+        this.lottoes = Collections.unmodifiableList(new ArrayList<>(lottoes));
+    }
+
+    public static PurchasedLottoes from(List<Lotto> lottoes) {
+        return new PurchasedLottoes(lottoes);
+    }
+
+    private static void validate(List<Lotto> lottoes) {
+        if (lottoes == null || lottoes.isEmpty()) {
+            throw new IllegalArgumentException(ErrorMessage.INPUT_IS_EMPTY.getMessage());
+        }
+    }
+
+    public List<Lotto> getLottoes() {
+        return this.lottoes;
+    }
+
+    public LottoResults checkResults(WinningLotto winningLotto) {
+        Map<LottoRank, Integer> stats = new EnumMap<>(LottoRank.class);
+        for (Lotto lotto : this.lottoes) {
+            LottoRank rank = winningLotto.calculateRank(lotto);
+            stats.put(rank, stats.getOrDefault(rank, 0) + 1);
+        }
+        return new LottoResults(stats);
+    }
+
+    @Override
+    public String toString() {
+        return lottoes.stream()
+            .map(Lotto::toString)
+            .collect(Collectors.joining("\n"));
+    }
+}
+
+```
+
+```
+./java/lotto/domain/LottoResults.java
+
+package lotto.domain;
+
+import java.util.Map;
+
+public class LottoResults {
+    private final Map<LottoRank, Integer> results;
+
+    public LottoResults(Map<LottoRank, Integer> results) {
+        this.results = results;
+    }
+
+    public long calculateTotalPrize() {
+        long totalPrize = 0;
+
+        for (Map.Entry<LottoRank, Integer> entry : results.entrySet()) {
+            LottoRank rank = entry.getKey();
+            int count = entry.getValue();
+            totalPrize += (long) rank.getPrizeMoney() * count;
+        }
+        return totalPrize;
+    }
+
+    public double calculateProfitRate(int amount) {
+        long totalPrize = this.calculateTotalPrize();
+        if (amount == 0) {
+            return 0.0;
+        }
+        return (double) totalPrize / amount * 100.0;
+    }
+
+    public Map<LottoRank, Integer> getResults() {
+        return results;
+    }
+}
+
+```
+
+```
+./java/lotto/domain/BonusNumber.java
+
+package lotto.domain;
+
+import java.util.List;
+import lotto.util.ErrorMessage;
+import lotto.util.Validator;
+
+public class BonusNumber {
+    private final static int MIN_LOTTO_NUMBER = 1;
+    private final static int MAX_LOTTO_NUMBER = 45;
+    private final Integer number;
+
+    public BonusNumber(Integer number) {
+        validate(number);
+        this.number = number;
+    }
+
+    private void validate(Integer number) {
+        Validator.validateNumberRange(
+            number,
+            MIN_LOTTO_NUMBER,
+            MAX_LOTTO_NUMBER,
+                ErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE.getMessage(MIN_LOTTO_NUMBER, MAX_LOTTO_NUMBER)
+        );
+    }
+
+    public Integer getNumber() {
+        return this.number;
+    }
+}
+
+```
+
+```
+./java/lotto/domain/LottoGenerator.java
+
+package lotto.domain;
+
+import java.util.ArrayList;
+import java.util.List;
+import camp.nextstep.edu.missionutils.Randoms;
+
+public class LottoGenerator {
+    private final static int START_RANDOM_NUMBER = 1;
+    private final static int END_RANDOM_NUMBER = 45;
+    private final static int NUMBER_LEN = 6;
+
+    private LottoGenerator() {}
+
+    private static List<Integer> getRandomNumbers() {
+        return Randoms.pickUniqueNumbersInRange(START_RANDOM_NUMBER, END_RANDOM_NUMBER, NUMBER_LEN);
+    }
+
+    public static List<List<Integer>> getLottoTickets(int count) {
+        List<List<Integer>> lottoTickets = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            List<Integer> randomNumbers = getRandomNumbers();
+            lottoTickets.add(randomNumbers);
+        }
+        return lottoTickets;
+    }
+}
+
+```
+
+```
+./java/lotto/domain/Lotto.java
+
+package lotto.domain;
+
+import java.util.List;
+import java.util.stream.Collectors;
+import lotto.util.ErrorMessage;
+import lotto.util.Validator;
+
+public class Lotto {
+    private final static int LOTTO_SIZE = 6;
+    private final static int MIN_LOTTO_NUMBER = 1;
+    private final static int MAX_LOTTO_NUMBER = 45;
+    private final List<Integer> numbers;
+
+    public Lotto(List<Integer> numbers) {
+        validate(numbers);
+        this.numbers = numbers.stream().sorted().collect(Collectors.toList());
+    }
+
+    private void validate(List<Integer> numbers) {
+        Validator.validateSize(numbers.size(),
+            LOTTO_SIZE,
+            ErrorMessage.LOTTO_SIZE_INVALID.getMessage(LOTTO_SIZE)
+        );
+
+        Validator.validateDuplicates(
+            numbers,
+            ErrorMessage.LOTTO_NUMBER_DUPLICATE.getMessage()
+        );
+
+        for (Integer number : numbers) {
+            Validator.validateNumberRange(
+                number,
+                MIN_LOTTO_NUMBER,
+                MAX_LOTTO_NUMBER,
+                ErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE
+                    .getMessage(MIN_LOTTO_NUMBER, MAX_LOTTO_NUMBER)
+            );
+        }
+    }
+
+    public boolean isInNumbers(int number) {
+        return numbers.contains(number);
+    }
+
+    public int countMatched(Lotto other) {
+        int matches = 0;
+        for (Integer number : numbers) {
+            if (isInNumbers(number)) {
+                matches++;
+            }
+        }
+        return matches;
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
+    }
+}
+
+```
+
+```
+./java/lotto/domain/WinningLotto.java
+
+package lotto.domain;
+
+import java.util.List;
+import camp.nextstep.edu.missionutils.Randoms;
+
+public class WinningLotto {
+    private static final int MAX_LOTTO_NUMBER = 45;
+    private static final int MIN_LOTTO_NUMBER = 1;
+    private static final int RANDOM_NUMBER_LEN = 7;
+    private static final int LOTTO_NUMBER_LEN = 6;
+
+    Lotto winningLotto;
+    BonusNumber bonusNumber;
+
+    private WinningLotto(List<Integer> winningLotto, int bonusNumber) {
+        this.winningLotto = new Lotto(winningLotto);
+        this.bonusNumber = new BonusNumber(bonusNumber);
+    }
+
+    public static WinningLotto from(List<Integer> winningLotto, int bonusNumber) {
+        return new WinningLotto(winningLotto, bonusNumber);
+    }
+
+    public LottoRank calculateRank(Lotto userTicket) {
+        int matchCount = userTicket.countMatched(this.winningLotto);
+        boolean hasBonus = userTicket.isInNumbers(this.bonusNumber.getNumber()); // getter 가정
+        return LottoRank.valueOf(matchCount, hasBonus);
+    }
+}
+
+```
+

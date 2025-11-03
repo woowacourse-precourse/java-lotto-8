@@ -36,7 +36,7 @@ public class Validator {
         if (divisor == 0) {
             throw new IllegalArgumentException(ErrorMessage.DIVISION_BY_ZERO.getMessage());
         }
-        if (dividend / divisor > 0) {
+        if (dividend % divisor > 0) {
             throw new IllegalArgumentException(errorMessage);
         }
     }

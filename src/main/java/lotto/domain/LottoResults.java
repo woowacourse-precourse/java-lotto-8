@@ -27,4 +27,8 @@ public class LottoResults {
         }
         return (double) totalPrize / amount * 100.0;
     }
+
+    public Map<LottoRank, Integer> getResults() {
+        return results;
+    }
 }

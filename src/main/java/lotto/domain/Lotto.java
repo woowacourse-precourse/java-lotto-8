@@ -44,11 +44,16 @@ public class Lotto {
 
     public int countMatched(Lotto other) {
         int matches = 0;
-        for (int i = 0; i < LOTTO_SIZE; i++) {
-            if (isInNumbers(i)) {
+        for (Integer number : numbers) {
+            if (other.isInNumbers(number)) {
                 matches++;
             }
         }
         return matches;
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
     }
 }

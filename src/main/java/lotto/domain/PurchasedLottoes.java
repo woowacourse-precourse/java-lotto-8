@@ -6,6 +6,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import lotto.util.ErrorMessage;
+import java.util.stream.Collectors;
 
 public class PurchasedLottoes {
     private final List<Lotto> lottoes;
@@ -36,5 +37,12 @@ public class PurchasedLottoes {
             stats.put(rank, stats.getOrDefault(rank, 0) + 1);
         }
         return new LottoResults(stats);
+    }
+
+    @Override
+    public String toString() {
+        return lottoes.stream()
+            .map(Lotto::toString)
+            .collect(Collectors.joining("\n"));
     }
 }
