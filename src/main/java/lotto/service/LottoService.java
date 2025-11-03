@@ -41,6 +41,23 @@ public class LottoService {
         List<Integer> winnerNumbers = parseWinnerNumbers(winnerNumbersInput);
         return new Lotto(winnerNumbers);
     }
+
+    public int createBonusNumber(String bonusNumberInput) {
+        int bonusNumber = validateBonusNumber(bonusNumberInput);
+        if (bonusNumber < LottoConfig.MIN_NUMBER || bonusNumber > LottoConfig.MAX_NUMBER) {
+            throw new IllegalArgumentException(
+                    "[ERROR] 보너스 번호 범위 " + LottoConfig.MIN_NUMBER + " ~ " + LottoConfig.MAX_NUMBER + "를 벗어났습니다."
+            );
+        }
+        return bonusNumber;
+    }
+
+    public void validateBonusNumberDuplication(Lotto winnerNumbers, int bonusNumber) {
+        if (winnerNumbers.getNumbers().contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
+
     private List<Integer> generateLottoNumbers() {
         return Randoms.pickUniqueNumbersInRange(LottoConfig.MIN_NUMBER, LottoConfig.MAX_NUMBER, LottoConfig.SIZE);
     }
@@ -53,6 +70,14 @@ public class LottoService {
                     .toList();
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자만 입력해야 합니다.");
+        }
+    }
+
+    private int validateBonusNumber(String bonusNumberInput) {
+        try {
+            return Integer.parseInt(bonusNumberInput);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자만 입력해야 합니다.");
         }
     }
 }

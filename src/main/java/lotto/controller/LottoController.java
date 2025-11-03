@@ -23,6 +23,7 @@ public class LottoController {
         outputView.writeLottos(lottos);
 
         Lotto winnerNumbers = createWinnerNumbersWithRetry();
+        int bonusNumber = createBonusNumberWithRetry(winnerNumbers);
     }
 
     private int readMoneyWithRetry() {
@@ -51,6 +52,20 @@ public class LottoController {
             try {
                 String winnerNumbersInput = inputView.readWinnerNumbers();
                 return lottoService.createWinnerNumbers(winnerNumbersInput);
+            } catch (IllegalArgumentException e) {
+                outputView.writeError(e.getMessage());
+            }
+        }
+    }
+
+    private int createBonusNumberWithRetry(Lotto winnerNumbers) {
+        while (true) {
+            try {
+                String bonusNumberInput = inputView.readBonusNumber();
+                int bonusNumber = lottoService.createBonusNumber(bonusNumberInput);
+
+                lottoService.validateBonusNumberDuplication(winnerNumbers, bonusNumber);
+                return bonusNumber;
             } catch (IllegalArgumentException e) {
                 outputView.writeError(e.getMessage());
             }

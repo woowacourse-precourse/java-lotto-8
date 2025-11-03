@@ -16,6 +16,14 @@ public class Lotto {
         this.numbers = sortNumbers(numbers);
     }
 
+    public List<Integer> getNumbers() {
+        return Collections.unmodifiableList(numbers);
+    }
+
+    public boolean contains(int number) {
+        return this.numbers.contains(number);
+    }
+
     private void validateSize(List<Integer> numbers) {
         if (numbers.size() != LottoConfig.SIZE) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 " + LottoConfig.SIZE + "개여야 합니다.");
