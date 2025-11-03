@@ -27,7 +27,8 @@ class LottoStatisticsTest {
         BonusNumber bonusNumber = new BonusNumber("7", winningNumbers);
 
         LottoStatistics statistics = new LottoStatistics(tickets, winningNumbers, bonusNumber);
-        Map<Rank, Integer> rankCounts = statistics.getRankCounts();
+        Map<Rank, Integer> rankCounts = new java.util.HashMap<>();
+        statistics.forEachRank((rank, count) -> rankCounts.put(rank, count));
 
         assertThat(rankCounts.get(Rank.FIRST)).isEqualTo(1);
         assertThat(rankCounts.get(Rank.SECOND)).isEqualTo(1);

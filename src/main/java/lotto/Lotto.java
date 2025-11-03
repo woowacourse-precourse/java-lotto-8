@@ -62,7 +62,12 @@ public class Lotto {
         return Rank.determineRank(matchCount, hasBonus);
     }
 
-    public List<Integer> getNumbers() {
-        return Collections.unmodifiableList(numbers);
+    public void formatNumbers(NumberFormatter formatter) {
+        formatter.format(numbers);
+    }
+
+    @FunctionalInterface
+    public interface NumberFormatter {
+        void format(List<Integer> numbers);
     }
 }

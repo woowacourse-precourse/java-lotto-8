@@ -20,17 +20,19 @@ class LottoTicketsTest {
                 new Lotto(Arrays.asList(7, 8, 9, 10, 11, 12))
         );
         LottoTickets tickets = new LottoTickets(lottos);
-        assertThat(tickets.getCount()).isEqualTo(2);
+        assertThat(tickets.count()).isEqualTo(2);
     }
 
-    @DisplayName("발행된 로또 목록을 반환한다")
+    @DisplayName("각 로또에 대해 작업을 수행한다")
     @Test
-    void 발행된_로또_목록을_반환한다() {
+    void 각_로또에_대해_작업을_수행한다() {
         List<Lotto> lottos = Arrays.asList(
                 new Lotto(Arrays.asList(1, 2, 3, 4, 5, 6))
         );
         LottoTickets tickets = new LottoTickets(lottos);
-        assertThat(tickets.getLottos()).hasSize(1);
+        int[] count = {0};
+        tickets.forEachLotto(lotto -> count[0]++);
+        assertThat(count[0]).isEqualTo(1);
     }
 }
 

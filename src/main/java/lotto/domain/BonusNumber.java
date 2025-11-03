@@ -37,11 +37,15 @@ public class BonusNumber {
     }
 
     private boolean isDuplicateWithWinningNumbers(int number, WinningNumbers winningNumbers) {
-        return winningNumbers.getLotto().contains(number);
+        return winningNumbers.containsNumber(number);
     }
 
-    public int getNumber() {
-        return number;
+    public boolean isSame(int number) {
+        return this.number == number;
+    }
+
+    public boolean isContainedIn(lotto.Lotto lotto) {
+        return lotto.contains(number);
     }
 }
 

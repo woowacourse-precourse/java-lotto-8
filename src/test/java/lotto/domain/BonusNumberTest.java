@@ -15,7 +15,7 @@ class BonusNumberTest {
     void 정상적인_보너스_번호로_생성된다() {
         WinningNumbers winningNumbers = new WinningNumbers(Arrays.asList(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber("7", winningNumbers);
-        assertThat(bonusNumber.getNumber()).isEqualTo(7);
+        assertThat(bonusNumber.isSame(7)).isTrue();
     }
 
     @DisplayName("보너스 번호가 숫자가 아니면 예외가 발생한다")
@@ -59,7 +59,7 @@ class BonusNumberTest {
     void 공백이_포함된_보너스_번호도_파싱된다() {
         WinningNumbers winningNumbers = new WinningNumbers(Arrays.asList(1, 2, 3, 4, 5, 6));
         BonusNumber bonusNumber = new BonusNumber(" 7 ", winningNumbers);
-        assertThat(bonusNumber.getNumber()).isEqualTo(7);
+        assertThat(bonusNumber.isSame(7)).isTrue();
     }
 }
 

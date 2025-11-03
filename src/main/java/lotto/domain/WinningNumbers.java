@@ -67,6 +67,14 @@ public class WinningNumbers {
         }
     }
 
+    public boolean containsNumber(int number) {
+        return lotto.contains(number);
+    }
+
+    public int countMatchWith(lotto.Lotto otherLotto) {
+        return lotto.countMatch(otherLotto);
+    }
+
     public Lotto getLotto() {
         return lotto;
     }

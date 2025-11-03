@@ -19,7 +19,8 @@ public class Application {
         BonusNumber bonusNumber = InputView.readBonusNumber(winningNumbers);
 
         LottoStatistics statistics = new LottoStatistics(tickets, winningNumbers, bonusNumber);
-        OutputView.printStatistics(statistics, purchaseAmount.getAmount());
+        double profitRate = statistics.calculateProfitRate(purchaseAmount.getAmount());
+        OutputView.printStatistics(statistics, profitRate);
     }
 
     private static LottoTickets generateLottoTickets(PurchaseAmount purchaseAmount) {

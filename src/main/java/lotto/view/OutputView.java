@@ -6,7 +6,6 @@ import lotto.domain.Rank;
 
 import java.text.DecimalFormat;
 import java.util.List;
-import java.util.Map;
 
 public class OutputView {
     private static final String LOTTO_COUNT_MESSAGE = "%d개를 구매했습니다.";
@@ -24,17 +23,16 @@ public class OutputView {
     }
 
     public static void printLottoTickets(LottoTickets tickets) {
-        System.out.println(String.format(LOTTO_COUNT_MESSAGE, tickets.getCount()));
-        for (lotto.Lotto lotto : tickets.getLottos()) {
-            printLottoNumbers(lotto);
-        }
+        System.out.println(String.format(LOTTO_COUNT_MESSAGE, tickets.count()));
+        tickets.forEachLotto(OutputView::printLottoNumbers);
         System.out.println();
     }
 
     private static void printLottoNumbers(lotto.Lotto lotto) {
-        List<Integer> lottoNumbers = lotto.getNumbers();
-        String formattedNumbers = formatNumbers(lottoNumbers);
-        System.out.println(formattedNumbers);
+        lotto.formatNumbers(numbers -> {
+            String formattedNumbers = formatNumbers(numbers);
+            System.out.println(formattedNumbers);
+        });
     }
 
     private static String formatNumbers(List<Integer> numbers) {
@@ -44,35 +42,27 @@ public class OutputView {
         return LOTTO_NUMBER_OPEN_BRACKET + joinedNumbers + LOTTO_NUMBER_CLOSE_BRACKET;
     }
 
-    public static void printStatistics(LottoStatistics statistics, int purchaseAmount) {
+    public static void printStatistics(LottoStatistics statistics, double profitRate) {
         System.out.println(STATISTICS_HEADER);
         System.out.println(STATISTICS_SEPARATOR);
-        Map<Rank, Integer> rankCounts = statistics.getRankCounts();
-        printRankStatistics(rankCounts);
-        printProfitRate(statistics, purchaseAmount);
+        printRankStatistics(statistics);
+        printProfitRate(profitRate);
     }
 
-    private static void printRankStatistics(Map<Rank, Integer> rankCounts) {
-        printRankStatistics(rankCounts, Rank.FIFTH);
-        printRankStatistics(rankCounts, Rank.FOURTH);
-        printRankStatistics(rankCounts, Rank.THIRD);
-        printRankStatistics(rankCounts, Rank.SECOND);
-        printRankStatistics(rankCounts, Rank.FIRST);
-    }
-
-    private static void printRankStatistics(Map<Rank, Integer> rankCounts, Rank rank) {
-        if (rank == Rank.NONE) {
-            return;
-        }
-        int count = rankCounts.get(rank);
-        String prizeFormatted = formatPrize(rank.getPrize());
-        if (rank.hasBonus()) {
-            System.out.println(String.format(STATISTICS_LINE_WITH_BONUS_FORMAT,
+    private static void printRankStatistics(LottoStatistics statistics) {
+        statistics.forEachRank((rank, count) -> {
+            if (rank == Rank.NONE) {
+                return;
+            }
+            String prizeFormatted = formatPrize(rank.getPrize());
+            if (rank.hasBonus()) {
+                System.out.println(String.format(STATISTICS_LINE_WITH_BONUS_FORMAT,
+                        rank.getMatchCount(), prizeFormatted, count));
+                return;
+            }
+            System.out.println(String.format(STATISTICS_LINE_FORMAT,
                     rank.getMatchCount(), prizeFormatted, count));
-            return;
-        }
-        System.out.println(String.format(STATISTICS_LINE_FORMAT,
-                rank.getMatchCount(), prizeFormatted, count));
+        });
     }
 
     private static String formatPrize(long prize) {
@@ -80,8 +70,7 @@ public class OutputView {
         return formatter.format(prize);
     }
 
-    private static void printProfitRate(LottoStatistics statistics, int purchaseAmount) {
-        double profitRate = statistics.calculateProfitRate(purchaseAmount);
+    private static void printProfitRate(double profitRate) {
         System.out.println(String.format(PROFIT_RATE_MESSAGE, profitRate));
     }
 }

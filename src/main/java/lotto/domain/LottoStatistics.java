@@ -1,7 +1,5 @@
 package lotto.domain;
 
-import lotto.Lotto;
-
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -19,10 +17,7 @@ public class LottoStatistics {
 
     private Map<Rank, Integer> calculateRankCounts(LottoTickets lottoTickets, WinningNumbers winningNumbers, BonusNumber bonusNumber) {
         Map<Rank, Integer> rankCountMap = initializeRankCounts();
-        for (Lotto lotto : lottoTickets.getLottos()) {
-            Rank rank = lotto.determineRank(winningNumbers.getLotto(), bonusNumber.getNumber());
-            rankCountMap.put(rank, rankCountMap.get(rank) + 1);
-        }
+        lottoTickets.calculateRankForEachLotto(winningNumbers, bonusNumber, rankCountMap);
         return rankCountMap;
     }
 
@@ -34,8 +29,15 @@ public class LottoStatistics {
         return rankCountMap;
     }
 
-    public Map<Rank, Integer> getRankCounts() {
-        return rankCounts;
+    public void forEachRank(RankProcessor processor) {
+        for (Map.Entry<Rank, Integer> entry : rankCounts.entrySet()) {
+            processor.process(entry.getKey(), entry.getValue());
+        }
+    }
+
+    @FunctionalInterface
+    public interface RankProcessor {
+        void process(Rank rank, int count);
     }
 
     public long calculateTotalPrize() {
