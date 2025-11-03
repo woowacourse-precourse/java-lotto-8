@@ -16,15 +16,16 @@ public class Application {
         LottoMachine lottoMachine = new LottoMachine();
         OutputView outputView = new OutputView();
         Statistics statistics = new Statistics();
-
-        int amount = inputView.readLottoCount();
-        List<Lotto> lottoList = lottoMachine.generateLottos(amount);
-        outputView.printMyLottos(lottoList);
-        WinningNumbers winningNumbers = inputView.readWinningNumbersAndBonus();
-
-        statistics.count(lottoList, winningNumbers);
-        outputView.printStatistics(statistics.getRankCounts());
-        double profitRate = statistics.getProfitRate(amount * 1000);
-        outputView.printProfit(profitRate);
+        try {
+            int amount = inputView.readLottoCount();
+            List<Lotto> lottoList = lottoMachine.generateLottos(amount);
+            outputView.printMyLottos(lottoList);
+            WinningNumbers winningNumbers = inputView.readWinningNumbersAndBonus();
+            statistics.count(lottoList, winningNumbers);
+            outputView.printStatistics(statistics.getRankCounts());
+            double profitRate = statistics.getProfitRate(amount * 1000);
+            outputView.printProfit(profitRate);
+        } catch (IllegalArgumentException e) {System.out.println(e.getMessage());}
     }
+
 }
