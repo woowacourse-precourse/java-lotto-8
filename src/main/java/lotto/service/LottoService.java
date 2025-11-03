@@ -14,4 +14,8 @@ public class LottoService {
     public List<Lotto> generateLottos(int lottoCount) {
         return Lotto.generateLottos(lottoCount);
     }
+
+    public Lotto createWinningLotto(List<Integer> winningNumbers) {
+        return new Lotto(winningNumbers);
+    }
 }

@@ -1,7 +1,6 @@
 package lotto.io;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.domain.Lotto;
 import lotto.util.LottoConstant;
 
 import java.util.ArrayList;
@@ -18,19 +17,19 @@ public class InputReader {
         return amount;
     }
 
-    public Lotto readWinningNumbers() {
+    public List<Integer> readWinningNumbers() {
         String input = Console.readLine().replaceAll(" ", "");
         String[] parts = input.split(",");
         validatePartsCount(parts);
         List<Integer> numbers = parseNumbers(parts);
-        validateDuplicateWinningNumbers(numbers);
-        return new Lotto(numbers);
+        validateWinningNumbers(numbers);
+        return numbers;
     }
 
-    public int readBonusNumber(Lotto winningLotto) {
+    public int readBonusNumber(List<Integer> winningNumbers) {
         String input = Console.readLine().replaceAll(" ", "");
         int bonusNumber = parseInteger(input);
-        validateBonusNumber(bonusNumber, winningLotto);
+        validateBonusNumber(bonusNumber, winningNumbers);
         return bonusNumber;
     }
 
@@ -57,10 +56,16 @@ public class InputReader {
         }
     }
 
-    private void validateDuplicateWinningNumbers(List<Integer> numbers) {
+    private void validateWinningNumbers(List<Integer> numbers) {
         Set<Integer> uniqueNumbers = new HashSet<>(numbers);
         if (uniqueNumbers.size() != numbers.size()) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호에 중복된 숫자가 있습니다.");
+        }
+
+        for (Integer number : numbers) {
+            if (number < LottoConstant.MIN_NUMBER || number > LottoConstant.MAX_NUMBER) {
+                throw new IllegalArgumentException("[ERROR] 당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
+            }
         }
     }
 
@@ -70,11 +75,11 @@ public class InputReader {
         }
     }
 
-    private void validateBonusNumber(int bonusNumber, Lotto winningLotto) {
+    private void validateBonusNumber(int bonusNumber, List<Integer> winningNumbers) {
         if (bonusNumber < LottoConstant.MIN_NUMBER || bonusNumber > LottoConstant.MAX_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
-        if (winningLotto.containsNumber(bonusNumber)) {
+        if (winningNumbers.contains(bonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }

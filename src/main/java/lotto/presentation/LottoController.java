@@ -49,12 +49,13 @@ public class LottoController {
     }
 
     private WinningResult checkWinning(List<Lotto> lottos) {
-        Lotto winningLotto = getWinningNumbers();
-        int bonusNumber = readBonusNumberWithRetry(winningLotto);
+        List<Integer> winningNumbers = getWinningNumbers();
+        Lotto winningLotto = lottoService.createWinningLotto(winningNumbers);
+        int bonusNumber = getBonusNumber(winningNumbers);
         return winningService.calculateResults(lottos, winningLotto, bonusNumber);
     }
 
-    private Lotto getWinningNumbers() {
+    private List<Integer> getWinningNumbers() {
         outputWriter.printMessage(LottoConstant.MESSAGE_ENTER_WINNING_NUMBERS);
         try {
             return inputReader.readWinningNumbers();
@@ -64,13 +65,13 @@ public class LottoController {
         }
     }
 
-    private int readBonusNumberWithRetry(Lotto winningLotto) {
+    private int getBonusNumber(List<Integer> winningNumbers) {
         outputWriter.printMessage(LottoConstant.MESSAGE_ENTER_BONUS_NUMBER);
         try {
-            return inputReader.readBonusNumber(winningLotto);
+            return inputReader.readBonusNumber(winningNumbers);
         } catch (IllegalArgumentException e) {
             outputWriter.printMessage(e.getMessage());
-            return readBonusNumberWithRetry(winningLotto);
+            return getBonusNumber(winningNumbers);
         }
     }
 
