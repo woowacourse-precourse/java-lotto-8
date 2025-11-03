@@ -22,4 +22,19 @@ public class Lotto {
                 .sorted()
                 .toList();
     }
+
+    public int matchNumber(List<Integer> winningNumber) {
+        int count = 0;
+        for (Integer number : numbers) {
+            if (winningNumber.contains(number)) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public boolean includeBonusNumber(int bonusNumber) {
+        return numbers.contains(bonusNumber);
+    }
 }

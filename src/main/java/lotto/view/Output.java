@@ -1,7 +1,9 @@
 package lotto.view;
 
 import java.util.List;
+import java.util.Map;
 import lotto.controller.LottoDto;
+import lotto.model.Rank;
 
 public class Output {
 
@@ -29,4 +31,11 @@ public class Output {
         System.out.println("보너스 번호를 입력해 주세요.");
     }
 
+    public void printLottoStatistic(Map<Rank, Integer> statistic) {
+        System.out.println("3개 일치 (5,000원) - " + statistic.get(Rank.MATCH_THREE) + "개");
+        System.out.println("4개 일치 (50,000원) -" + statistic.get(Rank.MATCH_FOUR) + "개");
+        System.out.println("5개 일치 (1,500,000원) - " + statistic.get(Rank.MATCH_FIVE) + "개");
+        System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) -" + statistic.get(Rank.MATCH_FIVE_AND_BONUS) + "개");
+        System.out.println("6개 일치 (2,000,000,000원) - " + statistic.get(Rank.MATCH_SIX) + "개");
+    }
 }

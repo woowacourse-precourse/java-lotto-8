@@ -1,9 +1,12 @@
 package lotto.controller;
 
 import java.util.List;
+import java.util.Map;
 import lotto.model.Lotto;
+import lotto.model.LottoStatistic;
 import lotto.model.LottoSystem;
 import lotto.model.RandomNumber;
+import lotto.model.Rank;
 import lotto.model.Validator;
 import lotto.view.Input;
 import lotto.view.Output;
@@ -43,6 +46,12 @@ public class Game {
         output.requestBonusNumber();
         String inputBonusNumber = input.consoleInput();
         int bonusNumber = validator.bonusNumber(winningNumber, inputBonusNumber);
+
+        LottoStatistic lottoStatistic = new LottoStatistic(lottoBundle);
+
+        Map<Rank, Integer> rank = lottoStatistic.findRank(winningNumber, bonusNumber);
+
+        output.printLottoStatistic(rank);
     }
 
     private int savePurchaseAmount() {
