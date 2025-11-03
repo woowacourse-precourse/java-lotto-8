@@ -1,9 +1,7 @@
 package lotto.model;
 
-import static lotto.global.StringFormats.ERROR_NOT_DISTINCT_LOTTO_NUMBERS;
-import static lotto.global.StringFormats.ERROR_WRONG_LOTTO_NUMBERS_COUNT;
-
 import java.util.List;
+import lotto.global.Validator;
 
 public class Lotto {
 
@@ -25,24 +23,8 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        validateNumbersSize(numbers);
-        validateNumbersNotDuplicate(numbers);
-    }
-
-    private void validateNumbersSize(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException(ERROR_WRONG_LOTTO_NUMBERS_COUNT);
-        }
-    }
-
-    private void validateNumbersNotDuplicate(List<Integer> numbers) {
-        long distinctNumbersCount = numbers.stream()
-                .distinct()
-                .count();
-
-        if (numbers.size() != distinctNumbersCount) {
-            throw new IllegalArgumentException(ERROR_NOT_DISTINCT_LOTTO_NUMBERS);
-        }
+        Validator.validateLottoNumbersSize(numbers);
+        Validator.validateLottoNumbersNotDuplicate(numbers);
     }
 
     @Override

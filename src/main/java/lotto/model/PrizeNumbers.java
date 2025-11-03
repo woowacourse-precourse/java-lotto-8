@@ -1,9 +1,7 @@
 package lotto.model;
 
-import static lotto.global.StringFormats.ERROR_WRONG_BONUS_NUMBER;
-import static lotto.global.StringFormats.ERROR_WRONG_PRIZE_NUMBERS_COUNT;
-
 import java.util.List;
+import lotto.global.Validator;
 
 public class PrizeNumbers {
 
@@ -12,12 +10,12 @@ public class PrizeNumbers {
     private int bonusNumber;
 
     public PrizeNumbers(List<Integer> prizes) {
-        validatePrizeNumbersSize(prizes);
+        Validator.validatePrizeNumbersSize(prizes);
         this.prizes = prizes;
     }
 
     public void addBonusNumber(int bonusNumber) {
-        validateNotDuplicated(bonusNumber);
+        Validator.validateBonusNumberNotDuplicated(prizes, bonusNumber);
         this.bonusNumber = bonusNumber;
     }
 
@@ -27,17 +25,5 @@ public class PrizeNumbers {
 
     public boolean hasBonusNumber(Lotto lotto) {
         return lotto.contains(bonusNumber);
-    }
-
-    private void validatePrizeNumbersSize(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException(ERROR_WRONG_PRIZE_NUMBERS_COUNT);
-        }
-    }
-
-    private void validateNotDuplicated(int bonusNumber) {
-        if (prizes.contains(bonusNumber)) {
-            throw new IllegalArgumentException(ERROR_WRONG_BONUS_NUMBER);
-        }
     }
 }
