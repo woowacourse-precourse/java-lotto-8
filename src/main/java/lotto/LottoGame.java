@@ -1,12 +1,29 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
+import java.util.List;
 
 public class LottoGame {
     public void run() {
         System.out.println("구입 금액을 입력해주세요");
         int purchaseAmount = readPurchaseAmount();
         int numOfLottoes = caculatePurchaseNum(purchaseAmount);
+        List<Lotto> lottos = issueLottoes(numOfLottoes);
+    }
+
+    public List<Lotto> issueLottoes(int numOfLottoes) {
+        List<Lotto> lottoes = new ArrayList<>();
+        for (int i = 0; i < numOfLottoes; i++) {
+            try {
+                Lotto lotto = Lotto.issue();
+                lottoes.add(lotto);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+        return lottoes;
     }
 
     public int caculatePurchaseNum(int purchaseAmount) {
