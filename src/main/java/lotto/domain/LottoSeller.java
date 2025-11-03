@@ -35,13 +35,13 @@ public class LottoSeller {
 
     private void validatePurchaseAmount(int money) {
         if (money % LOTTO_PRICE != 0) {
-            throw new IllegalArgumentException("구입 금액은 1,000원 단위여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
         }
     }
 
     private void validateMinimum(int money) {
         if (money < LOTTO_PRICE) {
-            throw new IllegalArgumentException("구입 금액은 최소 1,000원 이상이어야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 최소 1,000원 이상이어야 합니다.");
         }
     }
 }

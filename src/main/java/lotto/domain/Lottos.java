@@ -27,7 +27,7 @@ public class Lottos {
 
     private void validateSize(List<Lotto> lottos) {
         if (lottos.isEmpty()) {
-            throw new IllegalArgumentException("로또는 최소 1장 이상이어야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 로또는 최소 1장 이상이어야 합니다.");
         }
     }
 

@@ -30,7 +30,8 @@ public final class Factory {
     }
 
     private static LottoPredictor lottoPredictor() {
-        return new LottoPredictor(randomStrategy());
+        return new LottoPredictor();
+//        return new LottoPredictor(randomStrategy());
     }
 
     private static Viewer viewer() {
