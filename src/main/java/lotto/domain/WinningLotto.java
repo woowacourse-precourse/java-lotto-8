@@ -3,10 +3,7 @@ package lotto.domain;
 import lotto.exception.ExceptionMessage;
 import lotto.exception.LottoException;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class WinningLotto {
     private static final String WHITE_SPACE = " ";
@@ -75,5 +72,9 @@ public class WinningLotto {
         if (numberSet.size() != LOTTO_SIZE) {
             throw new LottoException(ExceptionMessage.WINNING_LOTTO_NUMBER_IS_DUPLICATED);
         }
+    }
+
+    public List<Integer> getNumbers() {
+        return new ArrayList<>(numbers);
     }
 }

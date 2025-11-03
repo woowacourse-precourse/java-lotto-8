@@ -1,10 +1,7 @@
 package lotto.controller;
 
 import lotto.Util.LottoGenerator;
-import lotto.domain.BonusNumber;
-import lotto.domain.Lottos;
-import lotto.domain.PurchaseAmount;
-import lotto.domain.WinningLotto;
+import lotto.domain.*;
 import lotto.exception.LottoException;
 import lotto.view.InputView;
 
@@ -17,8 +14,7 @@ public class LottoController {
         PurchaseAmount purchaseAmount = getPurchaseAmount();
         Lottos lottos = LottoGenerator.generate(purchaseAmount);
 
-        WinningLotto winningLotto = getWinningLotto();
-        BonusNumber bonusNumber = getBonusNumber();
+        WinningNumbers winningNumbers = getWinningNumbers();
     }
 
     private PurchaseAmount getPurchaseAmount() {
@@ -32,27 +28,26 @@ public class LottoController {
         }
     }
 
-    private WinningLotto getWinningLotto() {
+    private WinningNumbers getWinningNumbers() {
         while(true) {
             try {
-                String input = InputView.getWinningLotto();
-                return new WinningLotto(input);
+                WinningLotto winningLotto = getWinningLotto();
+                BonusNumber bonusNumber = getBonusNumber();
+                return new WinningNumbers(winningLotto, bonusNumber);
             } catch (LottoException e) {
                 System.out.println(e.getMessage());
             }
         }
+    }
+
+    private WinningLotto getWinningLotto() {
+        String input = InputView.getWinningLotto();
+        return new WinningLotto(input);
     }
 
 
     private BonusNumber getBonusNumber() {
-        while(true) {
-            try {
-                String input = InputView.getBonusNumber();
-                return new BonusNumber(input);
-            } catch (LottoException e) {
-                System.out.println(e.getMessage());
-            }
-        }
+        String input = InputView.getBonusNumber();
+        return new BonusNumber(input);
     }
-
 }

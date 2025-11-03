@@ -43,4 +43,8 @@ public class BonusNumber {
             throw new LottoException(ExceptionMessage.BONUS_NUMBER_RANGE_EXCEEDED);
         }
     }
+
+    public int getNumber() {
+        return number;
+    }
 }
