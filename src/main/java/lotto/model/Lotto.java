@@ -1,5 +1,10 @@
 package lotto.model;
 
+import static lotto.model.Constants.LOTTO_LIMIT_COUNT;
+import static lotto.model.Constants.ZERO;
+import static lotto.model.ErrorMessage.NUMBER_NOT_DUPLICATE;
+import static lotto.model.ErrorMessage.NUMBER_ONLY_SIX;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -14,8 +19,8 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers.size() != LOTTO_LIMIT_COUNT) {
+            throw new IllegalArgumentException(NUMBER_ONLY_SIX);
         }
     }
 
@@ -23,7 +28,7 @@ public class Lotto {
     private void validateDuplication(List<Integer> numbers) {
         Set<Integer> removeDuplication = new HashSet<>(numbers);
         if (removeDuplication.size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+            throw new IllegalArgumentException(NUMBER_NOT_DUPLICATE);
         }
     }
     public List<Integer> getNumbers() {
@@ -33,7 +38,7 @@ public class Lotto {
     }
 
     public int matchNumber(List<Integer> winningNumber) {
-        int count = 0;
+        int count = ZERO;
         for (Integer number : numbers) {
             if (winningNumber.contains(number)) {
                 count++;

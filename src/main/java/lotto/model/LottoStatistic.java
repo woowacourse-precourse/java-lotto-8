@@ -1,5 +1,8 @@
 package lotto.model;
 
+import static lotto.model.Constants.HUNDRED;
+import static lotto.model.Constants.ZERO;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,21 +32,21 @@ public class LottoStatistic {
 
     private Map<Rank, Integer> createStatistic() {
         Map<Rank, Integer> statistic = new HashMap<>();
-        statistic.put(Rank.MATCH_THREE, 0);
-        statistic.put(Rank.MATCH_FOUR, 0);
-        statistic.put(Rank.MATCH_FIVE, 0);
-        statistic.put(Rank.MATCH_FIVE_AND_BONUS, 0);
-        statistic.put(Rank.MATCH_SIX, 0);
+        statistic.put(Rank.MATCH_THREE, ZERO);
+        statistic.put(Rank.MATCH_FOUR, ZERO);
+        statistic.put(Rank.MATCH_FIVE, ZERO);
+        statistic.put(Rank.MATCH_FIVE_AND_BONUS, ZERO);
+        statistic.put(Rank.MATCH_SIX, ZERO);
 
         return statistic;
     }
 
     public double totalPrizeRate(Map<Rank, Integer> rank, int purchaseAmount) {
-        double totalPrize = 0;
+        double totalPrize = ZERO;
         for (Rank rankKey : rank.keySet()) {
             totalPrize += rankKey.getPrize() * rank.get(rankKey);
         }
 
-        return totalPrize / purchaseAmount * 100;
+        return totalPrize / purchaseAmount * HUNDRED;
     }
 }

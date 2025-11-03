@@ -1,5 +1,19 @@
 package lotto.model;
 
+import static lotto.model.Constants.DELIMITER;
+import static lotto.model.Constants.LOTTO_END;
+import static lotto.model.Constants.LOTTO_LIMIT_COUNT;
+import static lotto.model.Constants.LOTTO_START;
+import static lotto.model.Constants.NEGATIVE_DIGIT;
+import static lotto.model.Constants.UNIT_WON;
+import static lotto.model.Constants.ZERO;
+import static lotto.model.ErrorMessage.NUMBER_NOT_DUPLICATE;
+import static lotto.model.ErrorMessage.NUMBER_ONLY_SIX;
+import static lotto.model.ErrorMessage.ONE_BETWEEN_FORTY_FIVE;
+import static lotto.model.ErrorMessage.PURCHASE_NOT_NEGATIVE_DIGIT;
+import static lotto.model.ErrorMessage.PURCHASE_ONLY_DIGIT;
+import static lotto.model.ErrorMessage.PURCHASE_SEPARATE_UNIT_WON;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -7,7 +21,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class Validator {
-
 
     public int purchaseAmount(String purchaseAmount) {
         int digitPurchaseAmount = isDigit(purchaseAmount);
@@ -31,8 +44,8 @@ public class Validator {
     }
 
     private void isOnlySixCount(List<Integer> digit) {
-        if (digit.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호 개수는 6개 입력해야합니다.");
+        if (digit.size() != LOTTO_LIMIT_COUNT) {
+            throw new IllegalArgumentException(NUMBER_ONLY_SIX);
         }
     }
 
@@ -47,20 +60,20 @@ public class Validator {
 
     private void isContainsNumber(List<Integer> winningNumber, int bonusNumber) {
         if (winningNumber.contains(bonusNumber)) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복 될 수 없습니다.");
+            throw new IllegalArgumentException(NUMBER_NOT_DUPLICATE);
         }
     }
 
     private void isOverRange(int number) {
-        if (number < 1 || number > 45) {
-            throw new IllegalArgumentException("[ERROR] 1 ~ 45 사이 숫자만 입력 가능합니다.");
+        if (number < LOTTO_START || number > LOTTO_END) {
+            throw new IllegalArgumentException(ONE_BETWEEN_FORTY_FIVE);
         }
     }
 
     private void isNotDuplicate(List<Integer> digit) {
         Set<Integer> deduplication = new HashSet<>(digit);
         if (digit.size() != deduplication.size()) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복된 값이 입력될 수 없습니다.");
+            throw new IllegalArgumentException(NUMBER_NOT_DUPLICATE);
         }
     }
 
@@ -71,13 +84,13 @@ public class Validator {
     }
 
     private String[] canSeparate(String winningNumber) {
-        return winningNumber.split(",", -1);
+        return winningNumber.split(DELIMITER, NEGATIVE_DIGIT);
 
     }
 
     private void isNotZeroOrNegative(int digitPurchaseAmount) {
-        if (digitPurchaseAmount <= 0) {
-            throw new IllegalArgumentException("[ERROR] 구입금액은 음수를 입력할 수 없습니다.");
+        if (digitPurchaseAmount <= ZERO) {
+            throw new IllegalArgumentException(PURCHASE_NOT_NEGATIVE_DIGIT);
         }
     }
 
@@ -85,13 +98,13 @@ public class Validator {
         try {
             return Integer.parseInt(purchaseAmount);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 구입금액은 숫자만 입력할 수 있습니다.");
+            throw new IllegalArgumentException(PURCHASE_ONLY_DIGIT);
         }
     }
 
     private void isThousandUnit(int purchaseAmount) {
-        if (purchaseAmount % 1_000 != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입금액은 1,000원 단위로 나누어떨어져야합니다.");
+        if (purchaseAmount % UNIT_WON != ZERO) {
+            throw new IllegalArgumentException(PURCHASE_SEPARATE_UNIT_WON);
         }
     }
 }

@@ -1,9 +1,13 @@
 package lotto.model;
 
+import static lotto.model.Constants.UNIT_WON;
+
 import java.util.List;
 import java.util.stream.Stream;
 
 public class LottoSystem {
+
+
     private final NumberStrategy numberStrategy;
 
     public LottoSystem(NumberStrategy numberStrategy) {
@@ -11,7 +15,7 @@ public class LottoSystem {
     }
 
     public int buy(int purchaseAmount) {
-        return purchaseAmount / 1_000;
+        return purchaseAmount / UNIT_WON;
     }
 
     public List<Lotto> createLotto(int tickets) {
