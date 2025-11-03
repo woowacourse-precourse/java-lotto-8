@@ -11,7 +11,8 @@ public class OutputView {
 
     public void printLottoList(int amount, List<Lotto> lottoList) {
 
-        System.out.println("\n" + amount + "개를 구매했습니다.");
+        System.out.println();
+        System.out.println(amount + "개를 구매했습니다.");
 
         for (Lotto lotto : lottoList) {
             System.out.println(lotto.getNumbers());
@@ -19,7 +20,8 @@ public class OutputView {
     }
 
     public void printResult(LottoResultDTO result) {
-        System.out.println("\n당첨 통계");
+        System.out.println();
+        System.out.println("당첨 통계");
         System.out.println("---");
 
         Map<Rank, Long> rankCounts = result.rankCounts();
@@ -30,7 +32,6 @@ public class OutputView {
         System.out.printf("5개 일치, 보너스 볼 일치 (30,000,000원) - %d개\n", rankCounts.getOrDefault(Rank.SECOND, 0L));
         System.out.printf("6개 일치 (2,000,000,000원) - %d개\n", rankCounts.getOrDefault(Rank.FIRST, 0L));
 
-        System.out.println();
         System.out.printf("총 수익률은 %.1f%%입니다.", result.profitRate());
     }
 }

@@ -5,6 +5,7 @@ import lotto.global.ErrorMessage;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -41,6 +42,6 @@ public class Lotto {
     private List<Integer> sortNumbers(List<Integer> numbers) {
         return numbers.stream()
                 .sorted()
-                .toList();
+                .collect(Collectors.toList());
     }
 }

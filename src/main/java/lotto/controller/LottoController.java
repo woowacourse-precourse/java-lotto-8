@@ -22,24 +22,18 @@ public class LottoController {
     }
 
     public void run() {
-        try {
-            int price = inputView.getLottoPrice();
+        int price = inputView.getLottoPrice();
 
-            LottoGenerator generator = new LottoGenerator(price);
-            List<Lotto> lotto = generator.generateLotto();
-            outputView.printLottoList(generator.getAmount(), lotto);
+        LottoGenerator generator = new LottoGenerator(price);
+        List<Lotto> lotto = generator.generateLotto();
+        outputView.printLottoList(generator.getAmount(), lotto);
 
-            WinningNumbers winningNumbers = new WinningNumbers(
-                    WinningNumberParser.splitStringToList(inputView.getWinningNumber()),
-                    inputView.getBonusNumber()
-            );
+        WinningNumbers winningNumbers = new WinningNumbers(
+                WinningNumberParser.splitStringToList(inputView.getWinningNumber()),
+                inputView.getBonusNumber()
+        );
 
-            LottoCheckService checkService = new LottoCheckService(winningNumbers);
-            outputView.printResult(checkService.getResult(lotto, price));
-
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            throw e;
-        }
+        LottoCheckService checkService = new LottoCheckService(winningNumbers);
+        outputView.printResult(checkService.getResult(lotto, price));
     }
 }
