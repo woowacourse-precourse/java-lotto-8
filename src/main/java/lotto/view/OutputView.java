@@ -26,6 +26,6 @@ public class OutputView {
         System.out.println(Rank.SECOND.toStatisticsMessage(lottoResult.getCountByRank(Rank.SECOND)));
         System.out.println(Rank.FIRST.toStatisticsMessage(lottoResult.getCountByRank(Rank.FIRST)));
 
-        System.out.printf("총 수익률은 %.2f%%입니다.%n", lottoResult.getInterestRate());
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", lottoResult.getInterestRate());
     }
 }
