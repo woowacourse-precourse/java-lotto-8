@@ -47,6 +47,59 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 최소_구매_금액으로_로또를_구매한다() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    run("1000", "1,2,3,4,5,6", "7");
+                    assertThat(output()).contains(
+                            "1개를 구매했습니다.",
+                            "당첨 통계",
+                            "총 수익률"
+                    );
+                },
+                List.of(1, 2, 3, 4, 5, 6)
+        );
+    }
+
+    @Test
+    void 당첨이_없는_경우_수익률이_0퍼센트이다() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    run("1000", "1,2,3,4,5,6", "7");
+                    assertThat(output()).contains(
+                            "3개 일치 (5,000원) - 0개",
+                            "총 수익률은 0.0%입니다."
+                    );
+                },
+                List.of(7, 8, 9, 10, 11, 12)
+        );
+    }
+
+    @Test
+    void 다양한_당첨_등급의_통계를_출력한다() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    run("5000", "1,2,3,4,5,6", "7");
+                    assertThat(output()).contains(
+                            "5개를 구매했습니다.",
+                            "3개 일치 (5,000원)",
+                            "4개 일치 (50,000원)",
+                            "5개 일치 (1,500,000원)",
+                            "5개 일치, 보너스 볼 일치 (30,000,000원)",
+                            "6개 일치 (2,000,000,000원)",
+                            "당첨 통계",
+                            "총 수익률"
+                    );
+                },
+                List.of(1, 2, 3, 4, 5, 6),
+                List.of(1, 2, 3, 4, 5, 7),
+                List.of(1, 2, 3, 4, 8, 9),
+                List.of(1, 2, 3, 10, 11, 12),
+                List.of(13, 14, 15, 16, 17, 18)
+        );
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() -> {
             runException("1000j");
