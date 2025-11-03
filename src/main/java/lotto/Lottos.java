@@ -13,7 +13,7 @@ public class Lottos {
 
     private void validateLottos(List<Lotto> lottos) {
         if (lottos == null || lottos.isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 1장 이상의 로또가 필요합니다.");
+            throw new IllegalArgumentException(ErrorMessage.EMPTY_LOTTOS.getMessage());
         }
     }
 

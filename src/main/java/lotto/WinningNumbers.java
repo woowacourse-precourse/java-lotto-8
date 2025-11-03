@@ -17,13 +17,13 @@ public class WinningNumbers {
 
     private void validateRange(int bonusNumber) {
         if (bonusNumber < Constants.MIN_LOTTO_NUMBER || bonusNumber > Constants.MAX_LOTTO_NUMBER) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호의 범위는 1~45입니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_RANGE.getMessage());
         }
     }
 
     private void validateDuplicate(int bonusNumber) {
         if (mainNumbers.containsNumber(bonusNumber)) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호와 보너스 번호는 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATED_BONUS_NUMBER.getMessage());
         }
     }
 
