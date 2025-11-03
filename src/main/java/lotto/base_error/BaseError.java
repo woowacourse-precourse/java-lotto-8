@@ -8,4 +8,3 @@ public class BaseError extends IllegalArgumentException {
     }
 
 }
-

@@ -3,6 +3,7 @@ package lotto.system;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import lotto.controller.LottoController;
 import lotto.domain.ticket.LottoTicket;
@@ -25,13 +26,13 @@ public class UserSystem {
     }
 
     public void startSystem() {
-        int cash = inputCash();
+        int cash = retryUntilValid(this::inputCash);
         LottoTicket lottoTicket = new LottoTicket(cash);
         List<LottoInfo> userLotto = lottoController.generateLotto(lottoTicket);
         outputView.printGeneratedLotto(userLotto);
 
-        List<Integer> winningNumbers = inputWinningNum();
-        int bonusNumber = inputBonusNum();
+        List<Integer> winningNumbers = retryUntilValid(this::inputWinningNum);
+        int bonusNumber = retryUntilValid(this::inputBonusNum);
         WinningLotto winningLotto = lottoController.generateWinningLotto(winningNumbers, bonusNumber);
 
         List<LottoResultInfo> lottoResult = lottoController.matchLottoRank(userLotto, winningLotto);
@@ -39,6 +40,16 @@ public class UserSystem {
 
         BigDecimal lottReturns = lottoController.calculateReturns(lottoResult, lottoTicket);
         outputView.printLottReturns(lottReturns);
+    }
+
+    private <T> T retryUntilValid(Supplier<T> inputSupplier) {
+        while (true) {
+            try {
+                return inputSupplier.get();
+            } catch (SystemError e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private int inputCash() {
