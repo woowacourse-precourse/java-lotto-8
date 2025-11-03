@@ -73,20 +73,7 @@ public class LottoGame {
         LottoResult result = new LottoResult(lottos, winningLotto);
 
         output.printStatisticsHeader();
-        printRankStatistics(result);
+        result.printStatistics(output);
         output.printProfitRate(result.calculateProfitRate(purchase.getAmount()));
-    }
-
-    private void printRankStatistics(LottoResult result) {
-        output.printRankResult(Rank.FIFTH.getDescription(), Rank.FIFTH.getPrize(),
-                result.getCountByRank(Rank.FIFTH));
-        output.printRankResult(Rank.FOURTH.getDescription(), Rank.FOURTH.getPrize(),
-                result.getCountByRank(Rank.FOURTH));
-        output.printRankResult(Rank.THIRD.getDescription(), Rank.THIRD.getPrize(),
-                result.getCountByRank(Rank.THIRD));
-        output.printRankResult(Rank.SECOND.getDescription(), Rank.SECOND.getPrize(),
-                result.getCountByRank(Rank.SECOND));
-        output.printRankResult(Rank.FIRST.getDescription(), Rank.FIRST.getPrize(),
-                result.getCountByRank(Rank.FIRST));
     }
 }

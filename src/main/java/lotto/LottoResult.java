@@ -5,6 +5,7 @@ import static lotto.constants.CalculationConstants.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import lotto.view.ConsoleOutput;
 
 public class LottoResult {
     private final Map<Rank, Integer> rankCounts;
@@ -45,8 +46,19 @@ public class LottoResult {
         return Math.round(rate * PROFIT_RATE_SCALE) / PROFIT_RATE_SCALE;
     }
 
-    public int getCountByRank(Rank rank) {
-        return rankCounts.get(rank);
+    public void printStatistics(ConsoleOutput output) {
+        printRank(output, Rank.FIFTH);
+        printRank(output, Rank.FOURTH);
+        printRank(output, Rank.THIRD);
+        printRank(output, Rank.SECOND);
+        printRank(output, Rank.FIRST);
+    }
+
+    public void printRank(ConsoleOutput output, Rank rank) {
+        output.printRankResult(
+                rank.getDescription(),
+                rank.getPrize(),
+                rankCounts.get(rank));
     }
 }
 
