@@ -46,6 +46,10 @@ public class LottoNumber {
         return lottoNumber == null;
     }
 
+    public int number() {
+        return number;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

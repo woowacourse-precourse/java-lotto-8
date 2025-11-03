@@ -48,6 +48,13 @@ public class Lotto {
         return numbers.size() != LottoRules.LOTTO_NUMBER_SIZE;
     }
 
+    public List<Integer> toNumbers() {
+        return numbers.stream()
+                .map(LottoNumber::number)
+                .sorted()
+                .toList();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

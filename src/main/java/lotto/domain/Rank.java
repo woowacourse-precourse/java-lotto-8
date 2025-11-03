@@ -50,4 +50,16 @@ public enum Rank {
     public Money calculatePrize(int matchCount) {
         return Money.from(prizeMoney * matchCount);
     }
+
+    public int matchCount() {
+        return matchCount;
+    }
+
+    public boolean isRequiresBonus() {
+        return requiresBonus;
+    }
+
+    public int prizeMoney() {
+        return prizeMoney;
+    }
 }
