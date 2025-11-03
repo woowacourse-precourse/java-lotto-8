@@ -1,5 +1,8 @@
 package lotto;
 
+import java.util.HashSet;
+import java.util.List;
+
 public enum LottoConfig {
     DEFAULT(1000, 1, 45, 6);
 
@@ -32,11 +35,19 @@ public enum LottoConfig {
         return money >= 1000 && money % 1000 == 0;
     }
 
-    public boolean isValidNumber (int number) {
-        return number >= rangeStart && number <= rangeEnd;
+    public boolean isValidNumber (List<Integer> numbers) {
+        for (Integer number : numbers) {
+            if (number < rangeStart && number > rangeEnd)
+                return false;
+        }
+        return true;
     }
 
-    public boolean isValidSize (int size) {
-        return size == this.size;
+    public boolean isValidSize (List<Integer> numbers) {
+        return numbers.size() == this.size;
+    }
+
+    public boolean isUnique (List<Integer> numbers) {
+        return new HashSet<>(numbers).size() == this.size;
     }
 }

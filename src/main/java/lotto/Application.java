@@ -4,7 +4,6 @@ import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class Application {
@@ -17,9 +16,9 @@ public class Application {
     }
 
     static int getAmount() {
-        String input = Console.readLine();
-        LottoValidator.validateAmount(input);
-        return Integer.parseInt(input);
+        int amount = Parser.parseAmount(Console.readLine());
+        LottoValidator.validateAmount(amount);
+        return amount;
     }
 
     private static int getLottoCount(int amount) {
@@ -28,20 +27,9 @@ public class Application {
 
     static List<Integer> getWinningNumbers() {
         System.out.println("당첨 번호를 입력해 주세요.");
-        String[] input = Console.readLine().split(",");
-        LottoValidator.validateNumbers(input);
-        return getWinningNumbers(input);
-    }
-
-    private static List<Integer> getWinningNumbers(String[] input) {
-        List<Integer> winningNumbers = new ArrayList<>();
-        for (String token : input) {
-            LottoValidator.validateToken(token);
-            int number = Integer.parseInt(token);
-            LottoValidator.validateContain(winningNumbers, number);
-            winningNumbers.add(number);
-        }
-        return winningNumbers;
+        List<Integer> numbers = Parser.parseNumbers(Console.readLine());
+        LottoValidator.validateNumbers(numbers);
+        return numbers;
     }
 
     static List<Lotto> issueLotto(int count) {
