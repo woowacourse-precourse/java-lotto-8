@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import java.util.function.Supplier;
 import lotto.Lotto;
 import lotto.domain.DrawResult;
 import lotto.domain.Lottos;
@@ -33,17 +34,12 @@ public class LottoGameController {
 
 
     private PurchaseAmount readPurchaseAmount() {
-        while (true) {
-            try {
-                outputView.requestAmount();
-                String userInput = inputView.readLine();
+        return retry(() -> {
+            outputView.requestAmount();
+            String userInput = inputView.readLine();
 
-                return PurchaseAmount.from(userInput);
-            } catch (IllegalArgumentException exception) {
-                outputView.printMessageWithLine(exception.getMessage());
-                outputView.printNewLine();
-            }
-        }
+            return PurchaseAmount.from(userInput);
+        });
     }
 
     private Lottos issueLottos(PurchaseAmount amount) {
@@ -54,26 +50,26 @@ public class LottoGameController {
     }
 
     private WinningNumbers readWinningNumbers() {
-        while (true) {
-            try {
-                outputView.printNewLine();
-                outputView.requestWinningBaseNumber();
-                String baseInput = inputView.readLine();
+        Lotto baseNumbers = readWinningBase();
 
-                Lotto baseLotto = Lotto.from(baseInput);
+        return retry(() -> {
+            outputView.printNewLine();
+            outputView.requestWinningBonusNumber();
+            String bonusInput = inputView.readLine();
 
-                outputView.printNewLine();
-                outputView.requestWinningBonusNumber();
-                String bonusInput = inputView.readLine();
+            int bonusNumber = parseInputToBonusNumber(bonusInput);
+            return WinningNumbers.of(baseNumbers, bonusNumber);
+        });
+    }
 
-                int bonusNumber = parseInputToBonusNumber(bonusInput);
+    private Lotto readWinningBase() {
+        return retry(() -> {
+            outputView.printNewLine();
+            outputView.requestWinningBaseNumber();
+            String baseInput = inputView.readLine();
 
-                return WinningNumbers.of(baseLotto, bonusNumber);
-            } catch (IllegalArgumentException exception) {
-                outputView.printMessageWithLine(exception.getMessage());
-                outputView.printNewLine();
-            }
-        }
+            return Lotto.from(baseInput);
+        });
     }
 
     private int parseInputToBonusNumber(String userInput) {
@@ -91,4 +87,13 @@ public class LottoGameController {
         outputView.printProfitRate(profitRate);
     }
 
+    private <T> T retry(Supplier<T> supplier) {
+        while (true) {
+            try {
+                return supplier.get();
+            } catch (IllegalArgumentException exception) {
+                outputView.printMessageWithLine(exception.getMessage());
+            }
+        }
+    }
 }
