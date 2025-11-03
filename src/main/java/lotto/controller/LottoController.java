@@ -4,9 +4,9 @@ import lotto.exception.Validator;
 import lotto.view.Input;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-import java.util.stream.Stream;
 
 public class LottoController {
     Input input = new Input();
@@ -32,7 +32,7 @@ public class LottoController {
 
             // 랜덤 로또 번호 생성 및 출력
             Random random = new Random();
-            List<Stream<Integer>> randomLottoNumbers = new ArrayList<>();
+            List<List<Integer>> randomLottoNumbers = new ArrayList<>();
 
             for (int i = 0; i < purchaseCount; i++) {
                 List<Integer> lottoNumbers = new ArrayList<>();
@@ -43,18 +43,18 @@ public class LottoController {
                     }
                 }
 
-                randomLottoNumbers.add(lottoNumbers.stream().sorted());
+                lottoNumbers.sort(Integer::compareTo); // 정렬해서 저장
+                randomLottoNumbers.add(lottoNumbers);
             }
 
             // 생성된 로또 번호 출력
-            for (Stream<Integer> lottoNumberStream : randomLottoNumbers) {
-                List<Integer> lottoNumberList = lottoNumberStream.toList();
+            for (List<Integer> lottoNumberList : randomLottoNumbers) {
                 System.out.println(lottoNumberList);
             }
 
             // 당첨 번호 입력
             String winningNumbers;
-            Integer[] winningNumbersArray;
+            int[] winningNumbersArray;
 
             while (true) {
                 winningNumbers = input.readWinningNumbers();
@@ -76,6 +76,34 @@ public class LottoController {
                     break; // 유효성 검증 통과 시 루프 종료
                 } catch (IllegalArgumentException e) {
                     System.out.println(e.getMessage()); // 에러 메시지 출력 후 재입력 요청
+                }
+            }
+
+            // 당첨 통계 계산
+            int first = 0;
+            int second = 0;
+            int third = 0;
+            int fourth = 0;
+            int fifth = 0;
+
+            for (List<Integer> lottoNumberList : randomLottoNumbers) {
+                int[] finalWinningNumbersArray = winningNumbersArray;
+                int matchCount = (int) lottoNumberList.stream()
+                        .filter(num -> Arrays.stream(finalWinningNumbersArray).anyMatch(w -> w == num))
+                        .count();
+
+                boolean isBonusMatch = lottoNumberList.contains(Integer.parseInt(bonusNumber));
+
+                if (matchCount == 6) {
+                    first += 1;
+                } else if (matchCount == 5 && isBonusMatch) {
+                    second += 1;
+                } else if (matchCount == 5) {
+                    third += 1;
+                } else if (matchCount == 4) {
+                    fourth += 1;
+                } else if (matchCount == 3) {
+                    fifth += 1;
                 }
             }
         } catch (Exception e) {
