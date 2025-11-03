@@ -1,6 +1,7 @@
 package lotto;
 
 import java.util.List;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -16,5 +17,17 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<List<Integer>> getLottoNums(Integer n){
+
+        List<List<Integer>> lottoNums=new java.util.ArrayList<>();
+
+        for(int i=0;i<n;i++){
+            List<Integer> nums= Randoms.pickUniqueNumbersInRange(1,45,6);
+            lottoNums.add(i,nums);
+        }
+
+        return lottoNums;
+    }
+
+
 }
