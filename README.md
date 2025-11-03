@@ -107,25 +107,25 @@
 
 ### 코드 작성 규칙
 
-- [ ] JDK 21 버전에서 실행 가능하도록 구현
-- [ ] indent depth를 2 이하로 유지
-- [ ] 3항 연산자 사용하지 않기
-- [ ] else 예약어 사용하지 않기
-- [ ] 함수(메소드)가 한 가지 일만 하도록 최대한 작게 구현
-- [ ] 함수(메소드) 길이 15라인 이하로 구현
-- [ ] 자바 코드 컨벤션 준수 (Java Style Guide 기준)
-- [ ] `System.exit()` 호출하지 않기
-- [ ] Java Enum 적용하여 구현
+- [x] JDK 21 버전에서 실행 가능하도록 구현
+- [x] indent depth를 2 이하로 유지
+- [x] 3항 연산자 사용하지 않기
+- [x] else 예약어 사용하지 않기
+- [x] 함수(메소드)가 한 가지 일만 하도록 최대한 작게 구현
+- [x] 함수(메소드) 길이 15라인 이하로 구현
+- [x] 자바 코드 컨벤션 준수 (Java Style Guide 기준)
+- [x] `System.exit()` 호출하지 않기
+- [x] Java Enum 적용하여 구현
 
 ### 라이브러리 사용
 
-- [ ] `camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange()` 사용하여 로또 번호 생성
-- [ ] `camp.nextstep.edu.missionutils.Console.readLine()` 사용하여 입력받기
+- [x] `camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange()` 사용하여 로또 번호 생성
+- [x] `camp.nextstep.edu.missionutils.Console.readLine()` 사용하여 입력받기
 
 ### Lotto 클래스 제약사항
 
-- [ ] `Lotto` 클래스의 `numbers` 필드 이외의 필드 추가하지 않기
-- [ ] `numbers` 필드의 `private` 접근 제어자 유지
+- [x] `Lotto` 클래스의 `numbers` 필드 이외의 필드 추가하지 않기
+- [x] `numbers` 필드의 `private` 접근 제어자 유지
 
 ### 테스트
 
