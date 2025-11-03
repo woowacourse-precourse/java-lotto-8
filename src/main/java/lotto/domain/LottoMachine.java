@@ -37,7 +37,7 @@ public class LottoMachine {
         }
 
         if (money.lessThan(new Money(MONEY_UNIT))) {
-            throw new IllegalArgumentException(String.format("구입 금액은 %d원보다 커야합니다.", MONEY_UNIT));
+            throw new IllegalArgumentException(String.format("구입 금액은 %d원 이상이어야 합니다.", MONEY_UNIT));
         }
 
         return money.won() / MONEY_UNIT;
