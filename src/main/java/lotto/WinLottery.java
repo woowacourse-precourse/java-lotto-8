@@ -23,7 +23,7 @@ public class WinLottery {
             winCalculate.put(rank, winCalculate.get(rank) + 1);
         }
     }
-
+    
     public int getTotalPrize() {
         return winCalculate.entrySet().stream()
                 .mapToInt(e -> e.getKey().getPrize() * e.getValue())

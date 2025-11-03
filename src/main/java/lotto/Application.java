@@ -10,15 +10,14 @@ public class Application {
     public static void main(String[] args) {
         int purchaseAmount = readPurchaseAmount();
         List<Lotto> lottos = generateLottos(purchaseAmount);
-        System.out.println(purchaseAmount + "개를 구매했습니다.");
         printLottos(lottos);
+
         List<Integer> userInputLottoNumbers = readLottoNumber();
         int bonusNumber = readBonusNumber(userInputLottoNumbers);
         Lotto userLotto = new Lotto(userInputLottoNumbers);
 
         WinLottery winLottery = new WinLottery();
         winLottery.calculate(lottos, userLotto, bonusNumber);
-        int totalPrize = winLottery.getTotalPrize();
         double profitRate = winLottery.getProfitRate(purchaseAmount * 1000);
 
         ResultView.printResult(winLottery.winCalculate, profitRate);
@@ -36,6 +35,7 @@ public class Application {
         for (int i = 0; i < amount; i++) {
             lottos.add(new Lotto());
         }
+        System.out.println(amount + "개를 구매했습니다.");
         return lottos;
     }
 
