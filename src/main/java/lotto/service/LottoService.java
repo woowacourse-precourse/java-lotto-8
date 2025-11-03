@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import lotto.constants.LottoConstants;
 import lotto.domain.Bonus;
 import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
@@ -13,11 +14,6 @@ import lotto.domain.WinningLotto;
 import lotto.validator.LottoValidator;
 
 public class LottoService {
-    private static final int LOTTO_NUMBER_COUNT = 6;
-    private static final int MIN_LOTTO_NUMBER = 1;
-    private static final int MAX_LOTTO_NUMBER = 45;
-    private static final int LOTTO_PRICE = 1000;
-
     public LottoTickets purchaseLotto(String amount) {
         int purchaseAmount = LottoValidator.parseAmount(amount);
         LottoValidator.validatePurchaseAmount(purchaseAmount);
@@ -39,7 +35,7 @@ public class LottoService {
             Rank rank = Rank.getRankByMatchCount(matchCount, hasBonus);
             ranks.add(rank);
         }
-        int purchaseAmount = lottoTickets.getLottoTickets().size() * LOTTO_PRICE;
+        int purchaseAmount = lottoTickets.getLottoTickets().size() * LottoConstants.LOTTO_PRICE;
         return new LottoResult(ranks, purchaseAmount);
     }
 
@@ -58,16 +54,16 @@ public class LottoService {
     }
 
     private int calculateLottoCount(int amount) {
-        return amount / LOTTO_PRICE;
+        return amount / LottoConstants.LOTTO_PRICE;
     }
 
     private LottoTickets generateLottoTickets(int count) {
         List<Lotto> tickets = new ArrayList<>();
         for (int i = 1; i <= count; i++) {
             List<Integer> numbers = Randoms.pickUniqueNumbersInRange(
-                    MIN_LOTTO_NUMBER,
-                    MAX_LOTTO_NUMBER,
-                    LOTTO_NUMBER_COUNT
+                    LottoConstants.MIN_LOTTO_NUMBER,
+                    LottoConstants.MAX_LOTTO_NUMBER,
+                    LottoConstants.LOTTO_NUMBER_COUNT
             );
             tickets.add(new Lotto(numbers));
         }

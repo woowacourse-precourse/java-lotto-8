@@ -1,9 +1,8 @@
 package lotto.domain;
 
-public class Bonus {
-    private static final int MIN_NUMBER = 1;
-    private static final int MAX_NUMBER = 45;
+import lotto.constants.LottoConstants;
 
+public class Bonus {
     private final int number;
 
     public Bonus(int number) {
@@ -12,7 +11,7 @@ public class Bonus {
     }
 
     private void validate(int number) {
-        if (number < MIN_NUMBER || number > MAX_NUMBER) {
+        if (number < LottoConstants.MIN_LOTTO_NUMBER || number > LottoConstants.MAX_LOTTO_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }

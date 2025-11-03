@@ -1,15 +1,12 @@
 package lotto.validator;
 
 import java.util.List;
+import lotto.constants.LottoConstants;
 
 public class LottoValidator {
-    private static final int LOTTO_NUMBER_COUNT = 6;
-    private static final int MIN_LOTTO_NUMBER = 1;
-    private static final int MAX_LOTTO_NUMBER = 45;
-    private static final int LOTTO_PRICE = 1000;
 
     public static void validatePurchaseAmount(int amount) {
-        if (amount <= 0 || amount % LOTTO_PRICE != 0) {
+        if (amount <= 0 || amount % LottoConstants.LOTTO_PRICE != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.");
         }
     }
@@ -37,20 +34,20 @@ public class LottoValidator {
     }
 
     public static void validateBonusNumberRange(int bonusNumber) {
-        if (bonusNumber < MIN_LOTTO_NUMBER || bonusNumber > MAX_LOTTO_NUMBER) {
+        if (bonusNumber < LottoConstants.MIN_LOTTO_NUMBER || bonusNumber > LottoConstants.MAX_LOTTO_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
 
     private static void validateSize(List<Integer> winningNumbers) {
-        if (winningNumbers.size() != LOTTO_NUMBER_COUNT) {
+        if (winningNumbers.size() != LottoConstants.LOTTO_NUMBER_COUNT) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
         }
     }
 
     private static void validateRange(List<Integer> winningNumbers) {
         for (int number : winningNumbers) {
-            if (number < MIN_LOTTO_NUMBER || number > MAX_LOTTO_NUMBER) {
+            if (number < LottoConstants.MIN_LOTTO_NUMBER || number > LottoConstants.MAX_LOTTO_NUMBER) {
                 throw new IllegalArgumentException("[ERROR] 당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
             }
         }
@@ -58,7 +55,7 @@ public class LottoValidator {
 
     private static void validateDuplicate(List<Integer> winningNumbers) {
         long distinctCount = winningNumbers.stream().distinct().count();
-        if (distinctCount != LOTTO_NUMBER_COUNT) {
+        if (distinctCount != LottoConstants.LOTTO_NUMBER_COUNT) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복될 수 없습니다.");
         }
     }
