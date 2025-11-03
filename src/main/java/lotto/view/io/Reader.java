@@ -13,6 +13,10 @@ public class Reader {
     }
 
     private Integer parseInt(String s) {
-        return Integer.parseInt(s);
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            throw LottoException.WRONG_NUMBER_FORMAT.makeException();
+        }
     }
 }
