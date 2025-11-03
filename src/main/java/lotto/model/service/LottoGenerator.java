@@ -39,7 +39,7 @@ public class LottoGenerator {
     }
 
     private void validatePrice(int price) {
-        if (price < 0) throw new IllegalArgumentException("금액은 음수가 될 수 없습니다.");
+        if (price <= 0) throw new IllegalArgumentException("금액은 음수 또는 0원이 될 수 없습니다.");
         if (price % LOTTO_PRICE != 0) throw new IllegalArgumentException("금액은 1,000원 단위로 입력해주세요.");
     }
 }
