@@ -5,15 +5,19 @@ import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
         int amount = getAmount();
         int lottoCount = getLottoCount(amount);
+
+        List<Lotto> lottoList = issueLotto(lottoCount);
+        printLottoInfo(lottoList);
+
         List<Integer> winningNumbers = getWinningNumbers();
         int bonusNumber = getBonusNumber();
 
-        List<Lotto> lottoList = issueLotto(lottoCount);
         int[] rankCount = checkRank(lottoList, winningNumbers, bonusNumber);
         print(rankCount);
     }
@@ -63,6 +67,19 @@ public class Application {
             rankCount[LottoConfig.DEFAULT.rank(matchCount, bonus)]++;
         }
         return rankCount;
+    }
+
+    static void printLottoInfo(List<Lotto> lottoList) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(lottoList.size()).append("개를 구매했습니다.\n");
+        for (Lotto lotto : lottoList) {
+            sb.append("[");
+            sb.append(lotto.getNumbers().stream()
+                                        .map(String::valueOf)
+                                        .collect(Collectors.joining(", ")));
+            sb.append("]\n");
+        }
+        System.out.println(sb);
     }
 
     static void print(int[] rankCount) {
