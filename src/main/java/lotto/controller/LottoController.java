@@ -1,6 +1,8 @@
 package lotto.controller;
 
-import lotto.domain.Lottos;
+import lotto.domain.LottosManager;
+import lotto.domain.WinningNumber;
+import lotto.domain.WinningRecord;
 import lotto.strategy.ConsoleStrategy;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -19,13 +21,16 @@ public class LottoController {
 
     public void run() {
         long purchaseAmount = inputView.getPurchaseAmount();
-        Lottos lottos = new Lottos(purchaseAmount);
-        String purchasedLotto = lottos.toString();
-        outputView.printPurchasedLotto(lottos.getLottoNum(), purchasedLotto);
+        LottosManager lottosManager = new LottosManager(purchaseAmount);
+        String purchasedLotto = lottosManager.toString();
+        outputView.printPurchasedLotto(lottosManager.getLottoNum(), purchasedLotto);
 
         List<Integer> winningNumbers = inputView.getWinningNumbers();
         int bonusNumber = inputView.getBonusNumber();
+        WinningNumber winningNumber = new WinningNumber(winningNumbers, bonusNumber);
 
+        WinningRecord winningRecord = new WinningRecord();
+        winningRecord.match(winningNumber, lottosManager);
 
     }
 }

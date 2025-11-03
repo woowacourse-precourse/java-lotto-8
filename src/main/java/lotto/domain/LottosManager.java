@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import lotto.dto.MatchCount;
 import lotto.strategy.NumberFactory;
 import lotto.strategy.RandomNumberFactory;
 
@@ -8,12 +9,12 @@ import java.util.List;
 
 import static lotto.view.InputView.UNIT;
 
-public class Lottos {
+public class LottosManager {
     private final NumberFactory factory;
     private final List<Lotto> lottos = new ArrayList<>();
     private final long purchaseAmount;
 
-    public Lottos(long purchaseAmount) {
+    public LottosManager(long purchaseAmount) {
         this.factory = new RandomNumberFactory();
         this.purchaseAmount = purchaseAmount;
 
@@ -37,5 +38,11 @@ public class Lottos {
             sb.append(lottos.get(i).toString());
         }
         return sb.toString();
+    }
+
+    public List<MatchCount> check(WinningNumber winningNumber) {
+        return lottos.stream()
+                .map(lotto -> lotto.checkWinningMatches(winningNumber))
+                .toList();
     }
 }

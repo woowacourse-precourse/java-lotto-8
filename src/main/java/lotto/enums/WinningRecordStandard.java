@@ -1,6 +1,9 @@
 package lotto.enums;
 
+import lotto.dto.MatchCount;
+
 public enum WinningRecordStandard {
+    NO_REWARD(0, 0),
     THREE(3, 5_000),
     FOUR(4, 50_000),
     FIVE(5, 1_500_000),
@@ -15,11 +18,22 @@ public enum WinningRecordStandard {
         this.prize = prize;
     }
 
-    public long getMatchNum() {
-        return matchNum;
-    }
-
-    public long getPrize() {
-        return prize;
+    public static WinningRecordStandard of(MatchCount matchCount) {
+        if (matchCount.matchNum() == 3) {
+            return THREE;
+        }
+        if (matchCount.matchNum() == 4) {
+            return FOUR;
+        }
+        if (matchCount.matchNum() == 5 && !matchCount.isBonusMatched()) {
+            return FIVE;
+        }
+        if (matchCount.matchNum() == 5) {
+            return FIVE_WITH_BONUS;
+        }
+        if (matchCount.matchNum() == 6) {
+            return SIX;
+        }
+        return NO_REWARD;
     }
 }

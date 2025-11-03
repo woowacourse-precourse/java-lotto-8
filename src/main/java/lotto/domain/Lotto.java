@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.dto.MatchCount;
+
 import java.util.Comparator;
 import java.util.List;
 
@@ -22,5 +24,14 @@ public class Lotto {
     @Override
     public String toString() {
         return numbers.toString() + "\n";
+    }
+
+    public MatchCount checkWinningMatches(WinningNumber winningNumber) {
+        int count = (int) numbers.stream()
+                .filter(winningNumber::containsNumber)
+                .count();
+        boolean isBonus = winningNumber.containsBonusNumber(numbers);
+
+        return new MatchCount(count, isBonus);
     }
 }
