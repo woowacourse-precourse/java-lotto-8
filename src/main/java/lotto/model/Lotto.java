@@ -22,11 +22,13 @@ public class Lotto {
     // TODO: 추가 기능 구현
 
     // [기능 2-3] 로또 번호 유효성 검증 (범위, 중복) 및 정렬
+    // 입력 리스트를 복사한 후 정렬하는 방법으로 수정
     public static Lotto from(List<Integer> numbers) {
         validateRange(numbers);
         validateDuplication(numbers);
-        Collections.sort(numbers);
-        return new Lotto(numbers);
+        List<Integer> copy = new java.util.ArrayList<>(numbers); //복사본 생성
+        Collections.sort(copy);
+        return new Lotto(copy);
     }
 
     private static void validateRange(List<Integer> numbers) {
