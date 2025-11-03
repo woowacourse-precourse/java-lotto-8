@@ -1,6 +1,6 @@
 package lotto.application.service;
 
-import lotto.application.port.inbound.GenerateTicketUseCase;
+import lotto.application.port.inbound.CreateTicketUseCase;
 import lotto.application.port.inbound.model.LottoRow;
 import lotto.domain.common.Money;
 import lotto.domain.common.PurchaseMoney;
@@ -10,7 +10,7 @@ import lotto.domain.lotto.LottoTickets;
 
 import java.util.List;
 
-public class RandomGenerateTicketService implements GenerateTicketUseCase {
+public class RandomGenerateTicketService implements CreateTicketUseCase {
     private final LottoTicketsFactory lottoTicketsFactory;
 
     public RandomGenerateTicketService(LottoTicketsFactory lottoTicketsFactory) {

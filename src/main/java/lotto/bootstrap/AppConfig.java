@@ -1,7 +1,7 @@
 package lotto.bootstrap;
 
 import lotto.application.port.inbound.CalculateProfitUseCase;
-import lotto.application.port.inbound.GenerateTicketUseCase;
+import lotto.application.port.inbound.CreateTicketUseCase;
 import lotto.application.port.inbound.LottoUseCase;
 import lotto.application.port.inbound.WinningLottoUseCase;
 import lotto.application.port.outbound.LottoNumberGenerator;
@@ -28,10 +28,10 @@ public class AppConfig {
     private final LottoTicketsFactory lottoTicketsFactory = new LottoTicketsFactory(lottoNumberGenerator);
 
     // UseCase
-    private final GenerateTicketUseCase generateTicketUseCase = new RandomGenerateTicketService(lottoTicketsFactory);
+    private final CreateTicketUseCase createTicketUseCase = new RandomGenerateTicketService(lottoTicketsFactory);
     private final WinningLottoUseCase winningLottoUseCase = new WinningLottoService();
     private final CalculateProfitUseCase calculateProfitUseCase = new CalculateProfitService();
-    private final LottoUseCase lottoUseCase = new LottoService(generateTicketUseCase, winningLottoUseCase, calculateProfitUseCase);
+    private final LottoUseCase lottoUseCase = new LottoService(createTicketUseCase, winningLottoUseCase, calculateProfitUseCase);
 
     // Input
     private final RequestReader reader = new ConsoleRequestReader();

@@ -1,6 +1,6 @@
 package lotto.application.service;
 
-import lotto.application.port.inbound.GenerateTicketUseCase;
+import lotto.application.port.inbound.CreateTicketUseCase;
 import lotto.application.port.inbound.model.LottoRow;
 import lotto.application.port.outbound.LottoNumberGenerator;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,13 +17,13 @@ class RandomGenerateTicketServiceTest {
             List.of(7, 11, 16, 35, 36, 44), List.of(1, 8, 11, 31, 41, 42),
             List.of(13, 14, 16, 38, 42, 45), List.of(7, 11, 30, 40, 42, 43),
             List.of(2, 13, 22, 32, 38, 45), List.of(1, 3, 5, 14, 22, 45));
-    private GenerateTicketUseCase generateTicketUseCase;
+    private CreateTicketUseCase createTicketUseCase;
 
     @BeforeEach
     void init() {
         LottoNumberGenerator fixedNumberGenerator = new FixedLottoGenerator(FIXED_LOTTO_NUMBERS);
         LottoTicketsFactory factory = new LottoTicketsFactory(fixedNumberGenerator);
-        generateTicketUseCase = new RandomGenerateTicketService(factory);
+        createTicketUseCase = new RandomGenerateTicketService(factory);
     }
 
     @Test
@@ -33,7 +33,7 @@ class RandomGenerateTicketServiceTest {
         long purchaseAbleLottoCount = 8;
 
         // when
-        List<LottoRow> lottoRows = generateTicketUseCase.createLottoTickets(purchaseAbleLottoCount);
+        List<LottoRow> lottoRows = createTicketUseCase.createLottoTickets(purchaseAbleLottoCount);
 
         // then
         List<List<Integer>> lottoTickets = lottoRows.stream()

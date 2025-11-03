@@ -1,7 +1,7 @@
 package lotto.application.service;
 
 import lotto.application.port.inbound.CalculateProfitUseCase;
-import lotto.application.port.inbound.GenerateTicketUseCase;
+import lotto.application.port.inbound.CreateTicketUseCase;
 import lotto.application.port.inbound.LottoUseCase;
 import lotto.application.port.inbound.WinningLottoUseCase;
 import lotto.application.port.inbound.model.LottoRow;
@@ -11,29 +11,29 @@ import lotto.application.port.inbound.model.WinningLottoRow;
 import java.util.List;
 
 public class LottoService implements LottoUseCase {
-    private final GenerateTicketUseCase generateTicketUseCase;
+    private final CreateTicketUseCase createTicketUseCase;
     private final WinningLottoUseCase winningLottoUseCase;
     private final CalculateProfitUseCase calculateProfitUseCase;
 
-    public LottoService(GenerateTicketUseCase generateTicketUseCase, WinningLottoUseCase winningLottoUseCase, CalculateProfitUseCase calculateProfitUseCase) {
-        this.generateTicketUseCase = generateTicketUseCase;
+    public LottoService(CreateTicketUseCase createTicketUseCase, WinningLottoUseCase winningLottoUseCase, CalculateProfitUseCase calculateProfitUseCase) {
+        this.createTicketUseCase = createTicketUseCase;
         this.winningLottoUseCase = winningLottoUseCase;
         this.calculateProfitUseCase = calculateProfitUseCase;
     }
 
     @Override
     public long validatePurchaseMoney(long purchaseMoneyValue) {
-        return generateTicketUseCase.validatePurchaseMoney(purchaseMoneyValue);
+        return createTicketUseCase.validatePurchaseMoney(purchaseMoneyValue);
     }
 
     @Override
     public long calculatePurchaseAbleLottoCount(long purchaseMoneyValue) {
-        return generateTicketUseCase.calculatePurchaseAbleLottoCount(purchaseMoneyValue);
+        return createTicketUseCase.calculatePurchaseAbleLottoCount(purchaseMoneyValue);
     }
 
     @Override
     public List<LottoRow> createLottoTickets(long purchaseAbleLottoCount) {
-        return generateTicketUseCase.createLottoTickets(purchaseAbleLottoCount);
+        return createTicketUseCase.createLottoTickets(purchaseAbleLottoCount);
     }
 
     @Override

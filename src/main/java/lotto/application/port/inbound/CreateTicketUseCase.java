@@ -4,7 +4,7 @@ import lotto.application.port.inbound.model.LottoRow;
 
 import java.util.List;
 
-public interface GenerateTicketUseCase {
+public interface CreateTicketUseCase {
     long validatePurchaseMoney(long purchaseMoneyValue);
     long calculatePurchaseAbleLottoCount(long purchaseMoneyValue);
     List<LottoRow> createLottoTickets(long purchaseAbleLottoCount);
