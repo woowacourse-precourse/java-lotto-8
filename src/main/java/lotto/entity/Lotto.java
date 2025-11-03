@@ -1,0 +1,26 @@
+package lotto.entity;
+
+import java.util.List;
+import lotto.error.ErrorMessage;
+
+public class Lotto {
+    private final List<Integer> numbers; // 접근 제어자 변경 불가, numbers 제외 추가 불가
+
+    public Lotto(List<Integer> numbers) {
+        validate(numbers);
+        this.numbers = List.copyOf(numbers);
+    }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    private void validate(List<Integer> numbers) {
+        if (numbers.size() != 6) { // 필드 변경 불가
+            throw new IllegalArgumentException(ErrorMessage.OVER_LOTTO_MAX.getMessage());
+        }
+        if (numbers.size() != numbers.stream().distinct().count()) {
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_LOTTO_NUM.getMessage());
+        }
+    }
+}
