@@ -21,6 +21,17 @@ public class Application {
             money = Integer.valueOf(Console.readLine());
         }
 
+        Integer counts = money/1000;
+
+        System.out.println("%d개를 구매했습니다.");
+
+        List<List<Integer>> lottoNums= Lotto.getLottoNums(counts);
+
+        for(int i=0; i<counts;i++){
+            List<Integer> lottonum=lottoNums.get(i);
+            System.out.println();
+        }
+
         System.out.println("당첨 번호를 입력해 주세요.");
         List<String> winningNumString=List.of(Console.readLine().split(","));
         List<Integer> winningNums=new java.util.ArrayList<>();
@@ -30,12 +41,11 @@ public class Application {
         }
 
         System.out.println("보너스 번호를 입력해 주세요.");
-        String bonusString=Console.readLine();
-        try{
-            Integer bonus=Integer.valueOf(bonusString);
-        }catch (IllegalArgumentException e){
-            System.out.println("[ERROR] 정수 값을 입력해주세요.");
-        }
+
+        Integer bonus=Integer.valueOf(Console.readLine());
+
+        System.out.println("당첨 통계");
+        System.out.println("---");
 
 
     }
