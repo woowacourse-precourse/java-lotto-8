@@ -21,6 +21,6 @@ public class LottoSystemTest {
         List<Lotto> lotto = lottoSystem.createLotto(tickets);
 
         //then
-        assertThat(List.of(1,2,3,4,5,6)).isEqualTo(lotto.getFirst().getNumbers());
+        assertThat(List.of(1, 2, 3, 4, 5, 6)).isEqualTo(lotto.getFirst().getNumbers());
     }
 }

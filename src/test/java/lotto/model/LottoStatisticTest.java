@@ -98,7 +98,7 @@ public class LottoStatisticTest {
     @Test
     void isCorrectTotalPrizeRate() {
         //given
-        Map<Rank,Integer> statisticRank = new HashMap<>();
+        Map<Rank, Integer> statisticRank = new HashMap<>();
         statisticRank.put(Rank.MATCH_SIX, 1);
         int purchaseAmount = 8000;
 

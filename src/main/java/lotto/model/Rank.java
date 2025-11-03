@@ -40,7 +40,7 @@ public enum Rank {
         }
 
         for (Rank value : values) {
-            if (value.getMatchCount() == count){
+            if (value.getMatchCount() == count) {
                 return value;
             }
         }

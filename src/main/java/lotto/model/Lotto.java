@@ -31,6 +31,7 @@ public class Lotto {
             throw new IllegalArgumentException(NUMBER_NOT_DUPLICATE);
         }
     }
+
     public List<Integer> getNumbers() {
         return numbers.stream()
                 .sorted()
