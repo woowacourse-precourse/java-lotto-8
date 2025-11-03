@@ -24,7 +24,13 @@ public class Terminal {
 
     public Integer readPurchaseAmount() {
         writer.printMessage("구입금액을 입력해 주세요.");
-        return handleInput(reader::readNumber);
+        return handleInput(() -> {
+            int input = reader.readNumber();
+            if (input % 1000 != 0) {
+                throw LottoException.NOT_DIVISIBLE_BY_THOUSAND.makeException();
+            }
+            return input;
+        });
     }
 
     /**
