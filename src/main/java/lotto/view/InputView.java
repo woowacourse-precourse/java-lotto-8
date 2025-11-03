@@ -23,4 +23,30 @@ public class InputView {
         }while(!inputValidator.valMoney(inputMoney));
         return Integer.parseInt(inputMoney);
     }
+    public Lotto collectLotto(){
+        String inputNumbers;
+        do {
+            ViewEnum.INPUT_NUMBER_MSG.print();
+            inputNumbers = Console.readLine();
+        }while(!inputValidator.valLottoNumbers(inputNumbers.split(NUMBER_DIVIDER)));
+        return new Lotto(divideNumbers(inputNumbers));
+    }
+
+    public Integer collectBonus(){
+        String bonus;
+        do {
+            ViewEnum.INPUT_BONUS_NUMBER_MSG.print();
+            bonus = Console.readLine();
+        }while(!inputValidator.valBonus(bonus));
+        return Integer.parseInt(bonus);
+    }
+
+    private List<Integer> divideNumbers(String inputNumbers){
+        String[] spitedNum = inputNumbers.split(NUMBER_DIVIDER);
+        ArrayList<Integer> retNumbers = new ArrayList<>();
+        for(String num : spitedNum){
+            retNumbers.add(Integer.parseInt(num.trim()));
+        }
+        return retNumbers;
+    }
 }
