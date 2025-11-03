@@ -18,7 +18,7 @@ public class LottoController {
 
     public int moneyToLottoAmount(int money) {
         if (!isInThousands(money)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
         }
         return money / 1000;
     }
