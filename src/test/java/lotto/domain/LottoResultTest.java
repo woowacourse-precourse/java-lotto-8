@@ -11,14 +11,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 class LottoResultTest {
-
-    private Map<Rank, Integer> statistics;
     private LottoResult lottoResult;
 
     @BeforeEach
     void setUp() {
         // 5등 1개, 4등 1개 당첨 (총 55,000원)
-        statistics = new EnumMap<>(Rank.class);
+        Map<Rank, Integer> statistics = new EnumMap<>(Rank.class);
         statistics.put(Rank.FIFTH, 1);
         statistics.put(Rank.FOURTH, 1);
         statistics.put(Rank.MISS, 12); // 꽝 12개

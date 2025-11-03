@@ -21,7 +21,6 @@ class InputParserTest {
         inputParser = new InputParser();
     }
 
-    // 1. parsePurchaseAmount 테스트
     @Test
     @DisplayName("유효한 구입 금액을 정수로 변환한다")
     void parsePurchaseAmount_Success() {
@@ -63,7 +62,6 @@ class InputParserTest {
                 .hasMessage(ErrorMessage.INVALID_PURCHASE_AMOUNT_MINIMUM.getMessage(0));
     }
 
-    // 2. parseWinningNumbers 테스트
     @Test
     @DisplayName("쉼표로 구분된 당첨 번호를 정수 리스트로 변환한다")
     void parseWinningNumbers_Success() {
@@ -85,7 +83,6 @@ class InputParserTest {
                 .hasMessage(ErrorMessage.INVALID_NUMBER_FORMAT.getMessage());
     }
 
-    // 3. parseBonusNumber 테스트
     @Test
     @DisplayName("보너스 번호를 정수로 변환한다")
     void parseBonusNumber_Success() {
