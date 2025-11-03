@@ -2,7 +2,6 @@ package lotto.view;
 
 import lotto.domain.Lotto;
 import lotto.domain.Rank;
-import net.bytebuddy.pool.TypePool;
 
 import java.util.List;
 import java.util.Map;
@@ -40,6 +39,10 @@ public class OutputView {
 
     private String formatMoney(int amount) {
         return String.format("%,d", amount);
+    }
+
+    public void printProfitRate(double rate) {
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", rate);
     }
 
 }

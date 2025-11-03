@@ -13,7 +13,7 @@ import java.util.Map;
 public class LottoController {
     private final InputView inputView = new InputView();
     private final OutputView outputView = new OutputView();
-    private LottoGenerator generator = new LottoGenerator();
+    private final LottoGenerator generator = new LottoGenerator();
 
     public void run() {
         // 1. 구입 금액 입력
@@ -41,6 +41,9 @@ public class LottoController {
 
         // 7. 통계 출력
         outputView.printStatistics(result);
+
+        double profitRate = calculateProfitRate(result, money);
+        outputView.printProfitRate(profitRate);
     }
 
     private WinningNumbers readValidWinningNumbers() {
@@ -73,5 +76,16 @@ public class LottoController {
         }
 
         return result;
+    }
+
+    private double calculateProfitRate(Map<Rank, Integer> counts, Money money) {
+        int totalPrize = 0;
+        for (Map.Entry<Rank, Integer> e : counts.entrySet()) {
+            Rank rank = e.getKey();
+            int cnt = e.getValue();
+            totalPrize += rank.prize() * cnt;
+        }
+        int spent = money.totalAmount();
+        return (totalPrize * 100.0) / spent;
     }
 }
