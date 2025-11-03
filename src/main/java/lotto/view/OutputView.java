@@ -34,11 +34,11 @@ public class OutputView {
             }
             if (lottoResult.get(rank) == null) {
                 System.out.printf("%d개 일치%s (%s원) - 0개%n",
-                        rank.getMatchingCount(), bonusMessage, rank.getPrizeToStrong());
+                        rank.getMatchingCount(), bonusMessage, rank.getPrizeToString());
                 continue;
             }
             System.out.printf("%d개 일치%s (%s원) - %d개%n",
-                    rank.getMatchingCount(), bonusMessage, rank.getPrizeToStrong(), lottoResult.get(rank));
+                    rank.getMatchingCount(), bonusMessage, rank.getPrizeToString(), lottoResult.get(rank));
         }
     }
 

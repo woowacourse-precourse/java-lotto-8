@@ -22,10 +22,10 @@ public enum LottoRank {
         this.prize = prize;
     }
 
-    public static LottoRank from(int matchingCount, boolean hasBouns) {
+    public static LottoRank from(int matchingCount, boolean hasBonus) {
         return Arrays.stream(LottoRank.values())
                 .filter(rank -> rank.matchingCount == matchingCount
-                        && rank.getHasBonus() == hasBouns
+                        && rank.getHasBonus() == hasBonus
                 )
                 .findFirst()
                 .orElse(NO_PRIZE);
@@ -39,7 +39,7 @@ public enum LottoRank {
         return this.prize;
     }
 
-    public String getPrizeToStrong() {
+    public String getPrizeToString() {
         return String.format("%,d", this.prize);
     }
 
