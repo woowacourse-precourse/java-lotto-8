@@ -35,7 +35,7 @@ public class LottoController {
     }
 
     private LottoMatch matches() {
-        Lotto winningLotto = RetryExecutor.run(this::winningLotto);
+        Lotto winningLotto = getWinningLotto();
         int bonus = RetryExecutor.run(() -> {
             int num = inputManager.validateBonus();
             lottoService.validateBonus(winningLotto, num);
@@ -44,9 +44,12 @@ public class LottoController {
         return new LottoMatch(winningLotto, bonus);
     }
 
-    private Lotto winningLotto() {
-        List<Integer> winNumbers = inputManager.validateWinNumbers();
-        lottoService.validateLotto(winNumbers);
+    private Lotto getWinningLotto() {
+        List<Integer> winNumbers = RetryExecutor.run(()-> {
+            List<Integer> numbers = inputManager.validateWinNumbers();
+            lottoService.validateLotto(numbers);
+            return numbers;
+        });
         return lottoService.createLotto(winNumbers);
     }
 
