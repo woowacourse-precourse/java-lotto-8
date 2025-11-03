@@ -1,19 +1,35 @@
 package lotto.domain;
 
 public enum LottoRank {
-    FIRST(6, "F", 2000000000),
-    SECOND(5, "T", 30000000),
-    THIRD(5, "F", 1500000),
-    FOURTH(4, "F", 50000),
-    FIFTH(3, "F", 5000);
+    FIFTH("3개 일치 (5,000원)", 5_000),
+    FOURTH("4개 일치 (50,000원)", 50_000),
+    THIRD("5개 일치 (1,500,000원)", 1_500_000),
+    SECOND("5개 일치, 보너스 볼 일치 (30,000,000원)", 30_000_000),
+    FIRST("6개 일치 (2,000,000,000원)", 2_000_000_000),
+    LOSE("0개 일치", 0);
 
-    private int matchCount;
-    private String bonusMatch;
-    private int prizeMoney;
+    private final String resultMessage;
+    private final long price;
 
-    LottoRank(int matchCount, String bonusMatch, int prizeMoney) {
-        this.matchCount = matchCount;
-        this.bonusMatch = bonusMatch;
-        this.prizeMoney = prizeMoney;
+    LottoRank(String resultMessage, long price) {
+        this.resultMessage = resultMessage;
+        this.price = price;
+    }
+
+    public static LottoRank of(int matchCount, boolean bonusMatch){
+        if (matchCount == 6) return FIRST;
+        if (matchCount == 5 && bonusMatch) return SECOND;
+        if (matchCount == 5) return THIRD;
+        if (matchCount == 4) return FOURTH;
+        if (matchCount == 3) return FIFTH;
+        return LOSE;
+    }
+
+    public String getResultMessage(){
+        return resultMessage;
+    }
+
+    public long getPrice(){
+        return price;
     }
 }
