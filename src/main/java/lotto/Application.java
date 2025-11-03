@@ -47,5 +47,12 @@ public class Application {
         for (String token : tokens) {
             correctNumsList.add(Integer.parseInt(token));
         }
-}
+    }
+
+    public void bonusNumber() {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        String bonus = Console.readLine();
+        int bonusNum = Integer.parseInt(bonus);
+        correctNumsList.add(bonusNum);
+    }
 }
