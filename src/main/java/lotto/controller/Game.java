@@ -26,26 +26,9 @@ public class Game {
 
     public void play() {
         int purchaseAmount = savePurchaseAmount();
-
-        int tickets = lottoSystem.buy(purchaseAmount);
-        output.buyTicket(tickets);
-        List<Lotto> lottoBundle = lottoSystem.createLotto(tickets);
-
-        List<LottoDto> lottoBundleDto = lottoBundle.stream()
-                .map(LottoDto::fromLotto)
-                .toList();
-
-
-
-        output.printLottoBundle(lottoBundleDto);
-
-        output.requestWinningNumber();
-        String inputWinningNumber = input.consoleInput();
-        List<Integer> winningNumber = validator.winningNumber(inputWinningNumber);
-
-        output.requestBonusNumber();
-        String inputBonusNumber = input.consoleInput();
-        int bonusNumber = validator.bonusNumber(winningNumber, inputBonusNumber);
+        List<Lotto> lottoBundle = saveLottoBundle(purchaseAmount);
+        List<Integer> winningNumber = saveWinningNumber();
+        int bonusNumber = saveBonusNumber(winningNumber);
 
         LottoStatistic lottoStatistic = new LottoStatistic(lottoBundle);
 
@@ -54,6 +37,45 @@ public class Game {
         output.printLottoStatistic(rank);
         double totalPrizeRate = lottoStatistic.totalPrizeRate(rank, purchaseAmount);
         output.printTotalPrizeRate(totalPrizeRate);
+    }
+
+    private List<Lotto> saveLottoBundle(int purchaseAmount) {
+        int tickets = lottoSystem.buy(purchaseAmount);
+        output.buyTicket(tickets);
+
+        List<Lotto> lottoBundle = lottoSystem.createLotto(tickets);
+
+        List<LottoDto> lottoBundleDto = lottoBundle.stream()
+                .map(LottoDto::fromLotto)
+                .toList();
+
+        output.printLottoBundle(lottoBundleDto);
+
+        return lottoBundle;
+    }
+
+    private int saveBonusNumber(List<Integer> winningNumber) {
+        while (true) {
+            try {
+                output.requestBonusNumber();
+                String inputBonusNumber = input.consoleInput();
+                return validator.bonusNumber(winningNumber, inputBonusNumber);
+            } catch (IllegalArgumentException e) {
+                output.errorMessage(e.getMessage());
+            }
+        }
+    }
+
+    private List<Integer> saveWinningNumber() {
+        while (true) {
+            try {
+                output.requestWinningNumber();
+                String inputWinningNumber = input.consoleInput();
+                return validator.winningNumber(inputWinningNumber);
+            } catch (IllegalArgumentException e) {
+                output.errorMessage(e.getMessage());
+            }
+        }
     }
 
     private int savePurchaseAmount() {
