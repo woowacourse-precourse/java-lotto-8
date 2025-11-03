@@ -62,7 +62,7 @@ public class OutputView {
 
     private void printStatisticsWithoutSecond(Rank rank, int count) {
         System.out.println(
-                OutputMessages.SECOND_RESULT.getFormattedOutputMessage(
+                OutputMessages.RANK_RESULT.getFormattedOutputMessage(
                         rank.getMatchCount(),
                         rank.getPrizeMoney(),
                         count
@@ -72,7 +72,7 @@ public class OutputView {
 
     private void printSecondStatistic(Rank rank, int count) {
         System.out.println(
-                OutputMessages.RANK_RESULT.getFormattedOutputMessage(
+                OutputMessages.SECOND_RESULT.getFormattedOutputMessage(
                         rank.getMatchCount(),
                         rank.getPrizeMoney(),
                         count
