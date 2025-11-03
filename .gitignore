@@ -1,3 +1,11 @@
+<<<<<<< HEAD
+### IntelliJ IDEA ###
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+=======
 HELP.md
 .gradle
 build/
@@ -6,6 +14,7 @@ build/
 !**/src/test/**
 
 ### STS ###
+>>>>>>> 45f688abfdd72879d78271f7d217266b62e51d1e
 .apt_generated
 .classpath
 .factorypath
@@ -13,6 +22,11 @@ build/
 .settings
 .springBeans
 .sts4-cache
+<<<<<<< HEAD
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+=======
 
 ### IntelliJ IDEA ###
 .idea
@@ -20,6 +34,7 @@ build/
 *.iml
 *.ipr
 out/
+>>>>>>> 45f688abfdd72879d78271f7d217266b62e51d1e
 
 ### NetBeans ###
 /nbproject/private/
@@ -32,4 +47,8 @@ out/
 .vscode/
 
 ### Mac OS ###
+<<<<<<< HEAD
 .DS_Store
+=======
+.DS_Store
+>>>>>>> 45f688abfdd72879d78271f7d217266b62e51d1e
