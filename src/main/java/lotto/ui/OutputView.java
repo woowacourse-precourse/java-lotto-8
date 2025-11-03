@@ -1,7 +1,6 @@
 package lotto.ui;
 
 import java.util.List;
-
 import lotto.util.OutputMessage;
 
 public class OutputView {

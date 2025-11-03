@@ -1,9 +1,7 @@
 package lotto.domain.service;
 
-import java.util.List;
-
 import camp.nextstep.edu.missionutils.Randoms;
-
+import java.util.List;
 import lotto.domain.model.Lotto;
 import lotto.util.LottoConstants;
 

@@ -1,9 +1,7 @@
 package lotto.domain.model;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
-
 import lotto.util.ErrorMessage;
 import lotto.util.LottoConstants;
 

@@ -1,12 +1,9 @@
 package lotto.domain.model;
 
-import lotto.util.ErrorMessage;
-import lotto.util.LottoConstants;
-
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
+import lotto.util.ErrorMessage;
+import lotto.util.LottoConstants;
 
 public class WinningNumber {
 

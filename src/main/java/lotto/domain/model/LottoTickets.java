@@ -1,8 +1,6 @@
 package lotto.domain.model;
 
-import java.util.Collections;
 import java.util.List;
-
 import lotto.util.ErrorMessage;
 
 public class LottoTickets {

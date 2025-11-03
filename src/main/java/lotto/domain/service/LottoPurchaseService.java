@@ -2,10 +2,9 @@ package lotto.domain.service;
 
 import java.util.List;
 import java.util.stream.IntStream;
-
 import lotto.domain.model.Lotto;
-import lotto.domain.model.LottoTickets;
 import lotto.domain.model.LottoPurchaseAmount;
+import lotto.domain.model.LottoTickets;
 import lotto.util.ErrorMessage;
 import lotto.util.LottoConstants;
 

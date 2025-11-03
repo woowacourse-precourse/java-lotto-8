@@ -11,10 +11,10 @@ import lotto.domain.service.LottoGenerator;
 import lotto.domain.service.LottoPurchaseService;
 import lotto.domain.service.PrizeCalculator;
 import lotto.domain.service.RankEvaluator;
-import lotto.ui.InputView;
-import lotto.ui.OutputView;
 import lotto.ui.BonusNumberParser;
+import lotto.ui.InputView;
 import lotto.ui.MoneyParser;
+import lotto.ui.OutputView;
 import lotto.ui.WinningNumberParser;
 
 

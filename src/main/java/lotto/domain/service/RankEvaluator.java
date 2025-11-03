@@ -3,7 +3,6 @@ package lotto.domain.service;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-
 import lotto.domain.model.Lotto;
 import lotto.domain.model.LottoTickets;
 import lotto.domain.model.Rank;
