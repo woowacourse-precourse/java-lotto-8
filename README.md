@@ -32,12 +32,13 @@
 | 계층 | 클래스 | 역할 |
 |------|---------|------|
 | **Controller** | LottoController | 전체 실행 흐름 제어, 예외 발생 시 입력 재시도 |
-| **Domain - Model** | Lotto, WinningLotto, Rank | 핵심 도메인 개체 |
+| **Domain - Model** | Lotto, WinningLotto, Rank | 핵심 도메인 개체|
 | **Domain - Service** | ResultCalculator | 당첨 결과 및 수익률 계산 |
-| **Domain - Validator** | LottoValidator | 금액, 번호, 범위, 중복 검증 |
+| **Domain - Validator** | LottoValidator, ErrorMessage | 유효성 검증 및 에러 메시지 상수 관리 |
 | **Domain - Generator** | LottoGenerator | 로또 번호 자동 생성 |
-| **View** | InputView, OutputView | 사용자 입력/출력, 에러 메시지 처리 |
+| **View** | InputView, OutputView | 사용자 입력/출력, 에러 메시지 표시 |
 | **Main** | Application | 프로그램 시작점 (컨트롤러 실행) |
+
 
 ## 기능 구현 목록
 

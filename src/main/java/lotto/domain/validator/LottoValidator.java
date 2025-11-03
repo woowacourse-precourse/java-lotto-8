@@ -15,7 +15,7 @@ public class LottoValidator {
 
     public static void validatePurchaseAmount(int amount) {
         if (amount <= 0 || amount % UNIT != 0) {
-            throw new IllegalArgumentException("구입 금액은 1000원 단위의 양수여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT);
         }
     }
 
@@ -27,30 +27,30 @@ public class LottoValidator {
 
     private static void validateSize(List<Integer> numbers) {
         if (numbers.size() != LOTTO_SIZE) {
-            throw new IllegalArgumentException("로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIZE);
         }
     }
 
     private static void validateRange(List<Integer> numbers) {
         boolean invalid = numbers.stream().anyMatch(n -> n < MIN_NUMBER || n > MAX_NUMBER);
         if (invalid) {
-            throw new IllegalArgumentException("로또 번호는 1부터 45 사이여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_RANGE);
         }
     }
 
     private static void validateDuplicate(List<Integer> numbers) {
         Set<Integer> unique = new HashSet<>(numbers);
         if (unique.size() != numbers.size()) {
-            throw new IllegalArgumentException("로또 번호에 중복이 있습니다.");
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_NUMBER);
         }
     }
 
     public static void validateBonusNumber(int bonus, List<Integer> winningNumbers) {
         if (bonus < MIN_NUMBER || bonus > MAX_NUMBER) {
-            throw new IllegalArgumentException("보너스 번호는 1~45 사이여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_RANGE);
         }
         if (winningNumbers.contains(bonus)) {
-            throw new IllegalArgumentException("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_BONUS);
         }
     }
 }
