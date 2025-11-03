@@ -5,6 +5,7 @@ import lotto.domain.LottoGenerator;
 import lotto.domain.LottoValidator;
 import lotto.view.InputView;
 import lotto.domain.LottoResult;
+import lotto.view.OutputView;
 
 import java.util.List;
 
@@ -20,7 +21,10 @@ public class LottoGame {
         List<Lotto> purchasedLottos = LottoGenerator.generateLottos(purchaseAmount);
 
         LottoResult lottoResult = new LottoResult(purchasedLottos, winningNumbers, bonusNumber);
-        // (TODO: 4. 출력)
+
+        OutputView.printPurchasedLottos(purchasedLottos);
+        OutputView.printWinningStatistics(lottoResult);
+        OutputView.printProfitRate(lottoResult, purchaseAmount);
     }
 
     // --- 1. 구입 금액 재시도 로직 ---
