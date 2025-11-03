@@ -1,7 +1,8 @@
 package lotto;
 
 import java.util.List;
-import lotto.domain.WinningLotto; // import
+import lotto.domain.LottoResult; // import
+import lotto.domain.WinningLotto;
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -26,6 +27,15 @@ public class Application {
         int bonusNumber = inputView.readBonusNumber(winningNumbers);
         WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
 
-        // (다음 단계: 4. 당첨 통계 계산)
+        // 4. 당첨 통계 계산
+        LottoResult result = lottoService.calculateStatistics(lottos, winningLotto);
+        double profitRate = lottoService.calculateProfitRate(
+                result.calculateTotalPrize(),
+                purchaseAmount
+        );
+
+        // 5. 결과 출력
+        outputView.printStatistics(result);
+        outputView.printProfitRate(profitRate);
     }
 }
