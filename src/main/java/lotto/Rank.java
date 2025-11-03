@@ -48,5 +48,16 @@ public enum Rank {
     public boolean isMatchBonus() {
         return matchBonus;
     }
+
+    public String getDescription() {
+        if (this == SECOND) {
+            return String.format("%d개 일치, 보너스 볼 일치 (%s원)", matchCount, formatPrize());
+        }
+        return String.format("%d개 일치 (%s원)", matchCount, formatPrize());
+    }
+
+    private String formatPrize() {
+        return String.format("%,d", prize);
+    }
 }
 
