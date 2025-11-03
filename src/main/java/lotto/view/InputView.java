@@ -21,7 +21,10 @@ public class InputView {
 
                 validateNumerical(input);
 
-                return Integer.parseInt(input);
+                int money = Integer.parseInt(input);
+                LottoValidator.isValidatePurchasingMoney(money);
+
+                return money;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
