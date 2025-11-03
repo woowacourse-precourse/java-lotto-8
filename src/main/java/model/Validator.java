@@ -65,7 +65,7 @@ public class Validator {
         nullCheck(input);
         String trimmed = input.trim();
         if (!DIGITS_PATTERN.matcher(trimmed).matches()) {
-            throw new IllegalArgumentException("[ERROR] 입력은 숫자여야 합니다.: " + input);
+            throw new IllegalArgumentException("[ERROR] 입력은 숫자여야 합니다: " + input);
         }
 
         final long parsed;
@@ -89,7 +89,7 @@ public class Validator {
         }
     }
 
-    public static void nullCheck(String input) {
+    private static void nullCheck(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 빈 입력입니다.");
         }

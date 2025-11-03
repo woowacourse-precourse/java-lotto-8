@@ -54,13 +54,13 @@ public class LottoController {
     }
 
     private int ticketCount() {
-        while(true){
+        while (true) {
             try {
                 inputView.promptForPurchaseAmount();
                 String input = Console.readLine();
                 Validator.validateInvestMoney(input);
                 return countTicket(Integer.parseInt(input));
-            }catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -71,7 +71,7 @@ public class LottoController {
             try {
                 inputView.promptForBonusNumber();
                 String input = Console.readLine();
-                Validator.validateBonusNumber(input,winninglottoNumbers);
+                Validator.validateBonusNumber(input, winninglottoNumbers);
                 return Integer.parseInt(input);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
