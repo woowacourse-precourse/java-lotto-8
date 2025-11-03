@@ -1,8 +1,8 @@
 package lotto.view;
 
 import java.util.List;
-import lotto.controller.LottosDto;
-import lotto.controller.StatisticsDto;
+import lotto.controller.dto.LottosDto;
+import lotto.controller.dto.StatisticsDto;
 import lotto.domain.Rank;
 
 public class OutputView {
