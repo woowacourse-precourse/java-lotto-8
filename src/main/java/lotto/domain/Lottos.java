@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.Collections;
 import java.util.List;
 import lotto.Lotto;
 
@@ -9,6 +10,15 @@ public class Lottos {
 
     public Lottos(List<Lotto> lottos) {
         validate(lottos);
+        this.lottos = lottos;
+    }
+
+    public List<Lotto> getLottos() {
+        return Collections.unmodifiableList(lottos);
+    }
+
+    public int getSize() {
+        return lottos.size();
     }
 
     private void validate(List<Lotto> lottos) {
