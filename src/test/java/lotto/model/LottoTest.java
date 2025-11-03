@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -22,4 +23,45 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+
+    @DisplayName("보너스 번호가 있는지 확인 테스트")
+    @Test
+    void haveBonusNumber() {
+        //given
+        Lotto numbers = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        int bonusNumber = 6;
+
+        //when
+        boolean result = numbers.includeBonusNumber(bonusNumber);
+
+        //then
+        assertThat(result).isEqualTo(true);
+    }
+
+    @DisplayName("로또 번호가 정렬되어서 나오는지 테스트")
+    @Test
+    void sortedNumber() {
+        //given
+        Lotto numbers = new Lotto(List.of(6, 5, 4, 3, 2, 1));
+
+        //when
+        List<Integer> lotto = numbers.getNumbers();
+
+        //then
+        assertThat(lotto).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+    }
+
+    @DisplayName("로또 번호가 당첨 번호와 매칭이 잘되는지 테스트")
+    @Test
+    void isCorrectMatchNumber() {
+        //given
+        List<Integer> winningNumber = List.of(1, 2, 3, 4, 5, 6);
+        Lotto numbers = new Lotto(List.of(1, 2, 3, 10, 11, 12));
+
+        //when
+        int matchCount = numbers.matchNumber(winningNumber);
+
+        //then
+        assertThat(matchCount).isEqualTo(3);
+    }
 }
