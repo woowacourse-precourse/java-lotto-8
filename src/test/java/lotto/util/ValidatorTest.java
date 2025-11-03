@@ -14,14 +14,15 @@ class ValidatorTest {
     @DisplayName("구입 금액 검증")
     class PurchaseAmountValidation {
 
+
         @Test
         @DisplayName("1000원 단위로 나누어 떨어지는 경우 통과된다")
         void validPurchaseAmount() {
             // given
-            int amount = 5000;
+            String input = "5000";
 
             // when & then
-            assertThatCode(() -> Validator.validatePurchaseAmount(amount))
+            assertThatCode(() -> Validator.validatePurchaseAmount(input))
                     .doesNotThrowAnyException();
         }
 
@@ -29,10 +30,22 @@ class ValidatorTest {
         @DisplayName("1000원 단위가 아닌 경우 예외 발생")
         void invalidPurchaseAmount() {
             // given
-            int amount = 5500;
+            String input = "5500";
 
             // when & then
-            assertThatThrownBy(() -> Validator.validatePurchaseAmount(amount))
+            assertThatThrownBy(() -> Validator.validatePurchaseAmount(input))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("[ERROR]");
+        }
+
+        @Test
+        @DisplayName("숫자가 아닌 입력값이면 예외 발생")
+        void nonNumericInput() {
+            // given
+            String input = "5000원";
+
+            // when & then
+            assertThatThrownBy(() -> Validator.validatePurchaseAmount(input))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining("[ERROR]");
         }

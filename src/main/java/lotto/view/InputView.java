@@ -10,8 +10,8 @@ public class InputView {
 
     public int readPurchaseAmount() {
         System.out.println("구입금액을 입력해 주세요.");
-        int amount = Integer.parseInt(Console.readLine());
-        return Validator.validatePurchaseAmount(amount);
+        String input = Console.readLine();
+        return Validator.validatePurchaseAmount(input);
     }
 
     public List<Integer> readWinningNumbers() {

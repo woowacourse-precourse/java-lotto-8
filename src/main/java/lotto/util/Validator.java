@@ -6,11 +6,16 @@ import java.util.Set;
 
 public class Validator {
 
-    public static int validatePurchaseAmount(int amount) {
-        if (amount % 1000 != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+    public static int validatePurchaseAmount(String input) {
+        try {
+            int amount = Integer.parseInt(input.trim());
+            if (amount % 1000 != 0) {
+                throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+            }
+            return amount;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
         }
-        return amount;
     }
 
     public static List<Integer> validateWinningNumbers(List<Integer> numbers) {
