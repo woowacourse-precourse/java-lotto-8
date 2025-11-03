@@ -20,7 +20,7 @@ public class Lotto {
                 .sorted().toList();
     }
 
-    public Lotto from(String input) {
+    public static Lotto from(String input) {
         StringNullValidator.validateNull(input, ErrorMessage.ERROR_LOTTO_NOT_NULL);
         List<Integer> numbers;
         try {

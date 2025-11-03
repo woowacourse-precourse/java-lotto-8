@@ -11,9 +11,9 @@ public class LottoPurchaseAmount {
         this.amount = amount;
     }
 
-    public static int from(String input) {
+    public static LottoPurchaseAmount from(String input) {
         try {
-            return Integer.parseInt(input);
+            return new LottoPurchaseAmount(Integer.parseInt(input));
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessage.ERROR_PURCHASE_AMOUNT_NOT_NUMBER);
         }
