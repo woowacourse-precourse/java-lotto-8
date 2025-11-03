@@ -27,10 +27,12 @@ public class LottoFacadeService {
         return LottoInfo.from(purchasedLotto);
     }
 
-    public WinningLotto generateWinningLotto(List<Integer> numbers, int bonusNumber) {
-        Lotto lotto = lottoFactory.generateWinningLotto(numbers);
-        BonusBall bonusBall = new BonusBall(bonusNumber);
+    public Lotto generateWinningLottoNumbers(List<Integer> numbers) {
+        return lottoFactory.generateWinningLotto(numbers);
+    }
 
+    public WinningLotto generateWinningLotto(Lotto lotto, int bonusNumber) {
+        BonusBall bonusBall = new BonusBall(bonusNumber);
         return new WinningLotto(lotto, bonusBall);
     }
 

@@ -27,6 +27,10 @@ public class OutputView {
 
     private static final String TOTAL_RETURN_FORMAT = "총 수익률은 %.1f%%입니다.%n";
 
+    public void printErrorMessage(String message) {
+        System.out.println(message);
+    }
+
     public void printGeneratedLotto(List<LottoInfo> generatedLottoInfos) {
         System.out.printf(PURCHASE_CASH_SHOW + "%n", generatedLottoInfos.size());
         generatedLottoInfos.stream()

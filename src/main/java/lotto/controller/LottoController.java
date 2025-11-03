@@ -2,6 +2,7 @@ package lotto.controller;
 
 import java.math.BigDecimal;
 import java.util.List;
+import lotto.domain.lotto.Lotto;
 import lotto.domain.ticket.LottoTicket;
 import lotto.domain.winning.WinningLotto;
 import lotto.dto.LottoInfo;
@@ -19,8 +20,12 @@ public class LottoController {
         return lottoFacadeService.purchaseLotto(lottoTicket);
     }
 
-    public WinningLotto generateWinningLotto(List<Integer> numbers, int bonusNumber) {
-        return lottoFacadeService.generateWinningLotto(numbers, bonusNumber);
+    public Lotto generateWinningLottoNumbers(List<Integer> numbers) {
+        return lottoFacadeService.generateWinningLottoNumbers(numbers);
+    }
+
+    public WinningLotto generateWinningLotto(Lotto lotto, int bonusNumber) {
+        return lottoFacadeService.generateWinningLotto(lotto, bonusNumber);
     }
 
     public List<LottoResultInfo> matchLottoRank(List<LottoInfo> userLotto, WinningLotto winningLotto) {

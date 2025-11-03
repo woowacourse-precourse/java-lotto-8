@@ -1,11 +1,14 @@
 package lotto.system;
 
 import java.math.BigDecimal;
+import java.util.AbstractMap;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import lotto.controller.LottoController;
+import lotto.domain.bounsball.BonusBall;
+import lotto.domain.lotto.Lotto;
 import lotto.domain.ticket.LottoTicket;
 import lotto.domain.winning.WinningLotto;
 import lotto.dto.LottoInfo;
@@ -26,14 +29,27 @@ public class UserSystem {
     }
 
     public void startSystem() {
-        int cash = retryUntilValid(this::inputCash);
-        LottoTicket lottoTicket = new LottoTicket(cash);
-        List<LottoInfo> userLotto = lottoController.generateLotto(lottoTicket);
+        var result = retryUntilValid(() -> {
+            int cash = inputCash();
+            LottoTicket lottoTicket = new LottoTicket(cash);
+            List<LottoInfo> userLotto = lottoController.generateLotto(lottoTicket);
+            return new AbstractMap.SimpleEntry<>(lottoTicket, userLotto);
+        });
+
+        LottoTicket lottoTicket = result.getKey();
+        List<LottoInfo> userLotto = result.getValue();
+
         outputView.printGeneratedLotto(userLotto);
 
-        List<Integer> winningNumbers = retryUntilValid(this::inputWinningNum);
-        int bonusNumber = retryUntilValid(this::inputBonusNum);
-        WinningLotto winningLotto = lottoController.generateWinningLotto(winningNumbers, bonusNumber);
+        Lotto winningLottoNumbers = retryUntilValid(() -> {
+            List<Integer> winningNumbers = inputWinningNum();
+            return lottoController.generateWinningLottoNumbers(winningNumbers);
+        });
+
+        WinningLotto winningLotto = retryUntilValid(() -> {
+            int bonusNumber = inputBonusNum();
+            return lottoController.generateWinningLotto(winningLottoNumbers, bonusNumber);
+        });
 
         List<LottoResultInfo> lottoResult = lottoController.matchLottoRank(userLotto, winningLotto);
         outputView.printRankMatchResult(lottoResult);
@@ -42,15 +58,17 @@ public class UserSystem {
         outputView.printLottReturns(lottReturns);
     }
 
-    private <T> T retryUntilValid(Supplier<T> inputSupplier) {
+
+    private <T> T retryUntilValid(Supplier<T> supplier) {
         while (true) {
             try {
-                return inputSupplier.get();
-            } catch (SystemError e) {
-                System.out.println(e.getMessage());
+                return supplier.get();
+            } catch (IllegalArgumentException e) {
+                outputView.printErrorMessage(e.getMessage());
             }
         }
     }
+
 
     private int inputCash() {
         System.out.println(OutputView.PURCHASE_CASH_PROMPT);
