@@ -14,7 +14,7 @@ public class Lottos {
         return lottos;
     }
 
-    public int size(){
+    public int size() {
         return lottos.size();
     }
 }

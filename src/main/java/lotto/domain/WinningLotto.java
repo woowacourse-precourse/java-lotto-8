@@ -11,7 +11,7 @@ public class WinningLotto {
     public WinningLotto(List<Integer> numbers, int bonus) {
         ValidationUtils.validateWinningNumbers(numbers);
         ValidationUtils.validateNumberRange(bonus);
-        ValidationUtils.validateBonusDuplicate(numbers,bonus);
+        ValidationUtils.validateBonusDuplicate(numbers, bonus);
         this.winningLotto = new Lotto(numbers);
         this.bonus = bonus;
     }

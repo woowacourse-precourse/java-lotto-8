@@ -1,6 +1,5 @@
 package lotto.domain;
 
-import java.util.Collections;
 import java.util.List;
 import lotto.util.ValidationUtils;
 
@@ -26,10 +25,10 @@ public class Lotto {
         return numbers.contains(number);
     }
 
-    public int countMatch(List<Integer> lotto){
+    public int countMatch(List<Integer> lotto) {
         int count = 0;
-        for(Integer n : numbers){
-            if(lotto.contains(n)){
+        for (Integer n : numbers) {
+            if (lotto.contains(n)) {
                 count++;
             }
         }

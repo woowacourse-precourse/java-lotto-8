@@ -13,7 +13,7 @@ public class LottoService {
 
     private static final int UNIT = 1000;
 
-    public Lottos buy(int money){
+    public Lottos buy(int money) {
         int count = money / UNIT;
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < count; i++) {

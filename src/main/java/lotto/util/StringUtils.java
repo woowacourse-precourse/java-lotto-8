@@ -26,7 +26,7 @@ public class StringUtils {
         for (String value : values) {
             int number = toInt(value);
             ValidationUtils.validateNumberRange(number);
-            if(numbers.contains(number)) {
+            if (numbers.contains(number)) {
                 throw new IllegalArgumentException(FORMAT_ERROR);
             }
             numbers.add(number);
