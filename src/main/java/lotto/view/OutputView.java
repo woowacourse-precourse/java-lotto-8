@@ -24,7 +24,7 @@ public class OutputView {
 			String sortedNumbers = lotto.getNumbers().stream()
 				.sorted()
 				.map(String::valueOf)
-				.collect(Collectors.joning(", ", "[", "]"));
+				.collect(Collectors.joining(", ", "[", "]"));
 			System.out.println(sortedNumbers);
 		}
 	}
