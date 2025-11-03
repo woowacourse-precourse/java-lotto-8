@@ -1,49 +1,23 @@
 package lotto;
 
-import camp.nextstep.edu.missionutils.Console;
-import camp.nextstep.edu.missionutils.Randoms;
-import java.util.ArrayList;
 import java.util.List;
-import lotto.validator.BusinessLogicValueValidator;
 
 public class LottoGame {
     public void run() {
         LottoGameUI lottoGameUI = new LottoGameUI();
+        LottoBusinessLogic lottoBusinessLogic = new LottoBusinessLogic();
         int purchaseAmount = lottoGameUI.readPurchaseAmount();
-        int numOfLottoes = caculatePurchaseNum(purchaseAmount);
-        List<Lotto> lottoes = issueLottoes(numOfLottoes);
+        int numOfLottoes = lottoBusinessLogic.caculatePurchaseNum(purchaseAmount);
+        List<Lotto> lottoes = lottoBusinessLogic.issueLottoes(numOfLottoes);
         lottoGameUI.printOutLottoes(numOfLottoes, lottoes);
 
         List<Integer> winningNumbers = lottoGameUI.readWinningNumbers();
-        for (Lotto lotto : lottoes) {
-
-        }
-        readBonusNumber();
-    }
-
-
-
-
-
-
-
-
-
-    public List<Lotto> issueLottoes(int numOfLottoes) {
-        List<Lotto> lottoes = new ArrayList<>();
-        for (int i = 0; i < numOfLottoes; i++) {
-            try {
-                Lotto lotto = Lotto.issue();
-                lottoes.add(lotto);
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
-        return lottoes;
-    }
-
-    public int caculatePurchaseNum(int purchaseAmount) {
-        return purchaseAmount / 1000;
+        int bonusNumber = lottoGameUI.readBonusNumber();
+        List<LottoResult> lottoResults = lottoBusinessLogic.match(lottoes, lottoBusinessLogic, bonusNumber,
+                winningNumbers);
+        lottoGameUI.showResult(lottoResults);
+        double rate = lottoBusinessLogic.calculateInvestRate(lottoResults, purchaseAmount);
+        lottoGameUI.printOutRate(rate);
     }
 
 
