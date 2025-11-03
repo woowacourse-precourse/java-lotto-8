@@ -5,11 +5,11 @@ import java.util.Comparator;
 import java.util.Map;
 
 public enum LottoRank {
-    FIRST_RANK(6, false, 200000000, "6개 번호 일치"),
-    SECOND_RANK(5, true, 30000000, "5개 번호 일치 + 보너스 번호 일치"),
-    THIRD_RANK(5, false, 1500000, "5개 번호 일치"),
-    FOURTH_RANK(4, false, 50000, "4개 번호 일치"),
-    FIFTH_RANK(3, false, 5000, "3개 번호 일치"),
+    FIRST_RANK(6, false, 2000000000, "6개 일치"),
+    SECOND_RANK(5, true, 30000000, "5개 일치, 보너스 볼 일치"),
+    THIRD_RANK(5, false, 1500000, "5개 일치"),
+    FOURTH_RANK(4, false, 50000, "4개 일치"),
+    FIFTH_RANK(3, false, 5000, "3개 일치"),
     NOTHING(0, false, 0, "미당첨");
 
     private final int sameBallCount;

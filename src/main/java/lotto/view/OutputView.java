@@ -22,7 +22,7 @@ public class OutputView {
 
         NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.KOREA);
         for (LottoRank lottoRank : LottoRank.print()) {
-            String stat = lottoRank.message() + "(" + numberFormat.format(lottoRank.prize()) + "원) -"
+            String stat = lottoRank.message() + " (" + numberFormat.format(lottoRank.prize()) + "원) - "
                 + lottoResult.getOrDefault(lottoRank, 0) + "개";
             System.out.println(stat);
         }
