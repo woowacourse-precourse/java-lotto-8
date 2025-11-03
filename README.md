@@ -43,3 +43,16 @@
       --Controller   //중간 컨트롤러
       --Error        //커스텀 에러 핸들러
 ```
+
+## 클래스 설명
+1. LottoInput - 구입금액, 당첨 번호, 보너스 번호를 입력받는 Viewer 클래스
+2. LottoOutput - 로또 번호, 당첨 통계, 수익률을 출력하는 Viewer 클래스
+3. LottoController - Viewer와 Service를 이어주는 Controller 클래스
+   * 전반적인 프로그램의 흐름을 모두 담당
+4. LottoCalculate - 총 수입과 수익률을 계산하는 Service 클래스
+5. LottoComparer - 당첨 번호와 로또 번호를 비교하는 Service 클래스
+6. LottoGenerator - 랜덤 번호를 생성하는 Service 클래스
+7. NewLotto - 생성된 로또를 저장하는 Service 클래스
+8. Validator - 입력값을 감별하는 헬퍼 함수가 포함된 Service 클래스
+9. LOTTO - 기본 정보(가격, 최대, 최소 수 등)가 포함된 Enum 클래스
+10. LOTTO_WIN - 당첨금이 저장된 Enum 클래스
