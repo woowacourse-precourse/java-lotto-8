@@ -1,6 +1,7 @@
 package lotto.util;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class Validator {
@@ -32,11 +33,10 @@ public class Validator {
             throw new IllegalArgumentException(ERROR_PREFIX + "당첨 번호는 6개여야 합니다.");
         }
 
-        // 중복 번호 check
         Set<Integer> uniqueNumbers = new HashSet<>();
         for (String number : numbers) {
-            int num = Integer.parseInt(number.trim());
             validateLottoNumber(number.trim());
+            int num = Integer.parseInt(number.trim());
             if (!uniqueNumbers.add(num)) {
                 throw new IllegalArgumentException(ERROR_PREFIX + "당첨 번호는 중복될 수 없습니다.");
             }
@@ -47,7 +47,7 @@ public class Validator {
     public static void validateBonusNumber(String bonusInput, String winningInput) {
         validateLottoNumber(bonusInput);
 
-        String[] numbers = winningInput.split("\\\\s*,\\\\s*");
+        String[] numbers = winningInput.split("\\s*,\\s*");
         Set<Integer> winningSet = new HashSet<>();
         for (String n : numbers) {
             winningSet.add(Integer.parseInt(n.trim()));
@@ -59,7 +59,7 @@ public class Validator {
         }
     }
 
-    // 로또 번호 개별 검증
+    // 단일 로또 번호 검증
     public static void validateLottoNumber(String number) {
         int num;
         try {
@@ -69,7 +69,24 @@ public class Validator {
         }
 
         if (num < 1 || num > 45) {
-            throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+            throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 1부터 45 사이여야 합니다.");
+        }
+    }
+
+    // Lotto 객체용 리스트 검증
+    public static void validateLottoNumbers(List<Integer> numbers) {
+        if (numbers.size() != 6) {
+            throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 6개여야 합니다.");
+        }
+
+        Set<Integer> uniqueNumbers = new HashSet<>();
+        for (int num : numbers) {
+            if (num < 1 || num > 45) {
+                throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 1부터 45 사이여야 합니다.");
+            }
+            if (!uniqueNumbers.add(num)) {
+                throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 중복될 수 없습니다.");
+            }
         }
     }
 }
