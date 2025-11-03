@@ -1,4 +1,4 @@
-package lotto;
+package lotto.common;
 
 public enum ErrorMessage {
     INVALID_LOTTO_SIZE("로또 번호는 6개여야 합니다."),

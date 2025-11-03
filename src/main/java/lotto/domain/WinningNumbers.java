@@ -1,4 +1,6 @@
-package lotto;
+package lotto.domain;
+
+import lotto.common.ErrorMessage;
 
 public class WinningNumbers {
     private final Lotto mainNumbers; // Lotto 생성자에서 검증

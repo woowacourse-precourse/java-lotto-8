@@ -1,4 +1,4 @@
-package lotto;
+package lotto.dto;
 
 public class RankResultDTO {
     private final String description; // n개 일치 (m원)

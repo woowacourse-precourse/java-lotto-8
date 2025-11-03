@@ -1,7 +1,8 @@
-package lotto;
+package lotto.domain;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import lotto.common.ErrorMessage;
 
 public class Lottos {
     private final List<Lotto> lottos;

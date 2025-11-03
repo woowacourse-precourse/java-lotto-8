@@ -1,7 +1,8 @@
-package lotto;
+package lotto.util;
 
 import java.util.Arrays;
 import java.util.List;
+import lotto.common.ErrorMessage;
 
 public class Parser {
     public int parseAmount(String amountInput) {

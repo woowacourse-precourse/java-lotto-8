@@ -1,4 +1,6 @@
-package lotto;
+package lotto.domain;
+
+import lotto.common.ErrorMessage;
 
 public class PurchaseAmount {
     private static final int LOTTO_UNIT_PRICE = 1000;

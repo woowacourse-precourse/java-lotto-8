@@ -1,7 +1,8 @@
-package lotto;
+package lotto.domain;
 
 import java.util.List;
 import java.util.Set;
+import lotto.common.ErrorMessage;
 
 public class Lotto {
     private final List<Integer> numbers;

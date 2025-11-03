@@ -1,9 +1,13 @@
-package lotto;
+package lotto.mapper;
 
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import lotto.domain.LottoResult;
+import lotto.domain.Rank;
+import lotto.dto.RankResultDTO;
+import lotto.dto.StatisticsDTO;
 
 public class StatisticsMapper {
     private static final String BASE_DESCRIPTION_FORMAT = "%d개 일치 (%s원)";

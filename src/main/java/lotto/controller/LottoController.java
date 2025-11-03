@@ -1,6 +1,17 @@
-package lotto;
+package lotto.controller;
 
 import java.util.List;
+import lotto.view.InputView;
+import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
+import lotto.service.LottoService;
+import lotto.domain.Lottos;
+import lotto.view.OutputView;
+import lotto.util.Parser;
+import lotto.domain.PurchaseAmount;
+import lotto.dto.StatisticsDTO;
+import lotto.mapper.StatisticsMapper;
+import lotto.domain.WinningNumbers;
 
 public class LottoController {
     private final InputView inputView;

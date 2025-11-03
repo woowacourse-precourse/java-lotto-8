@@ -1,6 +1,12 @@
-package lotto;
+package lotto.service;
 
 import java.util.List;
+import lotto.domain.LottoGenerator;
+import lotto.domain.LottoResult;
+import lotto.domain.Lottos;
+import lotto.domain.PurchaseAmount;
+import lotto.domain.Rank;
+import lotto.domain.WinningNumbers;
 
 public class LottoService {
     private final LottoGenerator lottoGenerator;

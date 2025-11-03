@@ -1,4 +1,9 @@
-package lotto;
+package lotto.view;
+
+import lotto.domain.Lotto;
+import lotto.domain.Lottos;
+import lotto.dto.RankResultDTO;
+import lotto.dto.StatisticsDTO;
 
 public class OutputView {
     private static final String PURCHASED_LOTTO_COUNT_MESSAGE = "%d개를 구매했습니다.";

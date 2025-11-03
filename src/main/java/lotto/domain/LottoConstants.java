@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 public class LottoConstants {
     public static final int LOTTO_NUMBERS_SIZE = 6;
