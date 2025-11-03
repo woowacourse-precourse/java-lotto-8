@@ -6,4 +6,8 @@ public class OutputWriter {
         System.out.println(message);
     }
 
+    public void printMessage(String message, Object... args) {
+        System.out.println(String.format(message, args));
+    }
+
 }

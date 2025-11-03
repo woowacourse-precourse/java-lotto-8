@@ -17,7 +17,11 @@ public class LottoController {
 
     public void run() {
         outputWriter.printMessage(LottoConstant.MESSAGE_ENTER_PURCHASE_AMOUNT);
+
         PurchaseAmountDto purchaseAmount = getPurchaseAmount();
+
+        displayPurchasedLottoCount(purchaseAmount.getCount());
+
     }
 
     private PurchaseAmountDto getPurchaseAmount() {
@@ -27,6 +31,10 @@ public class LottoController {
             outputWriter.printMessage(e.getMessage());
             return getPurchaseAmount();
         }
+    }
+
+    private void displayPurchasedLottoCount(int count) {
+        outputWriter.printMessage(LottoConstant.MESSAGE_PURCHASE_RESULT, count);
     }
 
 }
