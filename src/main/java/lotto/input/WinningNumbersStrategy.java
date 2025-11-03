@@ -21,11 +21,11 @@ public class WinningNumbersStrategy implements InputStrategy<List<Integer>>{
     @Override
     public List<Integer> parseInput(String input) {
         return Arrays.stream(input.split(SEPARATOR))
-                .map(this::parserInt)
+                .map(this::parseIntOrThrow)
                 .toList();
     }
 
-    private int parserInt(String input){
+    private int parseIntOrThrow(String input){
         try {
             return Integer.parseInt(input.trim());
         } catch (NumberFormatException e) {
