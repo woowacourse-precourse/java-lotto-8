@@ -15,7 +15,7 @@ import java.util.List;
 
 import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 
-public class LottoServiceImplTest {
+public class LottoServiceTest {
     static class StubGenerator implements LottoNumberGenerator {
         private final List<Integer> seq;
         private int idx = 0;
