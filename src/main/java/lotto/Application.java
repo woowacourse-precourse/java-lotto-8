@@ -10,7 +10,7 @@ public class Application {
         int purchaseAmount = readPurchaseAmount();
 
         int ticketCount = purchaseAmount / 1000;
-        System.out.println(ticketCount + "개를 구매했습니다.");
+        System.out.println("\n" + ticketCount + "개를 구매했습니다.");
 
         List<Lotto> lottos = LottoMachine.generateLottos(ticketCount);
         lottos.forEach(System.out::println);

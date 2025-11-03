@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 
 public class InputView {
     public static List<Integer> readWinningNumbers() {
-        System.out.println("당첨 번호를 입력해 주세요.");
+        System.out.println("\n당첨 번호를 입력해 주세요.");
         String input = Console.readLine();
 
         List<Integer> numbers = Arrays.stream(input.split(","))
