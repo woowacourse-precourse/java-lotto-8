@@ -1,5 +1,7 @@
 package lotto;
 
+import java.util.List;
+
 public class LottoController {
     private final InputView inputView;
     private final Parser parser;
@@ -42,18 +44,8 @@ public class LottoController {
         while (true) {
             try {
                 String input = inputView.readMainNumbers();
-                return parser.parseWinningNumbers(input);
-            } catch (IllegalArgumentException e) {
-                outputView.printErrorMessage(e.getMessage());
-            }
-        }
-    }
-
-    private int readBonusNumber() {
-        while (true) {
-            try {
-                String input = inputView.readBonusNumber();
-                return parser.parseBonusNumber(input);
+                List<Integer> numbers = parser.parseMainNumbers(input);
+                return new Lotto(numbers);
             } catch (IllegalArgumentException e) {
                 outputView.printErrorMessage(e.getMessage());
             }
@@ -65,6 +57,17 @@ public class LottoController {
             try {
                 int bonusNumber = readBonusNumber();
                 return new WinningNumbers(mainNumbers, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                outputView.printErrorMessage(e.getMessage());
+            }
+        }
+    }
+
+    private int readBonusNumber() {
+        while (true) {
+            try {
+                String input = inputView.readBonusNumber();
+                return parser.parseBonusNumber(input);
             } catch (IllegalArgumentException e) {
                 outputView.printErrorMessage(e.getMessage());
             }
