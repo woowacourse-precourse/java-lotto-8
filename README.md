@@ -55,13 +55,13 @@
         * `MinimumMoneyException`(1,000원 미만)
         * `PurchsaeLimitExeption`(1인 최대 구매 한도 초과)
 
-| 기능             | 세부설명                                                                                                                                               |
-|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| `input`          | -정수가 아닌 값이 들어올 경우 예외 발생`IllegalArgumentException`                                                                                                  |
-| `Lotto`          | -6개 번호가 들어오지 않을 경우 예외 발생`NumberCountException`<br> -중복된 번호가 들어 올 경우 예외 발생`DuplicateNumberException`<br>-숫자가1~45범위가 아닐경우 예외 발생`OutOfRangeException`| 
-| `BonusNumber`    | -숫자가1~45범위가 아닐경우 예외 발생`OutOfRangeException`                                                                                                        |
-| `PurchaseMoney`  | -구입금액이 1,000원 단위로 나누어 떨어지지 않을경우 예외 발생`RemainMoneyException`<br>-최소 금액 1000원 미만으로 입력 할 경우 예외 발생`MinimumMoneyException`                              |
-| `WinningLotto`   | -보너스 번호가 WinningLotto에 있는 번호랑 중복일 경우 예외 발생`DuplicateNumberException`<br> -`Lotto 예외 포함`                                                            |
+| 기능             | 세부설명                                                                                                                                                                         |
+|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `input`          | -정수가 아닌 값이 들어올 경우 예외 발생`IntegerNumberException`<br>-해당 숫자 범위가 아닐 경우 예외 발생`NumberOutOfRangeException`                                                                          |
+| `Lotto`          | -6개 번호가 들어오지 않을 경우 예외 발생`NumberCountException`<br> -중복된 번호가 들어 올 경우 예외 발생`DuplicateNumberException`<br>-숫자가1~45범위가 아닐경우 예외 발생`OutOfRangeException`                           | 
+| `BonusNumber`    | -숫자가1~45범위가 아닐경우 예외 발생`OutOfRangeException`                                                                                                                                  |
+| `PurchaseMoney`  | -구입금액이 1,000원 단위로 나누어 떨어지지 않을경우 예외 발생`RemainMoneyException`<br>-최소 금액 1000원 미만으로 입력 할 경우 예외 발생`MinimumMoneyException`<br> 1인 최대 구매한도를 초과 할 경우 예외 발생`PurchaseLimiteException` |
+| `WinningLotto`   | -보너스 번호가 WinningLotto에 있는 번호랑 중복일 경우 예외 발생`DuplicateNumberException`<br> -`Lotto 예외 포함`                                                                                      |
 
 ### 테스트 
 * #### Domain
