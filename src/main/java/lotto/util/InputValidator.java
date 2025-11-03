@@ -6,12 +6,6 @@ import java.util.List;
 import java.util.Set;
 
 public class InputValidator {
-    private static final String NUMBER_REGEX = "^-?[0-9]+$";
-    private static final int LOTTO_PRICE = 1000;
-    private static final String BLANK_REGEX = ".*\\s+.*";
-    private static final String LOTTO_RANGE = "^(?:[1-9]|[1-3][0-9]|4[0-5])$";
-    private static final String SPLIT_REGEX = ",";
-
     private InputValidator() {
     }
 
@@ -20,11 +14,11 @@ public class InputValidator {
             throw new IllegalArgumentException("[ERROR] 금액 입력이 비어있습니다.");
         }
 
-        if (!value.matches(NUMBER_REGEX)) {
+        if (!value.matches(Constants.NUMBER_REGEX)) {
             throw new IllegalArgumentException("[ERROR] 금액은 숫자만 입력할 수 있습니다.");
         }
 
-        if (Long.parseLong(value) % LOTTO_PRICE != 0) {
+        if (Long.parseLong(value) % Constants.PRICE_PER_LOTTO != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액이 1000원 단위로 떨어지지 않습니다.");
         }
     }
@@ -42,11 +36,11 @@ public class InputValidator {
             throw new IllegalArgumentException("[ERROR] " + type + "번호가 비어있습니다.");
         }
 
-        if (value.matches(BLANK_REGEX)) {
+        if (value.matches(Constants.BLANK_REGEX)) {
             throw new IllegalArgumentException("[ERROR] " + type + "번호에 공백이 들어갈 수 없습니다.");
         }
 
-        if (!value.matches(LOTTO_RANGE)) {
+        if (!value.matches(Constants.LOTTO_RANGE)) {
             throw new IllegalArgumentException("[ERROR] " + type + "번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
@@ -65,7 +59,7 @@ public class InputValidator {
 
     public static List<Integer> parseNumbers(String input) {
         try {
-            return Arrays.stream(input.split(SPLIT_REGEX))
+            return Arrays.stream(input.split(Constants.SPLIT_REGEX))
                     .map(String::trim)
                     .peek(n -> validateNumber(n, "당첨"))
                     .map(Integer::parseInt)
