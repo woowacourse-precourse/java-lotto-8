@@ -24,9 +24,12 @@ public class LottoValidator {
         }
     }
 
-    static void validateNumber(int number) {
-        if (!LottoConfig.DEFAULT.isValidNumber(number)) {
+    static void validateBonusNumber(List<Integer> numbers, int bonusNumber) {
+        if (!LottoConfig.DEFAULT.isValidNumber(bonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
+        }
+        if (numbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호에 중복 숫자가 있습니다.");
         }
     }
 

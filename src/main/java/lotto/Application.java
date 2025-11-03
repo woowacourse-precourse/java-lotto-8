@@ -16,7 +16,7 @@ public class Application {
         printLottoInfo(lottoList);
 
         List<Integer> winningNumbers = getWinningNumbers();
-        int bonusNumber = getBonusNumber();
+        int bonusNumber = getBonusNumber(winningNumbers);
 
         int[] rankCount = checkRank(lottoList, winningNumbers, bonusNumber);
         print(rankCount);
@@ -53,13 +53,13 @@ public class Application {
         }
     }
 
-    static int getBonusNumber() {
+    static int getBonusNumber(List<Integer> numbers) {
         while (true) {
             System.out.println("보너스 번호를 입력해 주세요.");
             try {
-                int number = Parser.parseNumber(Console.readLine());
-                LottoValidator.validateNumber(number);
-                return number;
+                int bonusNumber = Parser.parseNumber(Console.readLine());
+                LottoValidator.validateBonusNumber(numbers, bonusNumber);
+                return bonusNumber;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
