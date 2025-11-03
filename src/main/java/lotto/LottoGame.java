@@ -10,7 +10,24 @@ public class LottoGame {
         System.out.println("구입 금액을 입력해주세요");
         int purchaseAmount = readPurchaseAmount();
         int numOfLottoes = caculatePurchaseNum(purchaseAmount);
-        List<Lotto> lottos = issueLottoes(numOfLottoes);
+        List<Lotto> lottoes = issueLottoes(numOfLottoes);
+        printOutLottoes(numOfLottoes, lottoes);
+    }
+
+    public void printOutLottoes(int numOfLottoes, List<Lotto> lottoes) {
+        System.out.println("\n" + numOfLottoes + "개를 구매했습니다.");
+        for (Lotto lotto : lottoes) {
+            printOutLotto(lotto);
+        }
+    }
+
+    public void printOutLotto(Lotto lotto) {
+        String joinedNumbers = String.join(", ",
+                lotto.getNumbers().stream()
+                        .map(String::valueOf)
+                        .toList()
+        );
+        System.out.println("[" + joinedNumbers + "]");
     }
 
     public List<Lotto> issueLottoes(int numOfLottoes) {
