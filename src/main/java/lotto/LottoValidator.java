@@ -6,6 +6,21 @@ import java.util.stream.Collectors;
 
 public class LottoValidator {
 
+    public static int validateMoney(String input){
+        try {
+            int money = Integer.parseInt(input);
+            if (money % 1000 != 0) {
+                throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다. 다시 시도해주세요.");
+            }
+            if (money <= 0) {
+                throw new IllegalArgumentException("[ERROR] 구입 금액은 0보다 커야 합니다. 다시 시도해주세요.");
+            }
+            return money;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다. 다시 시도해주세요.");
+        }
+    }
+
     public static List<Integer> validateWinningNumbers(String input) {
         List<Integer> numbers;
 
