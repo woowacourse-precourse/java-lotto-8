@@ -1,15 +1,31 @@
 package lotto.domain;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.IntStream;
+import lotto.Lotto;
+
 public class LottoBuyer {
 
     private final int amount;
     private final int lottoPrice;
+    private final List<Lotto> lottos = new ArrayList<>();
 
     public LottoBuyer(String purchaseAmount, int lottoPrice) {
         this.amount = validateAndParseAmount(purchaseAmount);
         this.lottoPrice = lottoPrice;
         validatePositiveAmount(amount);
         validateAmountUnit(amount, lottoPrice);
+    }
+
+    public void buyLottos(LottoFactory factory) {
+        IntStream.range(0, getLottoCount())
+                .forEach(i -> lottos.add(factory.create()));
+    }
+
+    public List<Lotto> getLottos() {
+        return Collections.unmodifiableList(lottos);
     }
 
     public int getLottoCount() {
