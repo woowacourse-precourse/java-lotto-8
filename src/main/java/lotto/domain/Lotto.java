@@ -22,6 +22,10 @@ public class Lotto {
         return numbers;
     }
 
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
     public int countMatch(List<Integer> lotto){
         int count = 0;
         for(Integer n : numbers){
