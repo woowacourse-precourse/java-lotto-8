@@ -1,5 +1,8 @@
 package lotto.domain;
 
+import lotto.constant.LottoMessages;
+import lotto.constant.LottoRules;
+
 import java.util.Objects;
 
 public class Money {
@@ -15,7 +18,7 @@ public class Money {
 
     private void validate(int money) {
         if (isInvalidAmount(money)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(LottoMessages.moneyError(LottoRules.MONEY_PER_LOTTO));
         }
     }
 
