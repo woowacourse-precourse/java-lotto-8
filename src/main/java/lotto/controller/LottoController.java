@@ -18,10 +18,10 @@ public class LottoController {
         outputView.printLotto(ticket);
 
         List<Integer> winNum = inputView.readWinNum();
-        int bonusNum = inputview.readBonusNum();
+        int bonusNum = inputView.readBonusNum();
 
         Res res = new Res(winNum, bonusNum);
-        Map<LottoRank, Integer> statistic = lottoResult.calculateStatistics(ticket);
+        Map<LottoRank, Integer> statistic = lottoResult.calculateStatistic(ticket);
 
         outputView.printStatistic(statistic);
         outputView.printProfitRate(lottoStore.getTotalAmount(), lottoRes.calculateProfit(statistic));
