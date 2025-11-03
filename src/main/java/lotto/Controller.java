@@ -3,6 +3,8 @@ package lotto;
 import java.util.Arrays;
 import java.util.List;
 
+import lotto.constants.ErrorMessages;
+
 public class Controller {
 
   private final InputView inputView;
@@ -86,7 +88,7 @@ public class Controller {
     try {
       return Integer.parseInt(input.trim());
     } catch (NumberFormatException e) {
-      throw new IllegalArgumentException("[ERROR] 숫자를 입력해 주세요.", e);
+      throw new IllegalArgumentException(ErrorMessages.INVALID_NUMBER, e);
     }
   }
 

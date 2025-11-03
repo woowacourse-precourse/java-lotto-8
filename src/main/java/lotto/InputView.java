@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.constants.ErrorMessages;
 
 public class InputView {
   public String readMoney() {
@@ -38,7 +39,7 @@ public class InputView {
 
   private void checkInvalidInput(String input) {
     if (input.isBlank()) {
-      throw new IllegalArgumentException("[ERROR] 빈 값을 입력할 수 없습니다.");
+      throw new IllegalArgumentException(ErrorMessages.EMPTY_INPUT);
     }
   }
 }

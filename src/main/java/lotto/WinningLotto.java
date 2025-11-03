@@ -2,7 +2,12 @@ package lotto;
 
 import java.util.List;
 
+import lotto.constants.ErrorMessages;
+
 public class WinningLotto {
+  private static final int MIN_LOTTO_NUMBER = 1;
+  private static final int MAX_LOTTO_NUMBER = 45;
+
   private final Integer bonusNumber;
   private final Lotto winningNumbersOnlyLotto;
 
@@ -32,13 +37,13 @@ public class WinningLotto {
 
   private void checkNumbersDuplicate(List<Integer> numbers, Integer bonusNumber) {
     if (numbers.contains(bonusNumber)) {
-      throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+      throw new IllegalArgumentException(ErrorMessages.DUPLICATE_BONUS_NUMBER);
     }
   }
 
   private void checkNumbersRange(Integer bonusNumber) {
-    if (bonusNumber < 1 || bonusNumber > 45) {
-      throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+    if (bonusNumber < MIN_LOTTO_NUMBER || bonusNumber > MAX_LOTTO_NUMBER) {
+      throw new IllegalArgumentException(ErrorMessages.INVALID_BONUS_NUMBER_RANGE);
     }
   }
 

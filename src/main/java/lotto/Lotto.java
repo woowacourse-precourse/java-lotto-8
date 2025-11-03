@@ -2,7 +2,11 @@ package lotto;
 
 import java.util.List;
 
+import lotto.constants.ErrorMessages;
+
 public class Lotto {
+    public static final int LOTTO_NUMBER_SIZE = 6;
+
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -20,14 +24,14 @@ public class Lotto {
     }
 
     private void checkNumbersCount(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers.size() != LOTTO_NUMBER_SIZE) {
+            throw new IllegalArgumentException(ErrorMessages.INVALID_LOTTO_SIZE);
         }
     }
 
     private void checkNumbersDuplicate(List<Integer> numbers) {
         if (numbers.stream().distinct().count() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않아야 합니다.");
+            throw new IllegalArgumentException(ErrorMessages.DUPLICATE_LOTTO_NUMBERS);
         }
     }
 

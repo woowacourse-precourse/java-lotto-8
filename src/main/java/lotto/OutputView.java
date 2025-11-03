@@ -2,20 +2,22 @@ package lotto;
 
 import java.util.List;
 
+import lotto.constants.OutputMessages;
+
 public class OutputView {
 
   public void printPurchaseAmountRequestMessage() {
-    System.out.println("구입금액을 입력해 주세요.");
+    System.out.println(OutputMessages.REQUEST_PURCHASE_AMOUNT);
   }
 
   public void printWinningNumbersRequestMessage() {
     spacing();
-    System.out.println("당첨 번호를 입력해 주세요.");
+    System.out.println(OutputMessages.REQUEST_WINNING_NUMBERS);
   }
 
   public void printBonusNumberRequestMessage() {
     spacing();
-    System.out.println("보너스 번호를 입력해 주세요.");
+    System.out.println(OutputMessages.REQUEST_BONUS_NUMBER);
   }
 
   public void printPurchasedLottos(List<Lotto> lottos) {
@@ -41,7 +43,7 @@ public class OutputView {
   }
 
   private void printPurchaseCount(int count) {
-    System.out.println(count + "개를 구매했습니다.");
+    System.out.println(String.format(OutputMessages.PURCHASED_COUNT_FORMAT, count));
   }
 
   private void printLottos(List<Lotto> lottos) {
@@ -57,31 +59,27 @@ public class OutputView {
 
   private void printStatisticsHeader() {
     spacing();
-    System.out.println("당첨 통계");
-    divider();
+    System.out.println(OutputMessages.STATISTICS_HEADER);
+    System.out.println(OutputMessages.STATISTICS_DIVIDER);
   }
 
   private void printProfitRate(double profitRate) {
-    System.out.println(String.format("총 수익률은 %.1f%%입니다.", profitRate));
+    System.out.println(String.format(OutputMessages.PROFIT_RATE_FORMAT, profitRate));
   }
 
   private void printRankLine(Rank rank, WinningStatistics statistics) {
     int count = statistics.getResults().get(rank);
     if (rank == Rank.SECOND) {
       System.out.println(
-          String.format("5개 일치, 보너스 볼 일치 (%,d원) - %d개", rank.getPrize(), count));
+          String.format(OutputMessages.MATCH_WITH_BONUS_FORMAT, rank.getPrize(), count));
       return;
     }
 
     System.out.println(
-        String.format("%d개 일치 (%,d원) - %d개", rank.getMatchCount(), rank.getPrize(), count));
+        String.format(OutputMessages.MATCH_FORMAT, rank.getMatchCount(), rank.getPrize(), count));
   }
 
   private void spacing() {
     System.out.println();
-  }
-
-  private void divider() {
-    System.out.println("---");
   }
 }

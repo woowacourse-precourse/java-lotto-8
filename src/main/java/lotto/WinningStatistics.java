@@ -5,7 +5,12 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 
+import lotto.constants.ErrorMessages;
+
 public class WinningStatistics {
+  private static final int MIN_PURCHASE_AMOUNT = 1000;
+  private static final int MAX_PURCHASE_AMOUNT = 20000;
+
   private final Map<Rank, Integer> results;
   private final long purchaseAmount;
 
@@ -46,14 +51,14 @@ public class WinningStatistics {
   }
 
   private void checkPurchaseAmountRange(long purchaseAmount) {
-    if (purchaseAmount < 1000 || purchaseAmount > 20000) {
-      throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 이상 20,000원 이하여야 합니다.");
+    if (purchaseAmount < MIN_PURCHASE_AMOUNT || purchaseAmount > MAX_PURCHASE_AMOUNT) {
+      throw new IllegalArgumentException(ErrorMessages.INVALID_STATISTICS_AMOUNT_RANGE);
     }
   }
 
   private void checkPurchaseAmountUnit(long purchaseAmount) {
-    if (purchaseAmount % 1000 != 0) {
-      throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+    if (purchaseAmount % LottoMachine.LOTTO_PRICE != 0) {
+      throw new IllegalArgumentException(ErrorMessages.INVALID_STATISTICS_AMOUNT_UNIT);
     }
   }
 }
