@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import lotto.exception.LottoException;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -51,6 +52,30 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() -> {
             runException("1000j");
             assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 예외_1000원_단위의_입력이_아닌_경우() {
+        assertSimpleTest(() -> {
+            runException("3500");
+            assertThat(output()).contains(LottoException.MONEY_FORMAT);
+        });
+    }
+
+    @Test
+    void 예외_음수_입력인_경우() {
+        assertSimpleTest(() -> {
+            runException("-35000");
+            assertThat(output()).contains(LottoException.MONEY_NEGATIVE_NOT_ALLOWED);
+        });
+    }
+
+    @Test
+    void 로또번호와_보너스번호가_중복되는_경우_예외발생() {
+        assertSimpleTest(() -> {
+            runException("35000", "1,2,3,4,5,6", "6");
+            assertThat(output()).contains(LottoException.BONUS_NUMBER_DUPLICATE);
         });
     }
 
