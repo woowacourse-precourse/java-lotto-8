@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import lotto.model.Lotto;
 import lotto.model.LottoRank;
+import lotto.util.NumberUtil;
 
 public class OutputView {
     private final String purchasedLottoMessage = "개를 구매했습니다.";
@@ -31,7 +32,8 @@ public class OutputView {
     }
 
     public void showReturnOfRate(BigDecimal rate) {
-        System.out.printf(rateOfReturnMessage, rate.toPlainString());
+        BigDecimal roundedRate = NumberUtil.roundToOneDecimal(rate);
+        System.out.printf(rateOfReturnMessage, roundedRate.toPlainString());
     }
 
     private void getWinningMessage(int count, LottoRank rank) {

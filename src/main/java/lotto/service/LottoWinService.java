@@ -1,7 +1,7 @@
 package lotto.service;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
+import java.math.MathContext;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -34,17 +34,17 @@ public class LottoWinService {
     public BigDecimal rateOfReturn(int money, Map<LottoRank, Integer> winningResult) {
         LottoValidator.isValidatePurchasingMoney(money);
         if (winningResult.isEmpty()) {
-            return BigDecimal.ZERO.setScale(1);
+            return BigDecimal.ZERO;
         }
 
-        BigDecimal sum = calculateTotalPrize(winningResult);
-        if (sum.compareTo(BigDecimal.ZERO) == 0 || money == 0) {
-            return BigDecimal.ZERO.setScale(1);
+        BigDecimal totalPrize = calculateTotalPrize(winningResult);
+        if (totalPrize.compareTo(BigDecimal.ZERO) == 0 || money == 0) {
+            return BigDecimal.ZERO;
         }
 
-        return sum
+        return totalPrize
                 .multiply(BigDecimal.valueOf(100))
-                .divide(BigDecimal.valueOf(money), 1, RoundingMode.HALF_UP);
+                .divide(BigDecimal.valueOf(money), MathContext.DECIMAL128);
     }
 
     private BigDecimal calculateTotalPrize(Map<LottoRank, Integer> winningResult) {

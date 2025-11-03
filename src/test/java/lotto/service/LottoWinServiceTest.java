@@ -156,7 +156,7 @@ class LottoWinServiceTest {
                 lottoWinService.rateOfReturn(money, winningResult);
 
         // then
-        assertThat(rateOfReturn).isEqualTo(new BigDecimal("214321.4"));
+        assertThat(rateOfReturn).isEqualByComparingTo("214321.4285714285714285714285714286");
     }
 
     @Test
@@ -170,7 +170,7 @@ class LottoWinServiceTest {
                 lottoWinService.rateOfReturn(money, winningResult);
 
         // then
-        assertThat(rateOfReturn).isEqualTo(new BigDecimal("0.0"));
+        assertThat(rateOfReturn).isEqualByComparingTo(BigDecimal.ZERO);
     }
 
     @Test
@@ -186,6 +186,6 @@ class LottoWinServiceTest {
                 lottoWinService.rateOfReturn(money, winningResult);
 
         // then
-        assertThat(rateOfReturn).isEqualTo(new BigDecimal("200000000.0"));
+        assertThat(rateOfReturn).isEqualByComparingTo("200000000");
     }
 }
