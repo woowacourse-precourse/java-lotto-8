@@ -46,4 +46,15 @@ class LottoTest {
         
         assertThat(lotto.getNumbers()).hasSize(6);
     }
+
+    @DisplayName("당첨 번호와 일치하는 개수를 확인한다.")
+    @Test
+    void 당첨_번호와_일치하는_개수를_확인한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 7, 8, 9));
+        
+        int matchCount = lotto.countMatches(winningLotto);
+        
+        assertThat(matchCount).isEqualTo(3);
+    }
 }
