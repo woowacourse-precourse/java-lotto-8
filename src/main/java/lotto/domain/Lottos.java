@@ -29,6 +29,18 @@ public class Lottos {
         return new Lottos();
     }
 
+    public LottoResult matchAll(WinningLotto winningLotto) {
+        LottoResult result = new LottoResult();
+        for (Lotto lotto : lottos) {
+            result.incrementRankCount(winningLotto.match(lotto));
+        }
+        return result;
+    }
+
+    public List<Lotto> allLotto() {
+        return lottos;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
