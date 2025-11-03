@@ -29,7 +29,8 @@ public class LottoController {
         List<Lotto> purchaseLottos = generateLottosByMoney(money);
         outputView.printPurchaseLottos(purchaseLottos);
 
-        LottoResult lottoResult = new LottoResult(correctDrew(purchaseLottos), money);
+        List<Rank> DrawResults = correctDrew(purchaseLottos);
+        LottoResult lottoResult = new LottoResult(DrawResults, money);
         outputView.printDrawResults(lottoResult.getSummary());
         outputView.printLottoRateOfReturn(lottoResult.calculateRateOfReturn());
     }
