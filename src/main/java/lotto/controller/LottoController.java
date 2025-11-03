@@ -8,6 +8,7 @@ import lotto.domain.winning.WinningLotto;
 import lotto.domain.winning.WinningNumbers;
 import lotto.exception.LottoException;
 import lotto.view.InputView;
+import lotto.view.OutputView;
 
 public class LottoController {
 
@@ -19,6 +20,8 @@ public class LottoController {
         Lottos lottos = LottoGenerator.generate(purchaseAmount);
 
         WinningNumbers winningNumbers = getWinningNumbers();
+        LottoResult lottoResult = new LottoResult(lottos, winningNumbers);
+        OutputView.printResult(lottoResult);
     }
 
     private PurchaseAmount getPurchaseAmount() {

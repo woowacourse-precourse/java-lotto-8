@@ -1,6 +1,7 @@
 package lotto.view;
 
 
+import lotto.domain.LottoResult;
 import lotto.domain.lotto.Lotto;
 
 import java.util.List;
@@ -12,5 +13,10 @@ public class OutputView {
         System.out.println();
         System.out.println(lottoCount + LOTTO_COUNTS_MESSAGE);
         lottos.forEach(lotto -> System.out.println(lotto.getNumbers()));
+    }
+
+    public static void printResult(LottoResult lottoResult) {
+        System.out.println();
+        System.out.println(lottoResult);
     }
 }
