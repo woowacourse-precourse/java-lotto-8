@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.constants.LottoConstants;
+import lotto.domain.Rank;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -53,5 +54,11 @@ public class Lotto {
         return (int) numbers.stream()
                 .filter(other::contains)
                 .count();
+    }
+
+    public Rank determineRank(Lotto winningLotto, int bonusNumber) {
+        int matchCount = countMatch(winningLotto);
+        boolean hasBonus = contains(bonusNumber);
+        return Rank.determineRank(matchCount, hasBonus);
     }
 }
