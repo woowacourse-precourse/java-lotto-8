@@ -1,5 +1,61 @@
 # java-lotto-precourse
 
+# 프로젝트 개요
+
+이 프로젝트는 간단한 로또 발행 및 당첨 확인 시스템을 구현한 Java 애플리케이션입니다.
+
+## 주요 기능
+- 구입 금액 입력 및 검증 (1,000원 단위)
+- 랜덤 로또 번호 생성 (1~45 범위, 6개 번호)
+- 당첨 번호 및 보너스 번호 입력 (1~45 범위, 6개 번호)
+- 당첨 결과 계산 및 등수별 통계 출력
+
+## 실행 방법
+
+### 테스트 실행
+```bash
+./gradlew test
+```
+
+### 프로그램 실행
+```bash
+./gradlew run
+```
+
+### 기술 스택
+- **언어**: Java 21
+- **빌드 도구**: Gradle
+- **테스트 프레임워크**: JUnit 5, AssertJ
+
+### 프로젝트 구조
+```
+src/main/java/lotto/
+├── Application.java          # 프로그램 진입점
+├── LottoProgram.java         # 로또 프로그램 전체 흐름 관리
+├── domain/                   # 도메인 로직
+│   ├── BonusNumber.java      # 보너스 번호
+│   ├── Lotto.java            # 로또 티켓
+│   ├── LottoMachine.java     # 로또 발행
+│   ├── LottoMatcher.java     # 당첨 결과 계산
+│   ├── PurchaseAmount.java   # 구입 금액
+│   ├── Rank.java             # 당첨 등수
+│   ├── RandomLottoNumberGenerator.java  # 랜덤 번호 생성
+│   ├── RateOfReturn.java     # 수익률 계산
+│   └── WinningNumbers.java   # 당첨 번호
+├── exception/                # 예외 처리
+│   └── ErrorMessage.java     # 에러 메시지 관리
+├── input/                    # 입력 처리
+│   └── InputHandler.java     # 사용자 입력 처리
+└── view/                     # 출력 처리
+    └── OutputHandler.java    # 콘솔 출력 처리
+```
+
+### 작성자
+[@llokr1](https://github.com/llokr1)
+
+
+---
+
 ## 구현할 기능 목록
 ### 구입 금액 입력
   - [x] 정수 형식인지 확인한다.
@@ -73,4 +129,4 @@
 ### 전체적인 로또 기능
 
 **예외 및 검증 목록**
-  - [ ] 통합 테스트
+  - [x] 통합 테스트
