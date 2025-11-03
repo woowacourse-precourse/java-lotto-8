@@ -21,4 +21,17 @@ public class LottoResult {
     public int getCount(Rank rank) {
         return result.get(rank);
     }
+
+    public Money totalPrize() {
+        Money totalPrize = Money.defaultMoney();
+        for (Rank rank : result.keySet()) {
+            totalPrize = totalPrize.sum(getPrize(rank));
+        }
+        return totalPrize;
+    }
+
+    private Money getPrize(Rank rank) {
+        return rank.calculatePrize(result.get(rank));
+    }
+
 }

@@ -8,12 +8,18 @@ import java.util.Objects;
 public class Money {
     private static final int MIN_PURCHASE_AMOUNT = 0;
     private static final int NOT_DIVISIBLE = 0;
+    private static final double PERCENT = 100.0;
+    private static final int ROUND_SCALE = 100;
 
     private final int money;
 
     private Money(int money) {
         validate(money);
         this.money = money;
+    }
+
+    public static Money defaultMoney() {
+        return new Money(MIN_PURCHASE_AMOUNT);
     }
 
     private void validate(int money) {
@@ -24,6 +30,10 @@ public class Money {
 
     public int countOfBuyLotto(){
         return this.money / LottoRules.MONEY_PER_LOTTO;
+    }
+
+    public Money sum(Money money) {
+        return new Money(this.money + money.money);
     }
 
     private static boolean isInvalidAmount(int money) {

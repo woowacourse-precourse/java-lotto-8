@@ -46,4 +46,8 @@ public enum Rank {
         }
         return hasBonus;
     }
+
+    public Money calculatePrize(int matchCount) {
+        return Money.from(prizeMoney * matchCount);
+    }
 }
