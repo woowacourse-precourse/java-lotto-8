@@ -3,8 +3,10 @@ package lotto;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Application {
     private static final int LOTTO_PRICE = 1000;
@@ -17,6 +19,10 @@ public class Application {
         System.out.println();
         List<Lotto> lottos = generateLottos(purchaseAmount);
         printLottos(lottos);
+        System.out.println();
+        Lotto winningLotto = readWinningNumbers();
+        System.out.println();
+        int bonusNumber = readBonusNumber(winningLotto);
     }
 
     private static int readPurchaseAmount() {
@@ -85,5 +91,72 @@ public class Application {
         List<Integer> sortedNumbers = new ArrayList<>(lotto.getNumbers());
         Collections.sort(sortedNumbers);
         System.out.println(sortedNumbers);
+    }
+
+    private static Lotto readWinningNumbers() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        while (true) {
+            try {
+                String input = Console.readLine();
+                return parseWinningNumbers(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private static Lotto parseWinningNumbers(String input) {
+        List<Integer> numbers = parseNumbers(input);
+        return new Lotto(numbers);
+    }
+
+    private static List<Integer> parseNumbers(String input) {
+        try {
+            return Arrays.stream(input.split(","))
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .collect(Collectors.toList());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.");
+        }
+    }
+
+    private static int readBonusNumber(Lotto winningLotto) {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        while (true) {
+            try {
+                String input = Console.readLine();
+                return validateBonusNumber(input, winningLotto);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private static int validateBonusNumber(String input, Lotto winningLotto) {
+        int bonusNumber = parseBonusNumber(input);
+        validateBonusRange(bonusNumber);
+        validateBonusDuplicate(bonusNumber, winningLotto);
+        return bonusNumber;
+    }
+
+    private static int parseBonusNumber(String input) {
+        try {
+            return Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
+        }
+    }
+
+    private static void validateBonusRange(int bonusNumber) {
+        if (bonusNumber < MIN_LOTTO_NUMBER || bonusNumber > MAX_LOTTO_NUMBER) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+    }
+
+    private static void validateBonusDuplicate(int bonusNumber, Lotto winningLotto) {
+        if (winningLotto.getNumbers().contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
     }
 }
