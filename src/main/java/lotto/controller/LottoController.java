@@ -22,7 +22,7 @@ public class LottoController {
         int purchaseAmount = readPurchaseAmount();
         int numberOfLottos = calculateNumberOfLottos(purchaseAmount);
         List<Lotto> purchasedLottos = lottoMachine.generateLottos(numberOfLottos);
-        // TODO 추후 구현 예정
+        outputView.printPurchasedLottos(purchasedLottos);
     }
 
     private int readPurchaseAmount() {
