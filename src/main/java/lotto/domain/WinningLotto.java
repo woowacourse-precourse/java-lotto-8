@@ -1,7 +1,6 @@
 package lotto.domain;
 
 import lotto.exception.InputError;
-import lotto.exception.InvalidInputException;
 
 public class WinningLotto {
     private final Lotto lotto;
@@ -35,16 +34,16 @@ public class WinningLotto {
 
     private void validateLottoAndBonusNumberNotNull(Lotto lotto, BonusNumber bonusNumber) {
         if (lotto == null) {
-            throw new InvalidInputException(InputError.LOTTO_NULL.getMessage());
+            throw new IllegalArgumentException(InputError.LOTTO_NULL.getMessage());
         }
         if (bonusNumber == null) {
-            throw new InvalidInputException(InputError.BONUS_NULL.getMessage());
+            throw new IllegalArgumentException(InputError.BONUS_NULL.getMessage());
         }
     }
 
     private void validateLottoAndBonusNumberNoDuplication(Lotto lotto, BonusNumber bonusNumber) {
         if (lotto.getNumbers().contains(bonusNumber.getNumber())) {
-            throw new InvalidInputException(InputError.LOTTO_AND_BONUS_DUPLICATED.getMessage());
+            throw new IllegalArgumentException(InputError.LOTTO_AND_BONUS_DUPLICATED.getMessage());
         }
     }
 }

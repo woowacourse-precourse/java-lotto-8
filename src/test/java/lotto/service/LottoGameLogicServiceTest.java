@@ -24,7 +24,6 @@ import static org.assertj.core.api.AssertionsForClassTypes.within;
 public class LottoGameLogicServiceTest {
     private static final long PURCHASE_AMOUNT_ZERO = 0L;
     private static final long ANY_TOTAL_REWARD = 1_000_000L;
-    private static final long ZERO_REWARD = 0L;
     private static final long MINIMUM_REWARD = 0L;
     private static final double ZERO_YIELD = 0.0;
     private static final double TOLERANCE_YIELD = 0.1;

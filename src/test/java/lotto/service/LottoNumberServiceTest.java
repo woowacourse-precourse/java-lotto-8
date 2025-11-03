@@ -125,7 +125,7 @@ public class LottoNumberServiceTest {
     @ParameterizedTest()
     @MethodSource("provideInvalidWinningNumbersCases")
     @DisplayName("유효하지 않은 당첨번호로는 WinningLotto 생성이 실패한다")
-    void winningLotto_withInvalidNumbers_throwsException(String caseDescription, List<Integer> winningNumbers) {
+    void winningLotto_withInvalidNumbers_throwsException(List<Integer> winningNumbers) {
         // When & Then
         assertThatThrownBy(() -> service.createWinningLotto(
                 new Lotto(winningNumbers),
@@ -171,11 +171,11 @@ public class LottoNumberServiceTest {
 
     private static Stream<Arguments> provideInvalidWinningNumbersCases() {
         return Stream.of(
-                Arguments.of("개수 부족 (5개)", List.of(1, 2, 3, 4, 5)),
-                Arguments.of("개수 초과 (7개)", List.of(1, 2, 3, 4, 5, 6, 7)),
-                Arguments.of("범위 밖 - 최소값 (0)", List.of(0, 2, 3, 4, 5, 6)),
-                Arguments.of("범위 밖 - 최대값 (46)", List.of(1, 2, 3, 4, 5, 46)),
-                Arguments.of("중복 번호 포함", List.of(1, 2, 3, 3, 5, 6)));
+                Arguments.of(List.of(1, 2, 3, 4, 5)),
+                Arguments.of(List.of(1, 2, 3, 4, 5, 6, 7)),
+                Arguments.of(List.of(0, 2, 3, 4, 5, 6)),
+                Arguments.of(List.of(1, 2, 3, 4, 5, 46)),
+                Arguments.of(List.of(1, 2, 3, 3, 5, 6)));
     }
 
     private static Stream<Arguments> provideDuplicatedBonusCases() {

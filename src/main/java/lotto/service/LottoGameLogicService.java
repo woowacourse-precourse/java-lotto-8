@@ -7,17 +7,13 @@ import lotto.dto.GameResultDto;
 import java.util.Map;
 import java.util.EnumMap;
 import java.util.Collections;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 public class LottoGameLogicService {
     private static final int INITIAL_COUNT = 0;
     private static final int ZERO_AMOUNT = 0;
     private static final int RANK_COUNT = 1;
-    private static final int YIELD_SCALE = 2;
     private static final double ZERO_YIELD = 0.0;
     private static final double PERCENT = 100.0;
-    private static final RoundingMode YIELD_ROUNDING = RoundingMode.HALF_UP;
 
     private final Map<Rank, Integer> baseRankCounts;
 
