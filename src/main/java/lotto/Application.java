@@ -81,7 +81,29 @@ public class Application {
 
 
         System.out.println("\n보너스 번호를 입력해 주세요.");
-        int bonus = Integer.parseInt(Console.readLine());
+        int bonus;
+        while(true){
+            String input = Console.readLine();
+            try{
+                int num = Integer.parseInt(input);
+
+                if(num < 1 || num > 45){
+                    throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+                }
+
+                if(corr.contains(num)){
+                    throw new IllegalArgumentException("[ERROR] 숫자는 중복될 수 없습니다.");
+                }
+
+                bonus = num;
+                break;
+            }catch(NumberFormatException e){
+                throw new IllegalArgumentException("[ERROR} 숫자만 입력하세요");
+            }catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
+
         myLotto.setCorrection(corr, bonus);
 
         System.out.println("\n당첨 통계");
