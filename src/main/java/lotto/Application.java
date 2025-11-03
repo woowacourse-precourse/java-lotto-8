@@ -39,7 +39,8 @@ public class Application {
         int t = list.size();
         Lotto lotto = new Lotto(winNums);
         int sum = 0;
-        int resultPrice[] = {5000, 50000, 1500000, 30000000, 2000000000}, stats[] = {0, 0, 0, 0, 0};
+        int[] resultPrice = {5000, 50000, 1500000, 30000000, 2000000000};
+        int[] stats = {0, 0, 0, 0, 0};
         for (int i = 0; i < t; i++){
             List<Integer> nums = list.get(i);
             int n = lotto.result(nums, addtionalNum);

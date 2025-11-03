@@ -27,7 +27,7 @@ public class Lotto {
         validate(nums);
         List<Integer> copy = new ArrayList<>(numbers);
         copy.retainAll(nums);
-        if (copy.size() == 5 && nums.contains(additionalNum) == true){
+        if (copy.size() == 5 && nums.contains(additionalNum)){
             return 3;
         }
         if (copy.size() == 6){
