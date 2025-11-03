@@ -1,4 +1,4 @@
-package lotto.util;
+package lotto.presentation;
 
 import java.util.List;
 import lotto.exception.InvalidNumberInputException;

@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import lotto.domain.LottoNumber;
+import lotto.domain.LottoNumberParser;
 import lotto.helper.LottoNumberHelper;
 import org.junit.jupiter.api.Test;
 

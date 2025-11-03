@@ -7,7 +7,7 @@ import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.MatchedResult;
 import lotto.domain.Rank;
-import lotto.util.LottoNumberParser;
+import lotto.domain.LottoNumberParser;
 import lotto.util.NumberUtil;
 
 public class OutputView {

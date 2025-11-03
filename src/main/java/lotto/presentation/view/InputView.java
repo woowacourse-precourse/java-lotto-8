@@ -4,8 +4,8 @@ import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 import lotto.domain.LottoNumber;
 import lotto.exception.InvalidNumberInputException;
-import lotto.util.InputParser;
-import lotto.util.LottoNumberParser;
+import lotto.presentation.InputParser;
+import lotto.domain.LottoNumberParser;
 import lotto.util.StringUtils;
 
 public class InputView {
