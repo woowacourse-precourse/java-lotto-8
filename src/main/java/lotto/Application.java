@@ -2,6 +2,7 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
+import java.util.Map;
 
 public class Application {
     public static void main(String[] args) {
@@ -16,6 +17,9 @@ public class Application {
 
         List<Integer> winningNumbers = InputView.readWinningNumbers();
         int bonusNumber = InputView.readBonusNumber(winningNumbers);
+
+        Map<LottoResult, Integer> results = LottoGame.play(lottos, winningNumbers, bonusNumber);
+        ResultView.printStatistics(results, purchaseAmount);
     }
 
     private static int readPurchaseAmount() {
@@ -32,5 +36,4 @@ public class Application {
         }
     }
 
-    
 }
