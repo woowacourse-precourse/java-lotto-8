@@ -8,7 +8,6 @@ import lotto.domain.dto.PurchaseAmountDto;
 import lotto.domain.dto.WinningNumbersDto;
 import lotto.io.InputReader;
 import lotto.io.OutputWriter;
-import lotto.service.LottoService;
 import lotto.service.WinningService;
 import lotto.util.LottoConstant;
 
@@ -18,13 +17,11 @@ public class LottoController {
 
     private final InputReader inputReader;
     private final OutputWriter outputWriter;
-    private final LottoService lottoService;
     private final WinningService winningService;
 
     public LottoController() {
         this.inputReader = new InputReader();
         this.outputWriter = new OutputWriter();
-        this.lottoService = new LottoService();
         this.winningService = new WinningService();
     }
 
@@ -35,7 +32,7 @@ public class LottoController {
 
         displayPurchasedLottoCount(purchaseAmount.getCount());
 
-        List<Lotto> lottos = lottoService.generateLottos(purchaseAmount.getCount());
+        List<Lotto> lottos = Lotto.generateLottos(purchaseAmount.getCount());
 
         displayLottos(lottos);
 
@@ -43,7 +40,7 @@ public class LottoController {
         WinningNumbersDto winningNumbers = getWinningNumbers();
 
         outputWriter.printMessage(LottoConstant.MESSAGE_ENTER_BONUS_NUMBER);
-        BonusNumberDto bonusNumber = getBonusNumber();
+        BonusNumberDto bonusNumber = getBonusNumber(winningNumbers);
 
         WinningResult winningResult =
             winningService.calculateWinningResult(lottos, winningNumbers.getNumbers(), bonusNumber.getBonusNumber());
@@ -81,12 +78,20 @@ public class LottoController {
     }
 
 
-    private BonusNumberDto getBonusNumber() {
+    private BonusNumberDto getBonusNumber(WinningNumbersDto winningNumbers) {
         try {
-            return inputReader.readBonusNumber();
+            BonusNumberDto bonusNumber = inputReader.readBonusNumber();
+            validateBonusNumber(bonusNumber, winningNumbers);
+            return bonusNumber;
         } catch (IllegalArgumentException e) {
             outputWriter.printMessage(e.getMessage());
-            return getBonusNumber();
+            return getBonusNumber(winningNumbers);
+        }
+    }
+
+    private void validateBonusNumber(BonusNumberDto bonusNumber, WinningNumbersDto winningNumbers) {
+        if (winningNumbers.getNumbers().contains(bonusNumber.getBonusNumber())) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 
