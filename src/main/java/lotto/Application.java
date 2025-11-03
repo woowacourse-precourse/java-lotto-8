@@ -11,6 +11,7 @@ public class Application {
 
     private static final String ERROR_PREFIX = "[ERROR] ";
     private static final String ERROR_WINNING = ERROR_PREFIX + "당첨 번호는 1~45 사이 중복 없는 6개의 정수여야 합니다.";
+    private static final String ERROR_BONUS = ERROR_PREFIX + "보너스 번호는 1~45 범위의 정수이며 당첨 번호와 중복될 수 없습니다.";
     private static final int MIN_NUM = 1;
     private static final int MAX_NUM = 45;
     private static final int PICK_COUNT = 6;
@@ -22,7 +23,10 @@ public class Application {
 
         int amount = validatePurchaseAmount(amountStr);
 
-        List<Integer> winning = readWinningNumbers();   // 재입력 루프 포함(원하면 사용)
+        List<Integer> winning = readWinningNumbers();   // 재입력 루프 포함
+        int bonus = readBonusNumber(winning);
+
+
 
     }
 
@@ -102,6 +106,44 @@ public class Application {
 
         Collections.sort(numbers);
         return numbers;
+    }
+
+
+    static int readBonusNumber(List<Integer> winningNumbers) {
+        while (true) {
+            System.out.println("보너스 번호를 입력해 주세요.");
+            String line = Console.readLine();
+            try {
+                return validateBonusNumber(line, winningNumbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    static int validateBonusNumber(String input, List<Integer> winningNumbers) {
+        if (input == null) {
+            throw new IllegalArgumentException(ERROR_BONUS);
+        }
+        String trimmed = input.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException(ERROR_BONUS);
+        }
+
+        final int bonus;
+        try {
+            bonus = Integer.parseInt(trimmed);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ERROR_BONUS);
+        }
+
+        if (bonus < MIN_NUM || bonus > MAX_NUM) {
+            throw new IllegalArgumentException(ERROR_BONUS);
+        }
+        if (winningNumbers.contains(bonus)) {
+            throw new IllegalArgumentException(ERROR_BONUS);
+        }
+        return bonus;
     }
 
 }
