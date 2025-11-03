@@ -6,8 +6,8 @@ import java.util.Map;
 public class LottoResult {
 
     private static final long INITIAL_COUNT = 0L;
-    private static final long INCREMENT     = 1L;
-    private static final double PERCENT     = 100.0;
+    private static final long INCREMENT = 1L;
+    private static final double PERCENT = 100.0;
 
     private final Map<Ranking, Long> counts;
     private final long totalPrize;
@@ -45,7 +45,9 @@ public class LottoResult {
     }
 
     private static double calculateYield(long totalPrize, int purchaseAmountWon) {
-        if (purchaseAmountWon <= 0) return 0.0;
+        if (purchaseAmountWon <= 0) {
+            return 0.0;
+        }
         return (totalPrize * PERCENT) / purchaseAmountWon;
     }
 
