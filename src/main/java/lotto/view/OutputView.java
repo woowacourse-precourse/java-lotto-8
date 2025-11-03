@@ -8,14 +8,14 @@ import lotto.domain.LottoNumber;
 import lotto.domain.LottoReward;
 
 public class OutputView {
-    private static final String PRINT_PURCHASE_COUNT = "\n%d개를 구매했습니다.\n";
-    private static final String PRINT_LOTTO_STATISTICS = "\n당첨 통계\n---";
-    private static final String PRINT_LOTTO_RESULT = "%d개 일치 (%,d원) - %d개\n";
-    private static final String PRINT_LOTTO_SECOND_RESULT = "%d개 일치, 보너스 볼 일치 (%,d원) - %d개\n";
-    private static final String PRINT_LOTTO_PROFIT = "총 수익률은 %.1f%%입니다.";
+    private static final String PRINT_PURCHASE_COUNT_MESSAGE = "\n%d개를 구매했습니다.\n";
+    private static final String PRINT_LOTTO_STATISTICS_MESSAGE = "\n당첨 통계\n---";
+    private static final String PRINT_LOTTO_RESULT_MESSAGE = "%d개 일치 (%,d원) - %d개\n";
+    private static final String PRINT_LOTTO_SECOND_RESULT_MESSAGE = "%d개 일치, 보너스 볼 일치 (%,d원) - %d개\n";
+    private static final String PRINT_LOTTO_PROFIT_MESSAGE = "총 수익률은 %.1f%%입니다.";
 
     public static void printPurchaseCount(int purchaseCount) {
-        System.out.printf(PRINT_PURCHASE_COUNT, purchaseCount);
+        System.out.printf(PRINT_PURCHASE_COUNT_MESSAGE, purchaseCount);
     }
 
     public static void printLottoNumbers(List<Lotto> lottos) {
@@ -34,7 +34,7 @@ public class OutputView {
     }
 
     public static void printLottoStatistics(Map<LottoReward, Integer> lottoResult) {
-        System.out.println(PRINT_LOTTO_STATISTICS);
+        System.out.println(PRINT_LOTTO_STATISTICS_MESSAGE);
         printLottoRewards(lottoResult);
     }
 
@@ -50,14 +50,15 @@ public class OutputView {
             return;
         }
         if (lottoReward.equals(LottoReward.SECOND)) {
-            System.out.printf(PRINT_LOTTO_SECOND_RESULT, lottoReward.getMatchCount(), lottoReward.getPrizeMoney(),
+            System.out.printf(PRINT_LOTTO_SECOND_RESULT_MESSAGE, lottoReward.getMatchCount(),
+                    lottoReward.getPrizeMoney(),
                     count);
             return;
         }
-        System.out.printf(PRINT_LOTTO_RESULT, lottoReward.getMatchCount(), lottoReward.getPrizeMoney(), count);
+        System.out.printf(PRINT_LOTTO_RESULT_MESSAGE, lottoReward.getMatchCount(), lottoReward.getPrizeMoney(), count);
     }
 
     public static void printLottoProfit(double lottoProfit) {
-        System.out.printf(PRINT_LOTTO_PROFIT, lottoProfit);
+        System.out.printf(PRINT_LOTTO_PROFIT_MESSAGE, lottoProfit);
     }
 }
