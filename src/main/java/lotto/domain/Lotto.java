@@ -32,6 +32,12 @@ public class Lotto {
         return this.numbers.contains(lottoNumber);
     }
 
+    public int match(Lotto other) {
+        return (int) this.numbers.stream()
+                .filter(other::contains)
+                .count();
+    }
+
     private void validate(Set<LottoNumber> numbers) {
         if (isNotSize(numbers)) {
             throw new IllegalArgumentException(LottoMessages.lottoNumberCountError(LottoRules.LOTTO_NUMBER_SIZE));
