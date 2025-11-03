@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import lotto.support.ErrorMessage;
+import lotto.util.ErrorMessage;
 
 public final class InputView {
     public int readMoney() {
