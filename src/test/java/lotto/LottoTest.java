@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -22,4 +23,31 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+
+    @DisplayName("로또 자동 생성 시 요청한 개수만큼 로또를 생성한다.")
+    @Test
+    void 자동_생성된_로또_개수를_검증한다() {
+        int totalCount = 5;
+
+        List<List<Integer>> lottos = Application.extractLottoNumbers(totalCount);
+
+        assertThat(lottos).hasSize(totalCount);
+    }
+
+    @DisplayName("로또 자동 생성 시 각 로또는 1~45 사이의 중복되지 않은 6개의 숫자여야 한다.")
+    @Test
+    void 자동_생성된_로또_번호_형태를_검증한다() {
+        int totalCount = 5;
+
+        List<List<Integer>> lottos = Application.extractLottoNumbers(totalCount);
+
+        for (List<Integer> lotto : lottos) {
+            assertThat(lotto).hasSize(6);
+            assertThat(lotto).doesNotHaveDuplicates();
+            assertThat(lotto).allMatch(number -> number >= 1 && number <= 45);
+        }
+    }
+
+
+
 }
