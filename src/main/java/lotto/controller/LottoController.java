@@ -2,6 +2,7 @@ package lotto.controller;
 
 import lotto.domain.Lotto;
 import lotto.domain.Lottos;
+import lotto.domain.WinningLotto;
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -18,6 +19,6 @@ public class LottoController {
 
         Lotto winningNumbers = inputView.getWinningNumbers();
         int bonusNumber = inputView.getBonusNumber(winningNumbers);
-
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
     }
 }
