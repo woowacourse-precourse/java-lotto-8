@@ -5,7 +5,11 @@ import lotto.controller.LottoController;
 
 public class Application {
     public static void main(String[] args) {
-        LottoController lottoController = AppController.run();
-        lottoController.start();
+        try{
+            LottoController lottoController = AppController.run();
+            lottoController.start();
+        }catch(IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
     }
 }
