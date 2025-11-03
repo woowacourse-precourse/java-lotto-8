@@ -11,7 +11,7 @@ import lotto.dto.LottoStatusDto;
 
 public class OutputView {
     private static final String RESULT_PURCHASED_LOTTO_MESSAGE = "%d개를 구매했습니다.";
-    private static final String RESULT_LOTTO_NUMBERS_DELIMITER = ",";
+    private static final String RESULT_LOTTO_NUMBERS_DELIMITER = ", ";
     private static final String RESULT_LOTTO_NUMBERS_PREFIX = "[";
     private static final String RESULT_LOTTO_NUMBERS_POSTFIX = "]";
 
