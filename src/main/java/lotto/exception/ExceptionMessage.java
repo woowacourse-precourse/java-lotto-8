@@ -18,4 +18,6 @@ public class ExceptionMessage {
     public static final String BONUS_NUMBER_RANGE_EXCEEDED = "보너스 번호의 숫자는 1~45 사이여야 합니다";
 
     public static final String WINNING_NUMBERS_IS_DUPLICATED = "보너스 번호는 당첨 번호들과 중복되지 않아야 합니다";
+
+    public static final String LOTTO_NUMBER_IS_DUPLICATED = "로또 번호는 중복되면 안됩니다";
 }
