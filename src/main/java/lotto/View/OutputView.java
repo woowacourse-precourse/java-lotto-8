@@ -1,17 +1,14 @@
 package lotto.View;
 
 import lotto.Model.Lotto;
-import lotto.Model.LottoResult;
+import lotto.Model.Result.LottoResult;
 import lotto.Model.Lottos;
-import lotto.Model.Rank;
+import lotto.Model.Result.Rank;
 
 import java.text.NumberFormat;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
-
-import static camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange;
 
 public class OutputView {
 

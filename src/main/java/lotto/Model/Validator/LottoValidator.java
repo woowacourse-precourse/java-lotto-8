@@ -1,6 +1,7 @@
-package lotto.Model;
+package lotto.Model.Validator;
 
-import org.junit.platform.commons.util.StringUtils;
+import lotto.Model.Exception.ErrorType;
+import lotto.Model.Constants.LottoConstants;
 
 public class LottoValidator {
 

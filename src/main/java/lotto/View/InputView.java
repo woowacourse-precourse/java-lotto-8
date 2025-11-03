@@ -1,7 +1,7 @@
 package lotto.View;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.Model.LottoValidator;
+import lotto.Model.Validator.LottoValidator;
 
 public class InputView {
 

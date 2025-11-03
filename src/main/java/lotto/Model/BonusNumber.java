@@ -1,5 +1,8 @@
 package lotto.Model;
 
+import lotto.Model.Constants.LottoConstants;
+import lotto.Model.Exception.ErrorType;
+
 import java.util.List;
 
 public class BonusNumber {

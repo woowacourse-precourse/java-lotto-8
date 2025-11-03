@@ -1,6 +1,8 @@
 package lotto.Model;
 
-import java.util.Collections;
+import lotto.Model.Constants.LottoConstants;
+import lotto.Model.Exception.ErrorType;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;

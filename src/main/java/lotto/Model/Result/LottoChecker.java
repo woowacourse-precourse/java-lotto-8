@@ -1,4 +1,9 @@
-package lotto.Model;
+package lotto.Model.Result;
+
+import lotto.Model.BonusNumber;
+import lotto.Model.Lotto;
+import lotto.Model.Lottos;
+import lotto.Model.WinningNumber;
 
 import java.util.HashSet;
 import java.util.Set;

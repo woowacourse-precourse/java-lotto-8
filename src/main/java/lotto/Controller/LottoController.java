@@ -1,6 +1,8 @@
 package lotto.Controller;
 
 import lotto.Model.*;
+import lotto.Model.Result.LottoChecker;
+import lotto.Model.Result.LottoResult;
 import lotto.View.InputView;
 import lotto.View.OutputView;
 

@@ -1,5 +1,6 @@
 package lotto.Model;
 
+import lotto.Model.Validator.LottoValidator;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;

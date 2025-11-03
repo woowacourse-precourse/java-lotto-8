@@ -1,5 +1,7 @@
 package lotto.Model;
 
+import lotto.Model.Constants.LottoConstants;
+
 import java.util.List;
 
 import static camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange;

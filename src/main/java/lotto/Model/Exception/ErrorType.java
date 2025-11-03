@@ -1,4 +1,4 @@
-package lotto.Model;
+package lotto.Model.Exception;
 
 public enum ErrorType {
     // 보너스 번호 에러.

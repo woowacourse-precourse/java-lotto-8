@@ -1,4 +1,4 @@
-package lotto.Model;
+package lotto.Model.Result;
 
 public enum Rank {
     FIRST(6, false, 2_000_000_000L),
