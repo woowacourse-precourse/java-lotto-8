@@ -10,4 +10,8 @@ public class ErrorMessages {
 
     public static final String BONUS_RANGE_INVALID = "보너스 번호는 1 ~ 45 사이여야 합니다.";
     public static final String BONUS_DUPLICATED = "보너스 번호는 당첨 번호와 중복될 수 없습니다.";
+
+    public static final String TICKETS_NULL = "티켓 목록은 null일 수 없습니다.";
+    public static final String SUPPLIER_NULL = "로또 생성기는 null일 수 없습니다.";
+    public static final String COUNT_NEGATIVE = "생성 개수는 0 이상이어야 합니다.";
 }
