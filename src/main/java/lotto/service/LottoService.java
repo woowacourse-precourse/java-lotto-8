@@ -36,4 +36,8 @@ public class LottoService {
         return result;
     }
 
+    public double yieldRate(Result result, Money money) {
+        if (money.amount() == 0) return 0.0;
+        return (result.totalPrize() * 100.0) / money.amount();
+    }
 }
