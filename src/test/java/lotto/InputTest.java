@@ -83,7 +83,7 @@ public class InputTest {
 
     @Test
     @DisplayName("비정상적인 로또 당첨 번호 입력 시 예외를 반환한다.")
-    void inputValidWinningNumbersContainsInvalidLotto() {
+    void inputWinningNumbersContainsInvalidLotto() {
         // given
         String input = "1,2,3,46,5,6\n7\n";
         System.setIn(new ByteArrayInputStream(input.getBytes()));
@@ -95,9 +95,21 @@ public class InputTest {
 
     @Test
     @DisplayName("비정상적인 보너스 번호 입력 시 예외를 반환한다.")
-    void inputValidWinningNumbersContainsInvalidBonusNumber() {
+    void inputWinningNumbersContainsInvalidBonusNumber() {
         // given
         String input = "1,2,3,4,5,6\n46\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        // when
+        assertThatThrownBy(Input::inputWinningNumbers)
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("당첨 번호와 보너스 번호 중복 시 예외를 반환한다.")
+    void inputWinningNumbersContainsDuplication() {
+        // given
+        String input = "1,2,3,4,5,6\n6\n";
         System.setIn(new ByteArrayInputStream(input.getBytes()));
 
         // when
