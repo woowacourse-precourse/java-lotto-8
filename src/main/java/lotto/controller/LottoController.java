@@ -23,9 +23,10 @@ public class LottoController {
         List<Integer> winningNumbers = InputView.readWinningNumbers();
         int bonusNumber = InputView.readBonusNumber(winningNumbers);
 
-
         WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+
         Result result = new Result();
+        result.setPurchaseAmount(purchaseAmount); // ← 여기를 추가
         result.calculate(lottos, winningLotto);
 
         OutputView.printResult(result);
