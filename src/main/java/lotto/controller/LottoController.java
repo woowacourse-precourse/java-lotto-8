@@ -1,7 +1,9 @@
 package lotto.controller;
 
 import java.util.List;
+import java.util.Map;
 import lotto.domain.Lotto;
+import lotto.domain.LottoRank;
 import lotto.domain.Money;
 import lotto.domain.WinningNumber;
 import lotto.service.LottoService;
@@ -20,6 +22,10 @@ public class LottoController {
         outputView.printBoughtLotto(lottos);
 
         WinningNumber winningNumber = inputView.inputWinningAndBonusNumber();
-        outputView.printStats(lottoService.winnerConfirm(lottos, winningNumber), money);
+
+        Map<LottoRank, Integer> result = lottoService.winnerConfirm(lottos, winningNumber);
+        String yield = lottoService.calculateYield(result, money);
+
+        outputView.printStats(result, yield);
     }
 }
