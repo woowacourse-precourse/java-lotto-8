@@ -13,13 +13,18 @@ import java.util.Map;
 
 public class LottoService {
 
+    private static final int LOTTO_PRICE = 1000;
+    private static final int MIN_NUMBER = 1;
+    private static final int MAX_NUMBER = 45;
+    private static final int LOTTO_SIZE = 6;
+
     // 로또 자동 발행
     public List<Lotto> generateLottos(int amount) {
-        int count = amount / 1000;
+        int count = amount / LOTTO_PRICE;
         List<Lotto> lottos = new ArrayList<>();
 
         for (int i = 0; i < count; i++) {
-            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_SIZE);
             Collections.sort(numbers);
             lottos.add(new Lotto(numbers));
         }
@@ -34,6 +39,7 @@ public class LottoService {
         for (Lotto lotto : lottos) {
             int matchCount = winningLotto.countMatch(lotto);
             boolean hasBonus = winningLotto.hasBonus(lotto);
+
             Rank rank = Rank.valueOf(matchCount, hasBonus);
             if (rank != Rank.MISS) {
                 ranks.add(rank);
@@ -48,10 +54,10 @@ public class LottoService {
         long totalPrize = 0L;
         Map<Rank, Integer> rankCountMap = result.getRankCountMap();
 
-        for (Rank rank : rankCountMap.keySet()) {
-            totalPrize += (long) rank.getPrize() * rankCountMap.get(rank);
+        for (Map.Entry<Rank, Integer> entry : rankCountMap.entrySet()) {
+            totalPrize += (long) entry.getKey().getPrize() * entry.getValue();
         }
 
-        return (double) totalPrize / purchaseAmount * 100;
+        return ((double) totalPrize / purchaseAmount) * 100;
     }
 }
