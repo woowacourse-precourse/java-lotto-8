@@ -1,5 +1,8 @@
 package lotto;
 
+import static lotto.LottoConstants.LOTTO_MAX_NUMBER;
+import static lotto.LottoConstants.LOTTO_MIN_NUMBER;
+import static lotto.LottoConstants.LOTTO_NUMBER_COUNT;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -9,10 +12,10 @@ import org.junit.jupiter.api.Test;
 public class RoundTest {
 
     @Test
-    void 당첨_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
+    void 당첨_번호의_개수가_최대_개수를_넘으면_예외가_발생한다() {
         assertThatThrownBy(() -> Round.makeRound(List.of(1, 2, 3, 4, 5, 6, 7), 8))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("[ERROR] 당첨 번호는 6개여야 합니다.");
+                .hasMessage(String.format("[ERROR] 당첨 번호는 %d개여야 합니다.", LOTTO_NUMBER_COUNT));
     }
 
     @Test
@@ -23,17 +26,19 @@ public class RoundTest {
     }
 
     @Test
-    void 당첨_번호가_45보다_크면_예외가_발생한다() {
-        assertThatThrownBy(() -> Round.makeRound(List.of(1, 2, 3, 4, 5, 50), 6))
+    void 당첨_번호가_최대_번호보다_크면_예외가_발생한다() {
+        assertThatThrownBy(() -> Round.makeRound(List.of(1, 2, 3, 4, 5, LOTTO_MAX_NUMBER + 1), 6))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("[ERROR] 당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
+                .hasMessage(String.format(
+                        "[ERROR] 당첨 번호는 %d부터 %d 사이의 숫자여야 합니다.", LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER));
     }
 
     @Test
-    void 당첨_번호가_1보다_작으면_예외가_발생한다() {
-        assertThatThrownBy(() -> Round.makeRound(List.of(0, 2, 3, 4, 5, 6), 7))
+    void 당첨_번호가_최소_번호보다_작으면_예외가_발생한다() {
+        assertThatThrownBy(() -> Round.makeRound(List.of(LOTTO_MIN_NUMBER - 1, 2, 3, 4, 5, 6), 7))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("[ERROR] 당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
+                .hasMessage(String.format(
+                        "[ERROR] 당첨 번호는 %d부터 %d 사이의 숫자여야 합니다.", LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER));
     }
 
     @Test
@@ -44,17 +49,19 @@ public class RoundTest {
     }
 
     @Test
-    void 보너스_번호가_45보다_크면_예외가_발생한다() {
-        assertThatThrownBy(() -> Round.makeRound(List.of(1, 2, 3, 4, 5, 6), 46))
+    void 보너스_번호가_최대_번호보다_크면_예외가_발생한다() {
+        assertThatThrownBy(() -> Round.makeRound(List.of(1, 2, 3, 4, 5, 6), LOTTO_MAX_NUMBER + 1))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+                .hasMessage(String.format(
+                        "[ERROR] 보너스 번호는 %d부터 %d 사이의 숫자여야 합니다.", LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER));
     }
 
     @Test
-    void 보너스_번호가_1보다_작으면_예외가_발생한다() {
-        assertThatThrownBy(() -> Round.makeRound(List.of(1, 2, 3, 4, 5, 6), 0))
+    void 보너스_번호가_최소_번호보다_작으면_예외가_발생한다() {
+        assertThatThrownBy(() -> Round.makeRound(List.of(1, 2, 3, 4, 5, 6), LOTTO_MIN_NUMBER - 1))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+                .hasMessage(String.format(
+                        "[ERROR] 보너스 번호는 %d부터 %d 사이의 숫자여야 합니다.", LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER));
     }
 
     @Test

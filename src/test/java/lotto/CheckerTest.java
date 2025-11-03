@@ -1,11 +1,15 @@
 package lotto;
 
+import static lotto.LottoConstants.LOTTO_HIT_SECOND;
+import static lotto.LottoConstants.LOTTO_PRIZE_SECOND;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.text.NumberFormat;
 import java.util.List;
+import java.util.Locale;
 import org.junit.jupiter.api.Test;
 
 public class CheckerTest {
@@ -51,7 +55,8 @@ public class CheckerTest {
                 new Lotto(List.of(8, 9, 10, 11, 12, 13)),
                 new Lotto(List.of(8, 9, 10, 11, 12, 13))
         ));
-        assertThat(outContent.toString()).contains("5개 일치, 보너스 볼 일치 (30,000,000원) - 1개");
+        assertThat(outContent.toString()).contains(String.format("%d개 일치, 보너스 볼 일치 (%s원) - 1개", LOTTO_HIT_SECOND,
+                NumberFormat.getInstance(Locale.KOREA).format(LOTTO_PRIZE_SECOND)));
         System.setOut(originalOut);
     }
 }
