@@ -7,12 +7,15 @@ public class LottoController {
     private final Parser parser;
     private final OutputView outputView;
     private final LottoService lottoService;
+    private final StatisticsMapper statisticsMapper;
 
-    public LottoController(InputView inputView, Parser parser, OutputView outputView, LottoService lottoService) {
+    public LottoController(InputView inputView, Parser parser, OutputView outputView, LottoService lottoService,
+                           StatisticsMapper statisticsMapper) {
         this.inputView = inputView;
         this.parser = parser;
         this.outputView = outputView;
         this.lottoService = lottoService;
+        this.statisticsMapper = statisticsMapper;
     }
 
     public void run() {
@@ -25,7 +28,9 @@ public class LottoController {
         WinningNumbers winningNumbers = createWinningNumbers(mainNumbers);
 
         LottoResult result = lottoService.calculateResult(lottos, winningNumbers, purchaseAmount);
-        outputView.printStatistics(result.getRankCounts(), result.getRateOfReturn());
+        StatisticsDTO statisticsDTO = statisticsMapper.toStatisticsDTO(result);
+
+        outputView.printStatistics(statisticsDTO);
     }
 
     private PurchaseAmount readPurchaseAmount() {
