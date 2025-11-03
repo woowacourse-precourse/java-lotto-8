@@ -54,6 +54,47 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 잘못된_당첨_번호_입력_시_예외가_발생한다() {
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5,46");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5,5");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 잘못된_보너스_번호_입력_시_예외가_발생한다() {
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5,6", "46");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5,6", "6");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 예외_발생_시_재입력_플로우가_동작한다() {
+        assertSimpleTest(() -> {
+            run("1000j", "1000", "1,2,3,4,5", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(
+                    ERROR_MESSAGE,
+                    "1개를 구매했습니다.",
+                    "당첨 통계",
+                    "총 수익률"
+            );
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
