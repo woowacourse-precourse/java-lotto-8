@@ -9,20 +9,20 @@ public class Constants {
 
     public static final String ERROR_PREFIX = "[ERROR] ";
 
-    public static final String INPUT_PURCHASE_AMOUNT = "êµ¬ì…ê¸ˆì•¡ì„ ì…ë ¥í•´ ì£¼ì„¸ìš”.";
-    public static final String INPUT_WINNING_NUMBERS = "ë‹¹ì²¨ ë²ˆí˜¸ë¥¼ ì…ë ¥í•´ ì£¼ì„¸ìš”.";
-    public static final String INPUT_BONUS_NUMBER = "ë³´ë„ˆìŠ¤ ë²ˆí˜¸ë¥¼ ì…ë ¥í•´ ì£¼ì„¸ìš”.";
+    public static final String INPUT_PURCHASE_AMOUNT = "±¸ÀÔ±İ¾×À» ÀÔ·ÂÇØ ÁÖ¼¼¿ä.";
+    public static final String INPUT_WINNING_NUMBERS = "´çÃ· ¹øÈ£¸¦ ÀÔ·ÂÇØ ÁÖ¼¼¿ä.";
+    public static final String INPUT_BONUS_NUMBER = "º¸³Ê½º ¹øÈ£¸¦ ÀÔ·ÂÇØ ÁÖ¼¼¿ä.";
 
-    public static final String PURCHASED_LOTTOS_COUNT = "%dê°œë¥¼ êµ¬ë§¤í–ˆìŠµë‹ˆë‹¤.";
-    public static final String WINNING_STATISTICS_HEADER = "ë‹¹ì²¨ í†µê³„\n---";
-    public static final String TOTAL_RETURN_RATE = "ì´ ìˆ˜ìµë¥ ì€ %.1f%%ì…ë‹ˆë‹¤.";
+    public static final String PURCHASED_LOTTOS_COUNT = "%d°³¸¦ ±¸¸ÅÇß½À´Ï´Ù.";
+    public static final String WINNING_STATISTICS_HEADER = "´çÃ· Åë°è\n---";
+    public static final String TOTAL_RETURN_RATE = "ÃÑ ¼öÀÍ·üÀº %.1f%%ÀÔ´Ï´Ù.";
 
-    public static final String ERROR_INVALID_PURCHASE_AMOUNT = ERROR_PREFIX + "ë¡œë˜ êµ¬ì… ê¸ˆì•¡ì€ 1,000ì› ë‹¨ìœ„ì—¬ì•¼ í•©ë‹ˆë‹¤.";
-    public static final String ERROR_INVALID_LOTTO_NUMBER_RANGE = ERROR_PREFIX + "ë¡œë˜ ë²ˆí˜¸ëŠ” 1ë¶€í„° 45 ì‚¬ì´ì˜ ìˆ«ìì—¬ì•¼ í•©ë‹ˆë‹¤.";
-    public static final String ERROR_INVALID_LOTTO_NUMBER_COUNT = ERROR_PREFIX + "ë¡œë˜ ë²ˆí˜¸ëŠ” 6ê°œì—¬ì•¼ í•©ë‹ˆë‹¤.";
-    public static final String ERROR_DUPLICATE_LOTTO_NUMBERS = ERROR_PREFIX + "ë¡œë˜ ë²ˆí˜¸ëŠ” ì¤‘ë³µë  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.";
-    public static final String ERROR_DUPLICATE_BONUS_NUMBER = ERROR_PREFIX + "ë³´ë„ˆìŠ¤ ë²ˆí˜¸ëŠ” ë‹¹ì²¨ ë²ˆí˜¸ì™€ ì¤‘ë³µë  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.";
-    public static final String ERROR_INVALID_NUMBER_FORMAT = ERROR_PREFIX + "ìˆ«ìë§Œ ì…ë ¥ ê°€ëŠ¥í•©ë‹ˆë‹¤.";
+    public static final String ERROR_INVALID_PURCHASE_AMOUNT = ERROR_PREFIX + "·Î¶Ç ±¸ÀÔ ±İ¾×Àº 1,000¿ø ´ÜÀ§¿©¾ß ÇÕ´Ï´Ù.";
+    public static final String ERROR_INVALID_LOTTO_NUMBER_RANGE = ERROR_PREFIX + "·Î¶Ç ¹øÈ£´Â 1ºÎÅÍ 45 »çÀÌÀÇ ¼ıÀÚ¿©¾ß ÇÕ´Ï´Ù.";
+    public static final String ERROR_INVALID_LOTTO_NUMBER_COUNT = ERROR_PREFIX + "·Î¶Ç ¹øÈ£´Â 6°³¿©¾ß ÇÕ´Ï´Ù.";
+    public static final String ERROR_DUPLICATE_LOTTO_NUMBERS = ERROR_PREFIX + "·Î¶Ç ¹øÈ£´Â Áßº¹µÉ ¼ö ¾ø½À´Ï´Ù.";
+    public static final String ERROR_DUPLICATE_BONUS_NUMBER = ERROR_PREFIX + "º¸³Ê½º ¹øÈ£´Â ´çÃ· ¹øÈ£¿Í Áßº¹µÉ ¼ö ¾ø½À´Ï´Ù.";
+    public static final String ERROR_INVALID_NUMBER_FORMAT = ERROR_PREFIX + "¼ıÀÚ¸¸ ÀÔ·Â °¡´ÉÇÕ´Ï´Ù.";
 
     private Constants() {
     }

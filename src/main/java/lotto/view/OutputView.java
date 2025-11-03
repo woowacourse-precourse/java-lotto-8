@@ -21,7 +21,7 @@ public class OutputView {
     }
 
     public void printWinningResult(String description, int count) {
-        System.out.printf("%s - %dê°œ\n", description, count);
+        System.out.printf("%s - %d°³\n", description, count);
     }
 
     public void printTotalReturnRate(double rate) {

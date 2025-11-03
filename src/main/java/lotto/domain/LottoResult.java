@@ -4,12 +4,12 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 public enum LottoResult {
-    FIRST(6, false, 2_000_000_000, "6ê°œ ì¼ì¹˜ (2,000,000,000ì›)"),
-    SECOND(5, true, 30_000_000, "5ê°œ ì¼ì¹˜, ë³´ë„ˆìŠ¤ ë³¼ ì¼ì¹˜ (30,000,000ì›)"),
-    THIRD(5, false, 1_500_000, "5ê°œ ì¼ì¹˜ (1,500,000ì›)"),
-    FOURTH(4, false, 50_000, "4ê°œ ì¼ì¹˜ (50,000ì›)"),
-    FIFTH(3, false, 5_000, "3ê°œ ì¼ì¹˜ (5,000ì›)"),
-    NONE(0, false, 0, "ê½");
+    FIRST(6, false, 2_000_000_000, "6°³ ÀÏÄ¡ (2,000,000,000¿ø)"),
+    SECOND(5, true, 30_000_000, "5°³ ÀÏÄ¡, º¸³Ê½º º¼ ÀÏÄ¡ (30,000,000¿ø)"),
+    THIRD(5, false, 1_500_000, "5°³ ÀÏÄ¡ (1,500,000¿ø)"),
+    FOURTH(4, false, 50_000, "4°³ ÀÏÄ¡ (50,000¿ø)"),
+    FIFTH(3, false, 5_000, "3°³ ÀÏÄ¡ (5,000¿ø)"),
+    NONE(0, false, 0, "²Î");
 
     private final int matchCount;
     private final boolean matchBonus;
