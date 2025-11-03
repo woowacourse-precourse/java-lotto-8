@@ -13,9 +13,12 @@ public class ValidationUtils {
     private static final String  LOTTO_RANGE_ERROR = "[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.";
     private static final String  BONUS_DUPLICATE_ERROR = "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.";
     private static final int UNIT = 1000;
+    private static final int MIN = 1;
+    private static final int MAX = 45;
+    private static final int SIZE = 6;
 
     public static void validateMoney(int money) {
-        if (money < 0) {
+        if (money < UNIT) {
             throw new IllegalArgumentException(MONEY_LESS_ERROR);
         }
         if (money % UNIT != 0) {
@@ -24,7 +27,7 @@ public class ValidationUtils {
     }
 
     public static void validateWinningNumbers(List<Integer> numbers) {
-        if (numbers == null || numbers.size() != 6) {
+        if (numbers == null || numbers.size() != SIZE) {
             throw new IllegalArgumentException(LOTTO_COUNT_ERROR);
         }
         Set<Integer> numberSet = new HashSet<>();
@@ -37,7 +40,7 @@ public class ValidationUtils {
     }
 
     public static void validateNumberRange(int number) {
-        if (number < 1 || number > 45) {
+        if (number < MIN || number > MAX) {
             throw new IllegalArgumentException(LOTTO_RANGE_ERROR);
         }
     }
@@ -47,4 +50,5 @@ public class ValidationUtils {
             throw new IllegalArgumentException(BONUS_DUPLICATE_ERROR);
         }
     }
+
 }
