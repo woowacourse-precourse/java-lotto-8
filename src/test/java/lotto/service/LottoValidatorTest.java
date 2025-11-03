@@ -10,16 +10,6 @@ public class LottoValidatorTest {
     LottoValidator lottoValidator = new LottoValidator();
 
     @Test
-    @DisplayName("중복 테스트")
-    public void distinctTest() {
-        assertThatThrownBy(() -> {
-            lottoValidator.validateLottoNumber("1,2,3,4,5,5");
-        })
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 중복된 숫자가 있습니다.");
-    }
-
-    @Test
     @DisplayName("길이 테스트")
     public void lengthTest() {
         assertThatThrownBy(() -> {
@@ -39,15 +29,6 @@ public class LottoValidatorTest {
                 .hasMessageContaining("[ERROR] 숫자가 아닌 형식이 있습니다.");
     }
 
-    @Test
-    @DisplayName("범위 테스트")
-    public void rangeTest() {
-        assertThatThrownBy(() -> {
-            lottoValidator.validateLottoNumber("1,2,3,4,5,46");
-        })
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 로또 번호의 숫자 범위는 1~45까지입니다.");
-    }
 
     @Test
     @DisplayName("쉼표1 테스트")

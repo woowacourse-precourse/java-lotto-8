@@ -14,20 +14,9 @@ public class LottoValidator {
         validateLength(inputValues);
         validateNumber(inputValues);
         int[] numbers = parsingInputValue(inputValues);
-        validateNumberRange(numbers);
-        validateDistinctNumber(numbers);
         return Arrays.stream(numbers)
                 .boxed()
                 .toList();
-    }
-
-    private static void validateDistinctNumber(int[] numbers) {
-        long distinctCount = Arrays.stream(numbers)
-                .distinct()
-                .count();
-        if (distinctCount != numbers.length) {
-            throw new IllegalArgumentException("[ERROR] 중복된 숫자가 있습니다.");
-        }
     }
 
     private static int[] parsingInputValue(String[] inputValues) {
@@ -36,13 +25,6 @@ public class LottoValidator {
                 .toArray();
     }
 
-    private static void validateNumberRange(int[] numbers) {
-        for (int number : numbers) {
-            if (number > 45 || number < 1) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호의 숫자 범위는 1~45까지입니다.");
-            }
-        }
-    }
 
     private static void validateNumber(String[] numbers) {
         for (String number : numbers) {
