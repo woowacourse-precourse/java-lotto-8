@@ -11,6 +11,9 @@ public class OutputHandler {
     private static final String STATISTICS_TITLE = "당첨 통계";
     private static final String STATISTICS_SEPARATOR = "---";
     private static final String RATE_OF_RETURN_FORMAT = "총 수익률은 %.1f%%입니다.";
+    private static final String RANK_MESSAGE_FORMAT = "%d개 일치 (%,d원) - %d개";
+    private static final String SECOND_RANK_MESSAGE_FORMAT = "5개 일치, 보너스 볼 일치 (%,d원) - %d개";
+    private static final int DEFAULT_COUNT = 0;
 
     public void printPurchaseMessage(int quantity) {
         System.out.println();
@@ -40,16 +43,16 @@ public class OutputHandler {
     }
 
     private void printRankCount(Rank rank, Map<Rank, Integer> rankCounts) {
-        int count = rankCounts.getOrDefault(rank, 0);
+        int count = rankCounts.getOrDefault(rank, DEFAULT_COUNT);
         String message = formatRankMessage(rank, count);
         System.out.println(message);
     }
 
     private String formatRankMessage(Rank rank, int count) {
         if (rank == Rank.SECOND) {
-            return String.format("5개 일치, 보너스 볼 일치 (%,d원) - %d개", rank.prize(), count);
+            return String.format(SECOND_RANK_MESSAGE_FORMAT, rank.prize(), count);
         }
-        return String.format("%d개 일치 (%,d원) - %d개", rank.matchCount(), rank.prize(), count);
+        return String.format(RANK_MESSAGE_FORMAT, rank.matchCount(), rank.prize(), count);
     }
 
     public void printRateOfReturn(double rateOfReturn) {

@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import lotto.exception.ErrorMessage;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -19,14 +20,14 @@ public class Lotto {
 
     private void validateCount(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_INVALID_COUNT.message());
         }
     }
 
     private void validateDuplicate(List<Integer> numbers) {
         Set<Integer> uniqueNumbers = new HashSet<>(numbers);
         if (uniqueNumbers.size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_DUPLICATE.message());
         }
     }
 

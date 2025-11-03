@@ -13,6 +13,8 @@ public class InputHandler {
     private static final String PURCHASE_AMOUNT_PROMPT = "구입금액을 입력해 주세요.";
     private static final String WINNING_NUMBERS_PROMPT = "당첨 번호를 입력해 주세요.";
     private static final String BONUS_NUMBER_PROMPT = "보너스 번호를 입력해 주세요.";
+    private static final String COMMA_SEPARATOR = ",";
+    private static final String COMMA_WITH_SPACE = ", ";
 
     public PurchaseAmount readPurchaseAmount() {
         System.out.println(PURCHASE_AMOUNT_PROMPT);
@@ -80,14 +82,14 @@ public class InputHandler {
     }
 
     private void validateNoSpaceAfterComma(String input) {
-        if (input.contains(", ")) {
+        if (input.contains(COMMA_WITH_SPACE)) {
             throw new IllegalArgumentException(ErrorMessage.WINNING_NUMBERS_NOT_NUMBER.message());
         }
     }
 
     private List<Integer> parseIntegerList(String input) {
         try {
-            return Stream.of(input.split(","))
+            return Stream.of(input.split(COMMA_SEPARATOR))
                     .map(String::trim)
                     .map(Integer::parseInt)
                     .collect(Collectors.toList());
@@ -113,7 +115,7 @@ public class InputHandler {
     }
 
     void validateIsSingleNumber(String input) {
-        if (input != null && input.contains(",")) {
+        if (input != null && input.contains(COMMA_SEPARATOR)) {
             throw new IllegalArgumentException(ErrorMessage.BONUS_NUMBER_NOT_SINGLE.message());
         }
     }
