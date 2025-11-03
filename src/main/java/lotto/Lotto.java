@@ -16,5 +16,24 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<Integer> getSortedNumbers(){
+        return this.numbers
+                .stream()
+                .sorted()
+                .toList();
+    }
+
+    public boolean isBonusMatched(WinningLotto winningLotto) {
+        return this.numbers.contains(winningLotto.getBonusNumber());
+    }
+
+    public Integer getMatchedCount(Lotto winningLotto) {
+        int matchCount = 0;
+        for (Integer number : this.numbers) {
+            if (winningLotto.getSortedNumbers().contains(number)) {
+                matchCount++;
+            }
+        }
+        return matchCount;
+    }
 }
