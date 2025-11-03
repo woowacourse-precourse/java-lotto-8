@@ -1,4 +1,4 @@
 package lotto.service;
 
-public class LottoServiceTest {
+class LottoServiceTest {
 }

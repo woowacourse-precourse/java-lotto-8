@@ -1,4 +1,4 @@
 package lotto.domain.result;
 
-public class LottoResultTest {
+class LottoResultTest {
 }

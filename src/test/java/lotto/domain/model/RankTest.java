@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DisplayName("Rank 테스트: 당첨 규칙 및 당첨 결과 검증")
-public class RankTest {
+class RankTest {
 
     @DisplayName("일치하는 번호 개수와 보너스 번호 일치 여부에 따라 등수와 상금 정보가 반환되어야 한다.")
     @ParameterizedTest
