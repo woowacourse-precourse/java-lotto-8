@@ -8,6 +8,8 @@ public final class ErrorMessage {
     public static final String INPUT_IS_BLANK = "입력이 비어있습니다.";
     public static final String INPUT_NOT_NUMERIC = "숫자가 아닌 값이 포함되어 있습니다.";
 
+    public static final String WINNING_NUMBERS_INVALID_FORMAT = "입력 형식이 올바르지 않습니다. (쉼표 중복, 공백 등)";
+
     // 구입 금액
     public static final String AMOUNT_NOT_POSITIVE = "구입 금액은 0보다 커야 합니다.";
     public static final String AMOUNT_NOT_DIVISIBLE =

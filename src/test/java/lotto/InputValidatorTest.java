@@ -4,6 +4,7 @@ import lotto.constants.ErrorMessage;
 import lotto.util.InputValidator;
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class InputValidatorTest {
@@ -50,6 +51,70 @@ class InputValidatorTest {
         assertThatThrownBy(() -> InputValidator.validatePurchaseAmountFormat(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ErrorMessage.INPUT_NOT_NUMERIC);
+    }
+
+    @Test
+    void 당첨번호_입력이_비어있으면_예외_발생() {
+        // given
+        String input = "";
+
+        // when & then
+        assertThatThrownBy(() -> InputValidator.validateWinningNumbersFormat(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INPUT_IS_BLANK);
+    }
+
+    @Test
+    void 당첨번호에_중복_쉼표가_있으면_예외_발생() {
+        // given
+        String input = "1,2,,3,4,5";
+
+        // when & then
+        assertThatThrownBy(() -> InputValidator.validateWinningNumbersFormat(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.WINNING_NUMBERS_INVALID_FORMAT);
+    }
+
+    @Test
+    void 당첨번호가_쉼표로_끝나면_예외_발생() {
+        // given
+        String input = "1,2,3,4,5,";
+
+        // when & then
+        assertThatThrownBy(() -> InputValidator.validateWinningNumbersFormat(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.WINNING_NUMBERS_INVALID_FORMAT);
+    }
+
+    @Test
+    void 당첨번호에_문자가_있으면_예외_발생() {
+        // given
+        String input = "1,2,3,4,5,a";
+
+        // when & then
+        assertThatThrownBy(() -> InputValidator.validateWinningNumbersFormat(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INPUT_NOT_NUMERIC);
+    }
+
+    @Test
+    void 당첨번호가_정상_형식이면_통과() {
+        // given
+        String input = "1,2,3,4,5,6";
+
+        // when & then
+        assertThatCode(() -> InputValidator.validateWinningNumbersFormat(input))
+                .doesNotThrowAnyException();
+    }
+
+    @Test
+    void 당첨번호에_공백이_있어도_정상_통과() {
+        // given
+        String input = "1, 2, 3, 4, 5, 6";
+
+        // when & then
+        assertThatCode(() -> InputValidator.validateWinningNumbersFormat(input))
+                .doesNotThrowAnyException();
     }
 
 }

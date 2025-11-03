@@ -1,5 +1,6 @@
 package lotto;
 
+import lotto.constants.ErrorMessage;
 import lotto.util.LottoConverter;
 import org.junit.jupiter.api.Test;
 
@@ -86,5 +87,51 @@ class LottoConverterTest {
 
         // then
         assertThat(result).isEqualTo("42");
+    }
+
+    @Test
+    void 쉼표_구분_문자열이_정수_리스트로_변환된다() {
+        // given
+        String input = "1,2,3,4,5,6";
+
+        // when
+        List<Integer> result = LottoConverter.stringToIntegerList(input);
+
+        // then
+        assertThat(result).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+    }
+
+    @Test
+    void 공백이_포함된_쉼표_구분_문자열이_정수_리스트로_변환된다() {
+        // given
+        String input = "1, 2, 3, 4, 5, 6";
+
+        // when
+        List<Integer> result = LottoConverter.stringToIntegerList(input);
+
+        // then
+        assertThat(result).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+    }
+
+    @Test
+    void 숫자가_아닌_값이_포함된_문자열_변환_시_예외가_발생한다() {
+        // given
+        String input = "1,2,a,4,5,6";
+
+        // when & then
+        assertThatThrownBy(() -> LottoConverter.stringToIntegerList(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INPUT_NOT_NUMERIC);
+    }
+
+    @Test
+    void 빈_값이_포함된_문자열_변환_시_예외가_발생한다() {
+        // given
+        String input = "1,2,,4,5,6";
+
+        // when & then
+        assertThatThrownBy(() -> LottoConverter.stringToIntegerList(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INPUT_NOT_NUMERIC);
     }
 }

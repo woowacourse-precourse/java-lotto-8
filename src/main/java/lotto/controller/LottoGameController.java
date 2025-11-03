@@ -2,6 +2,7 @@ package lotto.controller;
 
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.WinningLotto;
 import lotto.util.LottoConverter;
 import lotto.util.LottoValidator;
 import lotto.util.InputValidator;
@@ -25,6 +26,8 @@ public class LottoGameController {
     public void run() {
         int purchaseAmount = readPurchaseAmountWithRetry();
         List<Lotto> lottos = purchaseAndDisplayLottos(purchaseAmount);
+
+        WinningLotto winningLotto = readWinningLottoWithRetry();
         // TODO: 남은 기능 구현
     }
 
@@ -54,6 +57,35 @@ public class LottoGameController {
         int amount = LottoConverter.stringToInt(input);
         LottoValidator.validatePurchaseAmountRules(amount);
         return amount;
+    }
+
+    private WinningLotto readWinningLottoWithRetry() {
+        List<Integer> winningNumbers = readWinningNumbersWithRetry();
+        int bonusNumber = 0; // TODO: 보너스 넘버 입력 로직 구현
+
+        return new WinningLotto(winningNumbers, bonusNumber);
+    }
+
+    private List<Integer> readWinningNumbersWithRetry() {
+        while (true) {
+            try {
+                String input = readRawWinningNumbers();
+                return parseAndValidateWinningNumbers(input);
+            } catch (IllegalArgumentException e) {
+                outputView.printError(e.getMessage());
+            }
+        }
+    }
+
+    private String readRawWinningNumbers() {
+        return inputView.readWinningNumbers();
+    }
+
+    private List<Integer> parseAndValidateWinningNumbers(String input) {
+        InputValidator.validateWinningNumbersFormat(input);
+        List<Integer> numbers = LottoConverter.stringToIntegerList(input);
+        LottoValidator.validateLottoNumbersRules(numbers);
+        return numbers;
     }
 
 }
