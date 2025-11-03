@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
+import lotto.domain.IssuedLotto;
 import lotto.domain.Lotto;
 import lotto.domain.PurchaseAmount;
 import lotto.dto.LottoDto;
@@ -28,20 +29,20 @@ public class LottoServiceTest {
         assertThat(quantity).isEqualTo(expected);
     }
 
-    @DisplayName("로또 DTO 리스트 발행")
+    @DisplayName("로또 발행")
     @ParameterizedTest
     @ValueSource(ints = {1, 3, 5})
     void issueLotto(int quantity) {
-        List<LottoDto> issuedLotto = lottoService.issueLotto(quantity);
-        assertThat(issuedLotto).hasSize(quantity);
+        IssuedLotto issuedLotto = lottoService.issueLotto(quantity);
+        assertThat(issuedLotto.toDto()).hasSize(quantity);
     }
 
     @DisplayName("중복 없는 6개의 번호 생성 확인")
     @Test
     void uniqueLottoNumber() {
-        List<LottoDto> issuedLotto = lottoService.issueLotto(1);
-        LottoDto lotto = issuedLotto.get(0);
-        List<Integer> numbers = lotto.getNumbers();
+        IssuedLotto issuedLotto = lottoService.issueLotto(1);
+        List<LottoDto> lotto = issuedLotto.toDto();
+        List<Integer> numbers = lotto.getFirst().numbers();
 
         assertThat(numbers).hasSize(6);
         assertThat(numbers).doesNotHaveDuplicates();
@@ -55,7 +56,7 @@ public class LottoServiceTest {
         @Test
         void commaSeparatedNumbers() {
             assertThatThrownBy(() -> {
-                lottoService.enterWinningNumber("4,10,2,5,1,,7");
+                lottoService.createWinningLotto("4,10,2,5,1,,7");
             }).isInstanceOf(IllegalArgumentException.class);
         }
 
@@ -63,7 +64,7 @@ public class LottoServiceTest {
         @Test
         void nonLottoNumber() {
             assertThatThrownBy(() -> {
-                lottoService.enterWinningNumber("1,3,5,7,9,100");
+                lottoService.createWinningLotto("1,3,5,7,9,100");
             }).isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining(ExceptionMessages.MORE_THAN_MAXIMUM_LOTTO_NUMBER.get());
         }
@@ -76,9 +77,9 @@ public class LottoServiceTest {
         @DisplayName("입력한 로또 숫자와 겹치는 경우")
         @Test
         void duplicateBonusNumber() {
-            Lotto lotto = lottoService.enterWinningNumber("1,2,3,4,5,6");
+            Lotto lotto = lottoService.createWinningLotto("1,2,3,4,5,6");
             assertThatThrownBy(() -> {
-                lottoService.enterBonusNumber("2", lotto);
+                lottoService.createBonusNumber("2", lotto);
             }).isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining(ExceptionMessages.BONUS_NUMBER_DUPLICATED.get());
         }

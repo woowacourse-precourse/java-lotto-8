@@ -11,12 +11,12 @@ public class InputView {
         return Console.readLine();
     }
 
-    public String enterLottoWinningNumbers(){
+    public String enterLottoWinningNumbers() {
         System.out.println(ViewMessages.ENTER_LOTTO_WINNING_NUMBERS.get());
         return Console.readLine();
     }
 
-    public String enterBonusNumber(){
+    public String enterBonusNumber() {
         System.out.println(ViewMessages.ENTER_BONUS_NUMBER.get());
         return Console.readLine();
     }

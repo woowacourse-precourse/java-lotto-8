@@ -7,9 +7,8 @@ import lotto.util.Configs;
 public class LottoMachine {
 
     private List<Integer> pickLottoNumbers() {
-        List<Integer> lottoNumbers = Randoms.pickUniqueNumbersInRange(Configs.MIN_LOTTO_NUMBER.get(),
+        return Randoms.pickUniqueNumbersInRange(Configs.MIN_LOTTO_NUMBER.get(),
                 Configs.MAX_LOTTO_NUMBER.get(), 6);
-        return lottoNumbers;
     }
 
     public Lotto issueOneSetOfLotto() {

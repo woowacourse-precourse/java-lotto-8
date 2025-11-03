@@ -13,7 +13,7 @@ public class PurchaseAmountTest {
 
     @Nested
     @DisplayName("구매 금액의 문자열 입력 검증")
-    class StringPurchaseAmountTest{
+    class StringPurchaseAmountTest {
 
         @DisplayName("빈 입력에 대한 예외처리")
         @Test
@@ -46,11 +46,11 @@ public class PurchaseAmountTest {
 
     @Nested
     @DisplayName("구매 금액 검증")
-    class IntPurchaseAmountTest{
+    class IntPurchaseAmountTest {
 
         @Test
         @DisplayName("1000원으로 나누어 떨어지지 않는 경우 예외처리")
-        void divisibleByUnitTest(){
+        void divisibleByUnitTest() {
             assertThatThrownBy(() -> {
                 new PurchaseAmount("1010");
             }).isInstanceOf(IllegalArgumentException.class)
@@ -59,7 +59,7 @@ public class PurchaseAmountTest {
 
         @Test
         @DisplayName("1000원 이하 금액 입력 예외처리")
-        void lessThanMinimumTest(){
+        void lessThanMinimumTest() {
             assertThatThrownBy(() -> {
                 new PurchaseAmount("900");
             }).isInstanceOf(IllegalArgumentException.class)
@@ -68,7 +68,7 @@ public class PurchaseAmountTest {
 
         @Test
         @DisplayName("최대 금액 이상 입력 예외처리")
-        void moreThanMinimumTest(){
+        void moreThanMinimumTest() {
             assertThatThrownBy(() -> {
                 new PurchaseAmount("3000000000");
             }).isInstanceOf(IllegalArgumentException.class)
@@ -77,7 +77,7 @@ public class PurchaseAmountTest {
 
         @Test
         @DisplayName("정상 입력 처리 확인")
-        void normalInputTest(){
+        void normalInputTest() {
             PurchaseAmount purchaseAmount = new PurchaseAmount("30000");
             assertThat(purchaseAmount).extracting("value").isEqualTo(30000);
         }
