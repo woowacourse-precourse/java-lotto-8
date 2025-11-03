@@ -1,8 +1,10 @@
-package lotto.Model.Result;
+package lotto.Model.Service;
 
 import lotto.Model.BonusNumber;
 import lotto.Model.Lotto;
 import lotto.Model.Lottos;
+import lotto.Model.Result.LottoResult;
+import lotto.Model.Result.Rank;
 import lotto.Model.WinningNumber;
 
 import java.util.HashSet;
@@ -10,7 +12,7 @@ import java.util.Set;
 
 public class LottoChecker {
 
-    public void compareBetweenLottoNumbersAndWinningNumbers(
+    public static void compareBetweenLottoNumbersAndWinningNumbers(
             Lottos lottos,
             WinningNumber winningNumber,
             BonusNumber bonusNumber,
@@ -30,7 +32,7 @@ public class LottoChecker {
         }
     }
 
-    private int countMatchedNumbers(Set<Integer> winning, Set<Integer> lotto){
+    private static int countMatchedNumbers(Set<Integer> winning, Set<Integer> lotto){
         // 원본이 변형될 것을 방지하여 copy본을 만들어 사용.
         Set<Integer> copy = new HashSet<>(winning);
 

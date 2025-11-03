@@ -1,5 +1,6 @@
 package lotto.Model;
 
+import lotto.Model.Service.NumberGenerator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

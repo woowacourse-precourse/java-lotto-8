@@ -1,8 +1,10 @@
 package lotto.Controller;
 
 import lotto.Model.*;
-import lotto.Model.Result.LottoChecker;
+import lotto.Model.Service.LottoChecker;
 import lotto.Model.Result.LottoResult;
+import lotto.Model.Service.LottoIssuanceService;
+import lotto.Model.Service.NumbersReader;
 import lotto.View.InputView;
 import lotto.View.OutputView;
 
@@ -10,10 +12,7 @@ public class LottoController {
 
     private final InputView inputView;
     private final OutputView outputView = new OutputView();
-
-    private Lottos lottos = new Lottos();
-    private WinningNumber winningNumber;
-    private BonusNumber bonusNumber;
+    private final LottoResult lottoResult = new LottoResult();
 
     public LottoController(InputView inputView){
         this.inputView = inputView;
@@ -24,52 +23,16 @@ public class LottoController {
         inputView.inputLottoPrice();
         int lottoCount = inputView.getLottoCount();
 
-        issueLotto(lottoCount);
-
+        Lottos lottos = LottoIssuanceService.issueLotto(lottoCount);
         outputView.printLottoCount(lottos);
 
-        inputWinningNumbers();
-        inputBonusNumber();
+        WinningNumber winningNumber = NumbersReader.readWinningNumbers(inputView);
+        BonusNumber bonusNumber = NumbersReader.readBonusNumber(inputView, winningNumber);
 
-        LottoResult lottoResult = new LottoResult();
-        LottoChecker lottoChecker = new LottoChecker();
-        lottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, bonusNumber, lottoResult);
-
+        LottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, bonusNumber, lottoResult);
 
         outputView.printResult(lottoResult, inputView.getLottoPrice());
 
-    }
-
-    private void issueLotto(int lottoCount) {
-        for (int i = 0; i < lottoCount; i++) {
-            Lotto lotto = new Lotto(NumberGenerator.generateNumbers());
-            lottos.addLotto(lotto);
-        }
-    }
-
-    private void inputWinningNumbers(){
-        while (true) {
-            try {
-                String winningNumbers = inputView.pickWinningNumbers();
-                this.winningNumber = new WinningNumber(winningNumbers);
-                break;
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
-    }
-
-    private void inputBonusNumber(){
-        while (true) {
-            try {
-                String bonusNumber = inputView.pickBonusNumber();
-                this.bonusNumber = new BonusNumber(bonusNumber);
-                this.bonusNumber.validateIsDuplicatedWithWinningNumbers(winningNumber.getWinningNumbers());
-                break;
-            } catch (IllegalArgumentException e){
-                System.out.println(e.getMessage());
-            }
-        }
     }
 
 }

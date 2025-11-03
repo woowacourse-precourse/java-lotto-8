@@ -39,6 +39,7 @@ public class OutputView {
 
     public void printResult(LottoResult lottoResult, int purchasePrice){
 
+        System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---");
 

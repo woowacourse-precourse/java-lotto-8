@@ -1,4 +1,4 @@
-package lotto.Model;
+package lotto.Model.Service;
 
 import lotto.Model.Constants.LottoConstants;
 
