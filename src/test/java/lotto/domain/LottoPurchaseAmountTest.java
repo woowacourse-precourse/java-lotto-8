@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class LottoPurchaseAmountTest {
@@ -71,5 +72,24 @@ class LottoPurchaseAmountTest {
         assertThatThrownBy(() -> LottoPurchaseAmount.of(amount))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(exceptionMessage);
+    }
+
+    @DisplayName("getTicketQuantity() : 구입 금액으로 발행할 로또 수량을 출력한다.")
+    @ParameterizedTest
+    @CsvSource({
+            "1000,1",
+            "5000,5",
+            "10000,10",
+    })
+    void getTicketQuantity_lotto_purchase_amount_success(
+            String purchaseAmount,
+            String quantity
+    ) throws Exception {
+        //given
+        LottoPurchaseAmount lottoPurchaseAmount = LottoPurchaseAmount.parse(purchaseAmount);
+
+        //when && then
+        assertThat(lottoPurchaseAmount.getTicketQuantity())
+                .isEqualTo(Integer.parseInt(quantity));
     }
 }
