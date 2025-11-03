@@ -1,35 +1,46 @@
-HELP.md
-.gradle
-build/
+# =====================================
+# (Java / Gradle / IntelliJ 프로젝트 기준)
+# =====================================
+
+# === 빌드 & 실행 결과물 ===
+/build/
+out/
+bin/
+.gradle/
 !gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**
-!**/src/test/**
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
+# === IntelliJ IDEA 설정 ===
+.idea/
 *.iml
 *.ipr
-out/
+*.iws
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-
-### VS Code ###
+# === VSCode (혹시 사용할 경우) ===
 .vscode/
 
-### Mac OS ###
+# === OS 자동 생성 파일 ===
 .DS_Store
+Thumbs.db
+
+# === 로그 & 캐시 파일 ===
+*.log
+*.tmp
+*.bak
+*.swp
+
+# === 컴파일 산출물 ===
+*.class
+*.jar
+*.war
+*.ear
+
+# === 테스트 관련 ===
+/test-output/
+/reports/
+
+# === 환경변수, 개인 설정 ===
+*.env
+*.local
+
+# === 백업 파일 ===
+*~
