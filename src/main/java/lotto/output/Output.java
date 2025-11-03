@@ -21,14 +21,14 @@ public class Output {
     }
 
     public static void printLottoStatistics(Map<LottoRank, Integer> statistics){
-        // 이거 반복문으로 풀 생각
-        System.out.println("당첨 통계");
-        System.out.println("---");
-        System.out.printf("3개 일치 (5,000원) - %d개\n", statistics.get(LottoRank.FIFTH));
-        System.out.printf("4개 일치 (50,000원) - %d개\n", statistics.get(LottoRank.FOURTH));
-        System.out.printf("5개 일치 (1,500,000원) - %d개\n", statistics.get(LottoRank.THIRD));
-        System.out.printf("5개 일치, 보너스 볼 일치 (30,000,000원) - %d개\n", statistics.get(LottoRank.SECOND));
-        System.out.printf("6개 일치 (2,000,000,000원) - %d개\n", statistics.get(LottoRank.FIRST));
+        System.out.println(Prompt.OUTPUT_LOTTO_STATISTICS.getMessage());
+
+        System.out.println(Prompt.OUTPUT_LOTTO_STATISTICS_FIFTH.getMessage().formatted(statistics.get(LottoRank.FIFTH)));
+        System.out.println(Prompt.OUTPUT_LOTTO_STATISTICS_FOURTH.getMessage().formatted(statistics.get(LottoRank.FOURTH)));
+        System.out.println(Prompt.OUTPUT_LOTTO_STATISTICS_THIRD.getMessage().formatted(statistics.get(LottoRank.THIRD)));
+        System.out.println(Prompt.OUTPUT_LOTTO_STATISTICS_SECOND.getMessage().formatted(statistics.get(LottoRank.SECOND)));
+        System.out.println(Prompt.OUTPUT_LOTTO_STATISTICS_FIRST.getMessage().formatted(statistics.get(LottoRank.FIRST)));
+
     }
 
     public static void printLottoProfitRate(double profitRate){
