@@ -41,4 +41,8 @@ public enum Rank {
     public long getPrize() {
         return prize;
     }
+
+    public String getDescription() {
+        return description;
+    }
 }
