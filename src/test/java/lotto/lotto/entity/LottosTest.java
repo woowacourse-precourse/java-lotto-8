@@ -22,5 +22,4 @@ class LottosTest {
         // then
         Assertions.assertThat(value).isEqualTo(predict);
     }
-
 }

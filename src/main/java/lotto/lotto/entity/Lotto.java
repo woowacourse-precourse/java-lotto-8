@@ -2,6 +2,7 @@ package lotto.lotto.entity;
 
 import java.util.List;
 import java.util.Objects;
+import lotto.lotto.response.AnswerResponse;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -15,6 +16,23 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+    }
+
+    public LottoResult calculateLottoWinningResult(AnswerResponse answer) {
+        int correctWinningCount = 0;
+        boolean isCorrectBonusNumber = false;
+        for (Integer winningNumber : answer.winningNumbers()) {
+            if (numbers.contains(winningNumber)) {
+                correctWinningCount++;
+            }
+        }
+
+        if (numbers.contains(answer.bonusNumber())) {
+            isCorrectBonusNumber = true;
+        }
+
+        return LottoWinningResult.calcualteLottoResult(
+                LottoWinningResult.of(correctWinningCount, isCorrectBonusNumber));
     }
 
     @Override

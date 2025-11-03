@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import lotto.lotto.constance.LottoConstance;
+import lotto.lotto.response.AnswerResponse;
 import lotto.number.generator.NumberGenerator;
 
 public class Lottos {
@@ -30,6 +31,12 @@ public class Lottos {
 
     public LottoPurchaseResult purchaseResult() {
         return LottoPurchaseResult.of(values);
+    }
+
+    public List<LottoResult> winningResults(AnswerResponse answer) {
+        return values.stream()
+                .map(lotto -> lotto.calculateLottoWinningResult(answer))
+                .toList();
     }
 
     @Override

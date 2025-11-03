@@ -3,6 +3,7 @@ package lotto.lotto.controller;
 import lotto.lotto.entity.LottoPurchaseResult;
 import lotto.lotto.entity.Lottos;
 import lotto.lotto.entity.Money;
+import lotto.lotto.response.AnswerResponse;
 import lotto.number.generator.RandomNumberGenerator;
 import lotto.view.Terminal;
 
@@ -19,6 +20,6 @@ public class LottoController {
                 .purchaseResult();
         terminal.printPurchaseResult(purchaseResult);
 
-        terminal.readAnswer();
+        AnswerResponse answer = terminal.readAnswer();
     }
 }
