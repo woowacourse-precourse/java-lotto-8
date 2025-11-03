@@ -27,33 +27,22 @@ public class LottoController {
     }
 
     public void run() {
-        // TODO: 돈 입력
-        int money = inputView.getMoney();
-
         // 로또 구입
+        int money = inputView.getMoney();
         List<Lotto> purchasedLottos = lottoService.purchases(money);
-
-        // 구입한 로또 목록 출력
         outputView.purchasedLottos(purchasedLottos);
 
-        // TODO: 당첨, 보너스 번호 입력
-        List<Integer> winningNumbers = inputView.getLottoNumbers();
-        Set<Integer> uniqueWinningNumbers = new HashSet<>(winningNumbers);
+        // 당첨 번호 및 보너스 번호 입력
+        Set<Integer> winningNumbers = new HashSet<>(inputView.getLottoNumbers());
+        int bonusNumber = inputView.getBonusNumbers(winningNumbers);
 
-        int bonusNumber = inputView.getBonusNumbers(uniqueWinningNumbers);
-        Set<Lotto> purchasedUniqueLottos = new HashSet<>(purchasedLottos);
-
-        // 로또 당첨 결과 집계
+        // 당첨 집계 및 수익률 계산
         Map<LottoRank, Integer> lottoResult = lottoWinService.getWinningResult(
-                bonusNumber, uniqueWinningNumbers, purchasedUniqueLottos);
-
-        // TODO: 당첨 내역 출력
-        outputView.showWinningResult(lottoResult);
-
-        // 수익률 집계
+                bonusNumber, winningNumbers, new HashSet<>(purchasedLottos));
         BigDecimal rateOfReturn = lottoWinService.rateOfReturn(money, lottoResult);
 
-        // TODO: 수익률 출력
+        // 당첨 정보, 수익률 출력
+        outputView.showWinningResult(lottoResult);
         outputView.showReturnOfRate(rateOfReturn);
     }
 }
