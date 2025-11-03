@@ -9,6 +9,7 @@ public enum ErrorMessage {
 
     WIN_SIZE_6("[ERROR] 당첨 번호는 6개여야 합니다."),
     WIN_DUPLICATE("[ERROR] 당첨 번호에 중복이 있습니다."),
+    LOTTO_DUPLICATE("[ERROR] 로또 번호에 중복이 있습니다."),
     NUMBER_OUT_OF_RANGE("[ERROR] 번호는 1부터 45 사이여야 합니다."),
     BONUS_DUPLICATE_WITH_WIN("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
 

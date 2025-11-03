@@ -46,7 +46,6 @@ public class LottoController {
         outputView.printProfitRate(profitRate);
     }
 
-    // --- 입력/검증 루프들 ---
 
     private Money readValidMoney() {
         while (true) {
@@ -65,7 +64,7 @@ public class LottoController {
             try {
                 String rawWinning = inputView.readWinningNumbers();
                 List<Integer> parsed = InputParser.parseCsvToInts(rawWinning);
-                WinningNumbers.validateMain(parsed); // 메인만 검증
+                WinningNumbers.validateMain(parsed);
                 return parsed;
             } catch (IllegalArgumentException e) {
                 outputView.printError(e.getMessage());
@@ -78,7 +77,7 @@ public class LottoController {
             try {
                 String rawBonus = inputView.readBonusNumber();
                 int bonus = InputParser.parseToInt(rawBonus);
-                WinningNumbers.validateBonus(bonus, main); // 보너스만 검증
+                WinningNumbers.validateBonus(bonus, main);
                 return bonus;
             } catch (IllegalArgumentException e) {
                 outputView.printError(e.getMessage());
@@ -86,7 +85,7 @@ public class LottoController {
         }
     }
 
-    // --- 계산/출력 보조 ---
+
 
     private Map<Rank, Integer> calculateResults(List<Lotto> tickets, WinningNumbers winning) {
         Map<Rank, Integer> result = new EnumMap<>(Rank.class);

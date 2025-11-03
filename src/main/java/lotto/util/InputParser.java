@@ -9,7 +9,7 @@ public class InputParser {
         try {
             return Integer.parseInt(raw.trim());
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.NOT_A_NUMBER.message());
         }
     }
 
