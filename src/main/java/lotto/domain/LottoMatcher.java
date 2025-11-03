@@ -4,13 +4,14 @@ import java.util.HashMap;
 import java.util.List;
 
 public class LottoMatcher {
+    private static final int MATCH_COUNT_FIVE = 5;
 
     public static HashMap<LottoRank, Integer> match(List<Lotto> lottos, WinningLotto winningLotto) {
         HashMap<LottoRank, Integer> result = new HashMap<>();
         for (Lotto lotto : lottos) {
             int matchCount = countMatchedNumbers(lotto, winningLotto);
             boolean bonusMatch = false;
-            if (matchCount == 5) {
+            if (matchCount == MATCH_COUNT_FIVE) {
                 bonusMatch = isBonusMatched(lotto, winningLotto.getBonusNumber().getNumber());
             }
             LottoRank rank = LottoRank.of(matchCount, bonusMatch);
