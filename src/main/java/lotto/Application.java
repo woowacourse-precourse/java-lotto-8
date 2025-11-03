@@ -10,6 +10,7 @@ public class Application {
     public static void main(String[] args) {
         int purchaseAmount = readPurchaseAmount();
         List<Integer> userInputLottoNumbers = readLottoNumber();
+        int bonusNumber = readBonusNumber(userInputLottoNumbers);
         System.out.println(userInputLottoNumbers);
     }
 
@@ -33,6 +34,19 @@ public class Application {
                 String userLottoNumbers = Console.readLine();
                 List<Integer> userNumbers = Validation.validateUserNumbers(userLottoNumbers);
                 return userNumbers;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private static int readBonusNumber(List<Integer> userNumbers) {
+        while (true) {
+            try {
+                System.out.println("보너스 번호를 입력해 주세요.");
+                String userBonusNumber = Console.readLine();
+                int bonusNumber = Validation.validateBonusNumber(userBonusNumber, userNumbers);
+                return bonusNumber;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }

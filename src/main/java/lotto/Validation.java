@@ -8,7 +8,7 @@ public class Validation {
     static int validateAmount(String s) {
         String v = s.replaceAll("[ ,]+", "");
         if (!v.matches("[0-9]+")) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 자연수여야 합니다.");
         }
         int amount = Integer.parseInt(v);
         if (amount <= 0 || amount % 1000 != 0) {
@@ -31,6 +31,21 @@ public class Validation {
         return numbers.stream()
                 .sorted()
                 .toList();
+    }
+
+    static int validateBonusNumber(String s, List<Integer> userNumbers) {
+        String v = s.trim();
+        if (!v.matches("[0-9]+")) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 자연수여야 합니다.");
+        }
+        int bonusNumber = Integer.parseInt(v);
+        if (bonusNumber < 1 || bonusNumber > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+        if (userNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 로또 번호와 중복될 수 없습니다.");
+        }
+        return bonusNumber;
     }
 
     static void validateIsAllNumber(List<String> numbers) {
@@ -56,7 +71,7 @@ public class Validation {
     static void validateIsAllInRange(List<Integer> numbers) { // 1~ 45
         boolean outOfRange = numbers.stream().anyMatch(n -> n < 1 || n > 45);
         if (outOfRange) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
 }
