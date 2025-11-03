@@ -1,9 +1,11 @@
 package lotto;
 
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatNoException;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.io.ByteArrayInputStream;
+import java.util.List;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
@@ -33,16 +35,25 @@ public class LottoGameTest {
     @DisplayName("천원단위가 아닌 구매금액도 예외가 발생해야한다.")
     void 단위가_맞지_않는_구매금액_입력도_예외() {
         LottoGame lottoGame = new LottoGame();
-        Assertions.assertThatThrownBy(() -> lottoGame.validatePurchaseAmount(753)).isInstanceOf(IllegalArgumentException.class);
+        Assertions.assertThatThrownBy(() -> lottoGame.validatePurchaseAmount(753))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("정상입력까지 반복적으로 입력 받는다.")
     void 구매금액_입력_정상_테스트() {
-        String input="123\nabc\n7000";
+        String input = "123\nabc\n7000";
         setInput(input);
         LottoGame lottoGame = new LottoGame();
         int purchaseAmount = lottoGame.readPurchaseAmount();
         Assertions.assertThat(purchaseAmount).isEqualTo(7000);
+    }
+
+    @Test
+    @DisplayName("정확한 개수의 로또가 발급되어야 한다.")
+    void 정확한_개수의_로또가_발급되어야_한다() {
+        LottoGame lottoGame = new LottoGame();
+        List<Lotto> lottos = lottoGame.issueLottoes(5);
+        assertThat(lottos.size()).isEqualTo(5);
     }
 }
