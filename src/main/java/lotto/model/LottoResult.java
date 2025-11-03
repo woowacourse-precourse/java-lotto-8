@@ -19,7 +19,9 @@ public class LottoResult {
         long totalPrize = rankCount.entrySet().stream()
                 .mapToLong(e -> (long) e.getKey().getPrize() * e.getValue())
                 .sum();
-        double spent = totalTickets * 1000.0;
-        return Math.round((totalPrize / spent * 100) * 10) / 10.0;
+        double spent = totalTickets * LottoMachine.LOTTO_PRICE;
+        double profitRate = (totalPrize / spent) * 100;
+
+        return Math.round(profitRate * 10) / 10.0;
     }
 }
