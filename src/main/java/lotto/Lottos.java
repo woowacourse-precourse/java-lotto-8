@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 
 public class Lottos {
     private final List<Lotto> lottos;
+    private final static int ADD_SIZE = 1;
+    private final static int ZERO = 0;
 
     public Lottos(List<Lotto> lottos) {
         this.lottos = lottos;
@@ -23,11 +25,11 @@ public class Lottos {
 
         for (Lotto lotto : lottos) {
             Rank rank = lotto.calculateRank(winningNumbers);
-            counts.merge(rank, 1, Integer::sum);
+            counts.merge(rank, ADD_SIZE, Integer::sum);
         }
 
         for (Rank r : Rank.values()) {
-            counts.putIfAbsent(r, 0);
+            counts.putIfAbsent(r, ZERO);
         }
         return new LottoSummary(counts);
     }

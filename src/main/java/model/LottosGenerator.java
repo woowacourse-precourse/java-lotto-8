@@ -7,11 +7,15 @@ import lotto.Lotto;
 import lotto.Lottos;
 
 public class LottosGenerator {
+    private static final int MAXIMUM = 45;
+    private static final int MINIMUM = 1;
+    private static final int LOTTO_SIZE = 6;
+
     public static Lottos generate(int ticketCount) {
         List<Lotto> lottos = new ArrayList<Lotto>(ticketCount);
 
         for (int i = 0; i < ticketCount; i++) {
-            Lotto tempLotto = new Lotto(pickRandomNumbers(1, 45, 6));
+            Lotto tempLotto = new Lotto(pickRandomNumbers(MINIMUM, MAXIMUM, LOTTO_SIZE));
             lottos.add(tempLotto);
         }
 
