@@ -1,11 +1,10 @@
 package lotto.view;
 
-import static lotto.util.ListUtil.parsedNumbers;
-import static lotto.util.ListUtil.splitWithDelimiter;
 import static lotto.validator.NumberValidator.validateNumerical;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
+import lotto.util.ListUtil;
 import lotto.validator.LottoValidator;
 
 public class InputView {
@@ -34,8 +33,8 @@ public class InputView {
                 System.out.println(lottoNumbersInputMessage);
                 String input = Console.readLine();
 
-                List<String> splits = splitWithDelimiter(input, ",");
-                List<Integer> lottoNumbers = parsedNumbers(splits);
+                List<String> splits = ListUtil.splitWithDelimiter(input, ",");
+                List<Integer> lottoNumbers = ListUtil.parsedNumbers(splits);
 
                 validateLottoNumbers(lottoNumbers);
                 return lottoNumbers;

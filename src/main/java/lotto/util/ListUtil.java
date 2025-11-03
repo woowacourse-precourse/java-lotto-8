@@ -1,7 +1,6 @@
 package lotto.util;
 
 import static lotto.exception.LottoErrorMessage.NOT_NUMERIC_VALUE;
-import static lotto.util.NumberUtil.isNumerical;
 
 import java.util.Arrays;
 import java.util.List;
@@ -17,7 +16,7 @@ public class ListUtil {
     static public List<Integer> parsedNumbers(List<String> list) {
         return list.stream()
                 .map(number -> {
-                    if (isNumerical(number)) {
+                    if (NumberUtil.isNumerical(number)) {
                         return Integer.parseInt(number);
                     }
                     throw new IllegalArgumentException(NOT_NUMERIC_VALUE.getMessage());
