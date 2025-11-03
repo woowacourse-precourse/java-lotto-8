@@ -28,22 +28,11 @@ public enum Rank {
     }
 
     public static Rank of(int matchCount, boolean bonusMatched) {
-        // 조기 반환으로 분기 (else/switch/3항 금지)
-        if (matchCount == 6) {
-            return FIRST;
-        }
-        if (matchCount == 5 && bonusMatched) {
-            return SECOND;
-        }
-        if (matchCount == 5) {
-            return THIRD;
-        }
-        if (matchCount == 4) {
-            return FOURTH;
-        }
-        if (matchCount == 3) {
-            return FIFTH;
-        }
+        if (matchCount == 6) return FIRST;
+        if (matchCount == 5 && bonusMatched) return SECOND;
+        if (matchCount == 5) return THIRD;
+        if (matchCount == 4) return FOURTH;
+        if (matchCount == 3) return FIFTH;
         return NONE;
     }
 
