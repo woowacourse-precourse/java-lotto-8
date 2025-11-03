@@ -35,6 +35,7 @@ public class LottoController {
         WinningLotto winningLotto = new WinningLotto(winningLottoNumbers, bonusNumber);
 
         Map<LottoResult, Integer> results = calculateLottoResults(purchasedLottos, winningLotto);
+        printWinningStatistics(results);
     }
 
     private int readPurchaseAmount() {
@@ -126,6 +127,13 @@ public class LottoController {
             }
         }
         return results;
+    }
+
+    private void printWinningStatistics(Map<LottoResult, Integer> results) {
+        outputView.printWinningStatisticsHeader();
+        for (LottoResult result : LottoResult.getRankedResults()) {
+            outputView.printWinningResult(result.getDescription(), results.getOrDefault(result, 0));
+        }
     }
 
 }
