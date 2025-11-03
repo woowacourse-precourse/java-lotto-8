@@ -27,7 +27,9 @@ public class Lotto {
 
     }
 
-
+    public List<Integer> numbers() {
+        return List.copyOf(numbers);
+    }
 
 
 }
