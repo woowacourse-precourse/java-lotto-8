@@ -35,8 +35,19 @@ class LottoResultCalculatorTest {
         assertThat(actual.get(LottoRank.THIRD)).isEqualTo(1);
         assertThat(actual.get(LottoRank.FOURTH)).isEqualTo(1);
         assertThat(actual.get(LottoRank.FIFTH)).isEqualTo(1);
+    }
 
-
+    @Test
+    void 당첨내역_없는_LottoRank에_접근시_0반환(){
+        List<Lotto> lottos = List.of(
+                new Lotto(winningNumbers)
+        );
+        Map<LottoRank, Integer> actual = lottoResultCalculator.calculateStatistics(lottos);
+        assertThat(actual.get(LottoRank.FIRST)).isEqualTo(1);
+        assertThat(actual.get(LottoRank.SECOND)).isEqualTo(0);
+        assertThat(actual.get(LottoRank.THIRD)).isEqualTo(0);
+        assertThat(actual.get(LottoRank.FOURTH)).isEqualTo(0);
+        assertThat(actual.get(LottoRank.FIFTH)).isEqualTo(0);
     }
 
     @Test
