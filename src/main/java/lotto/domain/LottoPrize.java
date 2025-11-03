@@ -15,11 +15,13 @@ public enum LottoPrize {
     private final int correctCount;
     private final boolean needBonus;
     private final int reward;
+    private int count;
 
     LottoPrize(int correctCount, boolean needBonus, int reward) {
         this.correctCount = correctCount;
         this.needBonus = needBonus;
         this.reward = reward;
+        this.count = 0;
     }
 
     /**
@@ -34,5 +36,13 @@ public enum LottoPrize {
                 .filter(p -> !(p.needBonus && !isBonus))    // needBonus면 isBonus가 true여야 통과
                 .max(Comparator.comparingInt((LottoPrize p) -> p.reward))
                 .orElse(NONE);
+    }
+
+    public void countUp() {
+        this.count++;
+    }
+
+    public int getCount() {
+        return count;
     }
 }
