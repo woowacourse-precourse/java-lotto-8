@@ -2,6 +2,7 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -41,10 +42,14 @@ public class Lotto {
     public static List<Lotto> createLottosByInputAmount(long amount) {
         long numberOfLottos = amount / 1000;
         List<Lotto> lottos = new ArrayList<>();
+
         for (int i = 0; i < numberOfLottos; i++) {
-            lottos.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6)));
+            List<Integer> numbers = new ArrayList<>(Randoms.pickUniqueNumbersInRange(1, 45, 6));
+            Collections.sort(numbers);
+            lottos.add(new Lotto(numbers));
         }
-        return lottos;
+
+        return List.copyOf(lottos);
     }
 
     public static Map<Rank, Long> summarizeResults(WinningNumbers winningNumbers, List<Lotto> playerLottos) {

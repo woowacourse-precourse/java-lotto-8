@@ -1,9 +1,18 @@
 package lotto.presentation;
 
+import java.util.List;
 import java.util.Map;
+import lotto.Lotto;
 import lotto.domain.Rank;
 
 public class Output {
+
+    public static void printLottos(List<Lotto> lottos) {
+        System.out.println(lottos.size() + "개를 구매했습니다.");
+        for (Lotto lotto : lottos) {
+            System.out.println(lotto.getNumbers());
+        }
+    }
 
     public static void printResult(Map<Rank, Long> results) {
         long totalPrize = results.entrySet().stream()
