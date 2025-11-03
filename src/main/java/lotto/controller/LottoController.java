@@ -25,8 +25,8 @@ public class LottoController {
     }
 
     private int calculateLottoCount(int purchaseAmount) {
-        AmountCalculator amountCalculator = new AmountCalculator();
-        int count = amountCalculator.calculateLottoCount(purchaseAmount);
+        PurchaseCalculator purchaseCalculator = new PurchaseCalculator();
+        int count = purchaseCalculator.calculateLottoCount(purchaseAmount);
         outputView.printLottoCount(count);
         return count;
     }
@@ -53,8 +53,8 @@ public class LottoController {
     }
 
     private List<LottoRank> getLottoResults(Lottos lottos, Lotto winningLotto, int bonusNumber) {
-        LottoResult lottoResult = new LottoResult();
-        return lottoResult.getResult(lottos, winningLotto, bonusNumber);
+        LottoResultCalculator lottoResultCalculator = new LottoResultCalculator();
+        return lottoResultCalculator.getResult(lottos, winningLotto, bonusNumber);
     }
 
     private void printProfitRate(LottoStatistics statistics, int purchaseAmount) {

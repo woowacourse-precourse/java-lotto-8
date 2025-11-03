@@ -3,7 +3,7 @@ package lotto.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LottoResult {
+public class LottoResultCalculator {
     public List<LottoRank> getResult(Lottos lottos, Lotto mylotto, int bonusNumber) {
         List<LottoRank> results = new ArrayList<>();
 
@@ -31,6 +31,7 @@ public class LottoResult {
         for (int number : lotto.getNumbers()) {
             if (number == bonusNumber) {
                 bonusMatch = true;
+                break;
             }
         }
         return bonusMatch;
