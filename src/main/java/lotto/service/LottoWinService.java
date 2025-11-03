@@ -32,12 +32,12 @@ public class LottoWinService {
     }
 
     public BigDecimal rateOfReturn(int money, Map<LottoRank, Integer> winningResult) {
+        LottoValidator.isValidatePurchasingMoney(money);
         if (winningResult.isEmpty()) {
             return BigDecimal.ZERO.setScale(1);
         }
 
         BigDecimal sum = calculateTotalPrize(winningResult);
-
         if (sum.compareTo(BigDecimal.ZERO) == 0 || money == 0) {
             return BigDecimal.ZERO.setScale(1);
         }
