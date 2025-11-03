@@ -30,7 +30,8 @@ public class Lotto {
 
     private void validateLottoNumbersInRange(List<Integer> numbers) {
         boolean isValid = numbers.stream()
-                .allMatch(number -> LottoConstant.MINIMUM_LOTTO_NUMBER <= number && number <= LottoConstant.MAXIMUM_LOTTO_NUMBER);
+                .allMatch(number -> LottoConstant.MINIMUM_LOTTO_NUMBER <= number
+                        && number <= LottoConstant.MAXIMUM_LOTTO_NUMBER);
 
         if (!isValid) {
             throw new IllegalArgumentException(ErrorCode.LOTTO_NUMBER_NOT_IN_RANGE.getMessage());
@@ -56,11 +57,9 @@ public class Lotto {
 
     @Override
     public String toString() {
-        return "[" +
-                numbers.stream()
-                        .sorted()
-                        .map(String::valueOf)
-                        .collect(Collectors.joining(", "))
-                + "]";
+        return "[" + numbers.stream()
+                .sorted()
+                .map(String::valueOf)
+                .collect(Collectors.joining(", ")) + "]";
     }
 }
