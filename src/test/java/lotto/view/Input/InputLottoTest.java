@@ -1,7 +1,9 @@
-package lotto.view;
+package lotto.view.Input;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import lotto.model.Lotto;
+import lotto.view.InputValidator;
+import lotto.view.InputView;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
