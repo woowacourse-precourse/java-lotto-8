@@ -7,9 +7,9 @@ import java.util.Comparator;
 import java.util.List;
 
 public class LottoStore {
-    static final int LOTTO_MIN_NUMBER = 1;
-    static final int LOTTO_MAX_NUMBER = 45;
-    static final int LOTTO_NUMBER_COUNT = 6;
+    private static final int LOTTO_MIN_NUMBER = 1;
+    private static final int LOTTO_MAX_NUMBER = 45;
+    private static final int LOTTO_NUMBER_COUNT = 6;
 
     public List<Lotto> buyAuto(int amount) {
         List<Lotto> lottos = new ArrayList<>();

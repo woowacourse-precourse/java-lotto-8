@@ -20,5 +20,13 @@ public class Lotto {
         return numbers;
     }
 
-    // TODO: 추가 기능 구현
+    public int countMatch(Lotto winningNumbers) {
+        return (int) numbers.stream()
+                .filter(winningNumbers.numbers::contains)
+                .count();
+    }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
 }
