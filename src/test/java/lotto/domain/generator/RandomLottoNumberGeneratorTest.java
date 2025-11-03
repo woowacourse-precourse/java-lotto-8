@@ -1,5 +1,6 @@
 package lotto.domain.generator;
 
+import lotto.domain.RandomLottoNumberGenerator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import java.util.List;

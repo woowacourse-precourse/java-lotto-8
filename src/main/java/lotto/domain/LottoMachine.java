@@ -1,6 +1,5 @@
 package lotto.domain;
 
-import lotto.domain.generator.RandomLottoNumberGenerator;
 import lotto.exception.ErrorMessage;
 import java.util.List;
 import java.util.stream.Collectors;
