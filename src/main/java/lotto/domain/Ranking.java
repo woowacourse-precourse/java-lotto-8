@@ -45,7 +45,7 @@ public class Ranking {
             total += (long) c * r.getPrize();
         }
         double rate = (double) total / money * 100.0;
-        rate = Math.round(rate * 10.0) / 10.0; // 소수점 1자리 반올림
+        rate = Math.round(rate * 10.0) / 10.0;
         return rate;
     }
 

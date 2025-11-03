@@ -20,7 +20,7 @@ public class OutputView {
         System.out.println(lottos.size() + BUY_MESSAGE);
         for (Lotto lotto : lottos.getLottos()) {
             List<Integer> numbers = new ArrayList<>(lotto.getNumbers());
-            Collections.sort(numbers);                    // 여기서만 정렬
+            Collections.sort(numbers);
             System.out.println(numbers);
         }
     }
