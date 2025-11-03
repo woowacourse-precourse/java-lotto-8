@@ -14,6 +14,10 @@ public class Lottos {
         this.lottos = generateLottos(count);
     }
 
+    public List<Lotto> getLottos() {
+        return lottos;
+    }
+
     private List<Lotto> generateLottos(int count) {
         return Stream.of(new Lotto[count])
             .map(ignored -> generateLotto())

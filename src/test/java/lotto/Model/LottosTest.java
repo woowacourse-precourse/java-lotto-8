@@ -30,4 +30,16 @@ public class LottosTest {
         }
         assert(ranks.size() == LOTTO_COUNT);
     }
+
+    @Test
+    @DisplayName("로또 반환 테스트")
+    void Lottos_getLottosTest() {
+        int LOTTO_COUNT = 500;
+
+        lottos = new Lottos(LOTTO_COUNT);
+
+        List<Lotto> lottoList = lottos.getLottos();
+
+        assert(lottoList.size() == LOTTO_COUNT);
+    }
 }

@@ -88,6 +88,7 @@
         - [X]  getNumbers
     - [X]  Lottos
         - [X]  getRanks
+        - [X]  getLottos
     - [X]  Rank
     - [X]  WinningLotto
         - [X]  getWinningNumbers
