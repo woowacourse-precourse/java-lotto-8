@@ -3,7 +3,6 @@ package lotto.lotto.entity;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import lotto.common.exception.LottoException;
 
 public class LottoWinningResult {
     private static final Map<LottoWinningResult, LottoResult> results = makeResults();

@@ -2,23 +2,27 @@ package lotto.lotto.entity;
 
 public enum LottoResult {
 
-    FIRST(6, 2_000_000_000),
-    SECOND(5, 30_000_000),
-    THIRD(5, 1_500_000),
-    FOURTH(4, 50_000),
-    FIFTH(3, 5_000),
-    LOSE(0, 0);
+    FIRST(6, Money.of(2000_000_000L)),
+    SECOND(5, Money.of(30_000_000L)),
+    THIRD(5, Money.of(1_500_000)),
+    FOURTH(4, Money.of(50_000)),
+    FIFTH(3, Money.of(5_000)),
+    LOSE(0, Money.zero());
 
     private final int correctCount;
-    private final int prize;
+    private final Money prize;
 
-    LottoResult(int correctCount, int prize) {
+    LottoResult(int correctCount, Money prize) {
         this.correctCount = correctCount;
         this.prize = prize;
     }
 
     public int getCorrectCount() {
         return correctCount;
+    }
+
+    public Money getPrize() {
+        return this.prize;
     }
 
     public String getDescription(int correctCount) {

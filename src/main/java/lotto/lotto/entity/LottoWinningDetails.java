@@ -43,6 +43,21 @@ public class LottoWinningDetails {
         return details;
     }
 
+    public Money calculateProfit() {
+        Money sum = Money.zero();
+
+        for (Map.Entry<LottoResult, Integer> entry : details.entrySet()) {
+            sum = sum.add(calculatePrize(entry.getKey(), entry.getValue()));
+        }
+
+        return sum;
+    }
+
+    private Money calculatePrize(LottoResult result, int multiplier) {
+        Money prize = result.getPrize();
+        return prize.multiply(multiplier);
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
