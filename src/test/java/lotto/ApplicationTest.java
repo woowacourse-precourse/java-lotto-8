@@ -54,6 +54,22 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 쉼표로_끝나는_당첨번호_입력시_예외가_발생한다() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6,", "7");
+            assertThat(output()).contains("[ERROR]");
+        });
+    }
+
+    @Test
+    void 보너스번호가_당첨번호와_중복되면_예외가_발생한다() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6", "6");
+            assertThat(output()).contains("[ERROR]");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
