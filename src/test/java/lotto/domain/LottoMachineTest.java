@@ -1,8 +1,11 @@
 package lotto.domain;
 
+import static org.assertj.core.api.Assertions.allOf;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.List;
+import lotto.domain.strategy.IssueStrategy;
 import lotto.exception.ErrorCode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -17,9 +20,9 @@ class LottoMachineTest {
 
     @BeforeEach
     void setUp() {
-        lottoMachine = new LottoMachine();
+        IssueStrategy fixedIssueStrategy = () -> List.of(1, 2, 3, 4, 5, 6);
+        lottoMachine = new LottoMachine(fixedIssueStrategy);
     }
-
 
     @DisplayName("로또 구매 성공")
     @Test
