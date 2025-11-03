@@ -2,6 +2,7 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 
 public class LottoController {
@@ -10,6 +11,7 @@ public class LottoController {
     private final LottoView view = new LottoView();
     private final MoneyParser moneyParser = new MoneyParser();
     private final WinningNumberParser winningNumberParser = new WinningNumberParser();
+    private final LottoWinCalculator lottoWinCalculator = new LottoWinCalculator();
 
     public void run() {
         int ticketCount = calculateTicketCount();
@@ -17,6 +19,8 @@ public class LottoController {
         view.printPurchasedLottos(ticketCount, purchasedLottos);
         Lotto WinningLotto = calculateWinningLotto();
         int BonusNumber = PromptAndVerifyBonusNumber(WinningLotto);
+        EnumMap<Rank, Integer> winStatistics =
+                lottoWinCalculator.calculateStatistics(purchasedLottos, WinningLotto, BonusNumber);
 
     }
 
