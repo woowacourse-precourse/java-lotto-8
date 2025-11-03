@@ -57,5 +57,7 @@ public class Application {
             }
         }
 
+        LottoResult result = new LottoResult(publishedLottos, winningNumbers, bonusNumber);
+        result.calculateProfit(money);
     }
 }
