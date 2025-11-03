@@ -2,9 +2,9 @@ package lotto.enums;
 
 public enum InfoMessages {
     REQUEST_PURCHASE_AMOUNT("구입금액을 입력해 주세요."),
-    SHOW_PURCHASE_QUANTITY("%d개를 구매했습니다."),
+    SHOW_PURCHASE_QUANTITY("\n%d개를 구매했습니다."),
     REQUEST_WINNING_NUMBERS("당첨 번호를 입력해 주세요."),
-    REQUEST_BONUS_NUMBER("보너스 번호를 입력해 주세요."),
+    REQUEST_BONUS_NUMBER("\n보너스 번호를 입력해 주세요."),
     SHOW_WINNING_STATISTICS_TITLE("\n당첨 통계\n---"),
     SHOW_WINNING_STATISTICS("%d개 일치 (%,d원) - %d개"),
     SHOW_WINNING_STATISTICS_WITH_BONUS("%d개 일치, 보너스 볼 일치 (%,d원) - %d개"),
