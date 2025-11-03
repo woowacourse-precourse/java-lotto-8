@@ -38,4 +38,19 @@ class LottoBuyerTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 구입 금액은 0보다 커야 합니다.");
     }
+
+    @DisplayName("구입 금액에 해당하는 로또 개수를 계산한다.")
+    @Test
+    void calculateLottoCount() {
+        // given
+        String purchaseAmount = "8000";
+        int lottoPrice = 1000;
+        LottoBuyer buyer = new LottoBuyer(purchaseAmount, lottoPrice);
+
+        // when
+        int lottoCount = buyer.getLottoCount();
+
+        // then
+        org.assertj.core.api.Assertions.assertThat(lottoCount).isEqualTo(8);
+    }
 }

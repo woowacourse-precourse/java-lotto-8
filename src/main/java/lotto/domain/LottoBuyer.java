@@ -2,16 +2,18 @@ package lotto.domain;
 
 public class LottoBuyer {
 
+    private final int amount;
+    private final int lottoPrice;
+
     public LottoBuyer(String purchaseAmount, int lottoPrice) {
-        int amount = validateAndParseAmount(purchaseAmount);
+        this.amount = validateAndParseAmount(purchaseAmount);
+        this.lottoPrice = lottoPrice;
         validatePositiveAmount(amount);
         validateAmountUnit(amount, lottoPrice);
     }
 
-    private void validatePositiveAmount(int amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 0보다 커야 합니다.");
-        }
+    public int getLottoCount() {
+        return amount / lottoPrice;
     }
 
     private int validateAndParseAmount(String purchaseAmount) {
@@ -19,6 +21,12 @@ public class LottoBuyer {
             return Integer.parseInt(purchaseAmount);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
+        }
+    }
+
+    private void validatePositiveAmount(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 0보다 커야 합니다.");
         }
     }
 
