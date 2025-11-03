@@ -3,6 +3,7 @@ package lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static lotto.constants.ErrorMessage.INVALID_PURCHASE_AMOUNT;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -13,7 +14,7 @@ class LottoPurchaseTest {
     void 금액_단위_검증() {
         assertThatThrownBy(() -> new LottoPurchase(1500))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("1000원 단위");
+                .hasMessageContaining(INVALID_PURCHASE_AMOUNT);
     }
 
     @DisplayName("구입 금액으로 구매 가능한 로또 개수를 계산한다")
