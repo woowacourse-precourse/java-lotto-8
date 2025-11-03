@@ -20,14 +20,14 @@ public class Lotto {
     }
 
     private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != Constants.LOTTO_NUMBERS_SIZE) {
+        if (numbers.size() != LottoConstants.LOTTO_NUMBERS_SIZE) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_SIZE.getMessage());
         }
     }
 
     private void validateRange(List<Integer> numbers) {
         for (Integer number : numbers) {
-            if (number < Constants.MIN_LOTTO_NUMBER || number > Constants.MAX_LOTTO_NUMBER) {
+            if (number < LottoConstants.MIN_LOTTO_NUMBER || number > LottoConstants.MAX_LOTTO_NUMBER) {
                 throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_RANGE.getMessage());
             }
         }
