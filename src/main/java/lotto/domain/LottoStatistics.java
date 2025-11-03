@@ -35,6 +35,10 @@ public class LottoStatistics {
         }
     }
 
+    public int getCountByRank(Rank rank) {
+        return rankCounts.getOrDefault(rank, 0);
+    }
+
     @FunctionalInterface
     public interface RankProcessor {
         void process(Rank rank, int count);

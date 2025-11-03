@@ -50,19 +50,23 @@ public class OutputView {
     }
 
     private static void printRankStatistics(LottoStatistics statistics) {
-        statistics.forEachRank((rank, count) -> {
-            if (rank == Rank.NONE) {
-                return;
-            }
-            String prizeFormatted = formatPrize(rank.getPrize());
-            if (rank.hasBonus()) {
-                System.out.println(String.format(STATISTICS_LINE_WITH_BONUS_FORMAT,
-                        rank.getMatchCount(), prizeFormatted, count));
-                return;
-            }
-            System.out.println(String.format(STATISTICS_LINE_FORMAT,
+        printRankStatistics(statistics, Rank.FIFTH);
+        printRankStatistics(statistics, Rank.FOURTH);
+        printRankStatistics(statistics, Rank.THIRD);
+        printRankStatistics(statistics, Rank.SECOND);
+        printRankStatistics(statistics, Rank.FIRST);
+    }
+
+    private static void printRankStatistics(LottoStatistics statistics, Rank rank) {
+        int count = statistics.getCountByRank(rank);
+        String prizeFormatted = formatPrize(rank.getPrize());
+        if (rank.hasBonus()) {
+            System.out.println(String.format(STATISTICS_LINE_WITH_BONUS_FORMAT,
                     rank.getMatchCount(), prizeFormatted, count));
-        });
+            return;
+        }
+        System.out.println(String.format(STATISTICS_LINE_FORMAT,
+                rank.getMatchCount(), prizeFormatted, count));
     }
 
     private static String formatPrize(long prize) {
