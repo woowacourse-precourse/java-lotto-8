@@ -29,7 +29,8 @@ public class Lotto {
 
     private static Lotto createRandomLotto() {
         List<Integer> randomNumbers = Randoms.pickUniqueNumbersInRange(
-            LottoConstant.MIN_NUMBER, LottoConstant.MAX_NUMBER, LottoConstant.LOTTO_SIZE);
+            LottoConstant.MIN_NUMBER, LottoConstant.MAX_NUMBER, LottoConstant.LOTTO_SIZE
+        );
         return new Lotto(randomNumbers);
     }
 
