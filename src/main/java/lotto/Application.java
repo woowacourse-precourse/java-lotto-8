@@ -6,7 +6,20 @@ import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        Chaser chaser = new Chaser();
+
+        int purchaseAmount = inputPurchaseAmount();
+        int lottoCount = chaser.purchaseLotto(purchaseAmount);
+        chaser.tryToLotto(lottoCount);
+
+        List<Integer> winningNumbers = inputWinningNumbers();
+        int bonusNumber = inputBonusNumber();
+
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+
+        printWinningStatistics(chaser, winningLotto, purchaseAmount);
+    }
+
     private static int inputPurchaseAmount() {
         System.out.println("구입금액을 입력해 주세요.");
         return Integer.parseInt(Console.readLine());
