@@ -77,7 +77,7 @@
 - [x] `WinningLotto` 클래스 (당첨 번호 + 보너스 번호 관리)
 - [x] `Rank` Enum (등수별 정보 관리)
   - [x] 일치 개수, 보너스 일치 여부, 당첨 금액
-- [ ] `LottoResult` 클래스 (당첨 통계 및 수익률 계산)
+- [x] `LottoResult` 클래스 (당첨 통계 및 수익률 계산)
 - [ ] `InputValidator` 클래스 (입력 검증)
 - [ ] `InputView` 클래스 (입력 담당)
 - [ ] `OutputView` 클래스 (출력 담당)
@@ -88,4 +88,5 @@
 - feat: Lotto 클래스 추가 검증 및 당첨 비교 기능 구현
 - feat: LottoMachine 클래스 구현 (로또 생성 담당)
 - feat: WinningLotto 클래스 구현 (당첨 번호 + 보너스 번호 관리)
+- feat: LottoResult 클래스 구현 (당첨 통계 및 수익률 계산)
 
