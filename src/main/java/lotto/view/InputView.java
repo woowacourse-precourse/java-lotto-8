@@ -19,4 +19,12 @@ public class InputView {
     public String getLottoNumber() {
         return Console.readLine().trim();
     }
+
+    public void printInputBonusNumber() {
+        System.out.println("보너스 번호를 입력해 주세요.");
+    }
+
+    public String getBonusNumber() {
+        return Console.readLine().trim();
+    }
 }

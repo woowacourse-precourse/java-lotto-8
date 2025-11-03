@@ -8,9 +8,9 @@ public class LottoValidator {
     private static final String DELIMITER = ",";
     private static final String REGEX = "^[0-9]+$";
 
-    public List<Integer> validateLottoNumber(String inputNumber) {
-        validateComma(inputNumber);
-        String[] inputValues = inputNumber.split(DELIMITER);
+    public List<Integer> validateLottoNumber(String inputNumbers) {
+        validateComma(inputNumbers);
+        String[] inputValues = inputNumbers.split(DELIMITER);
         validateLength(inputValues);
         validateNumber(inputValues);
         int[] numbers = parsingInputValue(inputValues);

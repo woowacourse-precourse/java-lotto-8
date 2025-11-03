@@ -1,6 +1,5 @@
 package lotto.model;
 
-import java.util.Collections;
 import java.util.List;
 
 public class Lotto {
@@ -8,16 +7,13 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        sortNumbers(numbers);
-        this.numbers = numbers;
+        this.numbers = numbers.stream()
+                .sorted()
+                .toList();
     }
 
     public List<Integer> getNumbers() {
         return numbers;
-    }
-
-    private static void sortNumbers(List<Integer> numbers) {
-        Collections.sort(numbers);
     }
 
     private void validate(List<Integer> numbers) {

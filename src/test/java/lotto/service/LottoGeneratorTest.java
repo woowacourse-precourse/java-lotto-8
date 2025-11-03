@@ -13,7 +13,7 @@ public class LottoGeneratorTest {
     public void generateLottoTest() {
         LottoGenerator lottoGenerator = new LottoGenerator();
 
-        Lotto lotto  = lottoGenerator.generateLotto();
+        Lotto lotto = lottoGenerator.generateLotto();
 
         assertThat(lotto).isNotNull();
 
