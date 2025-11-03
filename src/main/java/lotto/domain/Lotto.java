@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import lotto.ErrorMessage;
 import lotto.common.LottoRank;
 
 import java.util.Comparator;
@@ -15,7 +16,11 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_NUMBER_SIZE.getMessage());
+        }
+
+        if (numbers.stream().distinct().count() != 6) {
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_NUMBER_DUPLICATED.getMessage());
         }
     }
 
