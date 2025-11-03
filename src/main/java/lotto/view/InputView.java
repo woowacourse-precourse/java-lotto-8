@@ -34,7 +34,7 @@ public class InputView {
 
     private long parseLong(String rawAmount) {
         try {
-            return Long.parseLong(rawAmount);
+            return Long.parseLong(rawAmount.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(PURCHASE_AMOUNT_NOT_NUMBER.getMessage());
         }
@@ -96,7 +96,7 @@ public class InputView {
 
     private static Integer parseInt(String lottoNumber) {
         try {
-            return Integer.parseInt(lottoNumber);
+            return Integer.parseInt(lottoNumber.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(WINNING_NUMBER_NOT_INTEGER.getMessage());
         }

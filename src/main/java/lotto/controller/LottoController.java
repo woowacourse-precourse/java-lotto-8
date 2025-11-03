@@ -29,8 +29,9 @@ public class LottoController {
         int bonusNumber = inputView.getBonusNumber();
         WinningNumber winningNumber = new WinningNumber(winningNumbers, bonusNumber);
 
-        WinningRecord winningRecord = new WinningRecord();
+        WinningRecord winningRecord = new WinningRecord(purchaseAmount);
         winningRecord.match(winningNumber, lottosManager);
 
+        outputView.printWinningStatistics(winningRecord);
     }
 }

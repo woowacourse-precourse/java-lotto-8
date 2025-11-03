@@ -36,4 +36,12 @@ public enum WinningRecordStandard {
         }
         return NO_REWARD;
     }
+
+    public int getMatchNum() {
+        return matchNum;
+    }
+
+    public long getPrize() {
+        return prize;
+    }
 }
