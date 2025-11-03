@@ -1,10 +1,6 @@
 package lotto.View;
 
-import lotto.Service.Validator;
-
 import static camp.nextstep.edu.missionutils.Console.readLine;
-import java.util.ArrayList;
-import java.util.List;
 
 public class LottoInput {
     public String readPurchasePrice() {
