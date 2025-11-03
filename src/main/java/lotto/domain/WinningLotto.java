@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.List;
+import lotto.util.ValidationUtils;
 
 public class WinningLotto {
 
@@ -8,7 +9,9 @@ public class WinningLotto {
     private final int bonus;
 
     public WinningLotto(List<Integer> numbers, int bonus) {
-        //검증
+        ValidationUtils.validateWinningNumbers(numbers);
+        ValidationUtils.validateNumberRange(bonus);
+        ValidationUtils.validateBonusDuplicate(numbers,bonus);
         this.winningLotto = new Lotto(numbers);
         this.bonus = bonus;
     }
