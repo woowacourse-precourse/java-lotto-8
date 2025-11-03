@@ -1,5 +1,6 @@
-package lotto.domain;
+package lotto.domain.model;
 
+import lotto.domain.validator.LottoValidator;
 import java.util.List;
 
 public class Lotto {

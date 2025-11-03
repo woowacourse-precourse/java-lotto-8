@@ -1,8 +1,11 @@
-package lotto.domain;
+package lotto.domain.generator;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import lotto.domain.model.Lotto;
+
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class LottoGenerator {
 
@@ -10,13 +13,18 @@ public class LottoGenerator {
     private static final int LOTTO_MAX_NUMBER = 45;
     private static final int LOTTO_SIZE = 6;
 
-    private LottoGenerator() {
-    }
+    private LottoGenerator() {}
 
-    public static List<Integer> generate() {
+    public static List<Integer> generateNumbers() {
         return Randoms.pickUniqueNumbersInRange(LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER, LOTTO_SIZE)
                 .stream()
                 .sorted()
                 .collect(Collectors.toList());
+    }
+
+    public static List<Lotto> generateTickets(int count) {
+        return IntStream.range(0, count)
+                .mapToObj(i -> new Lotto(generateNumbers()))
+                .toList();
     }
 }
