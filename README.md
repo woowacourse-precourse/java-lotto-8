@@ -19,9 +19,9 @@
         - FIRST, SECOND, THIRD, FOURTH, FIFTH, MISS
     - [x] 당첨 등수를 판단하는 기능
 - `WinnerResult`
-    - [ ] 당첨 통계를 저장하는 기능
-    - [ ] 총 당첨금을 계산하는 기능
-    - [ ] 수익률을 계산하는 기능
+    - [x] 당첨 통계를 저장하는 기능
+    - [x] 총 당첨금을 계산하는 기능
+    - [x] 수익률을 계산하는 기능
         - 수익률은 소수 둘째자리에서 반올림
 
 ### View - `InputView`, `OutputView`
