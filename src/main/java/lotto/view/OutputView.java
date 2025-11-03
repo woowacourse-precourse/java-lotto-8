@@ -28,6 +28,10 @@ public class OutputView {
         System.out.printf("총 수익률은 %s입니다.\n", statisticsDto.profitRate());
     }
 
+    public void printErrorMessage(String errorMessage) {
+        System.out.println(errorMessage);
+    }
+
     private static void printWinningResult(StatisticsDto statisticsDto, Rank rank) {
         System.out.printf("%s (%,d원) - %d개\n",
                 rank.getResultComment(),
