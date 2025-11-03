@@ -35,7 +35,13 @@ public class Lotto {
         }
     }
 
-    public boolean contains(int bonusNumber) {
-        return numbers.contains(bonusNumber);
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    public long getMatchCount(Lotto winnerLotto) {
+        return numbers.stream()
+                .filter(winnerLotto::contains)
+                .count();
     }
 }
