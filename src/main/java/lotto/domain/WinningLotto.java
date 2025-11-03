@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import lotto.dto.WinningNumberDTO;
 import lotto.util.ErrorMessages;
 
 public class WinningLotto {
@@ -19,6 +20,10 @@ public class WinningLotto {
         int matchCount = userLotto.countMatch(winning);
         boolean matchBonus = userLotto.contains(bonus);
         return Rank.valueOf(matchCount, matchBonus);
+    }
+
+    public WinningNumberDTO toDto() {
+        return new WinningNumberDTO(winning.getNumbers(), bonus);
     }
 
 
