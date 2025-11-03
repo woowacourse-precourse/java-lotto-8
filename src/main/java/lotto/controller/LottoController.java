@@ -25,6 +25,9 @@ public class LottoController {
     public void start() {
         LottoPurchaseAmount lottoPurchaseAmount = readPurchaseAmount();
         outputView.printBuyingLottoQuantity(lottoPurchaseAmount);
+
+        LottoTicket autoTicket = lottoAgency.createAutoTicket(lottoPurchaseAmount);
+        outputView.printLottoTicket(autoTicket);
     }
 
     private LottoPurchaseAmount readPurchaseAmount() {
