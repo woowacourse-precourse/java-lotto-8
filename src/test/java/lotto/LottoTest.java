@@ -2,9 +2,7 @@ package lotto;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -21,5 +19,10 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    @DisplayName("로또 번호가 오름차순이 아닐 시 예외 발생")
+    void 로또_번호가_오름차순이_아닐_시_예외_발생() {
+        assertThatThrownBy(() -> new Lotto(List.of(6, 5, 4, 3, 2, 1)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
