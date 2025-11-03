@@ -1,21 +1,24 @@
 package lotto;
-import lotto.view.InputView;
 
-import java.util.ArrayList;
+import lotto.domain.LottoGenerator;
+import lotto.domain.Result;
+import lotto.domain.WinningNumbers;
+import lotto.view.InputView;
+import lotto.view.OutputView;
+
 import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
         int money = InputView.readMoney();
-        int n = money/1000;
-        System.out.println(n + "개를 구매했습니다.");
-        List<List> lists = new ArrayList<>();
-        for (int i = 1; i <= n; i++) {
-            List<Integer> list =  InputView.readList();
-            lists.add(list);
-            Lotto lotto = new Lotto(list);
-            System.out.println(lotto);
-        }
+        int count = money / 1000;
+
+        List<Lotto> tickets = LottoGenerator.generateMany(count);
+        OutputView.printTickets(tickets);
+
+        WinningNumbers winningNumbers = InputView.readWinningNumbers();
+
+        Result result = new Result(tickets, winningNumbers, money);
+        OutputView.printResult(result);
     }
 }

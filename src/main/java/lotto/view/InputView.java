@@ -1,35 +1,45 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.Lotto;
+import lotto.domain.WinningNumbers;
 import lotto.support.MoneyParser;
 import lotto.support.MoneyValidator;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class InputView {
+
     public static int readMoney() {
-        System.out.println("구입금액을 입력해 주세요.");
-        // 여기서는 파싱만 호출. (재입력 루프/1000단위 검증은 다음 단계에서)
-        int money = MoneyParser.parse(Console.readLine());
-        MoneyValidator.validatePurchaseUnit(money);         // 1,000 단위/최소금액
-        return money;
+        while (true) {
+            try {
+                System.out.println("구입금액을 입력해 주세요.");
+                int money = MoneyParser.parse(Console.readLine());
+                MoneyValidator.validatePurchaseUnit(money);
+                return money;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
-    public static List<Integer> readList() {
-        String input = Console.readLine(); // ex) [1, 2, 3, 4, 5, 6] ...
+    public static WinningNumbers readWinningNumbers() {
+        while (true) {
+            try {
+                System.out.println("\n당첨 번호를 입력해 주세요.");
+                List<Integer> numbers = Arrays.stream(Console.readLine().split(","))
+                        .map(String::trim)
+                        .map(Integer::parseInt)
+                        .toList();
 
-        List<Integer> numbers = Arrays.stream(input.split(",")) // 쉼표로 자르기
-                .map(String::trim)        // 공백 제거
-                .map(Integer::parseInt)   // 문자열 -> 정수
-                .collect(Collectors.toList());
+                System.out.println("\n보너스 번호를 입력해 주세요.");
+                int bonus = Integer.parseInt(Console.readLine());
 
-        return numbers;
-    }
-
-    private static IllegalArgumentException error(String msg) {
-        return new IllegalArgumentException("[ERROR] " + msg);
+                return new WinningNumbers(numbers, bonus);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 }
