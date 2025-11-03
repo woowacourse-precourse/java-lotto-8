@@ -30,4 +30,11 @@ public class LottoView {
         System.out.println();
         return winningNumber;
     }
+
+    public String promptBonusNumber() {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        String BonusNumber = Console.readLine();
+        System.out.println();
+        return BonusNumber;
+    }
 }

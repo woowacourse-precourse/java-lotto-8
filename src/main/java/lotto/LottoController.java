@@ -16,6 +16,8 @@ public class LottoController {
         List<Lotto> purchasedLottos = makeLottos(ticketCount);
         view.printPurchasedLottos(ticketCount, purchasedLottos);
         Lotto WinningLotto = calculateWinningLotto();
+        int BonusNumber = PromptAndVerifyBonusNumber();
+
     }
 
     private int calculateTicketCount() {
@@ -42,12 +44,17 @@ public class LottoController {
     private Lotto calculateWinningLotto() {
         while (true) {
             try {
-                String input = view.promptPurchaseAmount();
+                String input = view.promptWinningNumber();
                 List<Integer> winningLottoNumbers = winningNumberParser.parseWinningNumber(input);
                 return new Lotto(winningLottoNumbers);
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] 당첨 번호는 1~45 범위의 중복되지 않는 6개 숫자여야 합니다.");
             }
         }
+    }
+
+    private int PromptAndVerifyBonusNumber() {
+        String input = view.promptBonusNumber();
+        return winningNumberParser.parseBonusNumber(input);
     }
 }
