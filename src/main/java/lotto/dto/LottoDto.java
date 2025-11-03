@@ -1,7 +1,7 @@
 package lotto.dto;
 
 import java.util.List;
-import lotto.Lotto;
+import lotto.domain.Lotto;
 
 public record LottoDto(List<Integer> numbers) {
 
