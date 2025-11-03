@@ -3,7 +3,7 @@ package lotto.service;
 public class InputValidator {
 
     public int parseNumber(String number) {
-        String regex = "^[0-9]+";
+        String regex = "^[0-9]+$";
 
         if(!number.matches(regex)) {
             throw new IllegalArgumentException("[ERROR] 숫자가 아닙니다.");

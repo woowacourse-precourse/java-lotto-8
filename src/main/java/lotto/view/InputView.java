@@ -11,4 +11,12 @@ public class InputView {
     public String getMoney() {
         return Console.readLine().trim();
     }
+
+    public void printInputLottoNumber() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+    }
+
+    public String getLottoNumber() {
+        return Console.readLine().trim();
+    }
 }
