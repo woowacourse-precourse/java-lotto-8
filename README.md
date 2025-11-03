@@ -138,7 +138,7 @@
 - [x] LottoTest - 로또 도메인 역할 검증 (유효성 검증, 번호 비교)
 - [x] WinningGradeTest - 당첨 등급 Enum 역할 검증
 - [x] WinningResultTest - 당첨 통계 도메인 역할 검증
-- [ ] LottoServiceTest - 로또 발행 서비스 역할 검증
+- [x] LottoServiceTest - 로또 발행 서비스 역할 검증
 - [ ] WinningServiceTest - 당첨 확인 서비스 역할 검증
 - [ ] InputReaderTest - 입력 및 DTO 변환 역할 검증 (구입 금액, 당첨 번호, 보너스 번호)
 
