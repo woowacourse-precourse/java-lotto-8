@@ -3,6 +3,7 @@ package lotto.domain;
 import java.util.List;
 
 import lotto.service.CalculatePurchase;
+import lotto.service.CalculateRank;
 import lotto.view.Input;
 
 public class Lotto {
@@ -11,9 +12,12 @@ public class Lotto {
 
 	private final CalculatePurchase calculatePurchase;
 
-	public Lotto(Input input, CalculatePurchase calculatePurchase) {
+	private final CalculateRank calculateRank;
+
+	public Lotto(Input input, CalculatePurchase calculatePurchase, CalculateRank calculateRank) {
 		this.input = input;
 		this.calculatePurchase = calculatePurchase;
+		this.calculateRank = calculateRank;
 	}
 
 	public List<List<Integer>> purchaseAndPrintLottos() {
