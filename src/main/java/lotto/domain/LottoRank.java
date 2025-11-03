@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.Arrays;
 import java.util.Map;
 
 public enum LottoRank {
@@ -21,22 +22,14 @@ public enum LottoRank {
     }
 
     public static LottoRank checkRank(int matchCount, boolean hasBonus) {
-        if (matchCount == 6) {
-            return FIRST;
-        }
         if (matchCount == 5 && hasBonus) {
             return SECOND;
         }
-        if (matchCount == 5) {
-            return THIRD;
-        }
-        if (matchCount == 4) {
-            return FOURTH;
-        }
-        if (matchCount == 3) {
-            return FIFTH;
-        }
-        return MISS;
+        return Arrays.stream(values())
+                .filter(rank -> rank.matchCount == matchCount)
+                .filter(rank -> rank != SECOND)
+                .findFirst()
+                .orElse(MISS);
     }
 
     public static long calculateTotalPrize(Map<LottoRank, Integer> results) {
@@ -47,10 +40,6 @@ public enum LottoRank {
             totalPrize += (long) rank.getPrizeMoney() * count;
         }
         return totalPrize;
-    }
-
-    public int getMatchCount() {
-        return matchCount;
     }
 
     public int getPrizeMoney() {

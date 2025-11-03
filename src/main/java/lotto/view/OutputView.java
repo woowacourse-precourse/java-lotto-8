@@ -12,10 +12,10 @@ public class OutputView {
         System.out.println(String.format(ViewMessages.LOTTO_QUANTITY.get(), quantity));
     }
 
-    public void printIssuedLotto(List<LottoDto> issuedlotto) {
-        issuedlotto.stream()
+    public void printIssuedLotto(List<LottoDto> issuedLotto) {
+        issuedLotto.stream()
                 .map(lottoDto -> lottoDto.numbers().toString())
-                .forEach(string -> System.out.println(string));
+                .forEach(System.out::println);
         System.out.println();
     }
 
@@ -30,6 +30,6 @@ public class OutputView {
     }
 
     public void printProfitRate(double profitRate) {
-        System.out.println(String.format(ViewMessages.PROFIT_RATE_MESSAGE.get(), profitRate));
+        System.out.printf((ViewMessages.PROFIT_RATE_MESSAGE.get()) + "%n", profitRate);
     }
 }
