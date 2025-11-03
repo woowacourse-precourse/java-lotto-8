@@ -15,11 +15,20 @@ public class WinningNumbers {
     private final int bonusNumber;
 
     public WinningNumbers(List<Integer> winningNumbers, int bonusNumber) {
-        this.winningNumbers = validateWinningNumbers(winningNumbers);
+        validateWinningNumbers(winningNumbers);
+        this.winningNumbers = sortNumbers(winningNumbers);
         this.bonusNumber = validateBonusNumber(winningNumbers, bonusNumber);
     }
 
-    private List<Integer> validateWinningNumbers(List<Integer> winningNumbers) {
+    public List<Integer> getWinningNumbers() {
+        return winningNumbers; // 이미 불변
+    }
+
+    public int getBonusNumber() {
+        return bonusNumber;
+    }
+
+    private void validateWinningNumbers(List<Integer> winningNumbers) {
         if (winningNumbers == null) {
             throw new IllegalArgumentException("당첨 번호 리스트가 null일 수 없습니다.");
         }
@@ -36,8 +45,6 @@ public class WinningNumbers {
         for (int number : winningNumbers) {
             if (number < MIN || number > MAX) throw new IllegalArgumentException("로또 번호는 1 이상 45 이하의 숫자만 가능합니다.");
         }
-
-        return List.copyOf(winningNumbers);
     }
 
     private int validateBonusNumber(List<Integer> winningNumbers, int bonusNumber) {
@@ -50,11 +57,9 @@ public class WinningNumbers {
         return bonusNumber;
     }
 
-    public List<Integer> getWinningNumbers() {
-        return winningNumbers; // 이미 불변
-    }
-
-    public int getBonusNumber() {
-        return bonusNumber;
+    private List<Integer> sortNumbers(List<Integer> numbers) {
+        return numbers.stream()
+                .sorted()
+                .toList();
     }
 }
