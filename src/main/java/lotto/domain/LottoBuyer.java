@@ -32,6 +32,10 @@ public class LottoBuyer {
         return amount / lottoPrice;
     }
 
+    public int getPurchaseAmount() {
+        return amount;
+    }
+
     private int validateAndParseAmount(String purchaseAmount) {
         try {
             return Integer.parseInt(purchaseAmount);

@@ -2,10 +2,10 @@ package lotto.controller;
 
 import lotto.domain.LottoBuyer;
 import lotto.domain.LottoFactory;
+import lotto.domain.LottoResult;
+import lotto.domain.WinningLotto;
 import lotto.factory.RandomLottoFactory;
 import lotto.view.IOView;
-
-import lotto.domain.WinningLotto;
 
 public class LottoController {
 
@@ -18,36 +18,32 @@ public class LottoController {
     }
 
     public void run() {
-        LottoBuyer lottoBuyer = createLottoBuyer();
-        lottoBuyer.buyLottos(lottoFactory);
+        try {
+            LottoBuyer lottoBuyer = createLottoBuyer();
+            lottoBuyer.buyLottos(lottoFactory);
+            ioView.printLottoCount(lottoBuyer.getLottoCount());
+            ioView.printLottos(lottoBuyer.getLottos());
 
-        ioView.printLottoCount(lottoBuyer.getLottoCount());
-        ioView.printLottos(lottoBuyer.getLottos());
+            WinningLotto winningLotto = createWinningLotto();
 
-        WinningLotto winningLotto = createWinningLotto();
-    }
+            LottoResult result = new LottoResult(lottoBuyer.getLottos(), winningLotto);
+            double profitRate = result.calculateProfitRate(lottoBuyer.getPurchaseAmount());
 
-    private WinningLotto createWinningLotto() {
-        while (true) {
-            try {
-                String mainNumbersInput = ioView.readWinningNumbers();
-                String bonusNumberInput = ioView.readBonusNumber();
-                return new WinningLotto(mainNumbersInput, bonusNumberInput);
-            } catch (IllegalArgumentException e) {
-                ioView.printError(e.getMessage());
-            }
+            ioView.printWinningStatistics(result.getStatistics());
+            ioView.printTotalProfitRate(profitRate);
+        } catch (IllegalArgumentException e) {
+            ioView.printError(e.getMessage());
         }
     }
 
     private LottoBuyer createLottoBuyer() {
-        while (true) {
-            try {
-                String purchaseAmount = ioView.readPurchaseAmount();
-                // 로또 가격 1000원은 요구사항에 명시된 고정값입니다.
-                return new LottoBuyer(purchaseAmount, 1000);
-            } catch (IllegalArgumentException e) {
-                ioView.printError(e.getMessage());
-            }
-        }
+        String purchaseAmount = ioView.readPurchaseAmount();
+        return new LottoBuyer(purchaseAmount, 1000);
+    }
+
+    private WinningLotto createWinningLotto() {
+        String mainNumbersInput = ioView.readWinningNumbers();
+        String bonusNumberInput = ioView.readBonusNumber();
+        return new WinningLotto(mainNumbersInput, bonusNumberInput);
     }
 }
