@@ -9,16 +9,25 @@ import java.util.List;
 public class LottoGenerator {
     private static final int LOTTO_PRICE = 1000;
 
-    public List<Lotto> generateLotto(int price) {
+    private final int amount;
+
+    public LottoGenerator(int price) {
+        validatePrice(price);
+        this.amount = calculateTicketCount(price);
+    }
+
+    public List<Lotto> generateLotto() {
         List<Lotto> lotto = new ArrayList<Lotto>();
 
-        validatePrice(price);
-
-        for (int i = 0; i < calculateTicketCount(price); i++) {
+        for (int i = 0; i < amount; i++) {
             lotto.add(convertIntegerToLotto(Randoms.pickUniqueNumbersInRange(1, 45, 6)));
         }
 
         return lotto;
+    }
+
+    public int getAmount() {
+        return amount;
     }
 
     private int calculateTicketCount(int price) {
