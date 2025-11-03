@@ -5,17 +5,17 @@
 콘솔 기반 로또 발매기입니다. 구입 금액을 입력하면 해당 수량의 로또를 생성하고, 당첨 번호/보너스 번호와 비교하여 등수별 통계를 출력합니다. 수익률은 소수점 첫째 자리까지 반올림하여 표시합니다.
 
 ## 요구사항 충족 체크리스트
-- [ ] Java 21, `Application.main`에서 시작
-- [ ] 입력은 `Console.readLine()` 사용
-- [ ] 도메인에서 `IllegalArgumentException` 발생
-- [ ] Application이 에러 메시지 출력 후 단계 재시도(예기치 못한 예외는 재전파)
-- [ ] 숫자/문자열 상수화, 메서드 15라인 이내, else/switch 미사용
-- [ ] split(..., -1)로 빈 토큰 검출
-- [ ] Randoms.pickUniqueNumbersInRange 사용
-- [ ] 로또 번호 1~45, 6개 중복 불가, 정렬 출력
-- [ ] 1등~5등 판정 및 보너스 규칙 반영
-- [ ] 수익률 소수점 첫째 자리 반올림(예: 51.5%)
-- [ ] JUnit5 + AssertJ 테스트(정상/예외/경계, 파라미터화 권장)
+- [x] Java 21, `Application.main`에서 시작
+- [x] 입력은 `Console.readLine()` 사용
+- [x] 도메인에서 `IllegalArgumentException` 발생
+- [x] Application이 [ERROR] 메시지 출력 후 해당 단계 재시도
+- [x] 숫자/문자열 상수화, 메서드 15라인 이내, else/switch 미사용
+- [x] `split(..., -1)`로 빈 토큰 검출
+- [x] `Randoms.pickUniqueNumbersInRange` 사용
+- [x] 로또 번호 1~45, 6개 중복 불가, 정렬 출력
+- [x] 1등~5등 판정 및 보너스 규칙 반영
+- [x] 수익률 소수점 첫째 자리 반올림(예: 51.5%)
+- [x] JUnit5 + AssertJ 테스트(정상/예외/경계, 파라미터화)
 
 ## 입출력 예시
 
