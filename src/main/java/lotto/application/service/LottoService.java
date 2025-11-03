@@ -1,9 +1,9 @@
 package lotto.application.service;
 
 import lotto.application.message.ErrorMessage;
-import lotto.domain.model.Lotto;
-import lotto.domain.model.PurchasedLotto;
+import lotto.domain.model.*;
 import lotto.domain.repository.LottoRepository;
+import lotto.presentation.dto.LottoNumbersDTO;
 import lotto.presentation.dto.PurchaseAmountDTO;
 
 import java.util.ArrayList;
@@ -32,6 +32,36 @@ public class LottoService {
 
         return new PurchasedLotto(ticketCount, lottos);
 
+    }
+
+
+    public LottoResult getLottoResult(LottoNumbersDTO lottoNumbersDTO) {
+        List<RankCount> rankCounts = getRankCount(lottoNumbersDTO);
+        Long ticketCount = (long) lottoRepository.getStoredLottoSize();
+
+        return new LottoResult(rankCounts, ticketCount);
+    }
+
+    // 5등부터(3개 일치 개수) 1등까지(6개 전부 일치) 각 RankCount를 반환한다.
+    private List<RankCount> getRankCount(LottoNumbersDTO lottoNumbersDTO) {
+        List<RankCount> results = new ArrayList<>();
+
+        // 5등: 3개 일치
+        results.add(lottoRepository.countMatchLotto(lottoNumbersDTO, RankRule.FIFTH));
+
+        // 4등: 4개 일치
+        results.add(lottoRepository.countMatchLotto(lottoNumbersDTO, RankRule.FOURTH));
+
+        // 3등: 5개 일치 (보너스 제외)
+        results.add(lottoRepository.countMatchLotto(lottoNumbersDTO, RankRule.THIRD));
+
+        // 2등: 5개 + 보너스 포함
+        results.add(lottoRepository.countMatchLottoWithBonus(lottoNumbersDTO, RankRule.SECOND));
+
+        // 1등: 6개 전부 일치
+        results.add(lottoRepository.countMatchLotto(lottoNumbersDTO, RankRule.FIRST));
+
+        return results;
     }
 
 

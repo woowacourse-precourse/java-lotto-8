@@ -2,6 +2,9 @@ package lotto.domain.repository;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.domain.model.Lotto;
+import lotto.domain.model.RankCount;
+import lotto.domain.model.RankRule;
+import lotto.presentation.dto.LottoNumbersDTO;
 import lotto.presentation.dto.PurchaseAmountDTO;
 
 import java.util.ArrayList;
@@ -43,5 +46,60 @@ public class LottoRepository {
     public int getStoredLottoSize(){
         return storedLotto.size();
     }
+
+
+    public RankCount countMatchLotto(LottoNumbersDTO lottoNumbersDTO, RankRule rankRule){
+        List<Integer> winningNumbers = lottoNumbersDTO.winningNumbers();
+
+        int count = 0;
+
+        for (Lotto lotto : storedLotto) {
+            List<Integer> numbers = lotto.getNumbers();
+
+            // 당첨 번호와 일치 개수 계산
+            int matchCount = 0;
+            for (int number : numbers) {
+                if (winningNumbers.contains(number)) {
+                    matchCount++;
+                }
+            }
+
+            if (matchCount == rankRule.getMatchCount()) {
+                count++;
+            }
+        }
+
+        return new RankCount(rankRule, count);
+    }
+
+    public RankCount countMatchLottoWithBonus(LottoNumbersDTO lottoNumbersDTO, RankRule rankRule){
+        List<Integer> winningNumbers = lottoNumbersDTO.winningNumbers();
+        int bonusNumber = lottoNumbersDTO.bonusNumber();
+
+        int count = 0;
+
+        for (Lotto lotto : storedLotto) {
+            List<Integer> numbers = lotto.getNumbers();
+
+            // 당첨 번호와 일치 개수 계산
+            int matchCount = 0;
+            for (int number : numbers) {
+                if (winningNumbers.contains(number)) {
+                    matchCount++;
+                }
+            }
+
+            // 보너스 번호 여부 검사
+            boolean hasBonus = numbers.contains(bonusNumber);
+
+            if (matchCount == rankRule.getMatchCount() && hasBonus) {
+                count++;
+            }
+        }
+
+        return new RankCount(rankRule, count);
+    }
+
+
 
 }

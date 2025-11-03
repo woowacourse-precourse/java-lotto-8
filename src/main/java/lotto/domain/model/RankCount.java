@@ -1,4 +1,4 @@
 package lotto.domain.model;
 
-public class RankCount {
+public record RankCount(RankRule rankRule, int count) {
 }
