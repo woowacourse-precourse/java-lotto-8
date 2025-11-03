@@ -4,12 +4,14 @@ import java.util.List;
 
 public class Lotto {
     private final List<Integer> numbers;
-    private final LottoValidator validator;
 
     public Lotto(List<Integer> numbers) {
-        this.validator = new LottoValidator();
-        validator.validate(numbers);
+        validate(numbers);
         this.numbers = numbers;
+    }
+
+    private void validate(List<Integer> numbers) {
+        new LottoValidator().validate(numbers);
     }
 
     public List<Integer> getNumbers() {
