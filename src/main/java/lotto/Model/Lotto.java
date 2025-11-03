@@ -10,8 +10,10 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        Collections.sort(numbers);
-        this.numbers = numbers;
+        List<Integer> sortedNumbers = numbers.stream()
+                                            .sorted()
+                                            .toList();
+        this.numbers = sortedNumbers;
     }
 
     public List<Integer> getNumbers(){
