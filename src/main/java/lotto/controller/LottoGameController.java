@@ -2,6 +2,7 @@ package lotto.controller;
 
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.LottoResult;
 import lotto.domain.WinningLotto;
 import lotto.util.LottoConverter;
 import lotto.util.LottoValidator;
@@ -28,13 +29,22 @@ public class LottoGameController {
         List<Lotto> lottos = purchaseAndDisplayLottos(purchaseAmount);
 
         WinningLotto winningLotto = readWinningLottoWithRetry();
-        // TODO: 남은 기능 구현
+
+        calculateAndDisplayResults(lottos, winningLotto, purchaseAmount);
     }
 
     private List<Lotto> purchaseAndDisplayLottos(int purchaseAmount) {
         List<Lotto> lottos = lottoMachine.purchaseLottos(purchaseAmount);
         outputView.printPurchasedLottos(lottos);
         return lottos;
+    }
+
+    private void calculateAndDisplayResults(List<Lotto> lottos, WinningLotto winningLotto, int purchaseAmount) {
+        LottoResult result = lottoMachine.calculateResult(lottos, winningLotto);
+        outputView.printStatistics(result);
+
+        double profitRate = result.calculateProfitRate(purchaseAmount);
+        outputView.printProfitRate(profitRate);
     }
 
     private int readPurchaseAmountWithRetry() {

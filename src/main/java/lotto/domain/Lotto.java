@@ -21,4 +21,14 @@ public class Lotto {
         LottoValidator.validateLottoNumbersRules(numbers);
     }
 
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    public int countMatch(Lotto otherLotto) {
+        return (int) numbers.stream()
+                .filter(otherLotto::contains)
+                .count();
+    }
+
 }

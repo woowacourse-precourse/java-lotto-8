@@ -30,7 +30,7 @@ class LottoConverterTest {
 
         // when & then
         assertThatThrownBy(() -> LottoConverter.stringToInt(input))
-                .isInstanceOf(NumberFormatException.class);
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -40,7 +40,7 @@ class LottoConverterTest {
 
         // when & then
         assertThatThrownBy(() -> LottoConverter.stringToInt(input))
-                .isInstanceOf(NumberFormatException.class);
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -50,7 +50,7 @@ class LottoConverterTest {
 
         // when & then
         assertThatThrownBy(() -> LottoConverter.stringToInt(input))
-                .isInstanceOf(NumberFormatException.class);
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -133,5 +133,101 @@ class LottoConverterTest {
         assertThatThrownBy(() -> LottoConverter.stringToIntegerList(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ErrorMessage.INPUT_NOT_NUMERIC);
+    }
+
+    @Test
+    void 수익률_62_5가_올바른_형식으로_변환된다() {
+        // given
+        double rate = 62.5;
+
+        // when
+        String result = LottoConverter.formatProfitRate(rate);
+
+        // then
+        assertThat(result).isEqualTo("62.5");
+    }
+
+    @Test
+    void 수익률_62_55가_둘째_자리에서_반올림되어_62_6이_된다() {
+        // given
+        double rate = 62.55;
+
+        // when
+        String result = LottoConverter.formatProfitRate(rate);
+
+        // then
+        assertThat(result).isEqualTo("62.6");
+    }
+
+    @Test
+    void 수익률_62_54가_둘째_자리에서_버림되어_62_5가_된다() {
+        // given
+        double rate = 62.54;
+
+        // when
+        String result = LottoConverter.formatProfitRate(rate);
+
+        // then
+        assertThat(result).isEqualTo("62.5");
+    }
+
+    @Test
+    void 수익률_500_0이_올바른_형식으로_변환된다() {
+        // given
+        double rate = 500.0;
+
+        // when
+        String result = LottoConverter.formatProfitRate(rate);
+
+        // then
+        assertThat(result).isEqualTo("500.0");
+    }
+
+    @Test
+    void 수익률_1000_0이_천단위_쉼표와_함께_변환된다() {
+        // given
+        double rate = 1234.5;
+
+        // when
+        String result = LottoConverter.formatProfitRate(rate);
+
+        // then
+        assertThat(result).isEqualTo("1,234.5");
+    }
+
+    @Test
+    void 상금_5000이_천단위_쉼표와_함께_변환된다() {
+        // given
+        long prize = 5000L;
+
+        // when
+        String result = LottoConverter.formatPrize(prize);
+
+        // then
+        assertThat(result).isEqualTo("5,000");
+    }
+
+    @Test
+    void 상금_30000000이_천단위_쉼표와_함께_변환된다() {
+        // given
+        long prize = 30000000L;
+
+        // when
+        String result = LottoConverter.formatPrize(prize);
+
+        // then
+        assertThat(result).isEqualTo("30,000,000");
+    }
+
+    @Test
+    void 상금_2000000000이_천단위_쉼표와_함께_변환된다() {
+        // given
+        long prize = 2000000000L;
+
+        // when
+        String result = LottoConverter.formatPrize(prize);
+
+        // then
+        assertThat(result).isEqualTo("2,000,000,000");
     }
 }
