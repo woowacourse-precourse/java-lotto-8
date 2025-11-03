@@ -10,10 +10,7 @@ public class LottoNumberGenerator {
         List<Lotto> generated = new ArrayList<>();
 
         for (int i = 0; i < count; i++) {
-            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6)
-                                            .stream()
-                                            .sorted()
-                                            .toList();
+            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6).stream().sorted().toList();
             generated.add(new Lotto(numbers));
         }
         return generated;

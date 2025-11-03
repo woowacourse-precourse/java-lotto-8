@@ -4,7 +4,6 @@ import lotto.model.Lotto;
 import lotto.model.LottoRank;
 import lotto.model.LottoStatistics;
 
-import java.util.Comparator;
 import java.util.List;
 
 public class OutputView {
@@ -27,7 +26,7 @@ public class OutputView {
         for (LottoRank rank : ranks) {
             int count = statistic.getCount(rank);
             String bonus = "";
-            if (rank.getMatchBonus()){
+            if (rank.getMatchBonus()) {
                 bonus = ", 보너스 볼 일치";
             }
             System.out.printf("%d개 일치%s (%,d원) - %d개%n",

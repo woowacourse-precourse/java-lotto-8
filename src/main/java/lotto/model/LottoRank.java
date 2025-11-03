@@ -12,7 +12,7 @@ public enum LottoRank {
     private final boolean matchBonus;
     private final int prize;
 
-    LottoRank(int matchCount, boolean matchBonus,  int prize) {
+    LottoRank(int matchCount, boolean matchBonus, int prize) {
         this.matchCount = matchCount;
         this.matchBonus = matchBonus;
         this.prize = prize;
@@ -25,6 +25,7 @@ public enum LottoRank {
     public boolean getMatchBonus() {
         return matchBonus;
     }
+
     public int getPrize() {
         return prize;
     }
