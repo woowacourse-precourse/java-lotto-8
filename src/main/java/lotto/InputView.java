@@ -11,10 +11,12 @@ public class InputView {
     private static final String WINNING_NUMBERS_PROMPT = "\n당첨 번호를 입력해 주세요.";
     private static final String BONUS_NUMBER_PROMPT = "\n보너스 번호를 입력해 주세요.";
 
-    private final InputValidator validator;
+    private final InputParser parser;
+    private final LottoValidator validator;
 
     public InputView() {
-        this.validator = new InputValidator();
+        this.parser = new InputParser();
+        this.validator = new LottoValidator();
     }
 
     /**
@@ -26,7 +28,7 @@ public class InputView {
         System.out.println(PURCHASE_AMOUNT_PROMPT);
         while (true) {
             try {
-                return validator.validatePurchaseAmount(Console.readLine());
+                return parser.parsePurchaseAmount(Console.readLine());
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
@@ -42,7 +44,9 @@ public class InputView {
         System.out.println(WINNING_NUMBERS_PROMPT);
         while (true) {
             try {
-                return validator.validateWinningNumbers(Console.readLine());
+                List<Integer> numbers = parser.parseNumbers(Console.readLine());
+                validator.validate(numbers);
+                return numbers;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
@@ -59,7 +63,9 @@ public class InputView {
         System.out.println(BONUS_NUMBER_PROMPT);
         while (true) {
             try {
-                return validator.validateBonusNumber(Console.readLine(), winningNumbers);
+                int bonusNumber = parser.parseBonusNumber(Console.readLine());
+                validator.validateBonusNumber(bonusNumber, winningNumbers);
+                return bonusNumber;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
