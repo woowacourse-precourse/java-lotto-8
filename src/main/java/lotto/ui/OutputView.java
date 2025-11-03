@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import lotto.domain.Lotto;
 import lotto.domain.Rank;
+import lotto.global.constant.message.LottoMessage;
 
 public class OutputView {
 
@@ -15,7 +16,7 @@ public class OutputView {
     }
 
     public void printPurchaseQuantity(int quantity) {
-        System.out.printf("%n%d개를 구매했습니다.%n", quantity);
+        System.out.printf(LottoMessage.LOTTO_COUNT_FORMAT.getText(), quantity);
     }
 
     public void printPurchaseLottos(List<Lotto> Lottos) {
@@ -25,7 +26,7 @@ public class OutputView {
     }
 
     public void printDrawResults(Map<Rank, Long> lottoResults) {
-        System.out.println("당첨 통계\n---");
+        System.out.println(LottoMessage.RESULT_HEADER.getText());
 
         lottoResults.forEach((rank, rankCount) -> {
             System.out.printf(rank.getWinningMassage(), rankCount);
@@ -33,6 +34,6 @@ public class OutputView {
     }
 
     public void printLottoRateOfReturn(double LottoRateOfReturn) {
-        System.out.printf("총 수익률은 %.1f%%입니다.", LottoRateOfReturn);
+        System.out.printf(LottoMessage.PROFIT_RATE_FORMAT.getText(), LottoRateOfReturn);
     }
 }
