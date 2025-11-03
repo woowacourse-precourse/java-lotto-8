@@ -91,13 +91,13 @@ chore: 빌드, 설정, 패키지 등 수정
     - camp.nextstep.edu.missionutils.Randoms의 pickUniqueNumbersInRange()를 활용
 - 출력
   - [x] 발행한 로또 수량 및 번호 출력
-  - [ ] 당첨 내역 출력
+  - [x] 당첨 내역 출력
     - 보너스 번호 확인
     - 등수에 따른 금액
-  - [ ] 수익률 출력
+  - [x] 수익률 출력
   - [ ] 에러 문구 출력
 - 입력 예외 처리
   - [x] 로또 구입 금액이 1,000원 단위가 아닌 경우
   - [x] 당첨 번호가 6개가 아니거나, 숫자가 아니거나, 쉼표로 구분하지 않았을 경우
   - [x] 보너스 번호가 범위 안이 아니거나, 숫자가 아닐 경우
-- [ ] 단위 테스트 통과 `gradlew.bat clean test`
+- [x] 단위 테스트 통과 `gradlew.bat clean test`
