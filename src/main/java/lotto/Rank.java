@@ -1,19 +1,17 @@
 package lotto;
 
 public enum Rank {
-    FIRST(1, 2_000_000_000L),
-    SECOND(2, 30_000_000L),
-    THIRD(3, 1_500_000L),
-    FOURTH(4, 50_000L),
-    FIFTH(5, 5_000L),
-    NONE(0, 0L);
+    FIRST(2_000_000_000L),
+    SECOND(30_000_000L),
+    THIRD( 1_500_000L),
+    FOURTH( 50_000L),
+    FIFTH(5_000L),
+    NONE(0L);
 
 
-    private final int order;
     private final long prize;
 
-    Rank(int order, long prize) {
-        this.order = order;
+    Rank(long prize) {
         this.prize = prize;
     }
 
@@ -34,10 +32,6 @@ public enum Rank {
             return FIFTH;
         }
         return NONE;
-    }
-
-    public int order() {
-        return order;
     }
 
     public long prize() {
