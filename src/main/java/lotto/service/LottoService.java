@@ -1,6 +1,7 @@
 package lotto.service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import camp.nextstep.edu.missionutils.Randoms;
@@ -36,7 +37,22 @@ public class LottoService {
         return money;
     }
 
+    public Lotto createWinnerNumbers(String winnerNumbersInput) {
+        List<Integer> winnerNumbers = parseWinnerNumbers(winnerNumbersInput);
+        return new Lotto(winnerNumbers);
+    }
     private List<Integer> generateLottoNumbers() {
         return Randoms.pickUniqueNumbersInRange(LottoConfig.MIN_NUMBER, LottoConfig.MAX_NUMBER, LottoConfig.SIZE);
+    }
+
+    private List<Integer> parseWinnerNumbers(String winnerNumbersInput) {
+        try {
+            return Arrays.stream(winnerNumbersInput.split(","))
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .toList();
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자만 입력해야 합니다.");
+        }
     }
 }

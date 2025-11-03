@@ -21,6 +21,8 @@ public class LottoController {
         int money = readMoneyWithRetry();
         List<Lotto> lottos = buyLottosWithRetry(money);
         outputView.writeLottos(lottos);
+
+        Lotto winnerNumbers = createWinnerNumbersWithRetry();
     }
 
     private int readMoneyWithRetry() {
@@ -38,6 +40,17 @@ public class LottoController {
         while (true) {
             try {
                 return lottoService.buyLottos(money);
+            } catch (IllegalArgumentException e) {
+                outputView.writeError(e.getMessage());
+            }
+        }
+    }
+
+    private Lotto createWinnerNumbersWithRetry() {
+        while (true) {
+            try {
+                String winnerNumbersInput = inputView.readWinnerNumbers();
+                return lottoService.createWinnerNumbers(winnerNumbersInput);
             } catch (IllegalArgumentException e) {
                 outputView.writeError(e.getMessage());
             }
