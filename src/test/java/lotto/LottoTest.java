@@ -21,5 +21,14 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @DisplayName("로또 번호범위에 벗어난 숫자가 있으면 예외가 발생한다.")
+    @Test
+    void 로또_번호범위에_벗어난_숫자가_있으면_예외가_발생한다(){
+        assertThatThrownBy(() -> new Lotto(List.of(1,47,34,3,5,6)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    
+
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
 }
