@@ -38,7 +38,7 @@ public class InputParserTest {
     })
     @DisplayName("쉼표로 구분된 숫자 문자열을 입력받아 정수형 리스트로 변환한다.")
     void InputParser_parseMultipleInt(String input) {
-        List<Integer> parsedIntList = inputParser.parseMultipleInt(input);
+        List<Integer> parsedIntList = inputParser.parseMultipleInt(input, DELIMITER);
 
         List<Integer> expectedIntList = Stream.of(input.split(DELIMITER))
             .map(Integer::parseInt)
