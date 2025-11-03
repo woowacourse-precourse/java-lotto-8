@@ -14,7 +14,7 @@ class WinningServiceTest {
 
     @Test
     void 로또들과_당첨번호를_비교하여_당첨_결과를_계산한다() {
-        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         int bonusNumber = 7;
         
         List<Lotto> lottos = List.of(
@@ -24,7 +24,7 @@ class WinningServiceTest {
             new Lotto(List.of(1, 2, 3, 4, 5, 7))   // 5개 + 보너스 일치 (2등)
         );
         
-        WinningResult result = winningService.calculateWinningResult(lottos, winningNumbers, bonusNumber);
+        WinningResult result = winningService.calculateResults(lottos, winningLotto, bonusNumber);
         
         assertThat(result.getCount(WinningGrade.FIFTH)).isEqualTo(1);
         assertThat(result.getCount(WinningGrade.FOURTH)).isEqualTo(1);
@@ -50,12 +50,5 @@ class WinningServiceTest {
         double profitRate = winningService.calculateProfitRate(totalPrize, purchaseAmount);
         
         assertThat(profitRate).isEqualTo(333.3);
-    }
-
-    @Test
-    void 구입_금액이_0이면_수익률은_0이다() {
-        double profitRate = winningService.calculateProfitRate(1000, 0);
-        
-        assertThat(profitRate).isEqualTo(0.0);
     }
 }

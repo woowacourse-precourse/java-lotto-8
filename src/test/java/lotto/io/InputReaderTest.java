@@ -1,10 +1,10 @@
 package lotto.io;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
-import lotto.domain.dto.BonusNumberDto;
-import lotto.domain.dto.PurchaseAmountDto;
-import lotto.domain.dto.WinningNumbersDto;
+import lotto.domain.Lotto;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -17,9 +17,8 @@ class InputReaderTest extends NsTest {
     void readPurchaseAmount_정상_케이스() {
         assertSimpleTest(() -> {
             run("5000");
-            PurchaseAmountDto dto = reader.readPurchaseAmount();
-            assertThat(dto.getAmount()).isEqualTo(5000);
-            assertThat(dto.getCount()).isEqualTo(5);
+            int amount = reader.readPurchaseAmount();
+            assertThat(amount).isEqualTo(5000);
         });
     }
 
@@ -44,8 +43,8 @@ class InputReaderTest extends NsTest {
     void readWinningNumbers_정상_케이스() {
         assertSimpleTest(() -> {
             run("1,2,3,4,5,6");
-            WinningNumbersDto dto = reader.readWinningNumbers();
-            assertThat(dto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
+            Lotto lotto = reader.readWinningNumbers();
+            assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
         });
     }
 
@@ -77,8 +76,9 @@ class InputReaderTest extends NsTest {
     void readBonusNumber_정상_케이스() {
         assertSimpleTest(() -> {
             run("7");
-            BonusNumberDto dto = reader.readBonusNumber();
-            assertThat(dto.getBonusNumber()).isEqualTo(7);
+            Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+            int bonusNumber = reader.readBonusNumber(winningLotto);
+            assertThat(bonusNumber).isEqualTo(7);
         });
     }
 
@@ -86,14 +86,24 @@ class InputReaderTest extends NsTest {
     void readBonusNumber_에러_케이스() {
         assertSimpleTest(() -> {
             run("46");
-            assertThatThrownBy(() -> reader.readBonusNumber())
+            Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+            assertThatThrownBy(() -> reader.readBonusNumber(winningLotto))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining("[ERROR]");
         });
 
         assertSimpleTest(() -> {
             run("abc");
-            assertThatThrownBy(() -> reader.readBonusNumber())
+            Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+            assertThatThrownBy(() -> reader.readBonusNumber(winningLotto))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("[ERROR]");
+        });
+
+        assertSimpleTest(() -> {
+            run("6");
+            Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+            assertThatThrownBy(() -> reader.readBonusNumber(winningLotto))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining("[ERROR]");
         });
