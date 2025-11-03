@@ -8,8 +8,7 @@ import lotto.view.OutputView;
 
 public class AppController {
     public static LottoController run() {
-        RandomLottoNumber randomLottoNumber = new RandomLottoNumber();
-        LottoService lottoService = new LottoService(randomLottoNumber);
+        LottoService lottoService = new LottoService();
         Validator validator = new Validator();
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
