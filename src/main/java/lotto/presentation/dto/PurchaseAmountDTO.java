@@ -1,4 +1,5 @@
 package lotto.presentation.dto;
 
-public class PurchaseAmountDTO {
+public record PurchaseAmountDTO(int purchaseAmount) {
+
 }
