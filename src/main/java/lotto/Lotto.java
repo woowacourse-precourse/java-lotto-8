@@ -13,6 +13,10 @@ public class Lotto {
         this.numbers = numbers;
     }
 
+    public Lotto() {
+        this(Randoms.pickUniqueNumbersInRange(1, 45, 6));
+    }
+
     private void validate(List<Integer> numbers) {
         /*
         if (numbers.size() != 6) {
@@ -26,10 +30,6 @@ public class Lotto {
         Validation.validateHasSixNumbers(numbers);
         Validation.validateIsAllUnique(numbers);
         Validation.validateIsAllInRange(numbers);
-    }
-
-    public Lotto() {
-        this(Randoms.pickUniqueNumbersInRange(1, 45, 6));
     }
 
     public List<Integer> getSortedLottoNumbers() {
