@@ -33,7 +33,7 @@ public class LottoValidator {
             throw new IllegalArgumentException(Errors.WINNING_NUMBER_NULL);
         }
         if (winningNumbers.size() != Numbers.LOTTO_NUMBERS_COUNT) {
-            throw new IllegalArgumentException(Errors.NUMBER_SIZE);
+            throw new IllegalArgumentException(Errors.WINNING_NUMBER_SIZE);
         }
 
         for (int winningNumber : winningNumbers) {
