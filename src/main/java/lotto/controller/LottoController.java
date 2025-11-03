@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import camp.nextstep.edu.missionutils.Console;
 import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.WinningLotto;
@@ -14,13 +15,27 @@ public class LottoController {
     private final LottoService lottoService = new LottoService();
 
     public void run() {
-        int purchaseAmount = inputView.getPurchaseAmount();
-        Lottos lottos = lottoService.createLottos(purchaseAmount);
-        outputView.printLottos(lottos);
+        try {
+            int purchaseAmount = inputPurchaseAmount();
+            Lottos lottos = lottoService.createLottos(purchaseAmount);
+            outputView.printLottos(lottos);
 
-        WinningLotto winningLotto = inputWinningNumbers();
-        WinningResult result = lottoService.calculateResult(lottos, winningLotto);
-        outputView.printWinningResult(result, purchaseAmount);
+            WinningLotto winningLotto = inputWinningNumbers();
+            WinningResult result = lottoService.calculateResult(lottos, winningLotto);
+            outputView.printWinningResult(result, purchaseAmount);
+        } finally {
+            Console.close();
+        }
+    }
+
+    private int inputPurchaseAmount() {
+        while (true) {
+            try {
+                return inputView.getPurchaseAmount();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private WinningLotto inputWinningNumbers() {
