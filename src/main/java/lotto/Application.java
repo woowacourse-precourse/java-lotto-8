@@ -41,13 +41,19 @@ public class Application {
         System.out.println(totalLottoCNt + "개를 구매했습니다.");
     }
 
-    public static Integer getBudgetInput() {
+    // 구입금액 메시지 출력기능
+    public static void printPurchaseableInputMessage(){
         System.out.println(Messages.PURCHASEABLE_INPUT_MESSAGE.getDescription());
+    }
+
+    public static Integer getBudgetInput() {
+        printPurchaseableInputMessage();
         String input = camp.nextstep.edu.missionutils.Console.readLine();
         validateNumericInput(input);
         return Integer.parseInt(input);
     }
 
+    // 입력값 검증기능
     private static void validateNumericInput(String input) {
         if (!input.matches("\\d+")) {
             throw new IllegalArgumentException("숫자만 입력 가능합니다.");
