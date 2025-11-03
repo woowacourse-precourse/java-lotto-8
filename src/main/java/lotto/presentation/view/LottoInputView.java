@@ -20,6 +20,9 @@ public class LottoInputView {
         String rawPurchaseAmount = Console.readLine();
         int purchaseAmount = LottoParser.stringToInt(rawPurchaseAmount);
 
+        // 공백 추가
+        System.out.println();
+
         return new PurchaseAmountDTO(purchaseAmount);
 
     }

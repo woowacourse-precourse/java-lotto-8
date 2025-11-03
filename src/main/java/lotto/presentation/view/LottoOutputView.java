@@ -13,6 +13,9 @@ public class LottoOutputView {
         purchasedLotto.lottos().forEach(numbers ->
                 System.out.println(numbers)
         );
+
+        // 공백 추가
+        System.out.println();
     }
 
     public static void printStatistics(LottoResult result) {
