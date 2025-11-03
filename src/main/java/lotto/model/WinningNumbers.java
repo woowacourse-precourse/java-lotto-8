@@ -13,10 +13,6 @@ public class WinningNumbers {
         this.bonus = bonus;
     }
 
-    public static WinningNumbers of(List<Integer> lottos, int bonus) {
-        return new WinningNumbers(lottos, bonus);
-    }
-
     private void validate(List<Integer> lottos, int bonus) {
         if (lottos.size() != Constants.LOTTO_COUNT) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");

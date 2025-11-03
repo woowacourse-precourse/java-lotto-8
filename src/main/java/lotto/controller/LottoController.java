@@ -34,7 +34,7 @@ public class LottoController {
     private static WinningNumbers inputWinningNumbers() {
         List<Integer> lottoNumbers = InputView.winningNumbers();
         Integer bonus = InputView.bonusNumber(lottoNumbers);
-        return WinningNumbers.of(lottoNumbers, bonus);
+        return new WinningNumbers(lottoNumbers, bonus);
     }
 
     private static LottoStatistics compileStatistics(Long purchase, List<Lotto> lottos, WinningNumbers winningNumbers) {

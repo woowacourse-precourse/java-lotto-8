@@ -27,7 +27,7 @@ public class Lotto {
         int correctCount = numbers.stream().filter(winningNumbers.getLottos()::contains).toArray().length;
         boolean correctBonusNumber = numbers.contains(winningNumbers.getBonus());
 
-        return WinningRank.from(correctCount, correctBonusNumber);
+        return WinningRank.findBy(correctCount, correctBonusNumber);
     }
 
     public List<Integer> getNumbers() {

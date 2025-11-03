@@ -20,7 +20,7 @@ public enum WinningRank {
         this.description = description;
     }
 
-    public static WinningRank from(int correctCount, boolean correctBonusNumber) {
+    public static WinningRank findBy(int correctCount, boolean correctBonusNumber) {
         return java.util.Arrays.stream(values())
                 .filter(match -> match.correctCount == correctCount)
                 .filter(match -> !match.mustCorrectBonusNumber || correctBonusNumber)
