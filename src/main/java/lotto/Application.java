@@ -1,7 +1,7 @@
 package lotto;
 
-import static lotto.Controller.InputController.inputMoney;
-import static lotto.Controller.InputController.inputNumber;
+import static lotto.Controller.InputController.*;
+import static lotto.Controller.LottoPrize.lottoDraw;
 import static lotto.Controller.LottoRandomNumberDraw.pickUpNumber;
 
 public class Application {
@@ -18,7 +18,10 @@ public class Application {
         Lotto lottoList = inputNumber();
 
 //        5. 보너스 번호 입력 받기
+        inputBonusNumber(lottoList);
 //        6. 당첨 내역 판별 로직 실행
+        lottoDraw(lottoList);
+
 //        7. 당첨 내역 출력
 //        8. 수익률 판별 로직
 //        9. 수익률 출력
