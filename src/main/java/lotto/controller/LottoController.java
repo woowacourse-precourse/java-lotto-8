@@ -15,11 +15,7 @@ public class LottoController {
         List<Lotto> lottos = generateLottos(purchase);
         printLottos(lottos);
         WinningNumbers winningNumbers = inputWinningNumbers();
-        LottoStatistics statistics = new LottoStatistics(purchase);
-        for (Lotto lotto : lottos) {
-            WinningRank rank = lotto.match(winningNumbers);
-            statistics.record(rank);
-        }
+        LottoStatistics statistics = compileStatistics(purchase, lottos, winningNumbers);
         printResult(statistics);
     }
 
@@ -39,6 +35,15 @@ public class LottoController {
         List<Integer> lottoNumbers = InputView.winningNumbers();
         Integer bonus = InputView.bonusNumber(lottoNumbers);
         return WinningNumbers.of(lottoNumbers, bonus);
+    }
+
+    private static LottoStatistics compileStatistics(Long purchase, List<Lotto> lottos, WinningNumbers winningNumbers) {
+        LottoStatistics statistics = new LottoStatistics(purchase);
+        for (Lotto lotto : lottos) {
+            WinningRank rank = lotto.match(winningNumbers);
+            statistics.record(rank);
+        }
+        return statistics;
     }
 
     private static void printResult(LottoStatistics statistics) {
