@@ -21,7 +21,9 @@ public class LottoController {
 
         WinningNumbers winningNumbers = getWinningNumbers();
         LottoResult lottoResult = new LottoResult(lottos, winningNumbers);
-        OutputView.printResult(lottoResult);
+
+        double rateOfReturn = lottoResult.calculateRateOfReturn(purchaseAmount);
+        OutputView.printRateOfReturn(rateOfReturn);
     }
 
     private PurchaseAmount getPurchaseAmount() {

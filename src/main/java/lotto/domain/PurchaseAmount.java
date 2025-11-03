@@ -35,4 +35,6 @@ public class PurchaseAmount {
     public int getLottoCount(int lottoPrice) {
         return this.value / lottoPrice;
     }
+
+    public int getValue() { return value; }
 }

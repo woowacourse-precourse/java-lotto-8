@@ -1,7 +1,5 @@
 package lotto.domain;
 
-import lotto.domain.winning.BonusNumber;
-
 import java.text.DecimalFormat;
 import java.util.Arrays;
 

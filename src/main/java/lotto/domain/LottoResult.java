@@ -13,6 +13,7 @@ public class LottoResult {
     private static final String RESULT_DIVIDER = "---------\n";
     private static final String WINNING_COUNT_SUFFIX = "개\n";
     private static final String NUMBER_FORMAT_PATTERN = "###,###";
+    private static final int HUNDRED = 100;
 
     private final Map<LottoRank, Integer> result = new HashMap<>();
 
@@ -28,12 +29,21 @@ public class LottoResult {
                 });
     }
 
+    public double calculateRateOfReturn(PurchaseAmount purchaseAmount) {
+        int totalWinningAmount = result.entrySet().stream()
+                .mapToInt(entry -> entry.getKey().getMoney() * entry.getValue())
+                .sum();
+
+        double rateOfReturn = (double) totalWinningAmount / purchaseAmount.getValue() * HUNDRED;
+        return (double) Math.round(rateOfReturn * HUNDRED) / HUNDRED;
+    }
+
     @Override
     public String toString() {
         DecimalFormat rateFormatter = new DecimalFormat(NUMBER_FORMAT_PATTERN);
         StringBuilder sb = new StringBuilder();
 
-        sb.append(RESULT_DIVIDER)
+        sb.append(RESULT_TITLE)
                 .append(RESULT_DIVIDER);
 
         List<LottoRank> ranks = new ArrayList<>(Arrays.asList(LottoRank.values()));
