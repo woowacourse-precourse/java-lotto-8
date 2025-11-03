@@ -21,7 +21,9 @@ public class LottoController {
         int BonusNumber = PromptAndVerifyBonusNumber(WinningLotto);
         EnumMap<Rank, Integer> winStatistics =
                 lottoWinCalculator.calculateStatistics(purchasedLottos, WinningLotto, BonusNumber);
-
+        view.printWinStatistics(winStatistics);
+        Double profitRate = calculateProfitRate(winStatistics, ticketCount * LOTTO_PRICE);
+        view.printProfitRate(profitRate);
     }
 
     private int calculateTicketCount() {
@@ -72,5 +74,13 @@ public class LottoController {
                 System.out.println(e.getMessage());
             }
         }
+    }
+
+    private double calculateProfitRate(EnumMap<Rank, Integer> winStatistics, int totalPurchaseMoney) {
+        long profit = 0;
+        for (Rank rank : Rank.values()) {
+            profit += rank.getPrize() * winStatistics.get(rank);
+        }
+        return (double) profit / totalPurchaseMoney * 100;
     }
 }

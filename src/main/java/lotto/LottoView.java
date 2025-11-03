@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,5 +37,20 @@ public class LottoView {
         String BonusNumber = Console.readLine();
         System.out.println();
         return BonusNumber;
+    }
+
+    public void printWinStatistics(EnumMap<Rank, Integer> winStatistics) {
+        System.out.println("당첨 통계");
+        System.out.println("---");
+        System.out.printf("3개 일치 (5,000원) - %d개%n", winStatistics.get(Rank.FIFTH));
+        System.out.printf("4개 일치 (50,000원) - %d개%n", winStatistics.get(Rank.FOURTH));
+        System.out.printf("5개 일치 (1,500,000원) - %d개%n", winStatistics.get(Rank.THIRD));
+        System.out.printf("5개 일치, 보너스 볼 일치 (30,000,000원) - %d개%n", winStatistics.get(Rank.SECOND));
+        System.out.printf("6개 일치 (2,000,000,000원) - %d개%n", winStatistics.get(Rank.FIRST));
+    }
+
+    public void printProfitRate(Double profitRate) {
+        String formattedRate = String.format("%.1f", profitRate);
+        System.out.println("총 수익률은 " + formattedRate + "%입니다.");
     }
 }
