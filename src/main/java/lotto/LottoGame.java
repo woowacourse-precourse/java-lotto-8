@@ -1,5 +1,7 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +16,6 @@ public class LottoGame {
     public List<Lotto> getLottos() {
         return lottos;
     }
-
 
     public LottoGame(String amountInput) {
         int amount = validateAmount(amountInput);
@@ -34,6 +35,15 @@ public class LottoGame {
         }
 
         return amount;
+    }
+
+    public void createLottosForAmount() {
+        for (int i = 0; i < amount / 1000; i++) {
+            Lotto lotto = new Lotto(
+                    Randoms.pickUniqueNumbersInRange(1, 45, 6)
+            );
+            lottos.add(lotto);
+        }
     }
 
 }
