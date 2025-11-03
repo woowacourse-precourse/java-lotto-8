@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -21,5 +22,40 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("로또 번호가 1~45 범위를 벗어나면 예외가 발생한다.")
+    @Test
+    void 로또_번호_범위_초과_예외_발생() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+
+        assertThatThrownBy(() -> new Lotto(List.of(0, 1, 2, 3, 4, 5)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+    }
+
+    @DisplayName("로또 번호가 오름차순으로 정렬되어 반환된다.")
+    @Test
+    void 로또_번호_오름차순_정렬_테스트() {
+        // given
+        Lotto lotto = new Lotto(List.of(6, 5, 4, 3, 2, 1));
+        List<Integer> expectedSortedNumbers = List.of(1, 2, 3, 4, 5, 6);
+
+        // when
+        List<Integer> sortedNumbers = lotto.getSortedNumbers();
+
+        // then
+        assertThat(sortedNumbers).isEqualTo(expectedSortedNumbers);
+    }
+
+    @DisplayName("로또 번호에 특정 숫자가 포함되어 있는지 확인한다.")
+    @Test
+    void 로또_번호_포함_여부_테스트() {
+        // given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+
+        // when & then
+        assertThat(lotto.containsNumber(3)).isTrue();
+        assertThat(lotto.containsNumber(7)).isFalse();
+    }
 }
