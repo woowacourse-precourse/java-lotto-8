@@ -2,6 +2,7 @@ package lotto.controller;
 
 import java.util.HashMap;
 import java.util.List;
+import lotto.common.ErrorMessage;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
@@ -26,10 +27,16 @@ public class LottoController {
     }
 
     private int inputPurchaseAmount() {
-        LottoPrinter.printPurchaseAmountPrompt();
-        int purchaseAmount = Input.readPurchaseAmount();
-        System.out.println();
-        return purchaseAmount;
+        while (true) {
+            try {
+                LottoPrinter.printPurchaseAmountPrompt();
+                int purchaseAmount = Input.readPurchaseAmount();
+                System.out.println();
+                return purchaseAmount;
+            } catch (NumberFormatException e) {
+                System.out.println(ErrorMessage.INVALID_PURCHASE_AMOUNT.getMessage());
+            }
+        }
     }
 
     private List<Lotto> purchaseLottos(int purchaseAmount) {
@@ -40,13 +47,39 @@ public class LottoController {
     }
 
     private WinningLotto inputWinningLotto() {
-        LottoPrinter.printWinningNumberPrompt();
-        WinningNumber winningNumber = new WinningNumber(Input.readWinningNumbers());
+        while (true) {
+            try {
+                WinningNumber winningNumber = inputWinningNumber();
+                BonusNumber bonusNumber = inputBonusNumber();
+                return new WinningLotto(winningNumber, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
 
-        LottoPrinter.printBonusNumberPrompt();
-        BonusNumber bonusNumber = new BonusNumber(Input.readBonusNumber());
+    private WinningNumber inputWinningNumber() {
+        while (true) {
+            try {
+                LottoPrinter.printWinningNumberPrompt();
+                List<Integer> numbers = Input.readWinningNumbers();
+                return new WinningNumber(numbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
 
-        return new WinningLotto(winningNumber, bonusNumber);
+    private BonusNumber inputBonusNumber() {
+        while (true) {
+            try {
+                LottoPrinter.printBonusNumberPrompt();
+                int number = Input.readBonusNumber();
+                return new BonusNumber(number);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private HashMap<LottoRank, Integer> matchLottos(List<Lotto> lottos, WinningLotto winningLotto) {
