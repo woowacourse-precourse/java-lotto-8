@@ -34,4 +34,10 @@ public class BusinessLogicValueValidator {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
+
+    public static void validatePurchaseAmount(int purchaseAmount) {
+        if (purchaseAmount % 1000 != 0 || purchaseAmount <= 0) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위의 양수여야 합니다.");
+        }
+    }
 }
