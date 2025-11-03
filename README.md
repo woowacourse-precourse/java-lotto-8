@@ -94,6 +94,8 @@
     - [ ]  LottoResult
         - [ ]  getPrizeMoney
         - [ ]  getRankMatches
+- [X]  Constant
+    - [X]  LottoConstants
 - [X]  Utils
     - [X]  ErrorMessages
     - [X]  InputParser
