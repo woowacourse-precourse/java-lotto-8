@@ -10,7 +10,7 @@ public class StringUtils {
     private StringUtils() {
     }
 
-    public static List<String> split(String input){
+    public static List<String> split(String input) {
         return split(input, DEFAULT_SEPARATOR);
     }
 

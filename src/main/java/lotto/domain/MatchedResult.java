@@ -8,14 +8,14 @@ import java.util.stream.Collectors;
 
 public class MatchedResult {
 
-    private final Map<Rank,Long> ranks;
+    private final Map<Rank, Long> ranks;
 
     public MatchedResult(List<Rank> ranks) {
         this.ranks = toMap(ranks);
     }
 
     public long countRank(Rank rank) {
-        return ranks.getOrDefault(rank,0L);
+        return ranks.getOrDefault(rank, 0L);
     }
 
     public long calcPrizeMoney(Rank rank) {

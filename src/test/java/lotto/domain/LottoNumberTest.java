@@ -16,7 +16,7 @@ class LottoNumberTest {
         assertThat(lottoNumber.toInt()).isEqualTo(1);
     }
 
-    @ValueSource(ints = {0,46})
+    @ValueSource(ints = {0, 46})
     @ParameterizedTest
     void 숫자가_1_45사이의_숫자인지_검증(int number) {
         assertThatIllegalArgumentException().isThrownBy(() -> new LottoNumber(number));

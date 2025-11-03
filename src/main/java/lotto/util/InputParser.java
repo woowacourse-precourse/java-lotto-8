@@ -10,7 +10,7 @@ public class InputParser {
     public static int toInt(String input) {
         try {
             return Integer.parseInt(input);
-        }catch (NumberFormatException e) {
+        } catch (NumberFormatException e) {
             throw new InvalidNumberInputException();
         }
     }

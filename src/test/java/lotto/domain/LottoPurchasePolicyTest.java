@@ -10,8 +10,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 class LottoPurchasePolicyTest {
 
     @ParameterizedTest
-    @CsvSource(value = {"1000,1","10000,10"})
-    void 금액을_천원단위로_나눈다(int amount,int expected) {
+    @CsvSource(value = {"1000,1", "10000,10"})
+    void 금액을_천원단위로_나눈다(int amount, int expected) {
         LottoPurchasePolicy lottoPurchasePolicy = new LottoPurchasePolicy(1000);
 
         int count = lottoPurchasePolicy.calculatePurchasableCount(amount);
@@ -19,7 +19,7 @@ class LottoPurchasePolicyTest {
         assertThat(count).isEqualTo(expected);
     }
 
-    @ValueSource(ints = {999,1001})
+    @ValueSource(ints = {999, 1001})
     @ParameterizedTest
     void 천운단위_검증(int amount) {
         LottoPurchasePolicy lottoPurchasePolicy = new LottoPurchasePolicy(1000);
@@ -27,7 +27,7 @@ class LottoPurchasePolicyTest {
         assertThatIllegalArgumentException().isThrownBy(() -> lottoPurchasePolicy.calculatePurchasableCount(amount));
     }
 
-    @ValueSource(ints = {999,0,-1})
+    @ValueSource(ints = {999, 0, -1})
     @ParameterizedTest
     void 천원미만_검증(int amount) {
         LottoPurchasePolicy lottoPurchasePolicy = new LottoPurchasePolicy(1000);

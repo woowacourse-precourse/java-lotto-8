@@ -19,6 +19,7 @@ public class LottoIssuerFactory {
     }
 
     private static LottoNumberGenerator createLottoNumberGenerator() {
-        return new LottoNumberGenerator() {};
+        return new LottoNumberGenerator() {
+        };
     }
 }

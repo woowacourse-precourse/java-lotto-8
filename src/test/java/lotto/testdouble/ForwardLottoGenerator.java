@@ -9,7 +9,7 @@ public class ForwardLottoGenerator implements LottoNumberGenerator {
 
     private final List<LottoNumber> numbers;
 
-    public ForwardLottoGenerator(Integer... numbers){
+    public ForwardLottoGenerator(Integer... numbers) {
         this.numbers = Arrays.stream(numbers).map(LottoNumber::new).toList();
     }
 
