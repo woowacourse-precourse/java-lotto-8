@@ -8,6 +8,15 @@ import java.util.Set;
 
 public record LottoNumbersDTO(List<Integer> winningNumbers, int bonusNumber) {
 
+    public LottoNumbersDTO{
+        validateSize(winningNumbers);
+        validateDuplication(winningNumbers);
+        validateRange(winningNumbers);
+        validateBonusNumberRange(bonusNumber);
+        validateDuplicationBetweenTwo(winningNumbers, bonusNumber);
+    }
+
+
     // 당첨 번호가 6개인지 검증하는 메서드
     private void validateSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
@@ -33,7 +42,7 @@ public record LottoNumbersDTO(List<Integer> winningNumbers, int bonusNumber) {
     }
 
     // 보너스 번호가 1부터 45임을 검증하는 메서드
-    private void validateBonusNumber(List<Integer> numbers, int bonusNumber) {
+    private void validateBonusNumberRange(int bonusNumber) {
         if (bonusNumber < 1 || bonusNumber > 45) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_BONUS_RANGE.getMessage());
         }

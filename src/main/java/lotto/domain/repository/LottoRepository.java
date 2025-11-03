@@ -50,6 +50,7 @@ public class LottoRepository {
 
     public RankCount countMatchLotto(LottoNumbersDTO lottoNumbersDTO, RankRule rankRule){
         List<Integer> winningNumbers = lottoNumbersDTO.winningNumbers();
+        int bonusNumber = lottoNumbersDTO.bonusNumber();
 
         int count = 0;
 
@@ -64,7 +65,10 @@ public class LottoRepository {
                 }
             }
 
+            boolean hasBonus = numbers.contains(bonusNumber);
+
             if (matchCount == rankRule.getMatchCount()) {
+                if (rankRule == RankRule.THIRD && hasBonus) continue;
                 count++;
             }
         }
