@@ -30,5 +30,14 @@ public class Lotto {
     public List<Integer> getNumbers() {
         return numbers;
     }
-    // TODO: 추가 기능 구현
+
+    public int getMatchCount(List<Integer> winningNumbers) {
+        return (int) numbers.stream()
+                .filter(winningNumbers::contains)
+                .count();
+    }
+
+    public boolean hasBonus(int bonusNumber) {
+        return numbers.contains(bonusNumber);
+    }
 }

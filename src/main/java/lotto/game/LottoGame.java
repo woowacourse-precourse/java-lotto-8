@@ -4,6 +4,7 @@ import lotto.Lotto;
 import lotto.domain.LottoGenerator;
 import lotto.domain.LottoValidator;
 import lotto.view.InputView;
+import lotto.domain.LottoResult;
 
 import java.util.List;
 
@@ -17,7 +18,8 @@ public class LottoGame {
 
         // 로또 발급
         List<Lotto> purchasedLottos = LottoGenerator.generateLottos(purchaseAmount);
-        // (TODO: 3. 당첨 로직)
+
+        LottoResult lottoResult = new LottoResult(purchasedLottos, winningNumbers, bonusNumber);
         // (TODO: 4. 출력)
     }
 

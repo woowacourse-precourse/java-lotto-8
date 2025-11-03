@@ -9,6 +9,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -24,6 +25,7 @@ class LottoTest {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 5)))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
     @DisplayName("로또 번호가 1~45 범위를 벗어나면 예외가 발생한다.")
     @ParameterizedTest
     @MethodSource("invalidRangeNumbers")
@@ -31,6 +33,33 @@ class LottoTest {
         assertThatThrownBy(() -> new Lotto(numbers))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+    }
+
+    @DisplayName("당첨 번호와 일치하는 개수를 정확히 반환한다.")
+    @Test
+    void getMatchCountTest() {
+        // given
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        List<Integer> winningNumbers = List.of(1, 2, 3, 7, 8, 9);
+
+        // when
+        int matchCount = lotto.getMatchCount(winningNumbers);
+
+        // then
+        assertThat(matchCount).isEqualTo(3);
+    }
+
+    @DisplayName("보너스 번호 포함 여부를 정확히 반환한다.")
+    @Test
+    void hasBonusTest() {
+        // given
+        Lotto lottoWithBonus = new Lotto(List.of(1, 2, 3, 4, 5, 7));
+        Lotto lottoWithoutBonus = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        int bonusNumber = 7;
+
+        // when & then
+        assertThat(lottoWithBonus.hasBonus(bonusNumber)).isTrue();
+        assertThat(lottoWithoutBonus.hasBonus(bonusNumber)).isFalse();
     }
 
     static Stream<List<Integer>> invalidRangeNumbers() {
