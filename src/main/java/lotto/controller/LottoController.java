@@ -13,16 +13,23 @@ import java.util.List;
 public class LottoController {
     private final InputView inputView;
     private final OutputView outputView;
+    private final LottoGenerator lottoGenerator;
 
-    public LottoController(InputView inputView, OutputView outputView) {
+    public LottoController(InputView inputView, OutputView outputView, LottoGenerator lottoGenerator) {
         this.inputView = inputView;
         this.outputView = outputView;
+        this.lottoGenerator = lottoGenerator;
     }
 
     public void run() {
-        Integer purchaseAmountStr = readPurchaseAmount();
-        List<Integer> winningNumbersStr = readWinningNumbers();
-        Integer bonusNumberStr = readBonusNumber();
+        Integer purchaseAmount = readPurchaseAmount();
+        List<Lotto> lottos = lottoGenerator.generate(purchaseAmount);
+        outputView.printPurchasedLottos(lottos);
+        List<Integer> winningNumbers = readWinningNumbers();
+        Integer bonusNumber = readBonusNumber(winningNumbers);
+        WinningLotto winningLotto = new WinningLotto(new Lotto(winningNumbers), bonusNumber);
+        WinnerResult winnerResult = WinnerResult.of(lottos, winningLotto);
+        outputView.printWinnerResult(winnerResult, purchaseAmount);
     }
 
     public Integer readPurchaseAmount() {
