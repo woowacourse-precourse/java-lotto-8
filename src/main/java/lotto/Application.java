@@ -1,25 +1,32 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+
 import java.util.List;
 import java.util.Map;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println("구입금액을 입력해 주세요.");
-        int purchaseAmount = readPurchaseAmount();
+        try {
+            System.out.println("구입금액을 입력해 주세요.");
+            int purchaseAmount = readPurchaseAmount();
 
-        int ticketCount = purchaseAmount / 1000;
-        System.out.println("\n" + ticketCount + "개를 구매했습니다.");
+            int ticketCount = purchaseAmount / 1000;
+            System.out.println("\n" + ticketCount + "개를 구매했습니다.");
 
-        List<Lotto> lottos = LottoMachine.generateLottos(ticketCount);
-        lottos.forEach(System.out::println);
+            List<Lotto> lottos = LottoMachine.generateLottos(ticketCount);
+            lottos.forEach(System.out::println);
 
-        List<Integer> winningNumbers = InputView.readWinningNumbers();
-        int bonusNumber = InputView.readBonusNumber(winningNumbers);
+            List<Integer> winningNumbers = InputView.readWinningNumbers();
+            int bonusNumber = InputView.readBonusNumber(winningNumbers);
 
-        Map<LottoResult, Integer> results = LottoGame.play(lottos, winningNumbers, bonusNumber);
-        ResultView.printStatistics(results, purchaseAmount);
+            Map<LottoResult, Integer> results = LottoGame.play(lottos, winningNumbers, bonusNumber);
+            ResultView.printStatistics(results, purchaseAmount);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            System.out.println();
+            main(args);
+        }
     }
 
     private static int readPurchaseAmount() {
@@ -35,5 +42,4 @@ public class Application {
             throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.");
         }
     }
-
 }
