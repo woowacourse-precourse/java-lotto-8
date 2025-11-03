@@ -26,14 +26,14 @@ class LottoStoreTest {
     }
 
     @Test
-    void 로또한장당_번호는_6개이다() {
+    void 로또번호크기_정상처리() {
         int money = 1000;
         List<Lotto> result = lottoStore.buyLottos(money);
         assertThat(result.getFirst().getNumbers()).hasSize(6);
     }
 
     @Test
-    void 로또번호는_1부터45사이값이다() {
+    void 로또번호범위처리() {
         int money = 1000;
         List<Lotto> result = lottoStore.buyLottos(money);
         for (int num : result.getFirst().getNumbers()) {
@@ -42,7 +42,7 @@ class LottoStoreTest {
     }
 
     @Test
-    void 로또번호는_중복되지않는다() {
+    void 로또번호_중복처리() {
         int money = 1000;
         List<Lotto> result = lottoStore.buyLottos(money);
         List<Integer> numbers = result.getFirst().getNumbers();
@@ -51,7 +51,7 @@ class LottoStoreTest {
     }
 
     @Test
-    void 로또번호는_오름차순으로정렬된다() {
+    void 로또번호_정렬처리() {
         int money = 1000;
         List<Lotto> result = lottoStore.buyLottos(money);
         List<Integer> numbers = result.getFirst().getNumbers();
@@ -60,15 +60,8 @@ class LottoStoreTest {
     }
 
     @Test
-    void 금액이1000원이하면_로또가발행되지않는다() {
+    void 로또_금액단위_처리() {
         int money = 999;
-        List<Lotto> result = lottoStore.buyLottos(money);
-        assertThat(result).isEmpty();
-    }
-
-    @Test
-    void 금액이0원이면_빈리스트반환() {
-        int money = 0;
         List<Lotto> result = lottoStore.buyLottos(money);
         assertThat(result).isEmpty();
     }

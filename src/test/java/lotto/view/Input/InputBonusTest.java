@@ -30,7 +30,7 @@ public class InputBonusTest extends NsTest {
     }
 
     @Test
-    void 보너스번호_빈입력_예외() {
+    void 보너스번호_공백_예외() {
         assertSimpleTest(() -> {
             run("", "10");
             assertThat(output()).contains("[ERROR] 입력값이 비어 있습니다.");

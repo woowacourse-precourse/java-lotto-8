@@ -14,7 +14,6 @@ class LottoResultTest {
 
     @BeforeEach
     void setUp() {
-        // 당첨 번호: 1, 2, 3, 4, 5, 6
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         int bonusNumber = 7;
         lottoResult = new LottoResult(winningLotto, bonusNumber);
