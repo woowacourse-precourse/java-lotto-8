@@ -1,5 +1,9 @@
 package lotto;
 
+import static lotto.LottoConstants.LOTTO_MAX_NUMBER;
+import static lotto.LottoConstants.LOTTO_MIN_NUMBER;
+import static lotto.LottoConstants.LOTTO_NUMBER_COUNT;
+
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.HashSet;
 import java.util.List;
@@ -15,8 +19,8 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers.size() != LOTTO_NUMBER_COUNT) {
+            throw new IllegalArgumentException(String.format("[ERROR] 로또 번호는 %d개여야 합니다.", LOTTO_NUMBER_COUNT));
         }
 
         if (numbers.size() != new HashSet<>(numbers).size()) {
@@ -24,13 +28,13 @@ public class Lotto {
         }
 
         for (Integer number : numbers) {
-            if (number < 1 || number > 45) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+            if (number < LOTTO_MIN_NUMBER || number > LOTTO_MAX_NUMBER) {
+                throw new IllegalArgumentException(
+                        String.format("[ERROR] 로또 번호는 %d부터 %d 사이의 숫자여야 합니다.", LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER));
             }
         }
     }
 
-    // TODO: 추가 기능 구현
     public static Lotto generateALotto() {
         return new Lotto(Lotto.generateNumbers());
     }
@@ -40,7 +44,7 @@ public class Lotto {
     }
 
     private static List<Integer> generateNumbers() {
-        return Randoms.pickUniqueNumbersInRange(1, 45, 6);
+        return Randoms.pickUniqueNumbersInRange(LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER, LOTTO_NUMBER_COUNT);
     }
 
     public String lottoNumberString() {

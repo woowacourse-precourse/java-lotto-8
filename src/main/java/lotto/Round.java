@@ -1,5 +1,10 @@
 package lotto;
 
+import static lotto.LottoConstants.LOTTO_MAX_NUMBER;
+import static lotto.LottoConstants.LOTTO_MIN_NUMBER;
+import static lotto.LottoConstants.LOTTO_NUMBER_COUNT;
+import static lotto.LottoConstants.LOTTO_PRICE;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -44,16 +49,17 @@ public class Round {
     }
 
     private void validateWinningNumbers(List<Integer> winningNumbers) {
-        if (winningNumbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+        if (winningNumbers.size() != LOTTO_NUMBER_COUNT) {
+            throw new IllegalArgumentException(String.format("[ERROR] 당첨 번호는 %d개여야 합니다.", LOTTO_NUMBER_COUNT));
         }
         if (winningNumbers.size() != new HashSet<>(winningNumbers).size()) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복될 수 없습니다.");
         }
 
         winningNumbers.forEach(integer -> {
-                    if (integer < 1 || integer > 45) {
-                        throw new IllegalArgumentException("[ERROR] 당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
+                    if (integer < LOTTO_MIN_NUMBER || integer > LOTTO_MAX_NUMBER) {
+                        throw new IllegalArgumentException(
+                                String.format("[ERROR] 당첨 번호는 %d부터 %d 사이의 숫자여야 합니다.", LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER));
                     }
                 }
         );
@@ -63,8 +69,9 @@ public class Round {
         if (this.winningNumbers.contains(bonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
-        if (bonusNumber < 1 || bonusNumber > 45) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        if (bonusNumber < LOTTO_MIN_NUMBER || bonusNumber > LOTTO_MAX_NUMBER) {
+            throw new IllegalArgumentException(
+                    String.format("[ERROR] 보너스 번호는 %d부터 %d 사이의 숫자여야 합니다.", LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER));
         }
     }
 
@@ -106,7 +113,7 @@ public class Round {
         }
 
         private void calculateRateOfReturn(int count) {
-            this.rateOfReturn = (double) sum / (count * 1000) * 100;
+            this.rateOfReturn = (double) sum / (count * LOTTO_PRICE) * 100;
         }
 
         private void checkLottos(List<Lotto> lottos) {

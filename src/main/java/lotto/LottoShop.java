@@ -1,7 +1,11 @@
 package lotto;
 
+import static lotto.LottoConstants.LOTTO_PRICE;
+
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class LottoShop {
     private static LottoShop instance = new LottoShop();
@@ -35,15 +39,19 @@ public class LottoShop {
     }
 
     private int calculateLottoAmount(int purchaseAmount) {
-        return purchaseAmount / 1000;
+        return purchaseAmount / LOTTO_PRICE;
     }
 
     private void validatePurchaseAmount(int purchaseAmount) {
-        if (purchaseAmount < 1000) {
-            throw new IllegalArgumentException("[ERROR] 로또 최소 구입 금액은 1,000원입니다.");
+        if (purchaseAmount < LOTTO_PRICE) {
+            throw new IllegalArgumentException(
+                    String.format("[ERROR] 로또 최소 구입 금액은 %s원입니다.",
+                            NumberFormat.getInstance(Locale.KOREA).format(LOTTO_PRICE)));
         }
-        if (purchaseAmount % 1000 != 0) {
-            throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 1,000원 단위여야 합니다.");
+        if (purchaseAmount % LOTTO_PRICE != 0) {
+            throw new IllegalArgumentException(
+                    String.format("[ERROR] 로또 구입 금액은 %s원 단위여야 합니다.",
+                            NumberFormat.getInstance(Locale.KOREA).format(LOTTO_PRICE)));
         }
     }
 
