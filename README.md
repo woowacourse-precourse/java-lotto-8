@@ -216,6 +216,10 @@ lotto
 
 ```
 
+### 실행 흐름
+
+![](https://velog.velcdn.com/images/dubu1001/post/68457d96-3ded-492e-8b85-3e3ba45ed40a/image.png)
+
 <br>
 
 ## 💥 예외 케이스
