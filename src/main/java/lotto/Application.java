@@ -7,9 +7,6 @@ import lotto.io.OutputView;
 import lotto.service.LottoGameService;
 
 public class Application {
-
-    private LottoGameController gameController;
-
     public static void main(String[] args) {
         LottoGameController controller =
                 new LottoGameController(
