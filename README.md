@@ -129,9 +129,9 @@
 
 ### 테스트
 
-- [ ] JUnit 5와 AssertJ를 이용한 테스트 코드 작성
-- [ ] 기능 목록이 정상 작동하는지 테스트로 검증
-- [ ] UI 로직(System.out, System.in, Scanner)은 테스트에서 제외
+- [x] JUnit 5와 AssertJ를 이용한 테스트 코드 작성
+- [x] 기능 목록이 정상 작동하는지 테스트로 검증
+- [x] UI 로직(System.out, System.in, Scanner)은 테스트에서 제외
 
 #### 단위 테스트
 

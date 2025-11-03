@@ -3,7 +3,6 @@ package lotto.service;
 import lotto.domain.Lotto;
 import lotto.domain.WinningGrade;
 import lotto.domain.WinningResult;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -15,7 +14,7 @@ class WinningServiceTest {
 
     @Test
     void 로또들과_당첨번호를_비교하여_당첨_결과를_계산한다() {
-        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
         int bonusNumber = 7;
         
         List<Lotto> lottos = List.of(
@@ -25,7 +24,7 @@ class WinningServiceTest {
             new Lotto(List.of(1, 2, 3, 4, 5, 7))   // 5개 + 보너스 일치 (2등)
         );
         
-        WinningResult result = winningService.calculateResults(lottos, winningLotto, bonusNumber);
+        WinningResult result = winningService.calculateWinningResult(lottos, winningNumbers, bonusNumber);
         
         assertThat(result.getCount(WinningGrade.FIFTH)).isEqualTo(1);
         assertThat(result.getCount(WinningGrade.FOURTH)).isEqualTo(1);

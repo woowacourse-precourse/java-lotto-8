@@ -68,7 +68,7 @@ class ApplicationTest extends NsTest {
                     run("1000", "1,2,3,4,5,6", "7");
                     assertThat(output()).contains(
                             "3개 일치 (5,000원) - 0개",
-                            "총 수익률은 0.0%입니다."
+                            "총 수익률은 0%입니다."
                     );
                 },
                 List.of(7, 8, 9, 10, 11, 12)
