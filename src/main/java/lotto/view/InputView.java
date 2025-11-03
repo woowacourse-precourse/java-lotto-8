@@ -23,4 +23,7 @@ public class InputView {
         return RetryHandler.retry(() -> InputValidator.parseInteger(Console.readLine()));
     }
 
+    public void readClose() {
+        Console.close();
+    }
 }
