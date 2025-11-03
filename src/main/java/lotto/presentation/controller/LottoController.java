@@ -15,22 +15,27 @@ public class LottoController {
     // 로또 게임 시작
     public void start(){
 
-        // 구입할 금액을 입력
-        PurchaseAmountDTO purchaseAmount = LottoInputView.inputPurchaseAmount();
+        try{
+            // 구입할 금액을 입력
+            PurchaseAmountDTO purchaseAmount = LottoInputView.inputPurchaseAmount();
 
-        // 구입한 금액대로 로또 티켓 구입 및 번호 지정
-        lottoService.purchaseLotto(purchaseAmount);
+            // 구입한 금액대로 로또 티켓 구입 및 번호 지정
+            lottoService.purchaseLotto(purchaseAmount);
 
-        // 구입한 티켓을 반환 및 출력
-        PurchasedLotto purchasedLotto = lottoService.getPurChasedLotto();
-        LottoOutputView.printPurchasedLottos(purchasedLotto);
+            // 구입한 티켓을 반환 및 출력
+            PurchasedLotto purchasedLotto = lottoService.getPurChasedLotto();
+            LottoOutputView.printPurchasedLottos(purchasedLotto);
 
-        // 당첨 번호 및 보너스 번호를 입력
-        LottoNumbersDTO lottoNumbersDTO = LottoInputView.inputLottoNumbers();
+            // 당첨 번호 및 보너스 번호를 입력
+            LottoNumbersDTO lottoNumbersDTO = LottoInputView.inputLottoNumbers();
 
-        // 최종 결과 출력
-        LottoResult lottoResult = lottoService.getLottoResult(lottoNumbersDTO);
-        LottoOutputView.printStatistics(lottoResult);
+            // 최종 결과 출력
+            LottoResult lottoResult = lottoService.getLottoResult(lottoNumbersDTO);
+            LottoOutputView.printStatistics(lottoResult);
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+
     }
 
 
