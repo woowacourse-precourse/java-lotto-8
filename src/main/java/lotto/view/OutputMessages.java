@@ -8,7 +8,7 @@ public enum OutputMessages {
     STATISTICS_HEADER("당첨 통계\n---"),
     RANK_RESULT("%d개 일치 (%,d원) - %d개"),
     SECOND_RESULT("%d개 일치, 보너스 볼 일치 (%,d원) - %d개"),
-    PROFIT_RATE("총 수익률은 %.1f%입니다");
+    PROFIT_RATE("총 수익률은 %.1f%%입니다.");
 
 
     private final String outputMessage;
