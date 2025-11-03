@@ -33,6 +33,7 @@ public class LottoController {
         LottoChecker lottoChecker = new LottoChecker();
         lottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, bonusNumber, lottoResult);
 
+
         outputView.printResult(lottoResult, inputView.getLottoPrice());
 
     }
