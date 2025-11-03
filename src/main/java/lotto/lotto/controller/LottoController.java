@@ -24,10 +24,10 @@ public class LottoController {
         terminal.printPurchaseResult(purchaseResult);
 
         AnswerResponse answer = terminal.readAnswer();
-        printWinningDetails(lottos.winningResults(answer));
+        List<LottoResult> lottoResults = lottos.winningResults(answer);
+        LottoWinningDetails winningDetails = LottoWinningDetails.of(lottoResults);
+        terminal.printWinningResult(winningDetails);
+        terminal.printRateOfReturn(winningDetails.calculateProfit().calculateRateOfReturn(purchaseAmount));
     }
 
-    private void printWinningDetails(List<LottoResult> lottoResults) {
-        terminal.printWinningResult(LottoWinningDetails.of(lottoResults));
-    }
 }

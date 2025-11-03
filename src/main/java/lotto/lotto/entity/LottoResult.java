@@ -30,7 +30,7 @@ public enum LottoResult {
             return "";
         }
 
-        String prizeFormat = String.format(" (%,d원)", this.prize);
+        String prizeFormat = String.format(" (%,d원)", this.prize.longValue());
         String countFormat = String.format("%d개 일치", correctCount);
 
         if (this == SECOND) {

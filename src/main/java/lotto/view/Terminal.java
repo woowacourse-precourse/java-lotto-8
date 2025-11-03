@@ -69,4 +69,8 @@ public class Terminal {
     public void printWinningResult(LottoWinningDetails winningDetails) {
         writer.printMessage(winningDetails.toString());
     }
+
+    public void printRateOfReturn(double rate) {
+        writer.printMessage("총 수익률은 " + rate + "%입니다.");
+    }
 }

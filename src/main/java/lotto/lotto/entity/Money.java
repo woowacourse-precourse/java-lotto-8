@@ -45,6 +45,10 @@ public class Money {
         return rate.doubleValue();
     }
 
+    public long longValue() {
+        return this.number.longValue();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {
