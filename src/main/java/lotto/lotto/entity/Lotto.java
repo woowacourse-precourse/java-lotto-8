@@ -15,7 +15,7 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw LottoException.LOTO_SIZE_IS_NOT_6.makeException();
         }
         if (numbers.size() != numbers.stream().distinct().count()) {
             throw LottoException.DUPLICATE_LOTTO_NUMBERS.makeException();
