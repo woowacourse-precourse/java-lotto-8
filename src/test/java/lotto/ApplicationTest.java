@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import lotto.domain.Constants;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -49,11 +50,39 @@ class ApplicationTest extends NsTest {
     @Test
     void 예외_테스트() {
         assertSimpleTest(() -> {
-            runException("1000j");
+            runException("1000j","-1000","1010","1000");
             assertThat(output()).contains(ERROR_MESSAGE);
         });
     }
 
+    @Test
+    void 예외_테스트_spend() {
+        assertSimpleTest(() -> {
+            runException("1000j", "-1000", "1010", "1000");
+            assertThat(output()).contains(Constants.errorMessage1, Constants.errorMessage2, Constants.errorMessage3,
+                    "1개를 구매했습니다.");
+        });
+    }
+
+    @Test
+    void 예외_테스트_lotto() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6,7", "1,2,3,4,5,5", "-1,2,3,4,5,6","1,2,3,4,5,6","a","6","-7","7");
+
+            assertThat(output()).contains(Constants.errorMessage6, Constants.errorMessage7, Constants.errorMessage8,Constants.errorMessage4,Constants.errorMessage5,
+                    "8개를 구매했습니다.");
+        });
+    }
+
+    @Test
+    void 예외_테스트_bonus() {
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6","a","6","7");
+
+            assertThat(output()).contains(Constants.errorMessage4,Constants.errorMessage5,
+                    "8개를 구매했습니다.");
+        });
+    }
     @Override
     public void runMain() {
         Application.main(new String[]{});
