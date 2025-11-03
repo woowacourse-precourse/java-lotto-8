@@ -23,6 +23,7 @@ public class Application {
     }
 
     static int getAmount() {
+        System.out.println("구입금액을 입력해 주세요.");
         int amount = Parser.parseAmount(Console.readLine());
         LottoValidator.validateAmount(amount);
         return amount;

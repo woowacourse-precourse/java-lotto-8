@@ -11,21 +11,21 @@ public class LottoValidator {
     }
 
     public static void validateNumbers(List<Integer> numbers) {
-        if (LottoConfig.DEFAULT.isValidSize(numbers)) {
+        if (!LottoConfig.DEFAULT.isValidSize(numbers)) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 " + LottoConfig.DEFAULT.getSize() + "개여야 합니다.");
         }
 
-        if (LottoConfig.DEFAULT.isUnique(numbers)) {
+        if (!LottoConfig.DEFAULT.isUnique(numbers)) {
             throw new IllegalArgumentException("[ERROR] 중복된 숫자가 있습니다.");
         }
 
-        if (LottoConfig.DEFAULT.isValidNumber(numbers)) {
+        if (!LottoConfig.DEFAULT.isValidNumber(numbers)) {
             throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
         }
     }
 
     static void validateNumber(int number) {
-        if (LottoConfig.DEFAULT.isValidNumber(number)) {
+        if (!LottoConfig.DEFAULT.isValidNumber(number)) {
             throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
         }
     }
