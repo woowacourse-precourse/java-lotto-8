@@ -17,4 +17,11 @@ public class InputView {
         String input = Console.readLine();
         return InputValidator.validateWinningNumbers(input);
     }
+
+    // [기능 1-3] 보너스번호 입력받고 검증
+    public int readBonusNumber(List<Integer> winningNumbers) {
+        System.out.println("\n보너스 번호를 입력해 주세요.");
+        String input = Console.readLine();
+        return InputValidator.validateBonusNumber(input, winningNumbers);
+    }
 }

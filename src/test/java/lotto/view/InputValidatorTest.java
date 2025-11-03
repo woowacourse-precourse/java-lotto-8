@@ -68,4 +68,39 @@ class InputValidatorTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("비어");
     }
+
+    // [기능 1-3 테스트]
+    @Test
+    void 정상적인_보너스번호_입력() {
+        List<Integer> winning = List.of(1, 2, 3, 4, 5, 6);
+        int bonus = InputValidator.validateBonusNumber("7", winning);
+        assertThat(bonus).isEqualTo(7);
+    }
+
+    @Test
+    void 보너스번호가_숫자가_아니면_예외() {
+        List<Integer> winning = List.of(1, 2, 3, 4, 5, 6);
+        assertThatThrownBy(() -> InputValidator.validateBonusNumber("a", winning))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("숫자");
+    }
+
+    @Test
+    void 보너스번호가_범위를_벗어나면_예외() {
+        List<Integer> winning = List.of(1, 2, 3, 4, 5, 6);
+        assertThatThrownBy(() -> InputValidator.validateBonusNumber("46", winning))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("1부터 45");
+    }
+
+    @Test
+    void 보너스번호가_당첨번호와_중복되면_예외() {
+        List<Integer> winning = List.of(1, 2, 3, 4, 5, 6);
+        assertThatThrownBy(() -> InputValidator.validateBonusNumber("6", winning))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("중복");
+    }
+
+
+
 }
