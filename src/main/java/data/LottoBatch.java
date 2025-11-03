@@ -3,7 +3,6 @@ package data;
 import constants.LottoBatchErrorMessage;
 import constants.LottoSettingConstants;
 import data.strategy.LottoNumberGeneratingStrategy;
-import lotto.Lotto;
 
 import java.util.ArrayList;
 import java.util.Collections;

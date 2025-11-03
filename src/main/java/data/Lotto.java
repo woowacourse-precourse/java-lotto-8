@@ -1,4 +1,4 @@
-package lotto;
+package data;
 
 import constants.LottoErrorMessage;
 import constants.LottoSettingConstants;

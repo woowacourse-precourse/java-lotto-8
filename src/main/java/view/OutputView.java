@@ -1,14 +1,12 @@
 package view;
 
 import constants.LottoSettingConstants;
-import data.LottoBatch;
 import data.LottoResult;
-import lotto.Lotto;
 
 import java.util.*;
 
 public class OutputView {
-    private List<LottoResult> placements = new ArrayList<>(List.of(
+    private final List<LottoResult> placements = new ArrayList<>(List.of(
             LottoResult.FIFTH_PLACE, LottoResult.FOURTH_PLACE, LottoResult.THIRD_PLACE,
             LottoResult.SECOND_PLACE, LottoResult.FIRST_PLACE
     ));

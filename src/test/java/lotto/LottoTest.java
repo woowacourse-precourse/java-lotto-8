@@ -1,6 +1,7 @@
 package lotto;
 
 import constants.LottoErrorMessage;
+import data.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
