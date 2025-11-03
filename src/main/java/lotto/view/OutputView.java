@@ -22,7 +22,7 @@ public class OutputView {
 
     public static void printResult(LottoResult lottoResult) {
         out.println();
-        out.println(lottoResult);
+        out.print(lottoResult);
     }
 
     public static void printRateOfReturn(double rateOfReturn) {
