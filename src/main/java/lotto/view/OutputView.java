@@ -1,31 +1,31 @@
 package lotto.view;
 
+import lotto.domain.Lotto;
+import lotto.domain.Rank;
+import lotto.domain.Result;
+
 import java.util.List;
+import java.util.Map;
 
 public class OutputView {
-    private static final String PURCHASED_MESSAGE = "%d개를 구매했습니다.%n";
 
-    // 구매한 로또 목록 출력
-    public static void printLottos(List<List<Integer>> lottos) {
-        System.out.printf(PURCHASED_MESSAGE, lottos.size());
-        for (List<Integer> lotto : lottos) {
-            System.out.println(lotto);
+    public static void printLottos(List<Lotto> lottos) {
+        System.out.println(lottos.size() + "개를 구매했습니다.");
+        for (Lotto lotto : lottos) {
+            System.out.println(lotto.getNumbers());
         }
     }
 
-    // 당첨 통계 헤더
-    public static void printStatisticsHeader() {
-        System.out.println("\n당첨 통계");
+    public static void printResult(Result result, double profitRate) {
+        System.out.println("당첨 통계");
         System.out.println("---");
-    }
 
-    // 등수별 통계 결과 출력
-    public static void printResult(String result) {
-        System.out.println(result);
-    }
+        Map<Rank, Integer> rankCountMap = result.getRankCountMap();
+        for (Rank rank : Rank.values()) {
+            if (rank == Rank.MISS) continue;
+            System.out.printf("%s - %d개%n", rank.getDescription(), rankCountMap.getOrDefault(rank, 0));
+        }
 
-    // 총 수익률 출력
-    public static void printProfitRate(double rate) {
-        System.out.printf("총 수익률은 %.1f%%입니다.%n", rate);
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", profitRate);
     }
 }
