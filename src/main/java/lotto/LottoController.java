@@ -1,7 +1,6 @@
 package lotto;
 
 import java.util.List;
-import java.util.stream.Collectors;
 import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
 import lotto.domain.Lottos;
@@ -24,7 +23,7 @@ public class LottoController {
     private PurchaseAmount readPurchaseAmount() {
         try {
             outputView.printPurchaseAmountRequest();
-            return PurchaseAmount.from(inputView.readInput());
+            return PurchaseAmount.fromInput(inputView.readInput());
         } catch (IllegalArgumentException e) {
             outputView.printExceptionMessage(e);
             return readPurchaseAmount();
@@ -32,32 +31,38 @@ public class LottoController {
     }
 
     private Lottos purchaseLottos(PurchaseAmount purchaseAmount) {
-        Lottos lottos = Lottos.from(purchaseAmount);
+        Lottos lottos = Lottos.generateRandomLottos(purchaseAmount);
         printPurchasedLotto(lottos);
         return lottos;
     }
 
     private void printPurchasedLotto(Lottos lottos) {
         List<List<Integer>> purchasedLottos = lottos.getLottos().stream()
-                .map(lotto -> lotto.getNumbers().stream()
-                        .map(LottoNumber::getNumber)
-                        .collect(Collectors.toList()))
-                .collect(Collectors.toList());
+                .map(this::lottoNumbers)
+                .toList();
 
         outputView.printPurchasedLottos(purchasedLottos);
+    }
+
+    private List<Integer> lottoNumbers(Lotto lotto) {
+        return lotto.getNumbers().stream()
+                .map(LottoNumber::getNumber)
+                .toList();
     }
 
     private void evaluateLotto(Lottos lottos, PurchaseAmount purchaseAmount) {
         Lotto winningNumber = readWinningNumber();
         WinningCombination winningCombination = generateWinningCombination(winningNumber);
+
         Result result = Result.of(lottos, winningCombination);
+
         printLottoResult(result, purchaseAmount);
     }
 
     private Lotto readWinningNumber() {
         try {
             outputView.printWinningNumbersRequest();
-            return Lotto.from(inputView.readInput());
+            return Lotto.fromInput(inputView.readInput());
         } catch (IllegalArgumentException e) {
             outputView.printExceptionMessage(e);
             return readWinningNumber();
@@ -67,7 +72,7 @@ public class LottoController {
     private WinningCombination generateWinningCombination(Lotto winningNumber) {
         try {
             outputView.printBonusNumberRequest();
-            LottoNumber bonusNumber = LottoNumber.from(inputView.readInput());
+            LottoNumber bonusNumber = LottoNumber.fromInput(inputView.readInput());
             return WinningCombination.of(winningNumber, bonusNumber);
         } catch (IllegalArgumentException e) {
             outputView.printExceptionMessage(e);

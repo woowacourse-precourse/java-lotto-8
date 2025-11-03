@@ -10,27 +10,33 @@ public enum Rank {
     FIFTH(5_000, 3, false),
     MISS(0, 0, false);
 
-    private final int prize;
+    private final long prize;
     private final int matchCount;
     private final boolean bonusMatched;
 
-    Rank(int prize, int matchCount, boolean bonusMatched) {
+    Rank(long prize, int matchCount, boolean bonusMatched) {
         this.prize = prize;
         this.matchCount = matchCount;
         this.bonusMatched = bonusMatched;
     }
 
-    public int getPrize() {
+    public long getPrize() {
         return prize;
     }
 
     public static Rank findRank(int matchCount, boolean bonusMatched) {
-        return Arrays.stream(values()).filter(rank -> {
-            if (matchCount == 5) {
-                return rank.matchCount == matchCount && rank.bonusMatched == bonusMatched;
-            }
-            return rank.matchCount == matchCount;
-        }).findFirst().orElse(MISS);
+        return Arrays.stream(values())
+                .filter(rank -> isMatchingRank(matchCount, bonusMatched, rank))
+                .findFirst()
+                .orElse(MISS);
+    }
+
+    private static boolean isMatchingRank(int matchCount, boolean bonusMatched, Rank rank) {
+        if (matchCount == 5) {
+            return rank.matchCount == matchCount
+                    && rank.bonusMatched == bonusMatched;
+        }
+        return rank.matchCount == matchCount;
     }
 
 }

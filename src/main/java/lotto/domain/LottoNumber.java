@@ -3,10 +3,16 @@ package lotto.domain;
 import java.util.Objects;
 
 public class LottoNumber {
+    private static final String ERROR_INVALID_NUMBER_FORMAT = "숫자만 입력할 수 있습니다.";
+    private static final String ERROR_NUMBER_OUT_OF_RANGE = "숫자는 1부터 45 범위만 가능합니다.";
+
+    private static final int MIN_LOTTO_NUMBER = 1;
+    private static final int MAX_LOTTO_NUMBER = 45;
+
     private final int number;
 
     private LottoNumber(int number) {
-        validate(number);
+        validateRange(number);
         this.number = number;
     }
 
@@ -14,11 +20,12 @@ public class LottoNumber {
         return new LottoNumber(number);
     }
 
-    public static LottoNumber from(String numberInput) {
+    public static LottoNumber fromInput(String numberInput) {
         try {
-            return new LottoNumber(Integer.parseInt(numberInput));
+            int lottoNumber = Integer.parseInt(numberInput);
+            return from(lottoNumber);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자만 입력할 수 있습니다.", e);
+            throw new IllegalArgumentException(ERROR_INVALID_NUMBER_FORMAT, e);
         }
     }
 
@@ -40,9 +47,9 @@ public class LottoNumber {
         return Objects.hashCode(number);
     }
 
-    private void validate(int number) {
-        if (number < 1 || number > 45) {
-            throw new IllegalArgumentException("숫자는 1부터 45 범위만 가능합니다.");
+    private void validateRange(int number) {
+        if (number < MIN_LOTTO_NUMBER || number > MAX_LOTTO_NUMBER) {
+            throw new IllegalArgumentException(ERROR_NUMBER_OUT_OF_RANGE);
         }
     }
 }

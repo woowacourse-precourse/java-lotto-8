@@ -1,6 +1,5 @@
 package lotto.domain;
 
-import java.util.List;
 import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -24,7 +23,7 @@ class LottoTest {
     @Test
     void 팩토리메서드_generate로_인스턴스를_생성한다() {
         // when
-        Lotto lotto = Lotto.generate();
+        Lotto lotto = Lotto.generateRandomLotto();
 
         // then
         assertThat(lotto.getNumbers()).hasSize(6);
@@ -36,7 +35,7 @@ class LottoTest {
         String lottoInput = "1,2,3,4,5,6";
 
         // when
-        Lotto lotto = Lotto.from(lottoInput);
+        Lotto lotto = Lotto.fromInput(lottoInput);
 
         // then
         assertThat(lotto.getNumbers()).hasSize(6);
