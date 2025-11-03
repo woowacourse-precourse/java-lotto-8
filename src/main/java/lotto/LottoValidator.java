@@ -49,4 +49,16 @@ public class LottoValidator {
 
         return numbers;
     }
+
+    public static int validateBonusNumber(String input){
+        try {
+            int number = Integer.parseInt(input);
+            if (number < 1 || number > 45) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다. 다시 시도해주세요.");
+            }
+            return number;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다. 다시 시도해주세요.");
+        }
+    }
 }
