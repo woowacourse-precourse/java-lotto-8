@@ -24,7 +24,10 @@ public class Validator {
 
     // 보너스 번호 검증
     public void validateBonusNumber(String input, Integer[] winningNumbers) {
-
+        isNullOrEmpty(input, "[ERROR] 보너스 번호를 입력해주세요."); // 1. 공백을 입력한 경우
+        Integer bonusNumber = isNumericBonusNumber(input); // 2. 숫자가 아닌 값을 입력한 경우
+        isBonusNumberInWinningNumbers(bonusNumber, winningNumbers); // 3. 보너스 번호가 당첨 번호에 포함된 경우
+        isOutOfRangeBonusNumber(bonusNumber); // 4. 보너스 번호에 1~45 범위 밖의 값이 포함된 경우
     }
 
     // ================== 공통 메서드 [S] ==================
@@ -96,4 +99,31 @@ public class Validator {
         }
     }
     // ================== 당첨 번호 검증 메서드 [E] ==================
+
+    // ================== 보너스 번호 검증 메서드 [S] ==================
+    // 입력 값이 숫자인지 확인
+    private Integer isNumericBonusNumber(String input) {
+        if (!input.matches("\\d+")) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
+        }
+
+        return Integer.parseInt(input);
+    }
+
+    // 보너스 번호가 당첨 번호에 포함된 경우
+    private void isBonusNumberInWinningNumbers(Integer input, Integer[] winningNumbers) {
+        for (Integer number : winningNumbers) {
+            if (number.equals(input)) {
+                throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호에 포함될 수 없습니다.");
+            }
+        }
+    }
+
+    // 보너스 번호가 1~45 범위 밖의 값이 포함된 경우
+    private void isOutOfRangeBonusNumber(Integer input) {
+        if (input < 1 || input > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+    }
+    // ================== 보너스 번호 검증 메서드 [E] ==================
 }
