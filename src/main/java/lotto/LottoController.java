@@ -2,7 +2,9 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class LottoController {
 
@@ -31,5 +33,29 @@ public class LottoController {
 
     public int bonusNumber(int bonus) {
         return bonus;
+    }
+
+    public List<Integer> statisticsOnWinnings(List<Lotto> lottos, Lotto winningLotto, int bonus) {
+        Map<Rank, Integer> statistics = new EnumMap<>(Rank.class);
+        for (Rank rank : Rank.values()) {
+            statistics.put(rank, 0);
+        }
+
+        for (Lotto lotto : lottos) {
+            long matchCount = lotto.getNumbers().stream()
+                    .filter(winningLotto.getNumbers()::contains)
+                    .count();
+            boolean bonusMatch = lotto.getNumbers().contains(bonus);
+
+            Rank rank = Rank.valueOf((int) matchCount, bonusMatch);
+            statistics.put(rank, statistics.get(rank) + 1);
+        }
+        List<Integer> result = new ArrayList<>();
+        result.add(statistics.get(Rank.THREE_MATCH));
+        result.add(statistics.get(Rank.FOUR_MATCH));
+        result.add(statistics.get(Rank.FIVE_MATCH));
+        result.add(statistics.get(Rank.FIVE_MATCH_BONUS));
+        result.add(statistics.get(Rank.SIX_MATCH));
+        return result;
     }
 }
