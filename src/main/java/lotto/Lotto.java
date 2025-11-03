@@ -19,4 +19,12 @@ public class Lotto {
     public String printNumbers(){
         return numbers.toString();
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
 }

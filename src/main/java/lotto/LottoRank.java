@@ -26,4 +26,20 @@ public enum LottoRank {
     public int getPrize() {
         return prize;
     }
+
+    public static LottoRank from(int matchCount, boolean bonusMatched) {
+        for (LottoRank rank : LottoRank.values()) {
+            if (rank.matchCount == matchCount && rank.bonusMatched == bonusMatched) {
+                return rank;
+            }
+        }
+
+        if (matchCount < 3) {
+            return null;
+        }
+        if (matchCount == 5 && !bonusMatched) {
+            return THIRD;
+        }
+        return null;
+    }
 }
