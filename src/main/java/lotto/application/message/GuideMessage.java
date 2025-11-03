@@ -8,7 +8,7 @@ public enum GuideMessage implements BaseMessage{
     INPUT_BONUS_NUMBERS("보너스 번호를 입력해주세요."),
 
     // Lotto 도메인 관련 메시지
-    PURCHASE_TICKET_AMOUNT("개를 구매했습니다");
+    PURCHASE_TICKET_AMOUNT("개를 구매했습니다.");
 
 
 

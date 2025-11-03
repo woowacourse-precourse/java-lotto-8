@@ -29,7 +29,7 @@ public class LottoOutputView {
         printRank(result, RankRule.SECOND, "5개 일치, 보너스 볼 일치", true);
         printRank(result, RankRule.FIRST, "6개 일치", false);
 
-        System.out.printf("총 수익률은 %.2f%%입니다.%n", result.getProfitRate());
+        System.out.printf("총 수익률은 %s%%입니다.%n", result.getProfitRate());
     }
 
     private static void printRank(LottoResult result, RankRule rank, String label, boolean hasBonus) {

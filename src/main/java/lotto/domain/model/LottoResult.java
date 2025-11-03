@@ -10,11 +10,11 @@ public class LottoResult {
     private final Map<Long, Integer> rankCounts;
 
     // 이익률
-    private final double profitRate;
+    private final String profitRate;
 
     private long ticketCount;
 
-    public double getProfitRate() {
+    public String getProfitRate() {
         return profitRate;
     }
 
@@ -35,8 +35,7 @@ public class LottoResult {
         return result;
     }
 
-    private double calculateProfitRate(List<RankCount> rankCounts, long ticketCount) {
-
+    private String calculateProfitRate(List<RankCount> rankCounts, long ticketCount) {
         long purchaseAmount = ticketCount * 1000;
 
         long totalPrize = 0;
@@ -46,7 +45,16 @@ public class LottoResult {
 
         double rawRate = ((double) totalPrize / purchaseAmount) * 100.0;
 
-        return Math.round(rawRate * 100.0) / 100.0;
+        // 반올림 (둘째 자리까지)
+        double roundedRate = Math.round(rawRate * 100.0) / 100.0;
+
+        // 출력 형식: 소수점 한자리면 1자리만, 아니면 2자리까지
+        if (roundedRate * 10 % 1 == 0) {
+            return String.format("%.1f", roundedRate);  // 예: 62.5
+        } else {
+            return String.format("%.2f", roundedRate);  // 예: 62.53
+        }
     }
+
 
 }
