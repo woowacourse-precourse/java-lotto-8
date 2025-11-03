@@ -43,7 +43,7 @@ public class WinningLotto {
         List<Integer> userNumbers = userLotto.getNumbers();
         List<Integer> winningNumbers = winningLotto.getNumbers();
 
-        int matchCount = 0;
+        int matchCount = LottoConstants.ZERO_INT;
         for (int winningNumber : winningNumbers) {
             if (userNumbers.contains(winningNumber)) {
                 matchCount++;

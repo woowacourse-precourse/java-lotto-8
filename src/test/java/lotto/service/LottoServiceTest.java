@@ -63,7 +63,7 @@ class LottoServiceTest {
 
         long totalPurchaseAmount = 3 * LottoConstants.LOTTO_PRICE; // 3000
         long expectedPrize = Rank.THIRD.getPrize() + Rank.FIFTH.getPrize(); // 1,505,000
-        double rawRate = (double) expectedPrize / totalPurchaseAmount * 100; // 501.66...
+        double rawRate = (double) expectedPrize / totalPurchaseAmount * LottoConstants.PERCENTAGE_MULTIPLIER; // 501.66...
 
         LottoResult result = lottoService.calculateResult(lottos, winningNumbers, bonusNumber);
 

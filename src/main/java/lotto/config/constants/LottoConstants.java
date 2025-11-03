@@ -9,7 +9,9 @@ public final class LottoConstants {
     public static final int COUNT_OF_NUMBERS = 6;
 
     public static final int LOTTO_PRICE = 1000;
-    public static final int ZERO = 0;
+    public static final int ZERO_INT = 0;
+    public static final long ZERO_LONG = 0L;
+    public static final double ZERO_DOUBLE = 0.0d;
 
     public static final int PERCENTAGE_MULTIPLIER = 100;
 

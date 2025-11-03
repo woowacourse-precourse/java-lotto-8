@@ -26,13 +26,13 @@ public class LottoService {
     }
 
     private void validateAmountIsPositive(int purchaseAmount) {
-        if (purchaseAmount <= 0) {
+        if (purchaseAmount <= LottoConstants.ZERO_INT) {
             throw new IllegalArgumentException(ErrorMessage.ERROR_PREFIX + ErrorMessage.ERROR_PURCHASE_AMOUNT_POSITIVE);
         }
     }
 
     private void validateAmountIsDivisibleByPrice(int purchaseAmount) {
-        if (purchaseAmount % LottoConstants.LOTTO_PRICE != 0) {
+        if (purchaseAmount % LottoConstants.LOTTO_PRICE != LottoConstants.ZERO_INT) {
             throw new IllegalArgumentException(ErrorMessage.ERROR_PREFIX + ErrorMessage.ERROR_PURCHASE_AMOUNT_UNIT);
         }
     }
@@ -40,7 +40,7 @@ public class LottoService {
     private List<Lotto> issueLottos(int count) {
         List<Lotto> purchasedLottos = new java.util.ArrayList<>();
         for (int i = 0; i < count; i++) {
-            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(LottoConstants.MIN_NUMBER, LottoConstants.MAX_NUMBER, LottoConstants.COUNT_OF_NUMBERS);
             Lotto lotto = new Lotto(numbers);
             purchasedLottos.add(lotto);
         }

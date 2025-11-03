@@ -22,7 +22,7 @@ public class LottoResult {
     private Map<Rank, Long> calculateWinningCounts(Lottos lottos, WinningLotto winningLotto) {
         Map<Rank, Long> counts = new EnumMap<>(Rank.class);
         for (Rank rank : Rank.values()) {
-            counts.put(rank, 0L);
+            counts.put(rank, LottoConstants.ZERO_LONG);
         }
 
         for (Lotto userLotto : lottos.getLottos()) {
@@ -37,16 +37,16 @@ public class LottoResult {
         long totalPrize = calculateTotalPrize();
         long totalPurchaseAmount = (long) lottos.getCount() * LottoConstants.LOTTO_PRICE;
 
-        if (totalPurchaseAmount == 0) {
-            return 0.0;
+        if (totalPurchaseAmount == LottoConstants.ZERO_INT) {
+            return LottoConstants.ZERO_DOUBLE;
         }
 
-        double rawRate = (double) totalPrize / totalPurchaseAmount * 100;
+        double rawRate = (double) totalPrize / totalPurchaseAmount * LottoConstants.PERCENTAGE_MULTIPLIER;
         return rawRate;
     }
 
     private long calculateTotalPrize() {
-        long totalPrize = 0;
+        long totalPrize = LottoConstants.ZERO_INT;
         for (Map.Entry<Rank, Long> entry : winningCounts.entrySet()) {
             Rank rank = entry.getKey();
             long count = entry.getValue();
