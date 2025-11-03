@@ -43,6 +43,7 @@ public class InputValidator {
         }
         boolean[] seen = new boolean[46]; // 1~45
         for (String num : numbers) {
+            if(!isNumber(num)) return false;
             int n = Integer.parseInt(num.trim());
             if (n < 1 || n > 45) {
                 printError("로또 번호는 1부터 45 사이의 숫자여야 합니다.");
@@ -75,6 +76,16 @@ public class InputValidator {
             return false;
         }
 
+        return true;
+    }
+
+    private boolean isNumber(String number){
+        try{
+            Integer.parseInt(number.trim());
+        }catch (Exception e){
+            printError("숫자만 입력 가능합니다.");
+            return false;
+        }
         return true;
     }
 

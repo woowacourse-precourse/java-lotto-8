@@ -19,10 +19,11 @@ public class InputView {
         String inputMoney;
         do {
             ViewEnum.INPUT_MONEY_MSG.print();
-            inputMoney = Console.readLine();
+            inputMoney = Console.readLine().trim();
         }while(!inputValidator.valMoney(inputMoney));
         return Integer.parseInt(inputMoney);
     }
+
     public Lotto collectLotto(){
         String inputNumbers;
         do {
@@ -36,7 +37,7 @@ public class InputView {
         String bonus;
         do {
             ViewEnum.INPUT_BONUS_NUMBER_MSG.print();
-            bonus = Console.readLine();
+            bonus = Console.readLine().trim();
         }while(!inputValidator.valBonus(bonus));
         return Integer.parseInt(bonus);
     }
