@@ -30,6 +30,6 @@ public class OutputView {
     }
 
     public void printProfitRate(double profitRate) {
-        System.out.println(String.format(ViewMessages.PROFIT_RATE_MESSAGE.get()));
+        System.out.println(String.format(ViewMessages.PROFIT_RATE_MESSAGE.get(),profitRate));
     }
 }
