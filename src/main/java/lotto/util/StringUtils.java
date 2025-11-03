@@ -25,7 +25,7 @@ public class StringUtils {
         List<Integer> numbers = new ArrayList<Integer>();
         for (String value : values) {
             int number = toInt(value);
-            //범위 검증
+            ValidationUtils.validateNumberRange(number);
             if(numbers.contains(number)) {
                 throw new IllegalArgumentException(FORMAT_ERROR);
             }
