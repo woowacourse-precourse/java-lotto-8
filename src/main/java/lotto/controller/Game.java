@@ -39,6 +39,10 @@ public class Game {
         output.requestWinningNumber();
         String inputWinningNumber = input.consoleInput();
         List<Integer> winningNumber = validator.winningNumber(inputWinningNumber);
+
+        output.requestBonusNumber();
+        String inputBonusNumber = input.consoleInput();
+        int bonusNumber = validator.bonusNumber(winningNumber, inputBonusNumber);
     }
 
     private int savePurchaseAmount() {

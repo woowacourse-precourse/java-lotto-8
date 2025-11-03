@@ -29,6 +29,21 @@ public class Validator {
         return digit;
     }
 
+
+    public int bonusNumber(List<Integer> winningNumber, String inputBonusNumber) {
+        int bonusNumber = isDigit(inputBonusNumber);
+        isContainsNumber(winningNumber, bonusNumber);
+        isOverRange(bonusNumber);
+
+        return bonusNumber;
+    }
+
+    private void isContainsNumber(List<Integer> winningNumber, int bonusNumber) {
+        if (winningNumber.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복 될 수 없습니다.");
+        }
+    }
+
     private void isOverRange(int number) {
         if (number < 1 || number > 45) {
             throw new IllegalArgumentException("[ERROR] 1 ~ 45 사이 숫자만 입력 가능합니다.");
