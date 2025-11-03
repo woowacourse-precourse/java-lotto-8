@@ -1,12 +1,13 @@
 package lotto.controller;
 
+import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoValidator;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
 public class LottoController {
-    private Lotto lotto;
+    private List<Lotto> lottos;
     private final LottoValidator validator;
     private final InputView inputView;
     private final OutputView outputView;
@@ -24,5 +25,7 @@ public class LottoController {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
+
+
     }
 }

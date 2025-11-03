@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import java.util.List;
+
 public class LottoValidator {
 
     public void isRightPurchaseAmount(String s) {
@@ -16,6 +18,12 @@ public class LottoValidator {
         }
         if (amount % 1000 != 0) {
             throw new IllegalArgumentException("1000원 단위의 금액을 입력하세요.");
+        }
+    }
+
+    public void validate(Lotto lotto) {
+        if (lotto.getNumbers().size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
 }

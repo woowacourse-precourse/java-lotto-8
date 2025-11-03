@@ -2,6 +2,7 @@ package lotto.view;
 
 public class OutputView {
     public void displayPurchaseDetails() {
+
     }
 
     public void displayWinningStatistics() {
