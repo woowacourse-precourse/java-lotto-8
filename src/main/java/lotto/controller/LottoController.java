@@ -45,8 +45,12 @@ public class LottoController {
     private void printRevenue(Money purchaseMoney, LottoResultCount results) {
         BigDecimal initMoney = purchaseMoney.toBigDecimal();
         BigDecimal totalPrize = results.getTotalPrize();
-        outputView.printRevenue(
-                totalPrize.divide(initMoney, BIG_DECIMAL_SCALE, RoundingMode.HALF_UP).multiply(PERCENT_DECIMAL));
+        BigDecimal revenue = totalPrize
+                .divide(initMoney, 4, RoundingMode.HALF_UP)
+                .multiply(PERCENT_DECIMAL)
+                .setScale(1, RoundingMode.HALF_UP);
+        outputView.printRevenue(revenue);
+
     }
 
     private void printResult(LottoResultCount results) {
