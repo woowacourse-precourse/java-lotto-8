@@ -106,7 +106,7 @@ public class Application {
                 }
                 return lottoNumbers;
             } catch (NumberFormatException e) {
-                System.out.println("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+                System.out.println("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
@@ -127,6 +127,8 @@ public class Application {
                     throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
                 }
                 return bonusNumber;
+            } catch (NumberFormatException e) {
+                System.out.println("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
