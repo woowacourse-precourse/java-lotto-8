@@ -9,26 +9,40 @@ import java.util.Set;
 public class WinningNumbers {
     private static final String ERROR_PREFIX = "[ERROR]";
 
-    private final Set<Integer> main;
+    // 인스턴스 변수
+    private final Set<Integer> main; // 당첨 6개
+    private final int bonus;         // 보너스 1개
 
-    public WinningNumbers(List<Integer> main) {
+    // 생성자
+    public WinningNumbers(List<Integer> main, int bonus) {
         validateMain(main);
+        validateBonus(main, bonus);
         this.main = new HashSet<>(main);
+        this.bonus = bonus;
+    }
+
+    // 메서드
+    public Set<Integer> numbers() {
+        return Set.copyOf(main);
+    }
+
+    public int bonus() {
+        return bonus;
     }
 
     private void validateMain(List<Integer> numbers) {
-        if (numbers == null || numbers.size() != Lotto.LOTTO_SIZE) {
-            throw new IllegalArgumentException(ERROR_PREFIX + " 당첨 번호는 6개여야 합니다.");
+        if (numbers == null || numbers.size() != LottoRule.LOTTO_SIZE) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
         }
-        // Lotto를 통해 범위(1~45)/중복 검증을 재사용
-        new Lotto(numbers);
+        new Lotto(numbers); // 여기는 개수만 검증됨
     }
 
-    public boolean contains(int number) {
-        return main.contains(number);
-    }
-
-    public Set<Integer> numbers() {
-        return Set.copyOf(main);
+    private void validateBonus(List<Integer> main, int bonus) {
+        if (bonus < LottoRule.MIN_NUMBER || bonus > LottoRule.MAX_NUMBER) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+        if (main.contains(bonus)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
     }
 }
