@@ -14,7 +14,7 @@ public class LottoPrinter {
     private static final String PURCHASE_RESULT_SUFFIX = "개를 구매했습니다.";
     private static final String STATISTICS_HEADER = "\n당첨 통계";
     private static final String STATISTICS_DIVIDER = "---";
-    private static final String PROFIT_RATE_FORMAT = "총 수익률은 %.1f%%입니다.";
+    private static final String PROFIT_RATE_FORMAT = "총 수익률은 %.1f%%입니다.%n";
     private static final String UNIT_COUNT = "개";
     private static final String DELIMITER_MATCH = " - ";
     private static final int DEFAULT_MATCH_COUNT = 0;
@@ -53,6 +53,6 @@ public class LottoPrinter {
     }
 
     public static void printProfitRate(double profitRate) {
-        System.out.println(String.format(PROFIT_RATE_FORMAT, profitRate));
+        System.out.printf(PROFIT_RATE_FORMAT, profitRate);
     }
 }
