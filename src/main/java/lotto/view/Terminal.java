@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import lotto.common.exception.LottoException;
 import lotto.lotto.entity.LottoPurchaseResult;
+import lotto.lotto.entity.LottoWinningDetails;
 import lotto.lotto.response.AnswerResponse;
 import lotto.view.io.Reader;
 import lotto.view.io.Writer;
@@ -63,5 +64,9 @@ public class Terminal {
             return bonus;
         });
         return new AnswerResponse(winningNumber, bonusNumber);
+    }
+
+    public void printWinningResult(LottoWinningDetails winningDetails) {
+        writer.printMessage(winningDetails.toString());
     }
 }

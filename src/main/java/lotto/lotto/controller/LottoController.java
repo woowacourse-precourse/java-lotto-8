@@ -1,6 +1,9 @@
 package lotto.lotto.controller;
 
+import java.util.List;
 import lotto.lotto.entity.LottoPurchaseResult;
+import lotto.lotto.entity.LottoResult;
+import lotto.lotto.entity.LottoWinningDetails;
 import lotto.lotto.entity.Lottos;
 import lotto.lotto.entity.Money;
 import lotto.lotto.response.AnswerResponse;
@@ -16,10 +19,15 @@ public class LottoController {
 
     public void run() {
         Money purchaseAmount = Money.of(terminal.readPurchaseAmount());
-        LottoPurchaseResult purchaseResult = Lottos.purchase(purchaseAmount, new RandomNumberGenerator())
-                .purchaseResult();
+        Lottos lottos = Lottos.purchase(purchaseAmount, new RandomNumberGenerator());
+        LottoPurchaseResult purchaseResult = lottos.purchaseResult();
         terminal.printPurchaseResult(purchaseResult);
 
         AnswerResponse answer = terminal.readAnswer();
+        printWinningDetails(lottos.winningResults(answer));
+    }
+
+    private void printWinningDetails(List<LottoResult> lottoResults) {
+        terminal.printWinningResult(LottoWinningDetails.of(lottoResults));
     }
 }
