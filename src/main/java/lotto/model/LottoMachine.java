@@ -19,7 +19,8 @@ public class LottoMachine {
 
     //로또 생성
     private Lotto creationLotto() {
-        return new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6));
+        List<Integer> numbers = new ArrayList<>(Randoms.pickUniqueNumbersInRange(1, 45, 6));
+        return new Lotto(numbers);
     }
 
     //로또 발행

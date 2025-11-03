@@ -13,7 +13,7 @@ public class OutputView {
         List<Lotto> lotto = lottos.getLottos();
 
         System.out.println();
-        System.out.println(lotto.size() + "개를 구매했습니다");
+        System.out.println(lotto.size() + "개를 구매했습니다.");
         for (int i = 0; i < lotto.size(); i++) {
             System.out.println(lotto.get(i));
         }
@@ -36,6 +36,6 @@ public class OutputView {
         System.out.println("5개 일치 (1,500,000원) - " + third + "개");
         System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + second + "개");
         System.out.println("6개 일치 (2,000,000,000원) - " + first + "개");
-        System.out.print("총 수익률은 " + String.format("%.1f", winResult.winRate()) + "%입니다");
+        System.out.print("총 수익률은 " + String.format("%.1f", winResult.winRate()) + "%입니다.");
     }
 }

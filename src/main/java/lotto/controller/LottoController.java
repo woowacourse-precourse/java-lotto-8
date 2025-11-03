@@ -24,14 +24,13 @@ public class LottoController {
 
     //구입금액 예외 및 재시작
     private Amount setAmount() {
-        try {
-            int inputAmount = inputView.inputAmount();
-
-            return new Amount(inputAmount);
-        } catch (IllegalArgumentException e) {
-            System.out.println("[ERROR] " + e.getMessage());
-
-            return setAmount();
+        while (true) {
+            try {
+                int inputAmount = inputView.inputAmount();
+                return new Amount(inputAmount);
+            } catch (IllegalArgumentException e) {
+                System.out.println("[ERROR] " + e.getMessage());
+            }
         }
     }
 
