@@ -27,11 +27,11 @@ class LottosTest {
         // when
         lottos.judgeAll(winningLotto);
 
-        assertThat(LottoPrize.FIRST_PRIZE.getCount()).isEqualTo(1);
-        assertThat(LottoPrize.SECOND_PRIZE.getCount()).isEqualTo(1);
-        assertThat(LottoPrize.THIRD_PRIZE.getCount()).isEqualTo(1);
-        assertThat(LottoPrize.FOURTH_PRIZE.getCount()).isEqualTo(0);
-        assertThat(LottoPrize.FIFTH_PRIZE.getCount()).isEqualTo(0);
-        assertThat(LottoPrize.NONE.getCount()).isEqualTo(1);
+        assertThat(LottoPrize.FIRST_PRIZE.getWinningCount()).isEqualTo(1);
+        assertThat(LottoPrize.SECOND_PRIZE.getWinningCount()).isEqualTo(1);
+        assertThat(LottoPrize.THIRD_PRIZE.getWinningCount()).isEqualTo(1);
+        assertThat(LottoPrize.FOURTH_PRIZE.getWinningCount()).isEqualTo(0);
+        assertThat(LottoPrize.FIFTH_PRIZE.getWinningCount()).isEqualTo(0);
+        assertThat(LottoPrize.NONE.getWinningCount()).isEqualTo(1);
     }
 }

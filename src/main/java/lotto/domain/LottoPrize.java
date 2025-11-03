@@ -12,16 +12,16 @@ public enum LottoPrize {
     FIFTH_PRIZE(3, false, 5_000),
     NONE(0, false, 0);
 
-    private final int correctCount;
+    private final int requiredMatchCount;
     private final boolean needBonus;
-    private final int reward;
-    private int count;
+    private final long reward;
+    private int winningCount;
 
-    LottoPrize(int correctCount, boolean needBonus, int reward) {
-        this.correctCount = correctCount;
+    LottoPrize(int requiredMatchCount, boolean needBonus, int reward) {
+        this.requiredMatchCount = requiredMatchCount;
         this.needBonus = needBonus;
         this.reward = reward;
-        this.count = 0;
+        this.winningCount = 0;
     }
 
     /**
@@ -32,17 +32,21 @@ public enum LottoPrize {
      */
     public static LottoPrize getPrize(int correct, boolean isBonus) {
         return Arrays.stream(values())
-                .filter(p -> p.correctCount == correct)     // 맞춘 개수가 동일한 경우만 통과
+                .filter(p -> p.requiredMatchCount == correct)     // 맞춘 개수가 동일한 경우만 통과
                 .filter(p -> !(p.needBonus && !isBonus))    // needBonus면 isBonus가 true여야 통과
-                .max(Comparator.comparingInt((LottoPrize p) -> p.reward))
+                .max(Comparator.comparingLong((LottoPrize p) -> p.reward))
                 .orElse(NONE);
     }
 
-    public void countUp() {
-        this.count++;
+    public LottoPrizeResult result() {
+        return new LottoPrizeResult(requiredMatchCount, needBonus, reward, winningCount);
     }
 
-    public int getCount() {
-        return count;
+    public void countUp() {
+        this.winningCount++;
+    }
+
+    public int getWinningCount() {
+        return winningCount;
     }
 }

@@ -37,5 +37,7 @@ public class LottoController {
         WinningLotto winningLotto = new WinningLotto(lotto, bonusNumber);
 
         purchasedLottos.judgeAll(winningLotto);
+
+        outputView.printWinningResult();
     }
 }
