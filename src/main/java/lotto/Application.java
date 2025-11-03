@@ -9,7 +9,8 @@ import java.util.List;
 public class Application {
     int lottoCount;
     List<List<Integer>> lottoList = new ArrayList<>();
-    
+    List<Integer> correctNumsList = new ArrayList<>();
+
     public static void main(String[] args) {
         // TODO: 프로그램 구현
     }
@@ -36,4 +37,15 @@ public class Application {
             System.out.println(lottoList.get(i));
         }
     }
+
+    public void answerNumbers() {
+        System.out.println("당첨 번호를 입력해주세요.");
+        String correctNums = Console.readLine();
+
+        String[] tokens = correctNums.split(",");
+
+        for (String token : tokens) {
+            correctNumsList.add(Integer.parseInt(token));
+        }
+}
 }
