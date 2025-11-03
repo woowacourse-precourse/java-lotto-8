@@ -44,7 +44,7 @@ public class Terminal {
     }
 
     private String makeErrorMessage(IllegalArgumentException e) {
-        return "[Error] " + e.getMessage();
+        return "[ERROR] " + e.getMessage();
     }
 
     public void printPurchaseResult(LottoPurchaseResult purchaseResult) {
