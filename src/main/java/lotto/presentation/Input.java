@@ -30,7 +30,7 @@ public class Input {
     }
 
     public static WinningNumbers inputWinningNumbers() {
-        System.out.println("당첨 번호를 입력해 주세요.");
+        System.out.println("\n당첨 번호를 입력해 주세요.");
         try {
             String[] inputs = Console.readLine().split(",");
 
@@ -52,7 +52,7 @@ public class Input {
                     .boxed()
                     .toList();
 
-            System.out.println("보너스 번호를 입력해 주세요.");
+            System.out.println("\n보너스 번호를 입력해 주세요.");
             int bonusNumber = Integer.parseInt(Console.readLine().trim());
 
             return new WinningNumbers(new Lotto(numbers), bonusNumber);

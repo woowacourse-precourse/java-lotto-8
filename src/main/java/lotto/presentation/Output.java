@@ -8,7 +8,7 @@ import lotto.domain.Rank;
 public class Output {
 
     public static void printLottos(List<Lotto> lottos) {
-        System.out.println(lottos.size() + "개를 구매했습니다.");
+        System.out.println("\n" + lottos.size() + "개를 구매했습니다.");
         for (Lotto lotto : lottos) {
             System.out.println(lotto.getNumbers());
         }
@@ -20,7 +20,7 @@ public class Output {
                 .sum();
         long totalSpent = results.values().stream().mapToLong(count -> count * 1000).sum();
 
-        System.out.println("당첨 통계");
+        System.out.println("\n당첨 통계");
         System.out.println("---------");
         System.out.println("3개 일치 (5,000원) - " + results.get(Rank.FIFTH) + "개");
         System.out.println("4개 일치 (50,000원) - " + results.get(Rank.FOURTH) + "개");
