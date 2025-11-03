@@ -31,21 +31,35 @@ public class Validator {
 
     public static List<Integer> validateLottoNums(String input) {
         List<Integer> lottoNums = new ArrayList<Integer>();
+        String[] splitInput = splitString(input);
+
+        for (String s : splitInput) {
+            lottoNums.add(parseString(s));
+        }
+
+        return lottoNums;
+    }
+
+    private static String[] splitString(String input) {
         String[] splitInput = input.split(",");
 
         if (splitInput.length != LOTTO.LOTTO_AMOUNT.getValue()) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
 
-        try {
-            for (String s : splitInput) {
-                lottoNums.add(Integer.parseInt(s));
-            }
+        return splitInput;
+    }
+
+    public static int parseString(String s) {
+        int num;
+        try{
+            num = Integer.parseInt(s);
+            validateNumberRange(num);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 올바른 숫자 포맷이어야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 올바른 숫자형식을 입력하세요.");
         }
 
-        return lottoNums;
+        return num;
     }
 
     private static void validateNumberRange(int num) {
