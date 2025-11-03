@@ -1,10 +1,11 @@
-package lotto;
+package lotto.model.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -21,5 +22,19 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    void 로또_번호가_저장될_때_오름차순으로_정렬된다() {
+        List<Integer> inputNumbers = List.of(45, 12, 3, 22, 7, 33);
+
+        Lotto lotto = new Lotto(inputNumbers);
+
+        List<Integer> expected = List.of(3, 7, 12, 22, 33, 45);
+        assertThat(expected).isEqualTo(lotto.getNumbers());
+    }
+
+    @Test
+    void 로또_번호가_1과_45_사이가_아니면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Lotto(List.of(-1, 0, 46, 47, 48, 48)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
