@@ -119,6 +119,7 @@ public class Application {
         for (int i = 0; i < rankCount.length; i++) {
             total += rankCount[i] * LottoConfig.DEFAULT.getWinnings()[i];
         }
-        System.out.println("총 수익률은 " + Math.round(total / amount * 100) + "%입니다.");
+        double rate = total / amount * 100;
+        System.out.println("총 수익률은 " + (Math.round(rate * 10) / 10.0) + "%입니다.");
     }
 }
