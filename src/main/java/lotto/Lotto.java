@@ -1,18 +1,29 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.HashSet;
 import java.util.List;
+import lotto.validator.BusinessLogicValueValidator;
 
 public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        validate(numbers);
+        BusinessLogicValueValidator.validate(numbers);
         this.numbers = numbers;
     }
 
-    private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    public static Lotto issue() {
+        while (true) {
+            try {
+                return new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6));
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 
