@@ -1,8 +1,12 @@
 package lotto.controller;
 
+import java.util.List;
+import lotto.domain.Lotto;
+import lotto.domain.LottoBall;
 import lotto.domain.LottoPurchaseAmount;
 import lotto.domain.LottoTicket;
 import lotto.util.LottoAgency;
+import lotto.util.LottoNumbersSplitter;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -28,6 +32,8 @@ public class LottoController {
 
         LottoTicket autoTicket = lottoAgency.createAutoTicket(lottoPurchaseAmount);
         outputView.printLottoTicket(autoTicket);
+
+        Lotto lotto = createLotto();
     }
 
     private LottoPurchaseAmount readPurchaseAmount() {
@@ -36,6 +42,19 @@ public class LottoController {
         } catch (IllegalArgumentException e) {
             outputView.printException(e);
             return readPurchaseAmount();
+        }
+    }
+
+    private Lotto createLotto() {
+        List<String> strings = LottoNumbersSplitter.splitLottoNumber(inputView.inputWiningLottoNumbers());
+
+        try {
+            return Lotto.ofBalls(strings.stream()
+                    .map(LottoBall::parse)
+                    .toList());
+        } catch (IllegalArgumentException e) {
+            outputView.printException(e);
+            return createLotto();
         }
     }
 }
