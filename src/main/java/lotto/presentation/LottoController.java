@@ -1,18 +1,24 @@
 package lotto.presentation;
 
+import lotto.domain.Lotto;
 import lotto.domain.dto.PurchaseAmountDto;
 import lotto.io.InputReader;
 import lotto.io.OutputWriter;
+import lotto.service.LottoService;
 import lotto.util.LottoConstant;
+
+import java.util.List;
 
 public class LottoController {
 
     private final InputReader inputReader;
     private final OutputWriter outputWriter;
+    private final LottoService lottoService;
 
     public LottoController() {
         this.inputReader = new InputReader();
         this.outputWriter = new OutputWriter();
+        this.lottoService = new LottoService();
     }
 
     public void run() {
@@ -22,6 +28,9 @@ public class LottoController {
 
         displayPurchasedLottoCount(purchaseAmount.getCount());
 
+        List<Lotto> lottos = lottoService.generateLottos(purchaseAmount.getCount());
+
+        displayLottos(lottos);
     }
 
     private PurchaseAmountDto getPurchaseAmount() {
@@ -35,6 +44,12 @@ public class LottoController {
 
     private void displayPurchasedLottoCount(int count) {
         outputWriter.printMessage(LottoConstant.MESSAGE_PURCHASE_RESULT, count);
+    }
+
+    private void displayLottos(List<Lotto> lottos) {
+        for (Lotto lotto : lottos) {
+            outputWriter.printLottoNumbers(lotto.getNumbers());
+        }
     }
 
 }
