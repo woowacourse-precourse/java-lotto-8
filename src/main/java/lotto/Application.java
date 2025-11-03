@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
@@ -9,6 +10,9 @@ public class Application {
 
         int ticketCount = purchaseAmount / 1000;
         System.out.println(ticketCount + "개를 구매했습니다.");
+
+        List<Lotto> lottos = LottoMachine.generateLottos(ticketCount);
+        lottos.forEach(System.out::println);
     }
 
     private static int readPurchaseAmount() {
@@ -24,4 +28,6 @@ public class Application {
             throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.");
         }
     }
+
+
 }
