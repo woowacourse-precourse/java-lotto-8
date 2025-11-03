@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import lotto.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -45,5 +46,59 @@ class WinningLottoTest {
         // when & then
         assertThatThrownBy(() -> new WinningLotto(mainNumbers, bonusNumber))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("주어진 로또와 비교하여 1등 결과를 반환한다.")
+    @Test
+    void calculateRank_firstPlace() {
+        // given
+        WinningLotto winningLotto = new WinningLotto("1,2,3,4,5,6", "7");
+        Lotto userLotto = new Lotto(java.util.List.of(1, 2, 3, 4, 5, 6));
+
+        // when
+        Rank rank = winningLotto.calculateRank(userLotto);
+
+        // then
+        org.assertj.core.api.Assertions.assertThat(rank).isEqualTo(Rank.FIRST);
+    }
+
+    @DisplayName("주어진 로또와 비교하여 2등 결과를 반환한다.")
+    @Test
+    void calculateRank_secondPlace() {
+        WinningLotto winningLotto = new WinningLotto("1,2,3,4,5,6", "7");
+        Lotto userLotto = new Lotto(java.util.List.of(1, 2, 3, 4, 5, 7));
+        org.assertj.core.api.Assertions.assertThat(winningLotto.calculateRank(userLotto)).isEqualTo(Rank.SECOND);
+    }
+
+    @DisplayName("주어진 로또와 비교하여 3등 결과를 반환한다.")
+    @Test
+    void calculateRank_thirdPlace() {
+        WinningLotto winningLotto = new WinningLotto("1,2,3,4,5,6", "7");
+        Lotto userLotto = new Lotto(java.util.List.of(1, 2, 3, 4, 5, 8));
+        org.assertj.core.api.Assertions.assertThat(winningLotto.calculateRank(userLotto)).isEqualTo(Rank.THIRD);
+    }
+
+    @DisplayName("주어진 로또와 비교하여 4등 결과를 반환한다.")
+    @Test
+    void calculateRank_fourthPlace() {
+        WinningLotto winningLotto = new WinningLotto("1,2,3,4,5,6", "7");
+        Lotto userLotto = new Lotto(java.util.List.of(1, 2, 3, 4, 8, 9));
+        org.assertj.core.api.Assertions.assertThat(winningLotto.calculateRank(userLotto)).isEqualTo(Rank.FOURTH);
+    }
+
+    @DisplayName("주어진 로또와 비교하여 5등 결과를 반환한다.")
+    @Test
+    void calculateRank_fifthPlace() {
+        WinningLotto winningLotto = new WinningLotto("1,2,3,4,5,6", "7");
+        Lotto userLotto = new Lotto(java.util.List.of(1, 2, 3, 8, 9, 10));
+        org.assertj.core.api.Assertions.assertThat(winningLotto.calculateRank(userLotto)).isEqualTo(Rank.FIFTH);
+    }
+
+    @DisplayName("주어진 로또와 비교하여 꽝 결과를 반환한다.")
+    @Test
+    void calculateRank_miss() {
+        WinningLotto winningLotto = new WinningLotto("1,2,3,4,5,6", "7");
+        Lotto userLotto = new Lotto(java.util.List.of(8, 9, 10, 11, 12, 13));
+        org.assertj.core.api.Assertions.assertThat(winningLotto.calculateRank(userLotto)).isEqualTo(Rank.MISS);
     }
 }

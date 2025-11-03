@@ -2,6 +2,7 @@ package lotto.domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import lotto.Lotto;
 
 public class WinningLotto {
 
@@ -21,6 +22,26 @@ public class WinningLotto {
         // Bonus number validation
         this.bonusNumber = validateAndParseBonusNumber(bonusNumberInput);
         validateBonusNumberIsNotDuplicate(this.numbers, this.bonusNumber);
+    }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    public int getBonusNumber() {
+        return bonusNumber;
+    }
+
+    public Rank calculateRank(Lotto userLotto) {
+        List<Integer> userNumbers = userLotto.getNumbers();
+
+        long matchCount = userNumbers.stream()
+                .filter(this.numbers::contains)
+                .count();
+
+        boolean bonusMatch = userNumbers.contains(this.bonusNumber);
+
+        return Rank.valueOf((int) matchCount, bonusMatch);
     }
 
     private List<Integer> parseNumbers(String[] stringNumbers) {

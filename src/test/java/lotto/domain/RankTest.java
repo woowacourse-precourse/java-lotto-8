@@ -36,7 +36,7 @@ class RankTest {
     }
 
     @DisplayName("5개 번호가 일치하면 3등이다.")
-    @Testㅋ
+    @Test
     void valueOf_5_matches() {
         assertThat(Rank.valueOf(5, false)).isEqualTo(Rank.THIRD);
     }
