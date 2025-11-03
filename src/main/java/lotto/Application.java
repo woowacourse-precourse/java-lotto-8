@@ -17,6 +17,8 @@ public class Application {
         String bonusNumberString = Console.readLine();
 
         Round round = Round.makeRound(winningNumbersString, bonusNumberString);
-        round.checkAndPrintLottoResult(lottos);
+        Checker checker = new Checker(round);
+        checker.checkAndPrintLottoResult(lottos);
+
     }
 }

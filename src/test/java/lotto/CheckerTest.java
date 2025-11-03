@@ -3,6 +3,7 @@ package lotto;
 import static lotto.LottoConstants.LOTTO_HIT_SECOND;
 import static lotto.LottoConstants.LOTTO_PRIZE_SECOND;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatException;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 
 import java.io.ByteArrayOutputStream;
@@ -18,7 +19,7 @@ public class CheckerTest {
     @Test
     void 당첨금액_합계가_INT_범위를_벗어나도_성공한다() {
         assertThatNoException().isThrownBy(() ->
-                TEST_ROUND.checkAndPrintLottoResult(List.of(
+                new Checker(TEST_ROUND).checkAndPrintLottoResult(List.of(
                                 new Lotto(List.of(1, 2, 3, 4, 5, 6)),
                                 new Lotto(List.of(1, 2, 3, 4, 5, 6)),
                                 new Lotto(List.of(1, 2, 3, 4, 5, 6)),
@@ -35,7 +36,7 @@ public class CheckerTest {
         PrintStream originalOut = System.out; // 기존 System.out 저장
         System.setOut(new PrintStream(outContent));
 
-        TEST_ROUND.checkAndPrintLottoResult(List.of(
+        new Checker(TEST_ROUND).checkAndPrintLottoResult(List.of(
                 new Lotto(List.of(1, 2, 3, 8, 9, 10)),
                 new Lotto(List.of(8, 9, 10, 11, 12, 13)),
                 new Lotto(List.of(8, 9, 10, 11, 12, 13))
@@ -50,7 +51,7 @@ public class CheckerTest {
         PrintStream originalOut = System.out; // 기존 System.out 저장
         System.setOut(new PrintStream(outContent));
 
-        TEST_ROUND.checkAndPrintLottoResult(List.of(
+        new Checker(TEST_ROUND).checkAndPrintLottoResult(List.of(
                 new Lotto(List.of(1, 2, 3, 4, 5, 7)),
                 new Lotto(List.of(8, 9, 10, 11, 12, 13)),
                 new Lotto(List.of(8, 9, 10, 11, 12, 13))
@@ -58,5 +59,30 @@ public class CheckerTest {
         assertThat(outContent.toString()).contains(String.format("%d개 일치, 보너스 볼 일치 (%s원) - 1개", LOTTO_HIT_SECOND,
                 NumberFormat.getInstance(Locale.KOREA).format(LOTTO_PRIZE_SECOND)));
         System.setOut(originalOut);
+    }
+
+    @Test
+    void 사용한_CHECKER를_재사용하면_예외가_발생한다() {
+        assertThatException().isThrownBy(() -> {
+            Checker checker = new Checker(TEST_ROUND);
+
+            checker.checkAndPrintLottoResult(List.of(
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6))
+            ));
+
+            checker.checkAndPrintLottoResult(List.of(
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                    new Lotto(List.of(1, 2, 3, 4, 5, 6))
+            ));
+        }).isInstanceOf(IllegalStateException.class);
     }
 }
