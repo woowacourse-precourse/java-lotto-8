@@ -77,12 +77,12 @@
     - [X]  OutputView
         - [X]  printText
         - [X]  printError
-- [ ]  Controller
-    - [ ]  run
-    - [ ]  getMoney
-    - [ ]  getWinningNumbers
-    - [ ]  getBonusNumber
-    - [ ]  printLottoResult
+- [X]  Controller
+    - [X]  run
+    - [X]  getMoney
+    - [X]  getWinningNumbers
+    - [X]  getBonusNumber
+    - [X]  printLottoResult
 - [X]  Model
     - [X]  Lotto
         - [X]  getRank
@@ -114,11 +114,11 @@
 
 ## 예외 처리 및 고려 사항
 
-- [ ]  금액 입력 시 1000원 단위로 입력받아야 한다.
+- [X]  금액 입력 시 1000원 단위로 입력받아야 한다.
 - [X]  구매 후 생성된 로또 번호는 정렬되어야 한다.
 - [X]  당첨 번호를 중복 없이 6개 입력받아야 한다.
 - [X]  보너스 번호도 중복 없이 입력받아야 한다.
-- [ ]  당첨 통계 출력 시 금액은`,` 를, 수익률은 소수점 둘째자리에서 반올림한다.
+- [X]  당첨 통계 출력 시 금액은`,` 를, 수익률은 소수점 둘째자리에서 반올림한다.
 
 ## 기타 고려 항목
 
