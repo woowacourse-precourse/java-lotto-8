@@ -1,17 +1,16 @@
 package lotto.view;
 
-import java.text.DecimalFormat;
 import java.util.List;
 import java.util.Map;
 import lotto.domain.Rank;
 
 public class OutputView {
     private static final String LOTTO_RESULT_FORMAT = """
-            3개 일치 (%s원) - %d개
-            4개 일치 (%s원) - %d개
-            5개 일치 (%s원) - %d개
-            5개 일치, 보너스 볼 일치 (%s원) - %d개
-            6개 일치 (%s원) - %d개
+            3개 일치 (%,d원) - %d개
+            4개 일치 (%,d원) - %d개
+            5개 일치 (%,d원) - %d개
+            5개 일치, 보너스 볼 일치 (%,d원) - %d개
+            6개 일치 (%,d원) - %d개
             """;
 
     public void printPurchaseAmountRequest() {
@@ -50,16 +49,12 @@ public class OutputView {
         System.out.println();
         System.out.println("당첨 통계\n" + "---");
         System.out.printf(LOTTO_RESULT_FORMAT,
-                formatting(Rank.FIFTH.getPrize()), result.getOrDefault(Rank.FIFTH, 0),
-                formatting(Rank.FOURTH.getPrize()), result.getOrDefault(Rank.FOURTH, 0),
-                formatting(Rank.THIRD.getPrize()), result.getOrDefault(Rank.THIRD, 0),
-                formatting(Rank.SECOND.getPrize()), result.getOrDefault(Rank.SECOND, 0),
-                formatting(Rank.FIRST.getPrize()), result.getOrDefault(Rank.FIRST, 0));
-    }
-
-    private String formatting(long number) {
-        DecimalFormat formatter = new DecimalFormat("#,###");
-        return formatter.format(number);
+                Rank.FIFTH.getPrize(), result.getOrDefault(Rank.FIFTH, 0),
+                Rank.FOURTH.getPrize(), result.getOrDefault(Rank.FOURTH, 0),
+                Rank.THIRD.getPrize(), result.getOrDefault(Rank.THIRD, 0),
+                Rank.SECOND.getPrize(), result.getOrDefault(Rank.SECOND, 0),
+                Rank.FIRST.getPrize(), result.getOrDefault(Rank.FIRST, 0)
+        );
     }
 
     public void printProfitRate(long prize, long purchaseAmount) {
