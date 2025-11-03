@@ -1,5 +1,6 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -29,4 +30,15 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
+    public static Lotto generateALotto() {
+        return new Lotto(Lotto.generateNumbers());
+    }
+
+    public static Lotto generateALotto(List<Integer> numbers) {
+        return new Lotto(numbers);
+    }
+
+    private static List<Integer> generateNumbers() {
+        return Randoms.pickUniqueNumbersInRange(1, 45, 6);
+    }
 }
