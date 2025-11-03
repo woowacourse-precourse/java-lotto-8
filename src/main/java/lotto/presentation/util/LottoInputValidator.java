@@ -17,7 +17,7 @@ public class LottoInputValidator {
 
     // 입력 값이 숫자인지 검증
     public static void validateNumeric(String input) {
-        if (!input.matches("^[0-9]+$")) {
+        if (!input.matches("^-?[0-9]+$")) {
             throw new IllegalArgumentException(ErrorMessage.NON_NUMERIC_INPUT.getMessage());
         }
     }
