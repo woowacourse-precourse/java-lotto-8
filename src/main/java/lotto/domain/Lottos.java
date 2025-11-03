@@ -6,6 +6,8 @@ import lotto.exception.ErrorCode;
 
 public class Lottos {
 
+    private static final String LINE_BREAK = "\n";
+
     private final List<Lotto> lottos;
 
     public Lottos(List<Lotto> lottos) {
@@ -31,6 +33,6 @@ public class Lottos {
     public String toString() {
         return lottos.stream()
                 .map(Lotto::toString)
-                .collect(Collectors.joining("\n"));
+                .collect(Collectors.joining(LINE_BREAK));
     }
 }
