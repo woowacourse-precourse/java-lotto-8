@@ -59,7 +59,15 @@ public enum Rank {
         return matchCount;
     }
 
-    public long calculatePrize(long count) {
+    public String description() {
+        return description;
+    }
+
+    public boolean bonusMatch() {
+        return bonusMatch;
+    }
+
+    public long calculatePrize(int count) {
         return (long) prize * count;
     }
 }

@@ -45,6 +45,6 @@ public class Lotto {
     }
 
     public List<LottoNumber> getNumbers() {
-        return List.copyOf(numbers);
+        return numbers; // 이미 불변
     }
 }

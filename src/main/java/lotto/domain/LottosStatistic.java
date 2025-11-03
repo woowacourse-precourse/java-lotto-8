@@ -14,19 +14,13 @@ public class LottosStatistic {
         return rankCounts.getOrDefault(rank, 0);
     }
 
-    public double calculateYield(Money spentMoney) {
-        return (double) totalPrize() / spentMoney.value() * 100;
+    public ProfitRate calculateProfitRate(Money spentMoney) {
+        return ProfitRate.from(totalPrize(), spentMoney);
     }
 
     private long totalPrize() {
         return rankCounts.entrySet().stream()
-                .mapToLong(this::prizeForRank)
+                .mapToLong(entry -> entry.getKey().calculatePrize(entry.getValue()))
                 .sum();
-    }
-
-    private long prizeForRank(Map.Entry<Rank, Integer> entry) {
-        long prize = entry.getKey().prize();
-        int count = entry.getValue();
-        return prize * count;
     }
 }

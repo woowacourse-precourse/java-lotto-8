@@ -11,8 +11,8 @@ public final class Message {
     public static final class Input {
 
         public static final String PURCHASE_AMOUNT = "구입금액을 입력해 주세요.";
-        public static final String WINNING_NUMBERS = "당첨 번호를 입력해 주세요.";
-        public static final String BONUS_NUMBER = "보너스 번호를 입력해 주세요.";
+        public static final String WINNING_NUMBERS = "\n당첨 번호를 입력해 주세요.";
+        public static final String BONUS_NUMBER = "\n보너스 번호를 입력해 주세요.";
 
         private Input() {
         }
@@ -24,6 +24,7 @@ public final class Message {
     public static final class Output {
 
         public static final String PURCHASE_MESSAGE_FORMAT = "\n%d개를 구매했습니다.\n";
+        public static final String PURCHASE_MESSAGE_FORMAT = "%n%d개를 구매했습니다.%n";
 
         private Output() {
         }
