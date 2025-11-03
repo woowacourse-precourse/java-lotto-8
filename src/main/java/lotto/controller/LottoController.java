@@ -33,8 +33,9 @@ public class LottoController {
         LottoTicket autoTicket = lottoAgency.createAutoTicket(lottoPurchaseAmount);
         outputView.printLottoTicket(autoTicket);
 
-        Lotto lotto = createLotto();
+        Lotto winningLotto = createLotto();
         LottoBall bonusBall = createBonusBall();
+        WinningLottoNumbers winningLottoNumbers = new WinningLottoNumbers(winningLotto, bonusBall);
     }
 
     private LottoPurchaseAmount readPurchaseAmount() {
