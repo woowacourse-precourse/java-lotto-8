@@ -50,7 +50,7 @@ public class WinningNumbers {
     }
 
     public List<Integer> getNumbers() {
-        return numbers;
+        return new ArrayList<>(numbers);
     }
 
     public int getBonusNumber() {

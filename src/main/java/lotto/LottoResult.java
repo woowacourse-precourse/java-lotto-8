@@ -1,6 +1,7 @@
 package lotto;
 
-import java.util.*;
+import java.util.EnumMap;
+import java.util.Map;
 
 public class LottoResult {
     private final Map<Rank, Integer> results = new EnumMap<>(Rank.class);
@@ -29,6 +30,6 @@ public class LottoResult {
     }
 
     public Map<Rank, Integer> getResults() {
-        return results;
+        return new EnumMap<>(results); // 복사본 반환
     }
 }

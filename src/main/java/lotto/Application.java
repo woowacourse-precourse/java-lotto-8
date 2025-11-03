@@ -9,13 +9,13 @@ public class Application {
         Money money = readMoney();
         int count = money.getLottoCount();
 
-        System.out.println(count + "개를 구매했습니다.");
+        System.out.println("\n" + count + "개를 구매했습니다.");
         LottoGenerator generator = new LottoGenerator();
         List<Lotto> tickets = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             Lotto lotto = generator.generate();
             tickets.add(lotto);
-            System.out.println(lotto.getNumbers());
+            System.out.println(lotto.getNumbers()); // 안전하게 복사된 리스트 반환
         }
 
         WinningNumbers winningNumbers = readWinningNumbers();
@@ -30,12 +30,13 @@ public class Application {
 
     private static Money readMoney() {
         while (true) {
+            System.out.println("구입금액을 입력해 주세요.");
+            String input = Console.readLine();
             try {
-                System.out.println("구입금액을 입력해 주세요.");
-                int input = Integer.parseInt(Console.readLine());
-                return new Money(input);
+                int amount = Integer.parseInt(input);
+                return new Money(amount); // Money 생성자에서 1000 단위 체크
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                System.out.println("[ERROR]");
             }
         }
     }
@@ -43,13 +44,13 @@ public class Application {
     private static WinningNumbers readWinningNumbers() {
         while (true) {
             try {
-                System.out.println("당첨 번호를 입력해 주세요.");
+                System.out.println("\n당첨 번호를 입력해 주세요.");
                 String numbers = Console.readLine();
-                System.out.println("보너스 번호를 입력해 주세요.");
+                System.out.println("\n보너스 번호를 입력해 주세요.");
                 String bonus = Console.readLine();
-                return new WinningNumbers(numbers, bonus);
+                return new WinningNumbers(numbers, bonus); // 내부에서 검증, 예외 발생 시 재입력
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                System.out.println("[ERROR]");
             }
         }
     }
