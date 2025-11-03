@@ -16,6 +16,7 @@ public class LottoController {
 
     public void start() {
         LottoPurchaseAmount lottoPurchaseAmount = readPurchaseAmount();
+        outputView.printBuyingLottoQuantity(lottoPurchaseAmount);
     }
 
     private LottoPurchaseAmount readPurchaseAmount() {
