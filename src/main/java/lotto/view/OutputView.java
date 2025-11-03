@@ -57,6 +57,6 @@ public class OutputView {
     }
 
     public void printError(Exception e) {
-        System.out.println(e.getMessage());
+        System.out.println(ERROR_PREFIX + e.getMessage());
     }
 }
