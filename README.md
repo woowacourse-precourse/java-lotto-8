@@ -32,27 +32,29 @@
 
 해당 도메인에 대한 정보를 가지고 있으며 관련 책임을 지는 계층
 
-- [ ] **model**
-    - [ ] `Lotto`
+- [x] **model**
+    - [x] `Lotto`
         - 로또 번호 6개를 보유하는 핵심 도메인 클래스
-    - [ ] `PurchasedLottos`
+    - [x] `PurchasedLottos`
         - 구입한 로또 번호들의 숫자 목록과 개수를 저장하는 클래스
-    - [ ] `RankCount`
+    - [x] `RankCount`
         - 등수:개수 를 저장하는 클래스
-    - [ ] `LottoResult`
+    - [x] `LottoResult`
         - 각 등수에 따른 개수 및 수익률을 저장하는 클래스
         - outputView로 결과 반환
+    - [x] `RankRule`
+        - 각 등수별 matchCount와 금액 계산을 저장한 enum 클래스 
 
-- [ ] **dto**
-    - [ ] `PurchaseAmountDTO`
+- [x] **dto**
+    - [x] `PurchaseAmountDTO`
         - 사용할 금액 DTO
-    - [ ] `LottoNumbersDTO`
+    - [x] `LottoNumbersDTO`
         - 6개의 메인 번호 + 1개의 보너스 번호 DTO
         - 번호 범위 및 중복 검증
         - 당첨 결과 비교 메서드 정의
 
-- [ ] **repository**
-    - [ ] `LottoRepository`
+- [x] **repository**
+    - [x] `LottoRepository`
         - 로또 번호 저장 및 조회 담당
         - 내부적으로 List<Lotto> 기반
 
@@ -62,14 +64,14 @@
 
 비즈니스 로직 관리하는 계층
 
-- [ ] **message**
-    - [ ] `error`
+- [x] **message**
+    - [x] `error`
         - `ErrorMessage` (enum): 에러 메시지 상수 정의
-    - [ ] `guide`
+    - [x] `guide`
         - `GuideMessage` (enum): 안내 메시지 상수 정의
       
-- [ ] **service**
-    - [ ] `LottoService`
+- [x] **service**
+    - [x] `LottoService`
         - 로또 구매 요청 처리 (`buyLottoTickets()`)
         - 당첨 번호 입력 및 결과 계산 (`calculateResult()`)
         - 수익률 계산 (`calculateProfitRate()`)
@@ -80,22 +82,25 @@
 
 입출력 처리 및 내부와 외부의 경계를 관리하는 계층
 
-- [ ] **controller**
-    - [ ] `LottoController`
+- [x] **controller**
+    - [x] `LottoController`
         - 사용자 입력 수집 및 LottoService 호출
         - 결과 데이터 전달 및 View 호출
 
-- [ ] **view**
-    - [ ] `LottoInputView`
+- [x] **view**
+    - [x] `LottoInputView`
         - 구입 금액, 당첨 번호 입력
         - 입력값 유효성 검증
-    - [ ] `LottoOutputView`
+    - [x] `LottoOutputView`
         - 당첨 결과 및 수익률 출력
         - 에러/안내 메시지 출력
 
-- [ ] **validator**
-  - [ ] `LottoInputValidator`
+- [x] **util**
+  - [x] `LottoInputValidator`
       - 숫자 인지, 음수가 아닌지, int 범위인지 등 입력 관련된 검증 담당
       - 도메인 부분 세부 검증은 해당 도메인의 validator가 위임할 예정
+  - [x] `LottoParser`
+      - string을 int로 변환하는 parser
+      - int를 천 단위로 끊어서 ,를 붙여 string으로 변환하는 parser
 
 
