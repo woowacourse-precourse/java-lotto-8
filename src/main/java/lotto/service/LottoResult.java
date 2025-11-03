@@ -1,4 +1,10 @@
-package lotto;
+package lotto.service;
+
+import lotto.domain.BonusNumber;
+import lotto.domain.Lotto;
+import lotto.domain.PurchaseAmount;
+import lotto.domain.Rank;
+import lotto.domain.WinningNumbers;
 
 import java.util.EnumMap;
 import java.util.List;

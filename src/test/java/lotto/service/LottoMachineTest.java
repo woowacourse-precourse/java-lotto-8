@@ -1,4 +1,7 @@
-package lotto;
+package lotto.service;
+
+import lotto.domain.Lotto;
+import lotto.domain.PurchaseAmount;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

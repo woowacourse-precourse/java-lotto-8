@@ -1,6 +1,9 @@
-package lotto;
+package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.domain.BonusNumber;
+import lotto.domain.PurchaseAmount;
+import lotto.domain.WinningNumbers;
 
 public class InputView {
     private static final String INPUT_PURCHASE_AMOUNT_MESSAGE = "구입금액을 입력해 주세요.";

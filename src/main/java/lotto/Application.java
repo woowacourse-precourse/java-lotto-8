@@ -1,5 +1,14 @@
 package lotto;
 
+import lotto.domain.BonusNumber;
+import lotto.domain.Lotto;
+import lotto.domain.PurchaseAmount;
+import lotto.domain.WinningNumbers;
+import lotto.service.LottoMachine;
+import lotto.service.LottoResult;
+import lotto.view.InputView;
+import lotto.view.OutputView;
+
 import java.util.List;
 
 public class Application {
