@@ -1,7 +1,5 @@
 package lotto.domain;
 
-import java.util.Arrays;
-
 public enum LottoRank {
     // (일치 갯수 , 보너스 필요 여부, 당첨금)
     FRIST(6, false, 2_000_000_000L),

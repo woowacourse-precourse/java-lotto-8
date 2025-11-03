@@ -1,14 +1,8 @@
 package lotto.domain;
 
 import java.util.List;
-import camp.nextstep.edu.missionutils.Randoms;
 
 public class WinningLotto {
-    private static final int MAX_LOTTO_NUMBER = 45;
-    private static final int MIN_LOTTO_NUMBER = 1;
-    private static final int RANDOM_NUMBER_LEN = 7;
-    private static final int LOTTO_NUMBER_LEN = 6;
-
     Lotto winningLotto;
     BonusNumber bonusNumber;
 

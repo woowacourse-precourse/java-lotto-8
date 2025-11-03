@@ -6,9 +6,6 @@ import lotto.util.ErrorMessage;
 import lotto.util.Validator;
 
 public class Lotto {
-    private final static int LOTTO_SIZE = 6;
-    private final static int MIN_LOTTO_NUMBER = 1;
-    private final static int MAX_LOTTO_NUMBER = 45;
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -18,8 +15,8 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         Validator.validateSize(numbers.size(),
-            LOTTO_SIZE,
-            ErrorMessage.LOTTO_SIZE_INVALID.getMessage(LOTTO_SIZE)
+            LottoConfig.LOTTO_SIZE,
+            ErrorMessage.LOTTO_SIZE_INVALID.getMessage(LottoConfig.LOTTO_SIZE)
         );
 
         Validator.validateDuplicates(
@@ -30,10 +27,10 @@ public class Lotto {
         for (Integer number : numbers) {
             Validator.validateNumberRange(
                 number,
-                MIN_LOTTO_NUMBER,
-                MAX_LOTTO_NUMBER,
+                LottoConfig.MIN_LOTTO_NUMBER,
+                LottoConfig.MAX_LOTTO_NUMBER,
                 ErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE
-                    .getMessage(MIN_LOTTO_NUMBER, MAX_LOTTO_NUMBER)
+                    .getMessage(LottoConfig.MIN_LOTTO_NUMBER, LottoConfig.MAX_LOTTO_NUMBER)
             );
         }
     }

@@ -12,7 +12,6 @@ public class Output {
     private static final String RESULT_FORMAT = "%d개 일치 (%,d원) - %d개";
     private static final String RESULT_BONUS_FORMAT = "%d개 일치, 보너스 볼 일치 (%,d원) - %d개";
     private static final String TOTAL_RETURN_RATE_MESSAGE = "총 수익률은 %.1f%%입니다.";
-    private static final String ERROR_PREFIX = "[ERROR] ";
 
     private Output() { }
 

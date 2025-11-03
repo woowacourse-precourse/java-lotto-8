@@ -26,10 +26,6 @@ public class PurchasedLottoes {
         }
     }
 
-    public List<Lotto> getLottoes() {
-        return this.lottoes;
-    }
-
     public LottoResults checkResults(WinningLotto winningLotto) {
         Map<LottoRank, Integer> stats = new EnumMap<>(LottoRank.class);
         for (Lotto lotto : this.lottoes) {
