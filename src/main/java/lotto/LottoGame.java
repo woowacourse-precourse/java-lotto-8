@@ -3,7 +3,9 @@ package lotto;
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class LottoGame {
 
@@ -51,6 +53,28 @@ public class LottoGame {
         for (Lotto lotto : lottos) {
             System.out.println(lotto);
         }
+    }
+
+    public void setWinningLotto(String winningNumbersInput) {
+        List<Integer> winningNumbers = parseWinningNumbers(winningNumbersInput);
+        this.winningLotto = new Lotto(winningNumbers);
+    }
+
+    private List<Integer> parseWinningNumbers(String winningNumbersInput) {
+        List<Integer> winningNumbers = Arrays.stream(winningNumbersInput.split(","))
+                .map(String::trim)
+                .map(Integer::parseInt)
+                .map(this::validateRange)
+                .collect(Collectors.toList());
+
+        return winningNumbers;
+    }
+
+    private int validateRange(int number) {
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1~45 사이여야 한다.");
+        }
+        return number;
     }
 
 }
