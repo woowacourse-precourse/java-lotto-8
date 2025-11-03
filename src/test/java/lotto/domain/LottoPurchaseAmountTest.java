@@ -89,7 +89,7 @@ class LottoPurchaseAmountTest {
         LottoPurchaseAmount lottoPurchaseAmount = LottoPurchaseAmount.parse(purchaseAmount);
 
         //when && then
-        assertThat(lottoPurchaseAmount.getTicketQuantity())
+        assertThat(lottoPurchaseAmount.getLottoQuantity())
                 .isEqualTo(Integer.parseInt(quantity));
     }
 }

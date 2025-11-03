@@ -59,7 +59,7 @@ public class LottoPurchaseAmount {
         return amount;
     }
 
-    public int getTicketQuantity() {
+    public int getLottoQuantity() {
         return amount / TICKET_PRICE_WON;
     }
 }
