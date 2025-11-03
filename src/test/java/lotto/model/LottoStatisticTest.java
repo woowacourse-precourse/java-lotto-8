@@ -94,6 +94,7 @@ public class LottoStatisticTest {
         assertThat(statistic.get(Rank.MATCH_THREE)).isEqualTo(1);
     }
 
+    @DisplayName("총 수익률이 올바르게 계산되는지 테스트")
     @Test
     void isCorrectTotalPrizeRate() {
         //given
