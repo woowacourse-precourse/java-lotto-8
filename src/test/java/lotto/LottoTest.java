@@ -1,11 +1,12 @@
 package lotto;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import lotto.domain.Lotto;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class LottoTest {
     @Test
@@ -22,4 +23,16 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("getLottoNumbers()로 번호 리스트 반환 확인")
+    @Test
+    void getLottoNumbers_반환_확인() {
+        List<Integer> numbers = List.of(10, 20, 30, 40, 41, 42);
+        Lotto lotto = new Lotto(numbers);
+
+        List<Integer> result = lotto.getLottoNumbers();
+
+        assertEquals(numbers, result);
+    }
+
+
 }
