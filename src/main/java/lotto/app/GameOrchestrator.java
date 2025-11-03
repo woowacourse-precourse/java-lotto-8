@@ -18,23 +18,19 @@ import lotto.port.random.NumberPickerPort;
 public final class GameOrchestrator {
     private final InputPort in;
     private final OutputPort out;
-
     private final LottoGenerator generator;
-    private final LottoMatcher matcher;
 
     public GameOrchestrator(InputPort in, OutputPort out, NumberPickerPort picker) {
         this.in = in;
         this.out = out;
         this.generator = new LottoGenerator(picker);
-        this.matcher = new LottoMatcher();
     }
 
     public void run() {
         Money money = retry(this::readMoney);
         Lottos lottos = generateAndPrintPurchase(money);
-        List<Integer> winningSix = retry(this::readWinningSix);
-        int bonus = retry(() -> readBonus(winningSix));
-        Map<Rank, Integer> counts = judgeAndTally(lottos, winningSix, bonus);
+        WinningNumbers winning = readWinningNumbers();
+        Map<Rank, Integer> counts = tallyAll(lottos, winning);
         printStatistics(counts, money);
     }
 
@@ -51,8 +47,14 @@ public final class GameOrchestrator {
         return lottos;
     }
 
-    private Map<Rank, Integer> judgeAndTally(Lottos lottos, List<Integer> winningSix, int bonus) {
-        WinningNumbers winning = WinningNumbers.of(winningSix, bonus);
+    private WinningNumbers readWinningNumbers() {
+        List<Integer> six = retry(this::readWinningSix);
+        int bonus = retry(() -> readBonus(six));
+        return WinningNumbers.of(six, bonus);
+    }
+
+    private Map<Rank, Integer> tallyAll(Lottos lottos, WinningNumbers winning) {
+        LottoMatcher matcher = new LottoMatcher();
         return matcher.tally(lottos, winning);
     }
 

@@ -61,10 +61,10 @@ public final class StringInputParser {
     }
 
     private static String[] tokensOrThrow(String text) {
-        if (text == null) throw new IllegalArgumentException(StringInputParser.MSG_WIN_SIX_FORMAT);
+        if (text == null) throw new IllegalArgumentException(MSG_WIN_SIX_FORMAT);
         final String[] tokens = text.split(",", -1); // 빈 토큰 보존
-        if (tokens.length != StringInputParser.REQUIRED_WIN_COUNT) throw new IllegalArgumentException(
-                StringInputParser.MSG_WIN_SIX_FORMAT);
+        if (tokens.length != REQUIRED_WIN_COUNT) throw new IllegalArgumentException(
+                MSG_WIN_SIX_FORMAT);
         return tokens;
     }
 
@@ -97,7 +97,7 @@ public final class StringInputParser {
         try {
             return Long.parseLong(s);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(StringInputParser.MSG_MONEY_INVALID);
+            throw new IllegalArgumentException(MSG_MONEY_INVALID);
         }
     }
 }
