@@ -1,0 +1,61 @@
+package lotto.service;
+
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
+import java.util.List;
+import lotto.constants.LottoConstants;
+import lotto.domain.Bonus;
+import lotto.domain.Lotto;
+import lotto.domain.LottoTickets;
+import lotto.domain.WinningLotto;
+import lotto.validator.LottoValidator;
+
+public class LottoService {
+    public LottoTickets purchaseLotto(String amount) {
+        int purchaseAmount = parsePurchaseAmount(amount);
+        int lottoCount = calculateLottoCount(purchaseAmount);
+        return generateLottoTickets(lottoCount);
+    }
+
+    public WinningLotto createWinningLotto(String winningNumbersInput, String bonusNumberInput) {
+        Lotto winningLotto = parseWinningLotto(winningNumbersInput);
+        Bonus bonusNumber = parseBonusNumber(bonusNumberInput);
+        LottoValidator.validateBonusNotInWinningNumbers(winningLotto, bonusNumber);
+        return new WinningLotto(winningLotto, bonusNumber);
+    }
+
+    private int parsePurchaseAmount(String amount) {
+        int purchaseAmount = LottoValidator.parseAmount(amount);
+        LottoValidator.validatePurchaseAmount(purchaseAmount);
+        return purchaseAmount;
+    }
+
+    private int calculateLottoCount(int amount) {
+        return amount / LottoConstants.LOTTO_PRICE;
+    }
+
+    private LottoTickets generateLottoTickets(int count) {
+        List<Lotto> tickets = new ArrayList<>();
+        for (int i = 1; i <= count; i++) {
+            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(
+                    LottoConstants.MIN_LOTTO_NUMBER,
+                    LottoConstants.MAX_LOTTO_NUMBER,
+                    LottoConstants.LOTTO_NUMBER_COUNT
+            );
+            tickets.add(new Lotto(numbers));
+        }
+        return new LottoTickets(tickets);
+    }
+
+    private Lotto parseWinningLotto(String input) {
+        List<Integer> winningNumbers = LottoValidator.parseWinningNumbers(input);
+        LottoValidator.validateWinningNumbers(winningNumbers);
+        return new Lotto(winningNumbers);
+    }
+
+    private Bonus parseBonusNumber(String input) {
+        int bonusNumber = LottoValidator.parseBonusNumber(input);
+        LottoValidator.validateBonusNumberRange(bonusNumber);
+        return new Bonus(bonusNumber);
+    }
+}
