@@ -2,11 +2,14 @@ package lotto.service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.Map;
 import lotto.domain.Lotto;
 import lotto.domain.LottoConfig;
+import lotto.domain.Rule;
 
 public class LottoService {
     public List<Lotto> buyLottos(int money) {
@@ -58,6 +61,30 @@ public class LottoService {
         }
     }
 
+    public Map<Rule, Integer> calculateResult(List<Lotto> lottos, Lotto winnerNumbers, int bonusNumber) {
+        Map<Rule, Integer> result = createEmptyResult();
+
+        for (Lotto lotto : lottos) {
+            int matchCount = lotto.countMatchingNumbers(winnerNumbers);
+            boolean hasBonus = lotto.contains(bonusNumber);
+
+            Rule rule = Rule.valueOf(matchCount, hasBonus);
+            if (rule != Rule.MISS) {
+                result.put(rule, result.get(rule) + 1);
+            }
+        }
+        return result;
+    }
+
+    public double calculateProfitRate(Map<Rule, Integer> result, int money) {
+        long totalPrize = 0;
+        for (Map.Entry<Rule, Integer> entry : result.entrySet()) {
+            totalPrize += entry.getKey().getPrizeMoney() * entry.getValue();
+        }
+
+        return (double) totalPrize / money * 100.0;
+    }
+
     private List<Integer> generateLottoNumbers() {
         return Randoms.pickUniqueNumbersInRange(LottoConfig.MIN_NUMBER, LottoConfig.MAX_NUMBER, LottoConfig.SIZE);
     }
@@ -79,5 +106,15 @@ public class LottoService {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자만 입력해야 합니다.");
         }
+    }
+
+    private Map<Rule, Integer> createEmptyResult() {
+        Map<Rule, Integer> result = new HashMap<>();
+        for (Rule rule : Rule.values()) {
+            if (rule != Rule.MISS) {
+                result.put(rule, 0);
+            }
+        }
+        return result;
     }
 }

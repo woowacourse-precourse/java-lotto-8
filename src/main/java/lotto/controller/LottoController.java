@@ -1,7 +1,9 @@
 package lotto.controller;
 
 import java.util.List;
+import java.util.Map;
 import lotto.domain.Lotto;
+import lotto.domain.Rule;
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -24,6 +26,11 @@ public class LottoController {
 
         Lotto winnerNumbers = createWinnerNumbersWithRetry();
         int bonusNumber = createBonusNumberWithRetry(winnerNumbers);
+
+        Map<Rule, Integer> result = lottoService.calculateResult(lottos, winnerNumbers, bonusNumber);
+        double profitRate = lottoService.calculateProfitRate(result, money);
+        outputView.writeResult(result);
+        outputView.writeProfitRate(profitRate);
     }
 
     private int readMoneyWithRetry() {
