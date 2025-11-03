@@ -21,6 +21,7 @@ public class WinningService {
         return matchCount == 5;
     }
 
-
-
+    public double calculateProfitRate(long totalPrize, int purchaseAmount) {
+        return Math.round((double) totalPrize / purchaseAmount * 100 * 10) / 10.0;
+    }
 }

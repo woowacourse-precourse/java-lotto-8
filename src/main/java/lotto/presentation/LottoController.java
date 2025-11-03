@@ -1,6 +1,7 @@
 package lotto.presentation;
 
 import lotto.domain.Lotto;
+import lotto.domain.WinningGrade;
 import lotto.domain.WinningResult;
 import lotto.domain.dto.BonusNumberDto;
 import lotto.domain.dto.PurchaseAmountDto;
@@ -46,6 +47,9 @@ public class LottoController {
 
         WinningResult winningResult =
             winningService.calculateWinningResult(lottos, winningNumbers.getNumbers(), bonusNumber.getBonusNumber());
+
+        displayStatistics(winningResult);
+        displayProfitRate(winningResult, purchaseAmount.getAmount());
     }
 
     private PurchaseAmountDto getPurchaseAmount() {
@@ -84,6 +88,28 @@ public class LottoController {
             outputWriter.printMessage(e.getMessage());
             return getBonusNumber();
         }
+    }
+
+    private void displayStatistics(WinningResult winningResult) {
+        outputWriter.printMessage(LottoConstant.MESSAGE_RESULT_STATISTICS);
+        printWinningDetail(winningResult, WinningGrade.FIFTH);
+        printWinningDetail(winningResult, WinningGrade.FOURTH);
+        printWinningDetail(winningResult, WinningGrade.THIRD);
+        printWinningDetail(winningResult, WinningGrade.SECOND);
+        printWinningDetail(winningResult, WinningGrade.FIRST);
+    }
+
+    private void printWinningDetail(WinningResult winningResult, WinningGrade grade) {
+        String description = grade.getDescription();
+        long prize = grade.getPrize();
+        int count = winningResult.getCount(grade);
+        outputWriter.printMessage(LottoConstant.MESSAGE_RANK_STATISTICS, description, prize, count);
+    }
+
+    private void displayProfitRate(WinningResult winningResult, int purchaseAmount) {
+        long totalPrize = winningResult.calculateTotalPrize();
+        double profitRate = winningService.calculateProfitRate(totalPrize, purchaseAmount);
+        outputWriter.printMessage(LottoConstant.MESSAGE_FINAL_RESULT, profitRate);
     }
 
 }
