@@ -19,7 +19,12 @@ public class InputView {
     }
 
     public String getBonusNumber(){
+        printBlank();
         System.out.println(BONUS_NUMBER);
         return Console.readLine();
+    }
+
+    private void printBlank(){
+        System.out.println();
     }
 }
