@@ -14,4 +14,11 @@ public class LottoServiceTest {
         assertThatThrownBy(() -> lottoService.validateAndParseMoney("10k"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("구입 금액이 1000원 단위가 아니면 예외가 발생한다")
+    void validateMoneyWithInvalidUnit() {
+        assertThatThrownBy(() -> lottoService.validateAndParseMoney("1500"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
