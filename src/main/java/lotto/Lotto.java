@@ -1,18 +1,15 @@
 package lotto;
 
-import static lotto.constants.LottoConstants.*;
-import static lotto.constants.ErrorMessage.*;
-
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
+import lotto.validator.LottoNumberValidator;
 
 public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        validate(numbers);
+        LottoNumberValidator.validate(numbers);
         this.numbers = new ArrayList<>(numbers);
         Collections.sort(this.numbers);
     }
@@ -30,29 +27,5 @@ public class Lotto {
     @Override
     public String toString() {
         return numbers.toString();
-    }
-
-    private void validate(List<Integer> numbers) {
-        validateSize(numbers);
-        validateDuplicate(numbers);
-        validateRange(numbers);
-    }
-
-    private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != LOTTO_NUMBER_COUNT) {
-            throw new IllegalArgumentException(INVALID_LOTTO_SIZE);
-        }
-    }
-
-    private void validateDuplicate(List<Integer> numbers) {
-        if (numbers.size() != new HashSet<>(numbers).size()) {
-            throw new IllegalArgumentException(DUPLICATE_LOTTO_NUMBER);
-        }
-    }
-
-    private void validateRange(List<Integer> numbers) {
-        if (numbers.stream().anyMatch(number -> number < 1 || number > 45)) {
-            throw new IllegalArgumentException(INVALID_LOTTO_RANGE);
-        }
     }
 }

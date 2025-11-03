@@ -1,7 +1,8 @@
 package lotto;
 
-import static lotto.constants.LottoConstants.*;
 import static lotto.constants.ErrorMessage.*;
+
+import lotto.validator.LottoNumberValidator;
 
 public class WinningLotto {
     private final Lotto winningNumbers;
@@ -14,9 +15,11 @@ public class WinningLotto {
     }
 
     private void validateBonusNumber(Lotto winningNumbers, int bonusNumber) {
-        if (bonusNumber < MIN_LOTTO_NUMBER || bonusNumber > MAX_LOTTO_NUMBER) {
-            throw new IllegalArgumentException(INVALID_BONUS_RANGE);
-        }
+        LottoNumberValidator.validateBonusRange(bonusNumber);
+        validateBonusNotDuplicate(winningNumbers, bonusNumber);
+    }
+
+    private void validateBonusNotDuplicate(Lotto winningNumbers, int bonusNumber) {
         if (winningNumbers.contains(bonusNumber)) {
             throw new IllegalArgumentException(DUPLICATE_BONUS_NUMBER);
         }
