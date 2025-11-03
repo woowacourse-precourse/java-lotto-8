@@ -114,7 +114,16 @@ public class LottoController {
     private void displayProfitRate(WinningResult winningResult, int purchaseAmount) {
         long totalPrize = winningResult.calculateTotalPrize();
         double profitRate = winningService.calculateProfitRate(totalPrize, purchaseAmount);
-        outputWriter.printMessage(LottoConstant.MESSAGE_FINAL_RESULT, profitRate);
+        String formattedProfitRate = formatProfitRate(profitRate);
+        outputWriter.printMessage(LottoConstant.MESSAGE_FINAL_RESULT, formattedProfitRate);
+    }
+
+    private String formatProfitRate(double profitRate) {
+        if (profitRate == (long) profitRate) {
+            return String.valueOf((long) profitRate);
+        }
+        String formatted = String.format("%.1f", profitRate);
+        return formatted.replaceAll("\\.0+$", "");
     }
 
 }
