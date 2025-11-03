@@ -16,6 +16,8 @@ public class Application {
     private static final int MIN_NUM = 1;
     private static final int MAX_NUM = 45;
     private static final int PICK_COUNT = 6;
+    private static long lastTotalPrize = 0L;
+
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -32,6 +34,9 @@ public class Application {
 
         List<Integer> winning = readWinningNumbers();   // 재입력 루프 포함
         int bonus = readBonusNumber(winning);
+
+        int[] counts = tallyResults(tickets, winning, bonus);
+        printStats(counts, amount);
 
 
 
@@ -174,5 +179,86 @@ public class Application {
             System.out.println(t.numbers());
         }
     }
+
+    public enum Rank {
+        FIRST(6, false, 2_000_000_000L, "6개 일치 (2,000,000,000원)"),
+        SECOND(5, true,     30_000_000L, "5개 일치, 보너스 볼 일치 (30,000,000원)"),
+        THIRD(5, false,     1_500_000L,  "5개 일치 (1,500,000원)"),
+        FOURTH(4, false,        50_000L, "4개 일치 (50,000원)"),
+        FIFTH(3, false,         5_000L,  "3개 일치 (5,000원)"),
+        MISS(0, false,               0L, "");
+
+        private final int matches;
+        private final boolean needBonus;
+        private final long prize;
+        private final String label;
+
+        Rank(int matches, boolean needBonus, long prize, String label) {
+            this.matches = matches; this.needBonus = needBonus;
+            this.prize = prize; this.label = label;
+        }
+        public long prize() { return prize; }
+        public String label() { return label; }
+
+        public static Rank from(int matchCount, boolean bonusMatched) {
+            if (matchCount == 6) return FIRST;
+            if (matchCount == 5 && bonusMatched) return SECOND;
+            if (matchCount == 5) return THIRD;
+            if (matchCount == 4) return FOURTH;
+            if (matchCount == 3) return FIFTH;
+            return MISS;
+        }
+    }
+
+    static int[] tallyResults(java.util.List<Lotto> tickets,
+                              java.util.List<Integer> winning, int bonus) {
+        java.util.Set<Integer> win = new java.util.HashSet<>(winning);
+        int[] counts = new int[5];
+        long totalPrize = 0;
+
+        for (Lotto t : tickets) {
+            int match = 0;
+            for (int n : t.numbers()) if (win.contains(n)) match++;
+            boolean bonusMatch = t.numbers().contains(bonus);
+            Rank r = Rank.from(match, bonusMatch);
+            if (r == Rank.MISS) continue;
+            int idx = indexByRank(r);
+            if (idx >= 0) {
+                counts[idx]++;
+                totalPrize += r.prize();
+            }
+            totalPrize += r.prize();
+        }
+        lastTotalPrize = totalPrize;
+        return counts;
+    }
+
+    static int indexByRank(Rank r) {
+        if (r == Rank.FIFTH) return 0;
+        if (r == Rank.FOURTH) return 1;
+        if (r == Rank.THIRD) return 2;
+        if (r == Rank.SECOND) return 3;
+        if (r == Rank.FIRST) return 4;
+        return -1; // MISS
+    }
+
+
+    static void printStats(int[] counts, long purchase) {
+        System.out.println();
+        System.out.println("당첨 통계");
+        System.out.println("---");
+        System.out.println("3개 일치 (5,000원) - " + counts[0] + "개");
+        System.out.println("4개 일치 (50,000원) - " + counts[1] + "개");
+        System.out.println("5개 일치 (1,500,000원) - " + counts[2] + "개");
+        System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + counts[3] + "개");
+        System.out.println("6개 일치 (2,000,000,000원) - " + counts[4] + "개");
+
+        double yield = 0.0;
+        if (purchase > 0) {
+            yield = (lastTotalPrize * 100.0) / purchase;
+        }
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", Math.round(yield * 10) / 10.0);
+    }
+
 
 }
