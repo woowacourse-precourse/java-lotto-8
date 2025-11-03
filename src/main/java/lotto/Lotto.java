@@ -9,8 +9,9 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        Collections.sort(numbers);
-        this.numbers = numbers;
+        List<Integer> copyNumbers = new ArrayList<>(numbers);
+        Collections.sort(copyNumbers);
+        this.numbers = copyNumbers;
     }
 
     private void validate(List<Integer> numbers) {
@@ -22,7 +23,7 @@ public class Lotto {
         }
 
         for(int i=0; i< numbers.size(); i++){
-            if (numbers.get(i) > 46 || numbers.get(i) < 0){
+            if (numbers.get(i) > 45 || numbers.get(i) < 1){
                 throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
             }
         }

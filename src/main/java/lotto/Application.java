@@ -30,6 +30,8 @@ public class Application {
                 validateMoney(money);
 
                 return money;
+            } catch (NumberFormatException e) { // <-- 이 부분을 추가
+                System.out.println("[ERROR] 숫자만 입력해주세요.");
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
