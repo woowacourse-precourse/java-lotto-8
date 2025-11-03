@@ -18,24 +18,16 @@ import lotto.model.LottoRank;
 public class LottoWinService {
 
     public Map<LottoRank, Integer> getWinningResult(int bonusNumber, List<Integer> winningNumbers, List<Lotto> lottos) {
-        // TODO: 어떻게 분리할지 감ㅁ이 안갑힘!!
         validateLottoNumbers(bonusNumber, winningNumbers);
         LottoMatcher matcher = new LottoMatcher(bonusNumber, winningNumbers);
 
         Map<LottoRank, Integer> rankResult = new HashMap<>();
-
         for (Lotto lotto : lottos) {
-            List<Integer> lottoNumber = lotto.getNumbers();
-
-            int winningCount = matcher.countWinningNumber(lottoNumber);
-            boolean isHasBonus = matcher.isHasBonusNumber(lottoNumber);
-
-            LottoRank rank = LottoRank.from(winningCount, isHasBonus);
+            LottoRank rank = getLottoRank(lotto, matcher);
 
             if (rank == null) {
                 continue;
             }
-
             rankResult.put(rank, rankResult.getOrDefault(rank, 0) + 1);
         }
         return rankResult;
@@ -75,5 +67,15 @@ public class LottoWinService {
         if (isOutOfRangeNumber) {
             throw new IllegalArgumentException(LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
         }
+    }
+
+    private LottoRank getLottoRank(Lotto lotto, LottoMatcher matcher) {
+        List<Integer> lottoNumber = lotto.getNumbers();
+
+        int winningCount = matcher.countWinningNumber(lottoNumber);
+        boolean isHasBonus = matcher.isHasBonusNumber(lottoNumber);
+
+        LottoRank rank = LottoRank.from(winningCount, isHasBonus);
+        return rank;
     }
 }
