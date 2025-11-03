@@ -1,13 +1,13 @@
 package lotto;
 
-import camp.nextstep.edu.missionutils.test.NsTest;
-import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomUniqueNumbersInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
+
+import camp.nextstep.edu.missionutils.test.NsTest;
+import java.util.List;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class ApplicationTest extends NsTest {
     private static final String ERROR_MESSAGE = "[ERROR]";
@@ -52,6 +52,41 @@ class ApplicationTest extends NsTest {
             runException("1000j");
             assertThat(output()).contains(ERROR_MESSAGE);
         });
+    }
+
+    @DisplayName("당첨 번호와 보너스 번호 입력 실패 시, 에러 메시지를 출력하고 재입력 받는다.")
+    @Test
+    void retryInputOnValidationFailure() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    run(
+                            "1000",
+
+                            "1,2,3",
+                            "1,2,3,4,5,99",
+                            "1,2,3,4,5,5",
+                            "1,2,3,4,5,6",
+
+                            "6",
+                            "99",
+                            "7"
+                    );
+
+                    assertThat(output()).contains(
+                            "[ERROR] 로또 번호는 6개여야 합니다.",
+                            "[ERROR] 로또 번호는 1이상 45이하여야 합니다.",
+                            "[ERROR] 로또 번호에 중복된 숫자가 있습니다.",
+                            "[ERROR] 보너스 번호가 로또 번호와 중복되었습니다.",
+                            "[ERROR] 보너스 번호는 1이상 45이하여야 합니다."
+                    );
+
+                    assertThat(output()).contains(
+                            "3개 일치 (5,000원) - 1개",
+                            "총 수익률은 500.0%입니다."
+                    );
+                },
+                List.of(1, 2, 3, 10, 11, 12)
+        );
     }
 
     @Override
