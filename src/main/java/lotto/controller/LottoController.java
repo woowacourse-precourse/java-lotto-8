@@ -42,25 +42,31 @@ public class LottoController {
     }
 
     private WinningNumbers readWinningNumbers() {
-        List<Integer> winningNumbers = null;
-        int bonus;
+        List<Integer> winningNumbers = readValidWinningNumbers();
+        int bonus = readValidBonusNumber(winningNumbers);
+        return new WinningNumbers(winningNumbers, bonus);
+    }
 
+    private List<Integer> readValidWinningNumbers() {
         while (true) {
             try {
                 String input = Input.readLottoNumbers();
-                winningNumbers = parseNumberList(input);
-                new Lotto(winningNumbers);
-                break;
+                List<Integer> numbers = parseNumberList(input);
+                new Lotto(numbers);
+                return numbers;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
+    }
 
+    private int readValidBonusNumber(List<Integer> winningNumbers) {
         while (true) {
             try {
                 String input = Input.readBonusNumber();
-                bonus = parseNumber(input);
-                return new WinningNumbers(winningNumbers, bonus);
+                int bonus = parseNumber(input);
+                new WinningNumbers(winningNumbers, bonus);
+                return bonus;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
