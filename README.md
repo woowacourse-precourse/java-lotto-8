@@ -136,7 +136,7 @@
 #### 단위 테스트
 
 - [x] LottoTest - 로또 도메인 역할 검증 (유효성 검증, 번호 비교)
-- [ ] WinningGradeTest - 당첨 등급 Enum 역할 검증
+- [x] WinningGradeTest - 당첨 등급 Enum 역할 검증
 - [ ] WinningResultTest - 당첨 통계 도메인 역할 검증
 - [ ] LottoServiceTest - 로또 발행 서비스 역할 검증
 - [ ] WinningServiceTest - 당첨 확인 서비스 역할 검증
