@@ -13,6 +13,36 @@ class ApplicationTest extends NsTest {
     private static final String ERROR_MESSAGE = "[ERROR]";
 
     @Test
+    void 구입_금액_입력_안내_문구_출력_테스트() {
+        run("8000", "1,2,3,4,5,6", "7");
+        assertThat(output()).contains("구입금액을 입력해 주세요.");
+    }
+
+    @Test
+    void 구입한_로또_갯수_출력_테스트() {
+        run("8000", "1,2,3,4,5,6", "7");
+        assertThat(output()).contains("8개를 구매했습니다.");
+    }
+
+    @Test
+    void 로또_번호_입력_안내_문구_출력_테스트() {
+        run("8000", "1,2,3,4,5,6", "7");
+        assertThat(output()).contains("당첨 번호를 입력해 주세요.");
+    }
+
+    @Test
+    void 보너스_번호_입력_안내_문구_출력_테스트() {
+        run("8000", "1,2,3,4,5,6", "7");
+        assertThat(output()).contains("보너스 번호를 입력해 주세요.");
+    }
+
+    @Test
+    void 당첨_통계_출력() {
+        run("8000", "1,2,3,4,5,6", "7");
+        assertThat(output()).contains("당첨 통계\n---");
+    }
+
+    @Test
     void 기능_테스트() {
         assertRandomUniqueNumbersInRangeTest(
                 () -> {
@@ -47,9 +77,17 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 예외_테스트() {
+    void 예외_테스트_숫자가_아닌_값을_구입금액으로_입력() {
         assertSimpleTest(() -> {
             runException("1000j");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 예외_테스트_1000_으로_안_나누어_떨어짐() {
+        assertSimpleTest(() -> {
+            runException("999");
             assertThat(output()).contains(ERROR_MESSAGE);
         });
     }
