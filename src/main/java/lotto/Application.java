@@ -13,6 +13,9 @@ public class Application {
 
         List<Lotto> lottos = LottoMachine.generateLottos(ticketCount);
         lottos.forEach(System.out::println);
+
+        List<Integer> winningNumbers = InputView.readWinningNumbers();
+        int bonusNumber = InputView.readBonusNumber(winningNumbers);
     }
 
     private static int readPurchaseAmount() {
@@ -29,5 +32,5 @@ public class Application {
         }
     }
 
-
+    
 }
