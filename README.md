@@ -76,6 +76,7 @@ Domain
 
 Service
 - LottoMachine: 로또 발행 및 로또 발행에 대한 예외 처리
+- LottoStatics: 당첨 통계 계산 기능을 담당하는 클래스
 
 Controller
 - LottoController: 전체 게임 흐름을 제어하는 클래스
