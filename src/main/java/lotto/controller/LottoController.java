@@ -1,7 +1,11 @@
 package lotto.controller;
 
-public class LottoController {
-    public void run() {
+import lotto.view.InputView;
 
+public class LottoController {
+    private final InputView inputView = new InputView();
+
+    public void run() {
+        int purchaseAmount = inputView.getPurchaseAmount();
     }
 }
