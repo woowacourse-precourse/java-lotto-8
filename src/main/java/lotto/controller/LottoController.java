@@ -74,7 +74,10 @@ public class LottoController {
                 LottoPrinter.printWinningNumberPrompt();
                 List<Integer> numbers = Input.readWinningNumbers();
                 return new WinningNumber(numbers);
-            } catch (IllegalArgumentException e) {
+            } catch (NumberFormatException e) {
+                System.out.println(ErrorMessage.INVALID_WINNING_NUMBER_FORMAT.getMessage());
+            }
+            catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -86,7 +89,10 @@ public class LottoController {
                 LottoPrinter.printBonusNumberPrompt();
                 int number = Input.readBonusNumber();
                 return new BonusNumber(number);
-            } catch (IllegalArgumentException e) {
+            } catch (NumberFormatException e) {
+                System.out.println(ErrorMessage.INVALID_BONUS_NUMBER_FORMAT.getMessage());
+            }
+            catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
