@@ -46,5 +46,11 @@ public class Lotto {
         return Collections.unmodifiableList(numbers);
     }
 
+    public int countMatches(Lotto other) {
+        return (int) numbers.stream()
+                .filter(other::contains)
+                .count();
+    }
+
     // TODO: 추가 기능 구현
 }
