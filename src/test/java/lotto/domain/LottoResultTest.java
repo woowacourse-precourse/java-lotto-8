@@ -32,4 +32,21 @@ class LottoResultTest {
         assertThat(statistics.getOrDefault(Rank.MISS, 0)).isEqualTo(1);
         assertThat(statistics.getOrDefault(Rank.THIRD, 0)).isEqualTo(0);
     }
+
+    @DisplayName("총 수익률을 소수점 둘째 자리에서 반올림하여 올바르게 계산한다.")
+    @Test
+    void calculateProfitRate() {
+        // given
+        Lotto lottoWithOneFifthPlace = new Lotto(List.of(1, 2, 3, 10, 11, 12)); // 5등
+        List<Lotto> purchasedLottos = List.of(lottoWithOneFifthPlace);
+        WinningLotto winningLotto = new WinningLotto("1,2,3,4,5,6", "7");
+        LottoResult result = new LottoResult(purchasedLottos, winningLotto);
+        int purchaseAmount = 8000;
+
+        // when
+        double profitRate = result.calculateProfitRate(purchaseAmount);
+
+        // then
+        assertThat(profitRate).isEqualTo(62.5);
+    }
 }
