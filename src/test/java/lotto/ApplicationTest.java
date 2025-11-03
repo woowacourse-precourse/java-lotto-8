@@ -2,14 +2,17 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomUniqueNumbersInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 
 class ApplicationTest extends NsTest {
+
     private static final String ERROR_MESSAGE = "[ERROR]";
 
     @Test
@@ -50,6 +53,51 @@ class ApplicationTest extends NsTest {
     void 예외_테스트() {
         assertSimpleTest(() -> {
             runException("1000j");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {" ", "\t", "\n"})
+    void 구입_금액_입력이_공백_계열이면_예외_처리_후_프로그램이_계속된다(String purchaseAmountInput) {
+        assertSimpleTest(() -> {
+            runException(purchaseAmountInput);
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"333333333333333", "3.3", "a"})
+    void 구입_금액_입력이_정수_타입이_아니면_예외_처리_후_프로그램이_계속된다(String purchaseAmountInput) {
+        assertSimpleTest(() -> {
+            runException(purchaseAmountInput);
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {" ", "\t", "\n"})
+    void 당첨_번호_입력이_공백_계열이면_예외_처리_후_프로그램이_계속된다(String winningNumbersInput) {
+        assertSimpleTest(() -> {
+            runException("3000", winningNumbersInput);
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {" ", "\t", "\n"})
+    void 보너스_번호_입력이_공백_계열이면_예외_처리_후_프로그램이_계속된다(String bonusNumberInput) {
+        assertSimpleTest(() -> {
+            runException("3000", "1,2,3,4,5,6", bonusNumberInput);
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"333333333333333", "3.3", "a"})
+    void 보너스_번호_입력이_정수_타입이_아니면_예외_처리_후_프로그램이_계속된다(String bonusNumberInput) {
+        assertSimpleTest(() -> {
+            runException("3000", "1,2,3,4,5,6", bonusNumberInput);
             assertThat(output()).contains(ERROR_MESSAGE);
         });
     }
