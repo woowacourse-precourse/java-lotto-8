@@ -18,31 +18,26 @@ public class OutputView {
         }
     }
 
-    public static void printWinningNumbers(List<Integer> winningNumbers) {
-        System.out.println("당첨 번호: " + winningNumbers);
-    }
-
-    public static void printBonusNumber(int bonusNumber) {
-        System.out.println("보너스 번호: " + bonusNumber);
-    }
 
     public static void printResult(Result result) {
         System.out.println("당첨 통계");
         System.out.println("---");
         for (Rank rank : Rank.values()) {
-            if (rank == Rank.MISS) continue; // 낙첨은 통계에서 제외
+            if (rank == Rank.MISS) continue;
+
             int count = result.getRankCount(rank);
             String prize = String.format("%,d원", rank.getPrize());
 
             if (rank == Rank.SECOND) {
                 System.out.printf("%d개 일치, 보너스 볼 일치 (%s) - %d개\n",
                         rank.getMatchCount(), prize, count);
-            } else {
-                System.out.printf("%d개 일치 (%s) - %d개\n",
-                        rank.getMatchCount(), prize, count);
+                continue; // SECOND 처리 후 다음 루프로
             }
-        }
 
+            // SECOND가 아닌 경우 처리
+            System.out.printf("%d개 일치 (%s) - %d개\n",
+                    rank.getMatchCount(), prize, count);
+        }
         System.out.printf("총 수익률은 %.1f%%입니다.\n", result.calculateYield());
     }
 }

@@ -21,7 +21,7 @@ public class InputView {
                 validatePurchaseAmount(amount);
                 return amount;
             } catch (NumberFormatException e) {
-                printError("숫자만 입력해야 합니다.");
+                printError("[ERROR] 숫자만 입력해야 합니다.");
             } catch (IllegalArgumentException e) {
                 printError(e.getMessage());
             }
@@ -38,7 +38,7 @@ public class InputView {
                 validateWinningNumbers(numbers);
                 return numbers;
             } catch (NumberFormatException e) {
-                printError("숫자만 입력해야 합니다.");
+                printError("[ERROR] 숫자만 입력해야 합니다.");
             } catch (IllegalArgumentException e) {
                 printError(e.getMessage());
             }
@@ -55,7 +55,7 @@ public class InputView {
                 validateBonusNumber(bonusNumber, winningNumbers);
                 return bonusNumber;
             } catch (NumberFormatException e) {
-                printError("숫자만 입력해야 합니다.");
+                printError("[ERROR] 숫자만 입력해야 합니다.");
             } catch (IllegalArgumentException e) {
                 printError(e.getMessage());
             }
