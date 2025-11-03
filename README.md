@@ -39,7 +39,9 @@ lotto/
 ├── config/
 │   └── constants/
 │       ├── LottoConstants.java     
-│       └── SystemMessage.java      
+│       ├── InputMessage.java
+│       ├── OutputMessage.java
+│       └── ErrorMessage.java
 ├── domain/
 │   ├── purchase/
 │   │   ├── PurchaseLottos.java     // 구입 금액으로 로또를 발행
