@@ -30,25 +30,33 @@ public class LottoController {
 
     public void start() {
         LottoPurchaseAmount lottoPurchaseAmount = readPurchaseAmount();
-        outputView.printBuyingLottoQuantity(lottoPurchaseAmount);
-
-        LottoTicket autoTicket = lottoAgency.createAutoTicket(lottoPurchaseAmount);
-        outputView.printLottoTicket(autoTicket);
-
-        Lotto winningLotto = createLotto();
-        LottoBall bonusBall = createBonusBall();
-        WinningLottoNumbers winningLottoNumbers = new WinningLottoNumbers(winningLotto, bonusBall);
+        LottoTicket autoTicket = createAutoTicket(lottoPurchaseAmount);
+        WinningLottoNumbers winningLottoNumbers = readWinningNumbers();
         LottoResult lottoResultSummary = LottoResult.from(autoTicket, winningLottoNumbers, lottoPurchaseAmount);
         outputView.printStatistics(lottoResultSummary);
     }
 
     private LottoPurchaseAmount readPurchaseAmount() {
         try {
-            return LottoPurchaseAmount.parse(inputView.inputAmount());
+            LottoPurchaseAmount amount = LottoPurchaseAmount.parse(inputView.inputAmount());
+            outputView.printBuyingLottoQuantity(amount);
+            return amount;
         } catch (IllegalArgumentException e) {
             outputView.printException(e);
             return readPurchaseAmount();
         }
+    }
+
+    private LottoTicket createAutoTicket(LottoPurchaseAmount amount) {
+        LottoTicket ticket = lottoAgency.createAutoTicket(amount);
+        outputView.printLottoTicket(ticket);
+        return ticket;
+    }
+
+    private WinningLottoNumbers readWinningNumbers() {
+        Lotto winning = createLotto();
+        LottoBall bonus = createBonusBall();
+        return new WinningLottoNumbers(winning, bonus);
     }
 
     private Lotto createLotto() {
@@ -72,4 +80,6 @@ public class LottoController {
             return createBonusBall();
         }
     }
+
+
 }
