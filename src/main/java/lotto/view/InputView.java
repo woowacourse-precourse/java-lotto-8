@@ -6,88 +6,108 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class InputView {
+
+    private static final int LOTTO_MIN_NUMBER = 1;
+    private static final int LOTTO_MAX_NUMBER = 45;
+    private static final int LOTTO_NUMBER_COUNT = 6;
+
     public static int readPurchaseAmount() {
-        System.out.println("구입금액을 입력해 주세요.");
         while (true) {
             try {
-                String input = Console.readLine().trim();
+                System.out.println("구입금액을 입력해 주세요.");
+                String input = Console.readLine();
                 int amount = Integer.parseInt(input);
 
-                if (amount <= 0) {
-                    throw new IllegalArgumentException("[ERROR] 구입 금액은 0보다 커야 합니다.");
-                }
-                if (amount % 1000 != 0) {
-                    throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
-                }
+                validatePurchaseAmount(amount);
                 return amount;
             } catch (NumberFormatException e) {
-                System.out.println("[ERROR] 숫자를 입력해야 합니다.");
+                printError("숫자만 입력해야 합니다.");
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                printError(e.getMessage());
             }
         }
     }
 
     public static List<Integer> readWinningNumbers() {
-        System.out.println("당첨 번호를 입력해 주세요. (쉼표로 구분)");
         while (true) {
             try {
-                String input = Console.readLine().trim();
-                String[] parts = input.split(",");
-                if (parts.length != 6) {
-                    throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
-                }
+                System.out.println("당첨 번호를 입력해 주세요.");
+                String input = Console.readLine();
+                List<Integer> numbers = parseNumbers(input);
 
-                List<Integer> numbers = Arrays.stream(parts)
-                        .map(String::trim)
-                        .map(Integer::parseInt)
-                        .collect(Collectors.toList());
-
-                // 범위 체크
-                for (int n : numbers) {
-                    if (n < 1 || n > 45) {
-                        throw new IllegalArgumentException("[ERROR] 로또 번호는 1~45 사이여야 합니다.");
-                    }
-                }
-
-                // 중복 체크
-                Set<Integer> set = new HashSet<>(numbers);
-                if (set.size() != 6) {
-                    throw new IllegalArgumentException("[ERROR] 중복된 번호가 있습니다.");
-                }
-
+                validateWinningNumbers(numbers);
                 return numbers;
-
             } catch (NumberFormatException e) {
-                System.out.println("[ERROR] 숫자만 입력해야 합니다.");
+                printError("숫자만 입력해야 합니다.");
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                printError(e.getMessage());
             }
         }
     }
 
     public static int readBonusNumber(List<Integer> winningNumbers) {
-        System.out.println("보너스 번호를 입력해 주세요.");
         while (true) {
             try {
-                String input = Console.readLine().trim();
-                int bonus = Integer.parseInt(input);
+                System.out.println("보너스 번호를 입력해 주세요.");
+                String input = Console.readLine();
+                int bonusNumber = Integer.parseInt(input);
 
-                if (bonus < 1 || bonus > 45) {
-                    throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 사이여야 합니다.");
-                }
-
-                if (winningNumbers.contains(bonus)) {
-                    throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
-                }
-
-                return bonus;
-
+                validateBonusNumber(bonusNumber, winningNumbers);
+                return bonusNumber;
             } catch (NumberFormatException e) {
-                System.out.println("[ERROR] 숫자만 입력해야 합니다.");
+                printError("숫자만 입력해야 합니다.");
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                printError(e.getMessage());
             }
         }
+    }
+
+    // ----------------- Validation -----------------
+
+    private static void validatePurchaseAmount(int amount) {
+        if (amount <= 0 || amount % 1000 != 0) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
+        }
+    }
+
+    private static void validateWinningNumbers(List<Integer> numbers) {
+        if (numbers.size() != LOTTO_NUMBER_COUNT) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        }
+        for (int n : numbers) {
+            if (n < LOTTO_MIN_NUMBER || n > LOTTO_MAX_NUMBER) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이여야 합니다.");
+            }
+        }
+        Set<Integer> set = new HashSet<>(numbers);
+        if (set.size() != LOTTO_NUMBER_COUNT) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+        }
+    }
+
+    private static void validateBonusNumber(int bonus, List<Integer> winningNumbers) {
+        if (bonus < LOTTO_MIN_NUMBER || bonus > LOTTO_MAX_NUMBER) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이여야 합니다.");
+        }
+        if (winningNumbers.contains(bonus)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
+
+    // ----------------- Parsing -----------------
+
+    private static List<Integer> parseNumbers(String input) {
+        String[] tokens = input.split(",");
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : tokens) {
+            numbers.add(Integer.parseInt(token.trim()));
+        }
+        return numbers;
+    }
+
+    // ----------------- Error Output -----------------
+
+    private static void printError(String message) {
+        System.out.println(message);
     }
 }

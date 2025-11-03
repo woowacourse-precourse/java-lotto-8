@@ -2,6 +2,8 @@ package lotto.controller;
 
 import lotto.domain.Lotto;
 import lotto.domain.LottoStore;
+import lotto.domain.Result;
+import lotto.domain.WinningLotto;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -24,6 +26,13 @@ public class LottoController {
         // 4. 당첨 번호 및 보너스 번호 출력
         OutputView.printWinningNumbers(winningNumbers);
         OutputView.printBonusNumber(bonusNumber);
+
+
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+        Result result = new Result();
+        result.calculate(lottos, winningLotto);
+
+        OutputView.printResult(result);
     }
 
 }
