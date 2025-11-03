@@ -4,6 +4,11 @@ import java.util.List;
 
 public class BonusNumber {
 
+    private static final int START_NUMBER = 1;
+    private static final int END_NUMBER = 45;
+
+    private static final String NUMBER_REGEX = "\\d+";
+
     private int bonusNumber;
 
     public BonusNumber(String bonusNumber){
@@ -21,25 +26,25 @@ public class BonusNumber {
 
     private void validateIsEmpty(String number){
         if (number.isBlank()){
-            throw new IllegalArgumentException("[ERROR] 보너스 번호를 입력해야 합니다.");
+            throw new IllegalArgumentException(ErrorType.EMPTY_BONUS_NUMBER.getMessage());
         }
     }
 
     private void validateIsNumeric(String number){
-        if (!number.matches("\\d+")){
-            throw new IllegalArgumentException("[ERROR] 보너스 번호에 숫자만 입력해야 합니다.");
+        if (!number.matches(NUMBER_REGEX)){
+            throw new IllegalArgumentException(ErrorType.INVALID_BONUS_NUMBER_FORMAT.getMessage());
         }
     }
 
     private void validateNumberRange(){
-        if (this.bonusNumber < 1 || this.bonusNumber > 45){
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45까지의 숫자만 입력해야 합니다.");
+        if (this.bonusNumber < START_NUMBER || this.bonusNumber > END_NUMBER){
+            throw new IllegalArgumentException(ErrorType.INVALID_BONUS_NUMBER_RANGE.getMessage());
         }
     }
 
     public void validateIsDuplicatedWithWinningNumbers(List<Integer> winningNumbers){
         if (winningNumbers.contains(this.bonusNumber)){
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ErrorType.DUPLICATED_BONUS_NUMBER_WITH_WINNING_NUMBER.getMessage());
         }
     }
 

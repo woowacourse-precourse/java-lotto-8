@@ -1,14 +1,9 @@
 package lotto.Model;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
-import static java.lang.Integer.max;
-
 public class LottoChecker {
-
-    private static final int LOTTO_NUMBER_COUNT = 6; // 로또 번호 개수.
 
     public void compareBetweenLottoNumbersAndWinningNumbers(
             Lottos lottos,

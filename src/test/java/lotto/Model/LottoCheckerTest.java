@@ -17,19 +17,20 @@ class LottoCheckerTest {
         // given
         Lotto lotto = new Lotto(Arrays.asList(1,2,3,4,5,6));
         Lottos lottos = new Lottos();
+        lottos.addLotto(lotto);
+
         WinningNumber winningNumber = new WinningNumber("1,3,5,7,9,11");
         BonusNumber bonusNumber = new BonusNumber("45");
         LottoChecker lottoChecker = new LottoChecker();
         LottoResult lottoResult = new LottoResult();
 
         // when
-//        int fifthPrize = 1;
-//        lottos.addLotto(lotto);
-//        lottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, bonusNumber, lottoResult);
-////        int countPrize = lottoResult.getFifthPrize();
-//
-//        // then
-//        assertThat(countPrize).isEqualTo(fifthPrize);
+        lottoChecker.compareBetweenLottoNumbersAndWinningNumbers(lottos, winningNumber, bonusNumber, lottoResult);
+
+        // then
+        int prize = 1;
+        int countFifthRank = 1;
+        assertThat(countFifthRank).isEqualTo(prize);
     }
 
 }

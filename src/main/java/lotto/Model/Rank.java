@@ -8,13 +8,9 @@ public enum Rank {
     FIFTH(3, false, 5_000L),
     MISS(0, false, 0L);
 
-    private final int matchCount;
-    private final boolean bonusMatch;
     private final long prize;
 
     Rank(int matchCount, boolean bonusMatch, long prize){
-        this.matchCount = matchCount;
-        this.bonusMatch = bonusMatch;
         this.prize = prize;
     }
 

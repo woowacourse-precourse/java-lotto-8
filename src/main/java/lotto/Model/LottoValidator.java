@@ -4,7 +4,11 @@ import org.junit.platform.commons.util.StringUtils;
 
 public class LottoValidator {
 
+    private static final int REMAINDER = 0;
     private static final int UNIT_PRICE = 1000;
+
+    private static final String MATCH_REGEX = "\\d+";
+    private static final String INVALID_VALUE = "0";
 
     public static void validateLottoPrice(String lottoPrice){
         validateIsEmpty(lottoPrice);
@@ -16,26 +20,26 @@ public class LottoValidator {
     private static void validateDivisibleByThousand(String input){
         int lottoPrice = Integer.parseInt(input);
 
-        if (lottoPrice % UNIT_PRICE != 0){
-            throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 1,000원 단위로 입력해야 합니다.");
+        if (lottoPrice % UNIT_PRICE != REMAINDER){
+            throw new IllegalArgumentException(ErrorType.INVALID_PURCHASE_PRICE_UNIT.getMessage());
         }
     }
 
     private static void validateIsNumeric(String input){
-        if (!input.matches("\\d+")){
-            throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 숫자만 입력해야 합니다.");
+        if (!input.matches(MATCH_REGEX)){
+            throw new IllegalArgumentException(ErrorType.INVALID_PURCHASE_PRICE_FORMAT.getMessage());
         }
     }
 
     private static void validateIsEmpty(String input){
         if (input.isBlank()){
-            throw new IllegalArgumentException("[ERROR] 로또 구입 금액에 아무것도 입력하지 않았습니다.");
+            throw new IllegalArgumentException(ErrorType.EMPTY_PURCHASE_PRICE.getMessage());
         }
     }
 
     private static void validateIsZero(String input){
-        if (input.equals("0")){
-            throw new IllegalArgumentException("[ERROR] 로또 구입 금액이 0보다 커야 합니다.");
+        if (input.equals(INVALID_VALUE)){
+            throw new IllegalArgumentException(ErrorType.INVALID_PURCHASE_RANGE.getMessage());
         }
     }
 

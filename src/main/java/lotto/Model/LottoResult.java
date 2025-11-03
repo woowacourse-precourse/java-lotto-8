@@ -5,13 +5,14 @@ import java.util.Map;
 
 public class LottoResult {
 
+    private static final int DEFAULT_VALUE = 0;
     private static final int PERCENT = 100;
 
     private final Map<Rank, Integer> counts = new EnumMap<>(Rank.class);
 
     public LottoResult(){
         for (Rank r : Rank.values()){
-            counts.put(r, 0);
+            counts.put(r, DEFAULT_VALUE);
         }
     }
 

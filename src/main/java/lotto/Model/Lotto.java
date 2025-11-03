@@ -6,6 +6,12 @@ import java.util.List;
 import java.util.Set;
 
 public class Lotto {
+
+    private static final int START_NUMBER = 1;
+    private static final int END_NUMBER = 45;
+
+    private static final int NUMBERS_SIZE = 6;
+
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -24,22 +30,22 @@ public class Lotto {
     }
 
     private void validateLottoNumberCount(List<Integer> numbers){
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers.size() != NUMBERS_SIZE) {
+            throw new IllegalArgumentException(ErrorType.INVALID_COUNT_LOTTO_NUMBERS.getMessage());
         }
     }
 
     private void validateDuplicateNumbers(List<Integer> numbers){
         Set<Integer> noDuplicatedNumbers = new HashSet<>(numbers);
         if (noDuplicatedNumbers.size() != numbers.size()){
-            throw new IllegalArgumentException("[ERROR] 로또 번호에 중복된 숫자가 있습니다.");
+            throw new IllegalArgumentException(ErrorType.DUPLICATED_LOTTO_NUMBERS.getMessage());
         }
     }
 
     private void validateNumberRange(List<Integer> numbers){
         for (int number : numbers){
-            if (number < 1 || number > 45){
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45까지여야 합니다.");
+            if (number < START_NUMBER || number > END_NUMBER){
+                throw new IllegalArgumentException(ErrorType.INVALID_LOTTO_NUMBERS_RANGE.getMessage());
             }
         }
     }
