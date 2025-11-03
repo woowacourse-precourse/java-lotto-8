@@ -3,6 +3,7 @@ package lotto.service;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import lotto.domain.IssuedLotto;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoNumber;
@@ -18,34 +19,34 @@ public class LottoService {
         return purchaseAmount.getValue() / Configs.PURCHASE_AMOUNT_UNIT.get();
     }
 
-    public List<LottoDto> issueLotto(int quantity) {
+    public IssuedLotto issueLotto(int quantity) {
         LottoMachine lottoMachine = new LottoMachine();
-        List<LottoDto> issuedLottoDto = new ArrayList<>();
+        List<Lotto> issuedLotto = new ArrayList<>();
 
         for (int i = 0; i < quantity; i++) {
             Lotto lotto = lottoMachine.issueOneSetOfLotto();
-            issuedLottoDto.add(lotto.toDto());
+            issuedLotto.add(lotto);
         }
-        return issuedLottoDto;
+        return new IssuedLotto(issuedLotto);
     }
 
-    public Lotto enterWinningNumber(String input) {
+    public Lotto createWinningLotto(String input) {
         InputValidator.validateCommaSeparatedNumbers(input);
         List<Integer> lottoNumbers = parseToLottoNumbers(input);
         return new Lotto(lottoNumbers);
     }
 
-    public LottoNumber enterBonusNumber(String input, Lotto winningLotto){
+    public LottoNumber createBonusNumber(String input, Lotto winningLotto) {
         InputValidator.validateNumeric(input);
         LottoNumber bonusNumber = new LottoNumber(input);
 
-        if( winningLotto.getNumbers().contains(bonusNumber.getNumber())){
+        if (winningLotto.getNumbers().contains(bonusNumber.getNumber())) {
             throw new IllegalArgumentException(ExceptionMessages.BONUS_NUMBER_DUPLICATED.get());
         }
         return bonusNumber;
     }
 
-    public double calculateProfitRate(long totalPrize, PurchaseAmount purchaseAmount){
+    public double calculateProfitRate(long totalPrize, PurchaseAmount purchaseAmount) {
         return ((double) totalPrize / purchaseAmount.getValue()) * 100.0;
     }
 

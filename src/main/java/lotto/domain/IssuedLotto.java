@@ -9,8 +9,8 @@ import lotto.dto.LottoDto;
 
 public class LottoWinningChecker {
 
-    public Map<LottoRank, Integer> lottoWinningCalculator(List<LottoDto> issuedLottos, LottoDto winningLotto,
-                                                          LottoNumber bonusNumber) {
+    public Map<LottoRank, Integer> calculateResults(List<LottoDto> issuedLottos, LottoDto winningLotto,
+                                                    LottoNumber bonusNumber) {
         Map<LottoRank, Integer> results = setResults();
 
         for (LottoDto issuedLotto : issuedLottos) {
@@ -22,9 +22,9 @@ public class LottoWinningChecker {
         return results;
     }
 
-    public long calculateTotalPrize(Map<LottoRank, Integer> results){
+    public long calculateTotalPrize(Map<LottoRank, Integer> results) {
         long totalPrize = 0L;
-        for (Map.Entry<LottoRank, Integer> entry : results.entrySet()){
+        for (Map.Entry<LottoRank, Integer> entry : results.entrySet()) {
             LottoRank rank = entry.getKey();
             int count = entry.getValue();
             totalPrize += (long) rank.getPrizeMoney() * count;
