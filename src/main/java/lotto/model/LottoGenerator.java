@@ -8,7 +8,7 @@ import static lotto.model.LottoConstant.*;
 
 public class LottoGenerator {
 
-    public Lottos generateAutoLottos(int lottoAmount){
+    public Lottos generateAutoLottos(int lottoAmount) {
         List<Lotto> lottoRepository = new ArrayList<>();
 
         for (int i = 0; i < lottoAmount; i++) {
@@ -26,22 +26,22 @@ public class LottoGenerator {
         return new Lotto(numbers);
     }
 
-    private List<Integer> parseToNumbers(String winningNumbers){
+    private List<Integer> parseToNumbers(String winningNumbers) {
         List<String> rawNumbers = splitNumber(winningNumbers);
 
         List<Integer> numbers = new ArrayList<>();
-        try{
+        try {
             for (String s : rawNumbers) {
                 numbers.add(Integer.parseInt(s.trim()));
             }
-        }catch(NumberFormatException e){
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자만 입력 가능합니다.");
         }
 
         return numbers;
     }
 
-    private List<String> splitNumber(String winningNumbers){
+    private List<String> splitNumber(String winningNumbers) {
         return Arrays.stream(winningNumbers.split(LOTTO_DELIMITER))
                 .map(String::trim)
                 .toList();
