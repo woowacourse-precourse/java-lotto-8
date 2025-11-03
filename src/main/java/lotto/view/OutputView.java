@@ -9,7 +9,7 @@ import java.util.Map;
 public class OutputView {
 
     public void printPurchasedLottos(List<Lotto> lottos) {
-        System.out.println(lottos.size() + "개를 구매했습니다.");
+        System.out.println("\n"+lottos.size() + "개를 구매했습니다.");
         for (Lotto lotto : lottos) {
             System.out.println(lotto.getNumbers());
         }
@@ -17,7 +17,7 @@ public class OutputView {
     }
 
     public void printResults(Map<Rank, Integer> results, double profitRate) {
-        System.out.println("당첨 통계");
+        System.out.println("\n당첨 통계");
         System.out.println("---");
         System.out.println("3개 일치 (5,000원) - " + results.get(Rank.FIFTH) + "개");
         System.out.println("4개 일치 (50,000원) - " + results.get(Rank.FOURTH) + "개");
@@ -27,7 +27,4 @@ public class OutputView {
         System.out.printf("총 수익률은 %.1f%%입니다.%n", profitRate);
     }
 
-    public void printError(String message) {
-        System.out.println(message);
-    }
 }
