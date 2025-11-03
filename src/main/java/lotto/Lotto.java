@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -40,5 +41,9 @@ public class Lotto {
 
     private static List<Integer> generateNumbers() {
         return Randoms.pickUniqueNumbersInRange(1, 45, 6);
+    }
+
+    public String lottoNumberString() {
+        return numbers.stream().map(String::valueOf).collect(Collectors.joining(", "));
     }
 }
