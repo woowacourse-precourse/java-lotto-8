@@ -47,9 +47,9 @@ public class Lotto {
         return lottos;
     }
 
-    public static Map<Rank, Integer> summarizeResults(WinningNumbers winningNumbers, List<Lotto> playerLottos) {
-        Map<Rank, Integer> result = new EnumMap<>(Rank.class);
-        for (Rank r : Rank.values()) result.put(r, 0);
+    public static Map<Rank, Long> summarizeResults(WinningNumbers winningNumbers, List<Lotto> playerLottos) {
+        Map<Rank, Long> result = new EnumMap<>(Rank.class);
+        for (Rank r : Rank.values()) result.put(r, 0L);
 
         List<Integer> win = winningNumbers.getWinningLotto().getNumbers();
         int bonus = winningNumbers.getBonusNumber();

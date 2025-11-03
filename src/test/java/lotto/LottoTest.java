@@ -71,7 +71,7 @@ class LottoTest {
         );
 
         // when
-        Map<Rank, Integer> results = Lotto.summarizeResults(winningNumbers, lottos);
+        Map<Rank, Long> results = Lotto.summarizeResults(winningNumbers, lottos);
 
         // then
         assertThat(results.get(Rank.FIRST)).isEqualTo(1);  // 1등 1개
