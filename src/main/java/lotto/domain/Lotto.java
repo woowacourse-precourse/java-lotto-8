@@ -5,6 +5,7 @@ import lotto.constant.LottoRules;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -27,6 +28,10 @@ public class Lotto {
         return new Lotto(lottoNumbers);
     }
 
+    public boolean contains(LottoNumber lottoNumber) {
+        return this.numbers.contains(lottoNumber);
+    }
+
     private void validate(Set<LottoNumber> numbers) {
         if (isNotSize(numbers)) {
             throw new IllegalArgumentException(LottoMessages.lottoNumberCountError(LottoRules.LOTTO_NUMBER_SIZE));
@@ -37,5 +42,22 @@ public class Lotto {
         return numbers.size() != LottoRules.LOTTO_NUMBER_SIZE;
     }
 
-    // TODO: 추가 기능 구현
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Lotto lotto = (Lotto) o;
+        return Objects.equals(numbers, lotto.numbers);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(numbers);
+    }
+
+    @Override
+    public String toString() {
+        return "Lotto{" +
+                "numbers=" + numbers +
+                '}';
+    }
 }
