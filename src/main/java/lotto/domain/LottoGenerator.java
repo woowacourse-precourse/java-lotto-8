@@ -11,18 +11,17 @@ public class LottoGenerator {
         this.money = money;
     }
 
-    public List<Lotto> generateLottos() {
-        int count = money.getAmount() / 1000;
-        List<Lotto> lottos = new ArrayList<>();
+    public List<Lotto> generateRandomLottos() {
+        int quantity = money.getQuantity();
 
-        for (int i = 0; i < count; i++) {
+        List<Lotto> lottos = new ArrayList<>();
+        for (int i = 0; i < quantity; i++) {
             lottos.add(generateRandomLotto());
         }
-
         return lottos;
     }
 
     private Lotto generateRandomLotto() {
-        return new Lotto(Randoms.pickUniqueNumbersInRange(1,45,6));
+        return new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6));
     }
 }

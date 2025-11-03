@@ -28,4 +28,8 @@ public class Money {
     public int getAmount() {
         return amount;
     }
+
+    public int getQuantity() {
+        return amount / 1000;
+    }
 }

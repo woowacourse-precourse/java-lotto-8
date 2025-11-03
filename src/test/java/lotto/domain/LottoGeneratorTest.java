@@ -20,7 +20,7 @@ public class LottoGeneratorTest {
 
         Assertions.assertRandomUniqueNumbersInRangeTest(
                 () -> {
-                    lottos.addAll(lottoGenerator.generateLottos());
+                    lottos.addAll(lottoGenerator.generateRandomLottos());
                 },
                 List.of(8, 21, 23, 41, 42, 43),
                 List.of(3, 5, 11, 16, 32, 38)
