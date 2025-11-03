@@ -10,7 +10,7 @@ import static lotto.Lotto.setPickUpNumbers;
 
 public class LottoRandomNumberDraw {
 
-    public void pickUpNumber() {
+    public static void pickUpNumber() {
         int[][] temList = new int[getLottoNumber()][6];
         for (int i = 0; i < getLottoNumber(); i++) {
             List<Integer> list = pickUniqueNumbersInRange(1, 45, 6);
