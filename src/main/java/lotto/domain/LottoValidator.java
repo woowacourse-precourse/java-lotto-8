@@ -1,7 +1,7 @@
 package lotto.domain;
 
 public class LottoValidator {
-    private final String seperator = ",";
+    public static final String SEPERATOR = ",";
 
     public void isValidatePurchaseAmount(String s) {
         int amount;

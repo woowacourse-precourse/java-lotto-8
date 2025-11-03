@@ -8,13 +8,13 @@ public class InputView {
         return Console.readLine();
     }
 
-    public void getWinningNumber() {
+    public String getWinningNumber() {
         System.out.println("당첨 번호를 입력해 주세요.");
-        String input = Console.readLine();
+        return Console.readLine();
     }
 
-    public void getBonusNumber() {
+    public String getBonusNumber() {
         System.out.println("보너스 번호를 입력해 주세요.");
-        String input = Console.readLine();
+        return Console.readLine();
     }
 }
