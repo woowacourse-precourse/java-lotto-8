@@ -52,7 +52,7 @@ public class LottoController {
         while (true) {
             try {
                 return supplier.get();
-            } catch (Exception e) {
+            } catch (IllegalArgumentException e) {
                 errorView.printError(e.getMessage());
             }
         }
@@ -62,7 +62,7 @@ public class LottoController {
         while (true) {
             try {
                 return function.apply(param);
-            } catch (Exception e) {
+            } catch (IllegalArgumentException e) {
                 errorView.printError(e.getMessage());
             }
         }
