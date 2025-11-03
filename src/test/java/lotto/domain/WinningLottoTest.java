@@ -84,7 +84,6 @@ public class WinningLottoTest {
         String value = "1,2,3,4,5,6";
 
         //when & then
-        // when & then
         assertThatCode(() -> new WinningLotto(value))
                 .doesNotThrowAnyException();
     }
@@ -95,7 +94,6 @@ public class WinningLottoTest {
         String value = "10,20,30,40,1,2";
 
         //when & then
-        // when & then
         assertThatCode(() -> new WinningLotto(value))
                 .doesNotThrowAnyException();
     }
