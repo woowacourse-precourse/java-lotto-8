@@ -7,12 +7,23 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validateSize(numbers);
+        validateRange(numbers);
         this.numbers = numbers;
     }
 
     private void validateSize(List<Integer> numbers) {
         if (numbers.size() != LottoConfig.SIZE) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 " + LottoConfig.SIZE + "개여야 합니다.");
+        }
+    }
+
+    private void validateRange(List<Integer> numbers) {
+        for (int number : numbers) {
+            if (number < LottoConfig.MIN_NUMBER || number > LottoConfig.MAX_NUMBER) {
+                throw new IllegalArgumentException(
+                        "[ERROR] 로또 번호 범위 " + LottoConfig.MIN_NUMBER + " ~ " + LottoConfig.MAX_NUMBER + "를 벗어났습니다."
+                );
+            }
         }
     }
 }
