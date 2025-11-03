@@ -22,6 +22,10 @@ public class Money {
         }
     }
 
+    public int countOfBuyLotto(){
+        return this.money / LottoRules.MONEY_PER_LOTTO;
+    }
+
     private static boolean isInvalidAmount(int money) {
         return money < MIN_PURCHASE_AMOUNT || money % 1000 != NOT_DIVISIBLE;
     }
