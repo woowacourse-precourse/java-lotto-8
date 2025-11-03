@@ -10,7 +10,7 @@ import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class ApplicationTest extends NsTest {
-    private static final String ERROR_MESSAGE = "[ERROR]";
+    private static final String ERROR_MESSAGE = "[ERROR] ";
 
     @Test
     void 기능_테스트() {
@@ -51,6 +51,38 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() -> {
             runException("1000j");
             assertThat(output()).contains(ERROR_MESSAGE);
+        });
+    }
+
+    @Test
+    void 예외_테스트_구입금액_단위() {
+        assertSimpleTest(() -> {
+            runException("1500");
+            assertThat(output()).contains(ERROR_MESSAGE + "구입 금액은 1000원 단위여야 합니다.");
+        });
+    }
+
+    @Test
+    void 예외_테스트_당첨번호_개수() {
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5");
+            assertThat(output()).contains(ERROR_MESSAGE + "로또 번호는 6개여야 합니다.");
+        });
+    }
+
+    @Test
+    void 예외_테스트_당첨번호_중복() {
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5,5");
+            assertThat(output()).contains(ERROR_MESSAGE + "중복된 번호가 포함된 로또는 등록할 수 없습니다.");
+        });
+    }
+
+    @Test
+    void 예외_테스트_보너스번호_중복() {
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5,6", "6");
+            assertThat(output()).contains(ERROR_MESSAGE + "보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         });
     }
 
