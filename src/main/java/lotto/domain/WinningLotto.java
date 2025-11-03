@@ -1,0 +1,49 @@
+package lotto.domain;
+
+import lotto.constant.ErrorMessage;
+import lotto.constant.LottoConstant;
+
+public class WinningLotto {
+    private final Lotto winningLotto;
+    private final int bonusNumber;
+
+    public WinningLotto(Lotto winningLotto, int bonusNumber) {
+        validateBonusNumber(winningLotto, bonusNumber);
+        this.winningLotto = winningLotto;
+        this.bonusNumber = bonusNumber;
+    }
+
+    private void validateBonusNumber(Lotto winningLotto, int bonusNumber) {
+        validateBonusNumberRange(bonusNumber);
+        validateBonusNumberDuplicate(winningLotto, bonusNumber);
+    }
+
+    private void validateBonusNumberRange(int bonusNumber) {
+        if (bonusNumber < LottoConstant.MIN_LOTTO_NUMBER || bonusNumber > LottoConstant.MAX_LOTTO_NUMBER) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_NUMBER_RANGE.getMessage());
+        }
+    }
+
+    private void validateBonusNumberDuplicate(Lotto winningLotto, int bonusNumber) {
+        if (winningLotto.getNumbers().contains(bonusNumber)) {
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_LOTTO_NUMBER.getMessage());
+        }
+    }
+
+    public Rank checkRank(Lotto lotto) {
+        int matchCount = countMatchNumbers(lotto);
+        boolean isBonusMatch = checkBonusNumberMatch(lotto, matchCount);
+        return Rank.from(matchCount, isBonusMatch);
+    }
+
+    private int countMatchNumbers(Lotto lotto) {
+        return lotto.calculateMatchCount(winningLotto.getNumbers());
+    }
+
+    private boolean checkBonusNumberMatch(Lotto lotto, int matchCount) {
+        if (matchCount != LottoConstant.BONUS_NUMBER_CHECK_MATCH_COUNT) {
+            return false;
+        }
+        return lotto.getNumbers().contains(bonusNumber);
+    }
+}
