@@ -9,14 +9,14 @@ public class BonusNumber {
 
     private final int value;
 
-    public BonusNumber(int value) {
-        this.value = value;
-    }
-
     public static BonusNumber of(String input) {
         int num = NumberUtils.parsePositiveInt(input);
         validateRange(num);
         return new BonusNumber(num);
+    }
+
+    private BonusNumber(int value) {
+        this.value = value;
     }
 
     public int getValue() {

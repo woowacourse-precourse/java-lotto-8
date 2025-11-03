@@ -9,14 +9,14 @@ public class PurchaseAmount {
 
     private final int value;
 
-    private PurchaseAmount(int value) {
-        this.value = value;
-    }
-
     public static PurchaseAmount of(String input) {
         int num = NumberUtils.parsePositiveInt(input);
         validateAmount(num);
         return new PurchaseAmount(num);
+    }
+
+    private PurchaseAmount(int value) {
+        this.value = value;
     }
 
     public int getTicketCount() {
