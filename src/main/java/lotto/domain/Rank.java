@@ -1,8 +1,5 @@
 package lotto.domain;
 
-import java.util.Arrays;
-import java.util.Comparator;
-
 public enum Rank {
     FIRST(6, 2_000_000_000L),
     SECOND(5, 30_000_000L),
@@ -50,12 +47,5 @@ public enum Rank {
             return FIFTH;
         }
         return MISS;
-    }
-
-    public static Rank[] getRanksForView() {
-        return Arrays.stream(values())
-                .filter(rank -> rank != MISS)
-                .sorted(Comparator.comparingLong(r -> r.prizeMoney))
-                .toArray(Rank[]::new);
     }
 }
