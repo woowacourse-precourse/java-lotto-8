@@ -5,8 +5,11 @@ import java.util.List;
 public class Application {
     public static void main(String[] args) {
         InputView inputView = new InputView();
+        LottoMachine lottoMachine = new LottoMachine();
         
         PurchaseAmount purchaseAmount = createPurchaseAmount(inputView);
+        Lottos lottos = lottoMachine.issueMultiple(purchaseAmount.getLottoCount());
+        
         List<Integer> winningNumbers = inputView.readWinningNumbers();
         Lotto winningLotto = new Lotto(winningNumbers);
         BonusNumber bonusNumber = createBonusNumber(inputView, winningNumbers);
