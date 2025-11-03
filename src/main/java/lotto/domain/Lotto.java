@@ -30,11 +30,11 @@ public class Lotto {
         return numbers;
     }
 
-    boolean isMatchedNumbersWith(int number) {
+    public boolean isMatchedNumbersWith(int number) {
         return numbers.contains(number);
     }
 
-    boolean isMatchedNumbersWith(BonusNumber bonusNumber) {
+    public boolean isMatchedNumbersWith(BonusNumber bonusNumber) {
         return isMatchedNumbersWith(bonusNumber.getNumber());
     }
 

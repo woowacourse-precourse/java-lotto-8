@@ -15,7 +15,7 @@ public class LottoNumberService {
     private static final int LOTTO_NUMBER_MIN = 1;
     private static final int LOTTO_NUMBER_MAX = 45;
     private static final int LOTTO_NUMBER_SIZE = 6;
-    private static final int SART_INDEX = 0;
+    private static final int START_INDEX = 0;
     private static final String DELIMITER = ",";
 
     public LottoNumberService() {
@@ -24,7 +24,7 @@ public class LottoNumberService {
 
     public LottoTickets generateRandomTickets(int quantity) {
         List<Lotto> tickets = new ArrayList<>();
-        for (int i = SART_INDEX; i < quantity; i++) {
+        for (int i = START_INDEX; i < quantity; i++) {
             tickets.add(new Lotto(pickRandomNumbers()));
         }
         return new LottoTickets(tickets);
