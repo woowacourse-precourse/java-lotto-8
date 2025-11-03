@@ -85,6 +85,7 @@
 - [X]  Model
     - [X]  Lotto
         - [X]  getRank
+        - [X]  getNumbers
     - [X]  Lottos
         - [X]  getRanks
     - [X]  Rank

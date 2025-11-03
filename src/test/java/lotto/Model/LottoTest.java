@@ -90,4 +90,12 @@ class LottoTest {
             assertEquals(Rank.SECOND, rank);
         }
     }
+
+    @Test
+    void 로또_번호를_정상적으로_생성한다() {
+        lotto = new Lotto(List.of(10, 20, 30, 40, 41, 42));
+        List<Integer> expectedNumbers = List.of(10, 20, 30, 40, 41, 42);
+        List<Integer> actualNumbers = lotto.getNumbers();
+        assertEquals(expectedNumbers, actualNumbers);
+    }
 }

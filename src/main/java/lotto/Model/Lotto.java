@@ -35,6 +35,10 @@ public class Lotto {
         numbers.sort(Integer::compareTo);
     }
 
+    public List<Integer> getNumbers() {
+        return new ArrayList<>(numbers);
+    }
+
     public Rank getRank(List<Integer> winningNumbers, int bonusNumber) {
         int matchCount = Math.toIntExact(numbers.stream()
             .filter(winningNumbers::contains)
