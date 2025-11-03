@@ -1,5 +1,8 @@
 package lotto;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
@@ -27,4 +30,26 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
+    private boolean hasOutOfRange(List<Integer> numbers) {
+        for (int n : numbers) {
+            if (n < MIN || n > MAX) return true;
+        }
+        return false;
+    }
+
+    private boolean hasDuplicate(List<Integer> numbers) {
+        return new HashSet<>(numbers).size() != numbers.size();
+    }
+
+    private List<Integer> toSortedUnmodifiable(List<Integer> src) {
+        List<Integer> copy = new ArrayList<>(src);
+        Collections.sort(copy);
+        return Collections.unmodifiableList(copy);
+    }
+
+    public List<Integer> numbers() {
+        return numbers;
+    }
 }
+
+
