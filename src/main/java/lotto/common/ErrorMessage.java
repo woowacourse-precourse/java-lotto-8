@@ -19,6 +19,7 @@ public enum ErrorMessage {
     ;
 
     private static final String PREFIX = "[ERROR] ";
+    private static final String MESSAGE_FORMAT = "%s%s";
 
     private final String message;
 
@@ -27,6 +28,6 @@ public enum ErrorMessage {
     }
 
     public String getMessage() {
-        return String.format("%s%s", PREFIX, message);
+        return String.format(MESSAGE_FORMAT, PREFIX, message);
     }
 }
