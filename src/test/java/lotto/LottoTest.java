@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import validator.Validator;
+
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -21,5 +23,19 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("구매 금액이 1,000원 단위가 아니면 예외가 발생한다.")
+    @Test
+    void 구매_금액이_1000원_단위가_아니면_예외가_발생한다() {
+        assertThatThrownBy(() -> Validator.validatePurchaseAmount(3500))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+    @DisplayName("구매 금액이 0원 이하이면 예외가 발생한다.")
+    @Test
+    void 구매_금액이_0원_이하일경우_예외가_발생한다() {
+        assertThatThrownBy(() -> Validator.validatePurchaseAmount(0))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Validator.validatePurchaseAmount(-1000))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
 }
