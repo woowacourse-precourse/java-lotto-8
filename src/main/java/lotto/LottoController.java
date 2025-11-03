@@ -13,4 +13,15 @@ public class LottoController {
         }
         return lottos;
     }
+
+    public int moneyToLottoAmount(int money) {
+        if (isInThousands(money)) {
+            throw new IllegalArgumentException();
+        }
+        return money / 1000;
+    }
+
+    private boolean isInThousands(int money) {
+        return (money % 1000 == 0);
+    }
 }
