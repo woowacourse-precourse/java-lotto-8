@@ -53,4 +53,29 @@ class LottoResultCalculatorTest {
     }
 
 
+    @Test
+    void 모두꽝인경우_수익률이0(){
+        Map<LottoRank, Integer> statistics = Map.of(
+                LottoRank.FIRST, 0,
+                LottoRank.SECOND, 0,
+                LottoRank.THIRD, 0,
+                LottoRank.FOURTH, 0,
+                LottoRank.FIFTH, 0,
+                LottoRank.MISS, 10
+        );
+
+        double actual = lottoResultCalculator.calculateProfitRate(statistics, 10000);
+        assertThat(actual).isEqualTo(0.0);
+    }
+
+    @Test
+    void 당첨금이있는경우_수익률계산(){
+        Map<LottoRank, Integer> statistics = Map.of(
+                LottoRank.FIFTH, 2,
+                LottoRank.MISS, 8
+        );
+
+        double actual = lottoResultCalculator.calculateProfitRate(statistics, 10000);
+        assertThat(actual).isEqualTo(100.0);
+    }
 }
