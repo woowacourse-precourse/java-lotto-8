@@ -4,6 +4,7 @@ import lotto.domain.Lotto;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Validator {
     private static final int PURCHASE_PER_LOTTO = 1000;
@@ -44,7 +45,7 @@ public class Validator {
         String[] arr = inputWinnigNumbers.split(",");
         List<String> numbers = Arrays.stream(arr)
                 .map(String::trim)
-                .toList();
+                .collect(Collectors.toList());
         List<Integer> winnigNumbers = validateWinningNumbersFormat(numbers);
 
         return new Lotto(winnigNumbers);
@@ -62,7 +63,7 @@ public class Validator {
     private List<Integer> validateWinningNumbersFormat(List<String> inputWinningNumbers){
         List<Integer> list = inputWinningNumbers.stream()
                 .map(Validator::integerParser)
-                .toList();
+                .collect(Collectors.toList());
 
         return validateIsDuplicated(validateInRange(list));
     }
@@ -74,7 +75,7 @@ public class Validator {
         throw new IllegalArgumentException("[ERROR] 당첨 번호는 1과 45사이의 정수입니다.");
     }
 
-    private List<Integer> validateIsDuplicated(List<Integer> inputWinningNumbers){
+    public static List<Integer> validateIsDuplicated(List<Integer> inputWinningNumbers){
         if(inputWinningNumbers.stream().distinct().count() != inputWinningNumbers.size()){
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복 입력 할 수 없습니다.");
         }
