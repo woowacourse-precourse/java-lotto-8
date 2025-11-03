@@ -1,18 +1,27 @@
 package lotto.controller;
 
+import java.util.List;
+import lotto.domain.Lotto;
+import lotto.domain.LottoMachine;
 import lotto.util.Constants;
 import lotto.view.InputView;
+import lotto.view.OutputView;
 
 public class LottoController {
     private final InputView inputView;
+    private final OutputView outputView;
+    private final LottoMachine lottoMachine;
 
     public LottoController() {
         this.inputView = new InputView();
+        this.outputView = new OutputView();
+        this.lottoMachine = new LottoMachine();
     }
 
     public void run() {
         int purchaseAmount = readPurchaseAmount();
         int numberOfLottos = calculateNumberOfLottos(purchaseAmount);
+        List<Lotto> purchasedLottos = lottoMachine.generateLottos(numberOfLottos);
         // TODO 추후 구현 예정
     }
 
