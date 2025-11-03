@@ -36,6 +36,11 @@ public class Money {
         return new Money(this.money + money.money);
     }
 
+    public double calculateProfitRate(Money winningPrize){
+        double profitRate = (double) winningPrize.money * PERCENT / this.money;
+        return Math.round(profitRate * ROUND_SCALE) / PERCENT;
+    }
+
     private static boolean isInvalidAmount(int money) {
         return money < MIN_PURCHASE_AMOUNT || money % 1000 != NOT_DIVISIBLE;
     }

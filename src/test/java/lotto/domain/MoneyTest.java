@@ -53,7 +53,7 @@ class MoneyTest {
     @Test
     @DisplayName("수익률 계산 기능")
     void calculateProfitRate() {
-        Money cost =  Money.from(100_000_000);
+        Money cost = Money.from(100_000_000);
         Money winningPrize = Money.from(12345_000);
         assertThat(cost.calculateProfitRate(winningPrize)).isEqualTo(12.35);
     }
