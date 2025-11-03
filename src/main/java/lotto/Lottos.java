@@ -8,7 +8,7 @@ public class Lottos {
 
     public Lottos(List<Lotto> lottos) {
         validateLottos(lottos);
-        this.lottos = lottos;
+        this.lottos = List.copyOf(lottos); // 불변
     }
 
     private void validateLottos(List<Lotto> lottos) {
@@ -21,5 +21,13 @@ public class Lottos {
         return lottos.stream()
                 .map(winningNumbers::compare)
                 .collect(Collectors.toList());
+    }
+
+    public int size() {
+        return lottos.size();
+    }
+
+    public List<Lotto> getLottos() {
+        return lottos;
     }
 }
