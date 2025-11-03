@@ -2,6 +2,7 @@ package lotto.lotto.entity;
 
 import java.util.List;
 import java.util.Objects;
+import lotto.common.exception.LottoException;
 import lotto.lotto.response.AnswerResponse;
 
 public class Lotto {
@@ -15,6 +16,9 @@ public class Lotto {
     private void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        }
+        if (numbers.size() != numbers.stream().distinct().count()) {
+            throw LottoException.DUPLICATE_LOTTO_NUMBERS.makeException();
         }
     }
 

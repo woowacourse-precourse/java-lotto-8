@@ -59,7 +59,7 @@ public class Terminal {
         Integer bonusNumber = handleInput(() -> {
             Integer bonus = reader.readNumber();
             if (winningNumber.contains(bonus)) {
-                throw LottoException.DUPLICATE_NUMBERS.makeException();
+                throw LottoException.DUPLICATE_BONUS_NUMBERS.makeException();
             }
             return bonus;
         });
