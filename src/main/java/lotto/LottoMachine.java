@@ -22,7 +22,7 @@ public class LottoMachine {
     }
 
     private static Lotto createLotto() {
-        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, 6);
+        List<Integer> numbers = new ArrayList<>(Randoms.pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, 6));
         Collections.sort(numbers);
         return new Lotto(numbers);
     }
