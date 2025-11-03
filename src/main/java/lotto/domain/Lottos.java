@@ -21,8 +21,12 @@ public class Lottos {
         }
     }
 
-    public void judgeAll(WinningLotto winningLotto) {
-        lottos.forEach(winningLotto::judge);
+    public LottoWinningCounts judgeAll(WinningLotto winningLotto) {
+        LottoWinningCounts lottoWinningCounts = new LottoWinningCounts();
+        lottos.stream()
+                .map(winningLotto::judge)
+                .forEach(lottoWinningCounts::countUp);
+        return lottoWinningCounts;
     }
 
     public int count() {

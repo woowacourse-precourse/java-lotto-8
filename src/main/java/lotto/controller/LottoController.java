@@ -3,6 +3,7 @@ package lotto.controller;
 import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.LottoWinningCounts;
 import lotto.domain.Lottos;
 import lotto.domain.WinningLotto;
 import lotto.view.input.InputView;
@@ -30,8 +31,6 @@ public class LottoController {
         setUpWinningLotto();
 
         judgeLottos();
-
-        printLottoResult();
     }
 
     private void purchaseLotto() {
@@ -93,11 +92,15 @@ public class LottoController {
     }
 
     private void judgeLottos() {
-        purchasedLottos.judgeAll(winningLotto);
+        LottoWinningCounts lottoWinningCounts = purchasedLottos.judgeAll(winningLotto);
+
+        printLottoResult(lottoWinningCounts);
     }
 
-    private void printLottoResult() {
-        outputView.printWinningResult();
-        outputView.printReturnRate(purchaseAmount);
+    private void printLottoResult(LottoWinningCounts lottoWinningCounts) {
+        outputView.printWinningResult(lottoWinningCounts);
+
+        double returnRate = (double) lottoWinningCounts.totalReward() / purchaseAmount * 100;
+        outputView.printReturnRate(returnRate);
     }
 }

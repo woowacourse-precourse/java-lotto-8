@@ -1,7 +1,5 @@
 package lotto.domain;
 
-import java.util.Arrays;
-
 public enum LottoPrize {
 
     FIRST_PRIZE(6, false, 2_000_000_000),
@@ -14,47 +12,45 @@ public enum LottoPrize {
     private final int requiredMatchCount;
     private final boolean needBonus;
     private final long reward;
-    private int winningCount;
 
     LottoPrize(int requiredMatchCount, boolean needBonus, int reward) {
         this.requiredMatchCount = requiredMatchCount;
         this.needBonus = needBonus;
         this.reward = reward;
-        this.winningCount = 0;
     }
 
-
-    public static void decide(int correct, boolean isBonus) {
-        if(correct == FIRST_PRIZE.requiredMatchCount) {
-            FIRST_PRIZE.winningCount++;
-            return;
+    public static LottoPrize decide(int correct, boolean isBonus) {
+        if (correct == FIRST_PRIZE.requiredMatchCount) {
+            return FIRST_PRIZE;
         }
         if (correct == SECOND_PRIZE.requiredMatchCount && isBonus) {
-            SECOND_PRIZE.winningCount++;
-            return;
+            return SECOND_PRIZE;
         }
-        if(correct == THIRD_PRIZE.requiredMatchCount) {
-            THIRD_PRIZE.winningCount++;
-            return;
+        if (correct == THIRD_PRIZE.requiredMatchCount) {
+            return THIRD_PRIZE;
         }
-        if(correct == FOURTH_PRIZE.requiredMatchCount) {
-            FOURTH_PRIZE.winningCount++;
-            return;
+        if (correct == FOURTH_PRIZE.requiredMatchCount) {
+            return FOURTH_PRIZE;
         }
-        if(correct == FIFTH_PRIZE.requiredMatchCount) {
-            FIFTH_PRIZE.winningCount++;
-            return;
+        if (correct == FIFTH_PRIZE.requiredMatchCount) {
+            return FIFTH_PRIZE;
         }
-        NONE.winningCount++;
+        return NONE;
     }
 
-    public LottoPrizeResult result() {
-        return new LottoPrizeResult(requiredMatchCount, needBonus, reward, winningCount);
+    public long calculateReward(int count) {
+        return this.reward * count;
     }
 
-    public static long totalReward() {
-        return Arrays.stream(values())
-                .mapToLong(prize -> prize.reward * prize.winningCount)
-                .sum();
+    public int getRequiredMatchCount() {
+        return requiredMatchCount;
+    }
+
+    public boolean isNeedBonus() {
+        return needBonus;
+    }
+
+    public long getReward() {
+        return reward;
     }
 }

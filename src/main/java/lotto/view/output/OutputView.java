@@ -5,6 +5,7 @@ import java.text.DecimalFormat;
 import java.util.List;
 import lotto.domain.LottoPrize;
 import lotto.domain.LottoPrizeResult;
+import lotto.domain.LottoWinningCounts;
 import lotto.domain.Lottos;
 
 public class OutputView {
@@ -29,20 +30,19 @@ public class OutputView {
         System.out.println("보너스 번호를 입력해 주세요.");
     }
 
-    public void printWinningResult() {
+    public void printWinningResult(LottoWinningCounts lottoWinningCounts) {
         System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---");
         for (LottoPrize lottoPrize : List.of(LottoPrize.values()).reversed()) {     // 당첨순위 내림차순 출력
-            printPrizeExcludeNone(lottoPrize);
+            if (lottoPrize == LottoPrize.NONE) {
+                continue;
+            }
+            printPrize(lottoWinningCounts.result(lottoPrize));
         }
     }
 
-    private void printPrizeExcludeNone(LottoPrize lottoPrize) {
-        if (lottoPrize == LottoPrize.NONE) {
-            return;
-        }
-        LottoPrizeResult result = lottoPrize.result();
+    private void printPrize(LottoPrizeResult result) {
         printRequiredMatchCount(result);    // "n개 일치"
         printNeedBonus(result);             // ", 보너스 볼 일치"
         printReward(result);                // " (..x,xxx원)"
@@ -68,12 +68,11 @@ public class OutputView {
         System.out.printf(" - %d개", result.winningCount());
     }
 
-    public void printReturnRate(int purchaseAmount) {
+    public void printReturnRate(double returnRate) {
         DecimalFormat format = new DecimalFormat("0.##");   // 최대 소수 2자리, 불필요한 0 제거
         format.setRoundingMode(RoundingMode.HALF_UP);       // 반올림 방식 지정
         format.setGroupingUsed(true);                       // 3자리마다 콤마 설정
 
-        double returnRate = (double) LottoPrize.totalReward() / purchaseAmount * 100;
         System.out.printf("총 수익률은 %s%%입니다.\n", format.format(returnRate));
     }
 
