@@ -16,4 +16,13 @@ class LottoBuyerTest {
         assertThatThrownBy(() -> new LottoBuyer(invalidPurchaseAmount, lottoPrice))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("구입 금액이 숫자가 아니면 예외가 발생한다.")
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"abc", "1000a"})
+    void createBuyerByNotNumber(String input) {
+        int lottoPrice = 1000;
+        assertThatThrownBy(() -> new LottoBuyer(input, lottoPrice))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
