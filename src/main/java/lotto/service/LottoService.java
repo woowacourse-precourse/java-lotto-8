@@ -15,42 +15,27 @@ import lotto.validator.LottoValidator;
 
 public class LottoService {
     public LottoTickets purchaseLotto(String amount) {
-        int purchaseAmount = LottoValidator.parseAmount(amount);
-        LottoValidator.validatePurchaseAmount(purchaseAmount);
+        int purchaseAmount = parsePurchaseAmount(amount);
         int lottoCount = calculateLottoCount(purchaseAmount);
         return generateLottoTickets(lottoCount);
     }
 
     public WinningLotto createWinningLotto(String winningNumbersInput, String bonusNumberInput) {
-        Lotto winningLotto = createLotto(winningNumbersInput);
-        Bonus bonusNumber = createBonus(bonusNumberInput);
+        Lotto winningLotto = parseWinningLotto(winningNumbersInput);
+        Bonus bonusNumber = parseBonusNumber(bonusNumberInput);
         return new WinningLotto(winningLotto, bonusNumber);
     }
 
     public LottoResult calculateLottoResult(LottoTickets lottoTickets, WinningLotto winningLotto) {
-        List<Rank> ranks = new ArrayList<>();
-        for (Lotto lotto : lottoTickets.getLottoTickets()) {
-            int matchCount = lotto.countMatchingNumbers(winningLotto.getWinningLotto());
-            boolean hasBonus = lotto.containsNumber(winningLotto.getBonusNumber().getNumber());
-            Rank rank = Rank.getRankByMatchCount(matchCount, hasBonus);
-            ranks.add(rank);
-        }
-        int purchaseAmount = lottoTickets.getLottoTickets().size() * LottoConstants.LOTTO_PRICE;
+        List<Rank> ranks = calculateRanks(lottoTickets, winningLotto);
+        int purchaseAmount = calculatePurchaseAmount(lottoTickets);
         return new LottoResult(ranks, purchaseAmount);
     }
 
-    private Lotto createLotto(String input) {
-        List<Integer> winningNumbers = Arrays.stream(input.split(","))
-                .map(Integer::parseInt)
-                .toList();
-        LottoValidator.validateWinningNumbers(winningNumbers);
-        return new Lotto(winningNumbers);
-    }
-
-    private Bonus createBonus(String input) {
-        int bonusNumber = LottoValidator.parseBonusNumber(input);
-        LottoValidator.validateBonusNumberRange(bonusNumber);
-        return new Bonus(bonusNumber);
+    private int parsePurchaseAmount(String amount) {
+        int purchaseAmount = LottoValidator.parseAmount(amount);
+        LottoValidator.validatePurchaseAmount(purchaseAmount);
+        return purchaseAmount;
     }
 
     private int calculateLottoCount(int amount) {
@@ -68,5 +53,43 @@ public class LottoService {
             tickets.add(new Lotto(numbers));
         }
         return new LottoTickets(tickets);
+    }
+
+    private Lotto parseWinningLotto(String input) {
+        List<Integer> winningNumbers = parseNumbers(input);
+        LottoValidator.validateWinningNumbers(winningNumbers);
+        return new Lotto(winningNumbers);
+    }
+
+    private List<Integer> parseNumbers(String input) {
+        return Arrays.stream(input.split(","))
+                .map(String::trim)
+                .map(Integer::parseInt)
+                .toList();
+    }
+
+    private Bonus parseBonusNumber(String input) {
+        int bonusNumber = LottoValidator.parseBonusNumber(input);
+        LottoValidator.validateBonusNumberRange(bonusNumber);
+        return new Bonus(bonusNumber);
+    }
+
+    private List<Rank> calculateRanks(LottoTickets lottoTickets, WinningLotto winningLotto) {
+        List<Rank> ranks = new ArrayList<>();
+        for (Lotto lotto : lottoTickets.getLottoTickets()) {
+            Rank rank = matchLotto(lotto, winningLotto);
+            ranks.add(rank);
+        }
+        return ranks;
+    }
+
+    private Rank matchLotto(Lotto lotto, WinningLotto winningLotto) {
+        int matchCount = lotto.countMatchingNumbers(winningLotto.getWinningLotto());
+        boolean hasBonus = lotto.containsNumber(winningLotto.getBonusNumber().getNumber());
+        return Rank.getRankByMatchCount(matchCount, hasBonus);
+    }
+
+    private int calculatePurchaseAmount(LottoTickets lottoTickets) {
+        return lottoTickets.getLottoTickets().size() * LottoConstants.LOTTO_PRICE;
     }
 }
