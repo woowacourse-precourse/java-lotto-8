@@ -33,7 +33,7 @@ public class OutputView {
         System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---");
-        for (LottoPrize lottoPrize : List.of(LottoPrize.values()).reversed()) {
+        for (LottoPrize lottoPrize : List.of(LottoPrize.values()).reversed()) {     // 당첨금 내림차순 출력
             printPrizeExcludeNone(lottoPrize);
         }
     }
@@ -73,5 +73,9 @@ public class OutputView {
         format.setRoundingMode(RoundingMode.HALF_UP);       // 반올림 방식 지정
         format.setGroupingUsed(true);                       // 3자리마다 콤마 설정
         System.out.printf("총 수익률은 %s%%입니다.\n", format.format(returnRate));
+    }
+
+    public void printErrorMessage(Exception e) {
+        System.out.println(e.getMessage());
     }
 }
