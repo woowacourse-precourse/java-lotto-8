@@ -10,7 +10,7 @@ public class InputParser {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new NumberFormatException("숫자 형태의 입력이 아니거나 너무 큰 범위의 숫자입니다.");
+            throw new IllegalArgumentException("숫자 형태의 입력이 아니거나 너무 큰 범위의 숫자입니다.");
         }
     }
 
@@ -21,7 +21,7 @@ public class InputParser {
                     .map(Integer::parseInt)
                     .toList();
         } catch (NumberFormatException e) {
-            throw new NumberFormatException("숫자 형태의 입력이 아니거나 너무 큰 범위의 숫자입니다.");
+            throw new IllegalArgumentException("숫자 형태의 입력이 아니거나 너무 큰 범위의 숫자입니다.");
         }
     }
 
@@ -29,7 +29,7 @@ public class InputParser {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new NumberFormatException("숫자 형태의 입력이 아니거나 너무 큰 범위의 숫자입니다.");
+            throw new IllegalArgumentException("숫자 형태의 입력이 아니거나 너무 큰 범위의 숫자입니다.");
         }
     }
 }
