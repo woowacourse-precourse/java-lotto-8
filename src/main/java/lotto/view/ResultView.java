@@ -23,7 +23,8 @@ public class ResultView {
 
     // [기능 4-2] 당첨 통계 출력
     public void printResult(LottoResult result) {
-        System.out.println("\n당첨 통계");
+        System.out.println();
+        System.out.println("당첨 통계");
         System.out.println("---");
 
         Map<Rank, Integer> resultMap = result.getResultMap();
@@ -40,6 +41,6 @@ public class ResultView {
     // [기능 4-3] 총 수익률 출력
     private void printProfitRate(LottoResult result) {
         double rate = result.getProfitRate();
-        System.out.printf("%n총 수익률은 %.1f%%입니다.%n", rate);
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", rate);
     }
 }
