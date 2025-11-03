@@ -1,6 +1,7 @@
 package lotto.controller;
 
 import java.util.List;
+import java.util.function.Supplier;
 import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.WinningLotto;
@@ -34,17 +35,22 @@ public class LottoController {
         showResults(lottos, winningNumberDTO, purchaseMoney);
     }
 
-    private int getValidPurchaseMoney() {
+    private <T> T retryOnException(Supplier<T> operation) {
         while (true) {
             try {
-                String purchaseMoney = inputView.readPurchaseMoney();
-                Validator.validatePurchaseMoney(purchaseMoney);
-                return Parser.parseStringToInt(purchaseMoney);
-
+                return operation.get();
             } catch (IllegalArgumentException e) {
                 outputView.printError(e.getMessage());
             }
         }
+    }
+
+    private int getValidPurchaseMoney() {
+        return retryOnException(() -> {
+            String purchaseMoney = inputView.readPurchaseMoney();
+            Validator.validatePurchaseMoney(purchaseMoney);
+            return Parser.parseStringToInt(purchaseMoney);
+        });
     }
 
     private Lottos purchaseLottos(int purchaseMoney) {
@@ -63,32 +69,22 @@ public class LottoController {
 
     private WinningLotto getValidWinningLotto() {
         Lotto winning = getWinning();
-        while (true) {
-            try {
-                String bonus = inputView.readBonus();
-                Validator.validateBonus(bonus);
-                int bonusNumber = Parser.parseStringToInt(bonus);
-                return new WinningLotto(winning, bonusNumber);
-
-            } catch (IllegalArgumentException e) {
-                outputView.printError(e.getMessage());
-            }
-        }
+        return retryOnException(() -> {
+            String bonus = inputView.readBonus();
+            Validator.validateBonus(bonus);
+            int bonusNumber = Parser.parseStringToInt(bonus);
+            return new WinningLotto(winning, bonusNumber);
+        });
     }
 
 
     private Lotto getWinning() {
-        while (true) {
-            try {
-                String winning = inputView.readWinning();
-                Validator.validateWinning(winning);
-                List<Integer> numbers = Parser.parseStringToList(winning);
-                return new Lotto(numbers);
-
-            } catch (IllegalArgumentException e) {
-                outputView.printError(e.getMessage());
-            }
-        }
+        return retryOnException(() -> {
+            String winning = inputView.readWinning();
+            Validator.validateWinning(winning);
+            List<Integer> numbers = Parser.parseStringToList(winning);
+            return new Lotto(numbers);
+        });
     }
 
     private void showResults(Lottos lottos, WinningNumberDTO winningNumberDTO, int purchaseMoney) {
