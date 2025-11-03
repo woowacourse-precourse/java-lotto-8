@@ -1,9 +1,11 @@
 package lotto.view;
 
-import camp.nextstep.edu.missionutils.Console;
 import lotto.strategy.InputStrategy;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import static lotto.enums.ErrorMessages.*;
 import static lotto.enums.InfoMessages.*;
@@ -16,11 +18,6 @@ public class InputView {
     public InputView(InputStrategy strategy) {
         this.strategy = strategy;
     }
-
-    public String readLine() {
-        return Console.readLine();
-    }
-
 
     public long getPurchaseAmount() {
         System.out.println(REQUEST_PURCHASE_AMOUNT.getMessage());
@@ -40,9 +37,18 @@ public class InputView {
 
     private void validateAmountRange(String rawAmount) {
         String trimmed = rawAmount.trim();
-        if (trimmed.isEmpty() || !trimmed.chars().allMatch(Character::isDigit)) {
+        validateAmountIsNumeric(trimmed);
+        validateAmountLength(trimmed);
+    }
+
+    private void validateAmountIsNumeric(String trimmed) {
+        boolean isNotNumeric = trimmed.isEmpty() || trimmed.chars().anyMatch(ch -> !Character.isDigit(ch));
+        if (isNotNumeric) {
             throw new IllegalArgumentException(PURCHASE_AMOUNT_NOT_NUMBER.getMessage());
         }
+    }
+
+    private void validateAmountLength(String trimmed) {
         if (trimmed.length() >= 10) {
             throw new IllegalArgumentException(PURCHASE_AMOUNT_RANGE_ERROR.getMessage());
         }
@@ -75,11 +81,9 @@ public class InputView {
     }
 
     private void validateBlank(String[] rawWinningNums) {
-        Optional<String> optional = Arrays.stream(rawWinningNums)
-                .map(String::trim)
-                .filter(String::isBlank)
-                .findAny();
-        if (optional.isPresent()) {
+        boolean hasBlank = Arrays.stream(rawWinningNums)
+                .anyMatch(String::isBlank);
+        if (hasBlank) {
             throw new IllegalArgumentException(WINNING_NUMBER_NOT_BLANK.getMessage());
         }
     }
@@ -103,16 +107,15 @@ public class InputView {
     }
 
     private void validateRanges(List<Integer> winningNums) {
-        Optional<Integer> optional = winningNums.stream()
-                .filter(InputView::isInvalidNumber)
-                .findAny();
-        if (optional.isPresent()) {
+        boolean hasInvalidNumber = winningNums.stream()
+                .anyMatch(InputView::isInvalidNumber);
+        if (hasInvalidNumber) {
             throw new IllegalArgumentException(LOTTO_NUMBER_RANGE.getMessage());
         }
     }
 
     private static boolean isInvalidNumber(Integer num) {
-        return num < 0 || num > 46;
+        return num < 1 || num > 45;
     }
 
     public int getBonusNumber() {
