@@ -1,10 +1,10 @@
 package lotto.domain;
 
-import static lotto.domain.LottoResultCalculator.FIVE_BONUS_MATCH;
-import static lotto.domain.LottoResultCalculator.FIVE_MATCH;
-import static lotto.domain.LottoResultCalculator.FOUR_MATCH;
-import static lotto.domain.LottoResultCalculator.SIX_MATCH;
-import static lotto.domain.LottoResultCalculator.THREE_MATCH;
+import static lotto.domain.LottoPrize.FIVE_BONUS_MATCH;
+import static lotto.domain.LottoPrize.FIVE_MATCH;
+import static lotto.domain.LottoPrize.FOUR_MATCH;
+import static lotto.domain.LottoPrize.SIX_MATCH;
+import static lotto.domain.LottoPrize.THREE_MATCH;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 import java.util.List;

@@ -1,27 +1,27 @@
 package lotto.domain;
 
+import static lotto.domain.LottoPrize.FIVE_BONUS_MATCH;
+import static lotto.domain.LottoPrize.FIVE_MATCH;
+import static lotto.domain.LottoPrize.FOUR_MATCH;
+import static lotto.domain.LottoPrize.SIX_MATCH;
+import static lotto.domain.LottoPrize.THREE_MATCH;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class LottoResultCalculator {
 
-    public static final int THREE_MATCH = 5_000;
-    public static final int FOUR_MATCH = 50_000;
-    public static final int FIVE_MATCH = 1_500_000;
-    public static final int FIVE_BONUS_MATCH = 30_000_000;
-    public static final int SIX_MATCH = 2_000_000_000;
-
     public LottoResult calculate(Lottos lottos, WinningNumbers winningNumbers, BonusNumber bonusNumber) {
 
-        Map<Integer, Integer> winningResult = calculateWinning(lottos, winningNumbers, bonusNumber);
+        Map<LottoPrize, Integer> winningResult = calculateWinning(lottos, winningNumbers, bonusNumber);
         Double winningRate = calculateWinningRate(winningResult, lottos.getSize());
         return LottoResult.from(winningResult, winningRate);
     }
 
-    private Map<Integer, Integer> calculateWinning(Lottos lottos, WinningNumbers winningNumbers,
-                                                   BonusNumber bonusNumber) {
+    private Map<LottoPrize, Integer> calculateWinning(Lottos lottos, WinningNumbers winningNumbers,
+                                                      BonusNumber bonusNumber) {
 
-        Map<Integer, Integer> results = initResults();
+        Map<LottoPrize, Integer> results = initResults();
 
         for (Lotto lotto : lottos.getValues()) {
 
@@ -36,9 +36,9 @@ public class LottoResultCalculator {
         return results;
     }
 
-    private Map<Integer, Integer> initResults() {
+    private Map<LottoPrize, Integer> initResults() {
 
-        Map<Integer, Integer> results = new LinkedHashMap<>();
+        Map<LottoPrize, Integer> results = new LinkedHashMap<>();
         results.put(THREE_MATCH, 0);
         results.put(FOUR_MATCH, 0);
         results.put(FIVE_MATCH, 0);
@@ -47,7 +47,7 @@ public class LottoResultCalculator {
         return results;
     }
 
-    private void updateResult(Map<Integer, Integer> results, long matchCount, boolean bonusMatch) {
+    private void updateResult(Map<LottoPrize, Integer> results, long matchCount, boolean bonusMatch) {
 
         if (matchCount == 3) {
             results.put(THREE_MATCH, results.get(THREE_MATCH) + 1);
@@ -75,12 +75,12 @@ public class LottoResultCalculator {
         }
     }
 
-    private Double calculateWinningRate(Map<Integer, Integer> results, int lottoCount) {
+    private Double calculateWinningRate(Map<LottoPrize, Integer> results, int lottoCount) {
 
         int purchasePrice = lottoCount * PurchasePrice.getPriceUnit();
         int winningPrice = results.entrySet()
                 .stream()
-                .map(entry -> entry.getKey() * entry.getValue())
+                .map(entry -> entry.getKey().getAmount() * entry.getValue())
                 .reduce(0, Integer::sum);
 
         return Double.parseDouble(String.format("%.1f", (double) winningPrice / purchasePrice * 100));
