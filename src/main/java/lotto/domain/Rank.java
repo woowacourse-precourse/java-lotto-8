@@ -36,5 +36,9 @@ public enum Rank {
     public int getMatchCount() {
         return matchCount;
     }
+
+    public boolean hasBonus() {
+        return hasBonus;
+    }
 }
 
