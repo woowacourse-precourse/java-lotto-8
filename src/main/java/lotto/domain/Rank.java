@@ -2,20 +2,18 @@ package lotto.domain;
 
 public enum Rank {
 
-    FIRST(6, false, 2_000_000_000L),
-    SECOND(5, true, 30_000_000L),
-    THIRD(5, false, 1_500_000L),
-    FOURTH(4, false, 50_000L),
-    FIFTH(3, false, 5_000L),
-    NONE(0, false, 0L);
+    FIRST(6, 2_000_000_000L),
+    SECOND(5, 30_000_000L),   // 보너스 일치 여부는 of에서 분기
+    THIRD(5, 1_500_000L),
+    FOURTH(4, 50_000L),
+    FIFTH(3, 5_000L),
+    NONE(0, 0L);
 
     private final int matchCount;
-    private final boolean bonusRequired;
     private final long prize;
 
-    Rank(int matchCount, boolean bonusRequired, long prize) {
+    Rank(int matchCount, long prize) {
         this.matchCount = matchCount;
-        this.bonusRequired = bonusRequired;
         this.prize = prize;
     }
 
@@ -35,6 +33,4 @@ public enum Rank {
         if (matchCount == 3) return FIFTH;
         return NONE;
     }
-
-
 }
