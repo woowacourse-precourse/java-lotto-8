@@ -13,11 +13,13 @@ public class InputView {
     }
 
     public static String getWinningLotto() {
+        System.out.println();
         System.out.println(WINNING_LOTTO_INPUT_MESSAGE);
         return Console.readLine();
     }
 
     public static String getBonusNumber() {
+        System.out.println();
         System.out.println(BONUS_NUMBER_INPUT_MESSAGE);
         return Console.readLine();
     }
