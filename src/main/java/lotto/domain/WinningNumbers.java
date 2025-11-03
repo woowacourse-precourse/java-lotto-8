@@ -8,11 +8,11 @@ public class WinningNumbers {
 
     public WinningNumbers(Lotto mainNumbers, int bonusNumber) {
         this.mainNumbers = mainNumbers;
-        validate(bonusNumber);
+        validateBonusNumber(bonusNumber);
         this.bonusNumber = bonusNumber;
     }
 
-    private void validate(int bonusNumber) {
+    private void validateBonusNumber(int bonusNumber) {
         validateRange(bonusNumber);
         validateDuplicate(bonusNumber);
     }
