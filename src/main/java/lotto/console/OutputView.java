@@ -11,11 +11,11 @@ public class OutputView {
     }
 
     public void boughtLottoAmountView(int amount) {
-        System.out.println(amount + " 개를 구매했습니다.");
+        System.out.println(amount + "개를 구매했습니다.");
     }
 
-    public void boughtLottoDetailView(List<Lotto> lottoPackage) {
-        for(Lotto lotto: lottoPackage) {
+    public void boughtLottoDetailView(List<Lotto> lottos) {
+        for(Lotto lotto: lottos) {
             System.out.println(lotto);
         }
     }
