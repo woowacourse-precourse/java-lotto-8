@@ -16,6 +16,7 @@ public class LottoMachine {
     }
 
     private int calculateLottoCount(int amount) {
+        validateAmount(amount);
         return amount / LOTTO_PRICE;
     }
 
@@ -25,6 +26,15 @@ public class LottoMachine {
             lottos.add(generateLotto());
         }
         return lottos;
+    }
+
+    private void validateAmount(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 0원보다 커야 합니다.");
+        }
+        if (amount % LOTTO_PRICE != 0) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+        }
     }
 
     private Lotto generateLotto() {
