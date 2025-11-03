@@ -40,4 +40,8 @@ public class Lotto {
         }
     }
 
+    public List<LottoBall> getNumbers() {
+        return numbers;
+    }
+
 }

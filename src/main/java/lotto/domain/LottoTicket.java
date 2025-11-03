@@ -10,4 +10,11 @@ public class LottoTicket {
         this.lottoTicket = lottoTicket;
     }
 
+    public List<List<Integer>> getDrawnLotteryNumbers() {
+        return lottoTicket.stream()
+                .map(lotto -> lotto.getNumbers().stream()
+                        .map(LottoBall::getNumber)
+                        .toList())
+                .toList();
+    }
 }
