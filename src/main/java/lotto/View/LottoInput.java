@@ -1,5 +1,7 @@
 package lotto.View;
 
+import lotto.Service.Validator;
+
 import static camp.nextstep.edu.missionutils.Console.readLine;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,13 +13,11 @@ public class LottoInput {
         return readLine();
     }
 
-    public List<String> readLottoNums(int amount){
-        System.out.println(amount+"개를 구매했습니다.");
-        List<String> input = new ArrayList<String>();
+    public List<Integer> readLottoNums(int cnt){
+        System.out.println(cnt+"번째 로또 번호를 입력해주세요.");
+        List<Integer> input;
 
-        for(int i = 0; i < amount; i++){
-            input.add(readLine());
-        }
+        input = Validator.validateLottoNums(readLine());
 
         return input;
     }
