@@ -34,5 +34,19 @@ public class Lotto {
         return numbers.toString();
     }
 
+    public Rank matchOther(Lotto otherLotto, int bonusNumber) {
 
+        long matchCount = numbers.stream()
+                .filter(otherLotto.getNumbers()::contains)
+                .count();
+
+        boolean hasBonus = numbers.contains(bonusNumber);
+
+        if (matchCount == 6) return Rank.SIX;
+        if (matchCount == 5 && hasBonus) return Rank.FIVE_BONUS;
+        if (matchCount == 5) return Rank.FIVE;
+        if (matchCount == 4) return Rank.FOUR;
+        if (matchCount == 3) return Rank.THREE;
+        return Rank.OTHERS;
+    }
 }
