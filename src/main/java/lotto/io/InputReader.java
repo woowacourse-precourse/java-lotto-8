@@ -6,7 +6,9 @@ import lotto.domain.dto.PurchaseAmountDto;
 import lotto.domain.dto.WinningNumbersDto;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class InputReader {
 
@@ -34,9 +36,17 @@ public class InputReader {
             for (String part : parts) {
                 numbers.add(Integer.parseInt(part));
             }
+            validateDuplicateWinningNumbers(numbers);
             return new WinningNumbersDto(numbers);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.");
+        }
+    }
+
+    private void validateDuplicateWinningNumbers(List<Integer> numbers) {
+        Set<Integer> uniqueNumbers = new HashSet<>(numbers);
+        if (uniqueNumbers.size() != numbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호에 중복된 숫자가 있습니다.");
         }
     }
 
