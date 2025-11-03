@@ -36,11 +36,7 @@ public class LottoWinService {
                 continue;
             }
 
-            int count = 1;
-            if (rankResult.get(rank) != LottoRank.NO_PRIZE.getPrize()) {
-                count += rankResult.get(rank); // 등수 count 누적
-            }
-            rankResult.put(rank, count);
+            rankResult.put(rank, rankResult.getOrDefault(rank, 0) + 1);
         }
         return rankResult;
     }
