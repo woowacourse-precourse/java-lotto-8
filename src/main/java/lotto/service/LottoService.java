@@ -1,11 +1,9 @@
 package lotto.service;
 
-import static lotto.exception.LottoErrorMessage.INVALID_UNIT_OF_MONEY;
-import static lotto.exception.LottoErrorMessage.TOO_LITTLE_MONEY;
-
 import java.util.ArrayList;
 import java.util.List;
 import lotto.model.Lotto;
+import lotto.validator.LottoValidator;
 
 public class LottoService {
 
@@ -21,16 +19,7 @@ public class LottoService {
     }
 
     private int getTicketsForExchangeLotto(int money) {
-        isValidatePurchasingMoney(money);
+        LottoValidator.isValidatePurchasingMoney(money);
         return money / 1000;
-    }
-
-    private void isValidatePurchasingMoney(int money) {
-        if (money < 1000) {
-            throw new IllegalArgumentException(TOO_LITTLE_MONEY.getMessage());
-        }
-        if (money % 1000 > 0) {
-            throw new IllegalArgumentException(INVALID_UNIT_OF_MONEY.getMessage());
-        }
     }
 }
