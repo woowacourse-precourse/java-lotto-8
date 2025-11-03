@@ -12,4 +12,8 @@ public class LottoStatistics {
     public int getCount(Rank rankNum) {
         return rankNumCount.get(rankNum);
     }
+
+    public double calculate(LottoStatistics lottoStatistics, int purchaseAmount) {
+
+    }
 }

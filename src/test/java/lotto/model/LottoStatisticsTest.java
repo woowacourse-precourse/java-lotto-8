@@ -17,4 +17,18 @@ class LottoStatisticsTest {
         lottoStatistics.add(rankNum); //count+1
         assertThat(lottoStatistics.getCount(Rank.FIFTH)).isEqualTo(1);
     }
+
+    @DisplayName("10장 구매했을 때 5등 2개, 4등 1개, 3등 1개 있으면 수익률은 15600%이다")
+    @Test
+    void 구매장수가_10장일때_5등2개_4등1개_3등_1개면_수익률은_15600이다(){
+        LottoStatistics lottoStatistics = new LottoStatistics();
+        lottoStatistics.add(Rank.FIFTH);
+        lottoStatistics.add(Rank.FIFTH);
+        lottoStatistics.add(Rank.FOURTH);
+        lottoStatistics.add(Rank.THIRD);
+
+        double revenueRate = lottoStatistics.calculate(lottoStatistics, 10000);//10000원은 purchaseAmount
+        assertThat(revenueRate).isEqualTo(15600);
+
+    }
 }
