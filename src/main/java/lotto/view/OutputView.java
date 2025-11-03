@@ -1,7 +1,7 @@
 package lotto.view;
 
 
-import lotto.Lotto;
+import lotto.domain.lotto.Lotto;
 
 import java.util.List;
 

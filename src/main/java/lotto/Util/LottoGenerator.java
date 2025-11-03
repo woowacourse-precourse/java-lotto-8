@@ -1,7 +1,7 @@
 package lotto.Util;
 
-import lotto.Lotto;
-import lotto.domain.Lottos;
+import lotto.domain.lotto.Lotto;
+import lotto.domain.lotto.Lottos;
 import lotto.domain.PurchaseAmount;
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.view.OutputView;

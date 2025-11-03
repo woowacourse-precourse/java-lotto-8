@@ -1,6 +1,4 @@
-package lotto.domain;
-
-import lotto.Lotto;
+package lotto.domain.lotto;
 
 import java.util.ArrayList;
 import java.util.List;
