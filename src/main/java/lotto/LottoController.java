@@ -58,4 +58,15 @@ public class LottoController {
         result.add(statistics.get(Rank.SIX_MATCH));
         return result;
     }
+
+    public double calculateRateOfReturn(int money, List<Integer> staticsResult) {
+        long totalPrize = 0;
+        totalPrize += (long) staticsResult.get(0) * Rank.THREE_MATCH.getPrizeMoney()
+                + (long) staticsResult.get(1) * Rank.FOUR_MATCH.getPrizeMoney()
+                + (long) staticsResult.get(2) * Rank.FIVE_MATCH.getPrizeMoney()
+                + (long) staticsResult.get(3) * Rank.FIVE_MATCH_BONUS.getPrizeMoney()
+                + (long) staticsResult.get(4) * Rank.SIX_MATCH.getPrizeMoney();
+
+        return  (double) totalPrize / money *100;
+    }
 }
