@@ -45,7 +45,7 @@ public class LottoController {
 
     private void validatePurchaseAmount(int amount) {
         if (amount < LottoConstants.LOTTO_PRICE || amount % LottoConstants.LOTTO_PRICE != 0) {
-            throw new IllegalArgumentException("[ERROR]");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_PURCHASE_AMOUNT_UNIT.getMessage());
         }
     }
 
