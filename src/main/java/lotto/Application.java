@@ -24,7 +24,6 @@ public class Application {
         }
         return numbers;
     }
-}
 
     private static int inputBonusNumber() {
         System.out.println();
@@ -32,3 +31,40 @@ public class Application {
         return Integer.parseInt(Console.readLine());
     }
 
+    private static void printWinningStatistics(Chaser chaser, WinningLotto winningLotto, int purchaseAmount) {
+        List<LottoResult> results = chaser.compareWith(winningLotto);
+
+        System.out.println();
+        System.out.println("당첨 통계");
+        System.out.println("---");
+
+        printResultCount(results, LottoResult.FIFTH);
+        printResultCount(results, LottoResult.FOURTH);
+        printResultCount(results, LottoResult.THIRD);
+        printResultCount(results, LottoResult.SECOND);
+        printResultCount(results, LottoResult.FIRST);
+
+        double returnRate = chaser.calculateReturnRate(results, purchaseAmount);
+        System.out.println("총 수익률은 " + returnRate + "%입니다.");
+    }
+
+    private static void printResultCount(List<LottoResult> results, LottoResult targetResult) {
+        long count = results.stream()
+                .filter(result -> result == targetResult)
+                .count();
+
+        String message = formatResultMessage(targetResult);
+        System.out.println(message + " - " + count + "개");
+    }
+
+    private static String formatResultMessage(LottoResult result) {
+        if (result == LottoResult.SECOND) {
+            return "5개 일치, 보너스 볼 일치 (30,000,000원)";
+        }
+        return result.getMatchCount() + "개 일치 (" + formatPrize(result.getPrize()) + "원)";
+    }
+
+    private static String formatPrize(int prize) {
+        return String.format("%,d", prize);
+    }
+}
