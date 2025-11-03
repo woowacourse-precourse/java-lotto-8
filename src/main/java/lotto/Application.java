@@ -35,6 +35,7 @@ public class Application {
     }
 
     public void randomLotto() {
+        System.out.println();
         System.out.println(lottoCount + "개를 구매했습니다.");
 
         for(int i = 0; i < lottoCount; i++) {
@@ -48,6 +49,7 @@ public class Application {
     }
 
     public void answerNumbers() {
+        System.out.println();
         System.out.println("당첨 번호를 입력해주세요.");
         String correctNums = Console.readLine();
 
@@ -63,12 +65,14 @@ public class Application {
     }
 
     public void bonusNumber() {
+        System.out.println();
         System.out.println("보너스 번호를 입력해 주세요.");
         String bonus = Console.readLine();
         this.bonusNum = Integer.parseInt(bonus);
     }
 
     public void correctCount() {
+        System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---");
 
