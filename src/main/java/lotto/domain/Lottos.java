@@ -14,7 +14,7 @@ public class Lottos {
     }
 
     // 발행 로또에 대해 등수 별 당첨 결과를 분석
-    public Map<Rank, Integer> analyzeResults(WinningNumbers winningNumbers) {
+    public Map<Rank, Integer> calculateWinningStatistics(WinningNumbers winningNumbers) {
         Map<Rank, Integer> results = new EnumMap<>(Rank.class);
 
         this.lottos.forEach(lotto -> {
