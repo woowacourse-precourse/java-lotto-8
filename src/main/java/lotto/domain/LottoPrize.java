@@ -49,4 +49,10 @@ public enum LottoPrize {
     public int getWinningCount() {
         return winningCount;
     }
+
+    public static long totalReward() {
+        return Arrays.stream(values())
+                .mapToLong(prize -> prize.reward * prize.winningCount)
+                .sum();
+    }
 }
