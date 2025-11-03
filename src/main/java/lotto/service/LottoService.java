@@ -32,5 +32,19 @@ public class LottoService {
         }
         return results;
     }
-    // 당첨 통계
+
+    public double calculateProfitRate(int purchaseAmount, Map<Rank, Integer> results) {
+        long totalPrize = 0;
+        // 총 상금 계산
+        for (Map.Entry<Rank, Integer> entry : results.entrySet()) { // Indent 1
+            totalPrize += (long) entry.getKey().getPrizeMoney() * entry.getValue(); // Indent 2
+        }
+
+        if (purchaseAmount == 0) { // Indent 1
+            return 0.0;
+        }
+
+        // (총 상금 / 구매 금액) * 100
+        return (double) totalPrize / purchaseAmount * 100.0;
+    }
 }

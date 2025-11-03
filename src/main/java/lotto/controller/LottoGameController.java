@@ -26,9 +26,13 @@ public class LottoGameController {
         List<Lotto> purchasedLottos = lottoService.buyLottos(purchaseAmount);
         OutputView.printPurchasedLottos(purchasedLottos);
 
-        WinningLotto winningLotto = readWinningLottoWithRetry();
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+
         Map<Rank, Integer> results = lottoService.calculateResults(purchasedLottos, winningLotto);
 
+        OutputView.printWinningStatistics(results);
+        double profitRate = lottoService.calculateProfitRate(purchaseAmount, results);
+        OutputView.printProfitRate(profitRate);
     }
 
     // 구입 금액 입력
