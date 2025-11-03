@@ -1,14 +1,12 @@
 package lotto.input;
 
 import lotto.common.ErrorMessage;
+import lotto.common.LottoConstraint;
 import lotto.common.Prompt;
 
 import java.util.List;
 
 public class BonusNumberStrategy implements InputStrategy<Integer>{
-
-    private static final int MAX_NUMBER = 45;
-    private static final int MIN_NUMBER = 1;
 
     private final List<Integer> winningNumbers;
 
@@ -35,7 +33,7 @@ public class BonusNumberStrategy implements InputStrategy<Integer>{
         if(winningNumbers.contains(bonusNumber)){
             throw new IllegalArgumentException(ErrorMessage.BONUS_DUPLICATED.getMessage());
         }
-        if (bonusNumber < MIN_NUMBER || bonusNumber>MAX_NUMBER){
+        if (bonusNumber < LottoConstraint.MIN_NUMBER.getValue() || bonusNumber>LottoConstraint.MAX_NUMBER.getValue()){
             throw new IllegalArgumentException(ErrorMessage.BONUS_RANGE.getMessage());
         }
     }

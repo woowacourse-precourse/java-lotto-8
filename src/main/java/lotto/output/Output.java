@@ -15,7 +15,7 @@ public class Output {
 
     public static void printPurchasedLottoNumbersASC(List<Lotto> lottos) {
         lottos.stream()
-                .map(Lotto::getNumbers) // getNumbersAsc 등 정렬된 리스트 반환
+                .map(Lotto::getNumbers)
                 .map(numbers -> numbers.stream().sorted().toList())
                 .forEach(System.out::println);
     }
