@@ -33,4 +33,8 @@ public class LottoMachine {
     public Lottos getLottos() {
         return lottos;
     }
+
+    public int getIssueCount() {
+        return issueCount;
+    }
 }
