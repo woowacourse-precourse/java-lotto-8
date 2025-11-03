@@ -1,5 +1,7 @@
 package lotto.Domain;
 
+import java.util.Arrays;
+
 public enum Rank {
     FIRST(6, false, 2_000_000_000),
     SECOND(5, true, 30_000_000),
@@ -16,5 +18,29 @@ public enum Rank {
         this.matchCount = matchCount;
         this.requiresBonus = requiresBonus;
         this.prize = prize;
+    }
+
+    public static Rank valueOf(int matchCount, boolean hasBonus) {
+        return Arrays.stream(values())
+                .filter(rank -> rank.matchCount == matchCount)
+                .filter(rank -> rank.requiresBonus == hasBonus)
+                .findFirst()
+                .orElse(NONE);
+    }
+
+    public int getPrize() {
+        return prize;
+    }
+
+    public boolean isWinning() {
+        return this != NONE;
+    }
+
+    public int getMatchCount() {
+        return matchCount;
+    }
+
+    public boolean requiresBonus() {
+        return requiresBonus;
     }
 }
