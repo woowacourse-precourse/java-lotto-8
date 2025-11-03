@@ -10,6 +10,7 @@ import lotto.domain.LottoResult;
 import lotto.domain.LottoTickets;
 import lotto.domain.Rank;
 import lotto.domain.WinningLotto;
+import lotto.validator.LottoValidator;
 
 public class LottoService {
     private static final int LOTTO_NUMBER_COUNT = 6;
@@ -18,8 +19,8 @@ public class LottoService {
     private static final int LOTTO_PRICE = 1000;
 
     public LottoTickets purchaseLotto(String amount) {
-        int purchaseAmount = parseAmountToInt(amount);
-        validateAmount(purchaseAmount);
+        int purchaseAmount = LottoValidator.parseAmount(amount);
+        LottoValidator.validatePurchaseAmount(purchaseAmount);
         int lottoCount = calculateLottoCount(purchaseAmount);
         return generateLottoTickets(lottoCount);
     }
@@ -43,56 +44,17 @@ public class LottoService {
     }
 
     private Lotto createLotto(String input) {
-        List<Integer> winningNumbers = Arrays.stream(input.split(",")).map(Integer::parseInt).toList();
-        validateWinningNumbers(winningNumbers);
+        List<Integer> winningNumbers = Arrays.stream(input.split(","))
+                .map(Integer::parseInt)
+                .toList();
+        LottoValidator.validateWinningNumbers(winningNumbers);
         return new Lotto(winningNumbers);
     }
 
     private Bonus createBonus(String input) {
-        validateBonusNumber(input);
-        int bonusNumber = Integer.parseInt(input);
+        int bonusNumber = LottoValidator.parseBonusNumber(input);
+        LottoValidator.validateBonusNumberRange(bonusNumber);
         return new Bonus(bonusNumber);
-    }
-
-    private int parseAmountToInt(String amount) {
-        try {
-            return Integer.parseInt(amount);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
-        }
-    }
-
-    private void validateAmount(int amount) {
-        if (amount <= 0 || amount % 1000 != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.");
-        }
-    }
-
-    private void validateWinningNumbers(List<Integer> winningNumbers) {
-        if (winningNumbers.size() != LOTTO_NUMBER_COUNT) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
-        }
-        for (int number : winningNumbers) {
-            if (number < MIN_LOTTO_NUMBER || number > MAX_LOTTO_NUMBER) {
-                throw new IllegalArgumentException("[ERROR] 당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
-            }
-        }
-        long distinctCount = winningNumbers.stream().distinct().count();
-        if (distinctCount != LOTTO_NUMBER_COUNT) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복될 수 없습니다.");
-        }
-    }
-
-    private void validateBonusNumber(String bonusNumberInput) {
-        int bonusNumber;
-        try {
-            bonusNumber = Integer.parseInt(bonusNumberInput);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
-        }
-        if (bonusNumber < MIN_LOTTO_NUMBER || bonusNumber > MAX_LOTTO_NUMBER) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
-        }
     }
 
     private int calculateLottoCount(int amount) {
