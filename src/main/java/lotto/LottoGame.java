@@ -25,6 +25,10 @@ public class LottoGame {
         this.lottos = new ArrayList<>();
     }
 
+    public Lotto getWinningLotto() {
+        return  winningLotto;
+    }
+
     private int validateAmount(String amountInput) {
         int amount;
         try {
