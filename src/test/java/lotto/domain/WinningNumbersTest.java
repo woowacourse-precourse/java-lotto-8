@@ -28,4 +28,15 @@ class WinningNumbersTest {
         assertThatThrownBy(() -> new WinningNumbers(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("당첨 번호에 1~45 범위를 벗어나는 숫자가 있으면 예외가 발생한다.")
+    @Test
+    void createByOutOfRangeNumber() {
+        // given
+        String input = "1,2,3,4,5,46";
+
+        // when & then
+        assertThatThrownBy(() -> new WinningNumbers(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }

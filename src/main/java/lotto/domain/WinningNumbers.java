@@ -13,6 +13,7 @@ public class WinningNumbers {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
         }
         this.numbers = parseNumbers(stringNumbers);
+        validateNumberRange(this.numbers);
     }
 
     private List<Integer> parseNumbers(String[] stringNumbers) {
@@ -24,6 +25,12 @@ public class WinningNumbers {
             return parsedNumbers;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.");
+        }
+    }
+
+    private void validateNumberRange(List<Integer> numbers) {
+        if (numbers.stream().anyMatch(number -> number < LottoGameRules.MIN_NUMBER || number > LottoGameRules.MAX_NUMBER)) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
 }
