@@ -16,8 +16,9 @@ public class LottoController {
     private final LottoService service;
 
     public LottoController(LottoNumberGenerator generator) {
-        this.service = new LottoService(generator);
+        this.service = new lotto.service.LottoServiceImpl(generator);
     }
+
 
     public void run() {
         Money money = readMoney();
