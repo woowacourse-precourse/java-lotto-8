@@ -1,11 +1,13 @@
-package lotto;
+package lotto.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 
 class LottoTest {
     @Test
@@ -21,5 +23,9 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    void 정상적인_로또_생성() {
+        Lotto lotto = new Lotto(Arrays.asList(8, 21, 33, 7, 1, 15));
+        assertThat(lotto.getNumbers()).containsExactly(1, 7, 8, 15, 21, 33);
+    }
 }
