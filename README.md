@@ -76,6 +76,21 @@
 
 ---
 
-```bash
+```
+lotto
+├── controller
+│   ├── InputController.java
+│   ├── LottoPrize.java
+│   ├── LottoRandomNumberDraw.java
+│   └── PrintController.java 
+│
+├── service
+│   ├── ValidateInput.java
+│   └── TotalValidate.java
+│
+│── Lotto.java
+│── LottoNumber.java
+└── Application.java 
+
 
 ```
