@@ -5,6 +5,7 @@ import java.util.Set;
 import lotto.domain.Money;
 import lotto.domain.WinningNumber;
 import lotto.util.ParseAny;
+import lotto.validator.LottoValidator;
 
 public class InputView {
     public Money inputMoney() {
@@ -20,9 +21,16 @@ public class InputView {
 
     public WinningNumber inputWinningAndBonusNumber() {
         Set<Integer> winningNumbers = inputWinningNumber();
-        int bonusNumber = inputBonusNumber(winningNumbers);
+        while (true) {
+            System.out.println("보너스 번호를 입력해 주세요.");
+            try {
+                int bonusNumber = ParseAny.parseInt(Console.readLine().trim());
 
-        return new WinningNumber(winningNumbers, bonusNumber);
+                return new WinningNumber(winningNumbers, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private Set<Integer> inputWinningNumber() {
@@ -31,26 +39,9 @@ public class InputView {
             String winningNumbers = Console.readLine().trim();
             try {
                 Set<Integer> numbers = ParseAny.parseSet(winningNumbers);
-                for (int winningNumber : numbers) {
-                    WinningNumber.requireRange(winningNumber);
-                }
-                return numbers;
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
-    }
+                LottoValidator.validateWinningNumbers(numbers);
 
-    private int inputBonusNumber(Set<Integer> winningNumbers) {
-        while (true) {
-            System.out.println("보너스 번호를 입력해 주세요.");
-            try {
-                int bonusNumber = ParseAny.parseInt(Console.readLine().trim());
-                WinningNumber.requireRange(bonusNumber);
-                if (winningNumbers.contains(bonusNumber)) {
-                    throw new IllegalArgumentException("[ERROR] 당첨 번호와 보너스 번호는 동일할 수 없습니다.");
-                }
-                return bonusNumber;
+                return numbers;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
