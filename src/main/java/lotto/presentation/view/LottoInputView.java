@@ -10,7 +10,7 @@ import static lotto.presentation.util.LottoParser.stringToInt;
 
 public class LottoInputView {
 
-    public static PurchaseAmountDTO inputView() {
+    public static PurchaseAmountDTO inputPurchaseAmount() {
 
         // 얼마를 구입할 지 입력하라는 문구
         System.out.print(GuideMessage.INPUT_PURCHASE_AMOUNT.getMessage());
