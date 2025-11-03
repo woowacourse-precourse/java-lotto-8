@@ -16,7 +16,7 @@ public enum LottoRank {
     private final boolean hasBonus;
     private final String description;
 
-    LottoRank(int matchCount, int price, boolean hasBonus, String description) {
+    LottoRank(int matchCount, long  price, boolean hasBonus, String description) {
         this.matchCount = matchCount;
         this.price = price;
         this.hasBonus = hasBonus;
