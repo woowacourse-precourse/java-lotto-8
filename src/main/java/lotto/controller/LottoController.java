@@ -1,5 +1,9 @@
 package lotto.controller;
 
+import lotto.domain.Lotto;
+import lotto.domain.LottoGenerator;
+import lotto.domain.WinnerResult;
+import lotto.domain.WinningLotto;
 import lotto.util.InputParser;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -43,11 +47,11 @@ public class LottoController {
         }
     }
 
-    public Integer readBonusNumber() {
+    public Integer readBonusNumber(List<Integer> winningNumbers) {
         while (true) {
             try {
                 String input = inputView.readBonusNumber();
-                return InputParser.parseBonusNumber(input);
+                return InputParser.parseBonusNumber(input, winningNumbers);
             } catch (IllegalArgumentException e) {
                 outputView.printErrorMessage(e.getMessage());
             }
