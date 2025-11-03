@@ -35,13 +35,13 @@ public class LottoResult {
 
     private double calculateProfitRate(Lottos lottos) {
         long totalPrize = calculateTotalPrize();
-        long totalPurchasePrice = (long) lottos.getCount() * LottoConstants.LOTTO_PRICE;
+        long totalPurchaseAmount = (long) lottos.getCount() * LottoConstants.LOTTO_PRICE;
 
-        if (totalPurchasePrice == 0) {
+        if (totalPurchaseAmount == 0) {
             return 0.0;
         }
 
-        double rawRate = (double) totalPrize / totalPurchasePrice * 100;
+        double rawRate = (double) totalPrize / totalPurchaseAmount * 100;
         return Math.round(rawRate * 100) / 100.0;
     }
 

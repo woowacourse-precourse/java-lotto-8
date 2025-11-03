@@ -56,9 +56,9 @@ class LottoResultTest {
         Lottos lottos = new Lottos(purchasedLottos);
 
         long expectedPrize = Rank.THIRD.getPrize() + Rank.FIFTH.getPrize(); // 1,505,000
-        int totalPurchasePrice = lottos.getCount() * LottoConstants.LOTTO_PRICE; // 3,000
+        int totalPurchaseAmount = lottos.getCount() * LottoConstants.LOTTO_PRICE; // 3,000
 
-        double rawRate = (double) expectedPrize / totalPurchasePrice * 100;
+        double rawRate = (double) expectedPrize / totalPurchaseAmount * 100;
         double expectedProfitRate = Math.round(rawRate * 100) / 100.0; // 501.67
 
         LottoResult result = new LottoResult(lottos, winningLotto);
