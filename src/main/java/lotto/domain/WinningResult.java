@@ -15,6 +15,15 @@ public class WinningResult {
         addAbsentRank();
     }
 
+    public int getRankCount(Rank rank) {
+        Integer count = ranks.get(rank);
+        if (count == null) {
+            return 0;
+        }
+
+        return count;
+    }
+
     public double calculateRateOfReturn(Money investment) {
         double sum = 0.0D;
 
