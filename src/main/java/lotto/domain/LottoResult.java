@@ -33,7 +33,7 @@ public class LottoResult {
 
     public double calculateProfit(Map<LottoRank, Integer> statistic) {
         long totalPrize = statistic.entrySet().stream()
-                .mapToLong(e -> (long) e.getkey().getPrize() * e.getValue())
+                .mapToLong(e -> (long) e.getKey().getPrize() * e.getValue())
                 .sum();
         return totalPrize;
     }
