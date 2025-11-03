@@ -14,6 +14,8 @@ public class Application {
         String purchasePriceInput = Console.readLine();
         int purchasePrice = Integer.parseInt(purchasePriceInput);
 
+        //if (purchasePrice < 0 && purchasePrice % 1000 != 0)
+
         int amount = purchasePrice / 1000;
 
         System.out.println(amount + "개를 구매했습니다.");
@@ -23,5 +25,19 @@ public class Application {
             lottos.add(lotto);
             System.out.println(lotto.getNumbers());
         }
+
+        System.out.println("당첨 번호를 입력해주세요.");
+        String lottoNumberInput = Console.readLine();
+        List<String> lottoNumberInputList = List.of(lottoNumberInput.split(","));
+        List<Integer> lottoNumbers = new ArrayList<>();
+        for(String number : lottoNumberInputList) {
+            lottoNumbers.add(Integer.parseInt(number));
+        }
+
+        System.out.println("보너스 번호를 입력해주세요.");
+        String bonusNumberInput = Console.readLine();
+        int bonusNumber = Integer.parseInt(bonusNumberInput);
+
+
     }
 }
