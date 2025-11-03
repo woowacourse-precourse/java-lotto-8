@@ -97,4 +97,14 @@ public class LottoGame {
                     rank.getCount());
         }
     }
+
+    public double calRateOfReturn() {
+        int totalPrize = Arrays.stream(Rank.values())
+                .mapToInt(Rank::getTotalPrize)
+                .sum();
+
+        double rateOfReturn = ((double) totalPrize / amount) * 100;
+
+        return rateOfReturn;
+    }
 }
