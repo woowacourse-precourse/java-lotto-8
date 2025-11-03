@@ -14,7 +14,7 @@ public class Application {
         List<Lotto> lottos = makeLottos(money);
 
         Lotto winNumber = inputWinNumber();
-        int bonusNumber = inputBonusNumber();
+        int bonusNumber = inputBonusNumber(winNumber);
 
         checkWin(lottos, winNumber, bonusNumber);
 
@@ -81,14 +81,14 @@ public class Application {
         }
     }
 
-    private int inputBonusNumber() {
+    private int inputBonusNumber(Lotto winNumber) {
         while (true) {
             try {
                 System.out.println("보너스 번호를 입력해 주세요.");
                 String input = camp.nextstep.edu.missionutils.Console.readLine();
                 int bonusNumber = Integer.parseInt(input.trim());
 
-                validateBonusNumber(bonusNumber);
+                validateBonusNumber(bonusNumber, winNumber);
 
                 return bonusNumber;
             } catch (NumberFormatException e) {
@@ -99,9 +99,12 @@ public class Application {
         }
     }
 
-    private void validateBonusNumber(int bonusNumber) {
+    private void validateBonusNumber(int bonusNumber, Lotto winNumber) {
         if (bonusNumber < 1 || bonusNumber > 45) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+        if (winNumber.getNumbers().contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 
@@ -124,9 +127,12 @@ public class Application {
 
         for(Lotto lotto : lottos) {
             LottoRank rank = getRank(lotto, winNumber, bonusNumber);
-            if(rank != LottoRank.NONE) {
-                rankCount[rank.ordinal()]++;
-            }
+
+            if (rank == LottoRank.FIFTH) rankCount[0]++;
+            if (rank == LottoRank.FOURTH) rankCount[1]++;
+            if (rank == LottoRank.THIRD) rankCount[2]++;
+            if (rank == LottoRank.SECOND) rankCount[3]++;
+            if (rank == LottoRank.FIRST) rankCount[4]++;
         }
         return rankCount;
     }
