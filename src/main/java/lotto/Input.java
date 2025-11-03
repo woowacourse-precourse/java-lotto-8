@@ -8,7 +8,7 @@ public class Input {
         Integer budget = null;
         while (true) {
             try {
-                System.out.println(Prompt.INPUT_BUDGET);
+                System.out.println(Prompt.INPUT_BUDGET.getMessage());
                 String inputBudget = Console.readLine();
                 budget = parseBudget(inputBudget);
                 validateBudget(budget);
