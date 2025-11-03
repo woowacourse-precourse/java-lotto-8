@@ -12,7 +12,8 @@ enum Messages {
     PURCHASEABLE_INPUT_MESSAGE("구입금액을 입력해 주세요."),
     ANSWER_INPUT_MESSAGE("당첨 번호를 입력해 주세요."),
     BONUS_INPUT_MESSAGE("보너스 번호를 입력해 주세요."),
-    STATISTICS_HEADER("당첨 통계\n---");
+    STATISTICS_HEADER("당첨 통계\n---"),
+    ERROR_MESSAGE("[ERROR] ");
 
     private final String description;
 
@@ -81,28 +82,30 @@ public class Application {
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
+        try {
+            // 예산 입력받기 기능
+            int totalLottoCnt = getPurchaseableLottoNum(getBudgetInput());
 
-        // 예산 입력받기 기능
-        int totalLottoCnt = getPurchaseableLottoNum(getBudgetInput());
+            // 입력받은 금액 출력 기능
+            printTotalLottoNum(totalLottoCnt);
 
-        // 입력받은 금액 출력 기능
-        printTotalLottoNum(totalLottoCnt);
+            // 로또 추출기능
+            List<List<Integer>> extractedLottoNums = extractLottoNumbers(totalLottoCnt);
 
-        // 로또 추출기능
-        List<List<Integer>> extractedLottoNums = extractLottoNumbers(totalLottoCnt);
+            // 당첨번호 입력받기
+            Lotto lotto = new Lotto(getJackpotInput());
 
-        // 당첨번호 입력받기
-        Lotto lotto = new Lotto(getJackpotInput());
+            // 보너스 번호 입력받기
+            int bonusNum = lotto.addBonusNumbers(getBonusNumber());
 
-        // 보너스 번호 입력받기
-        int bonusNum = lotto.addBonusNumbers(getBonusNumber());
+            // 당첨 여부 판단
+            WinningStatistics statistics = calculateResults(extractedLottoNums, lotto.getNumbers(), bonusNum);
 
-        // 당첨 여부 판단
-        WinningStatistics statistics = calculateResults(extractedLottoNums, lotto.getNumbers(), bonusNum);
-
-        // 당첨 여부 출력
-        printStatistics(statistics);
-
+            // 당첨 여부 출력
+            printStatistics(statistics);
+        } catch (IllegalArgumentException e) {
+            System.out.println(Messages.ERROR_MESSAGE.getDescription() + e.getMessage());
+        }
     }
 
     // 예산 입력받기 기능구현
