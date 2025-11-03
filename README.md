@@ -83,8 +83,8 @@
     - [ ]  getBonusNumber
     - [ ]  printLottoResult
 - [ ]  Model
-    - [ ]  Lotto
-        - [ ]  getRank
+    - [X]  Lotto
+        - [X]  getRank
     - [ ]  Lottos
         - [ ]  getRanks
     - [X]  Rank
