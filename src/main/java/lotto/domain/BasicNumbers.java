@@ -37,5 +37,6 @@ public record BasicNumbers(
         if (numbers.contains(target)) {
             return true;
         }
+        return false;
     }
 }
