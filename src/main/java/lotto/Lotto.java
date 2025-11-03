@@ -1,5 +1,6 @@
 package lotto;
 
+
 import java.util.List;
 
 public class Lotto {
@@ -7,6 +8,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
+        validateDuplicate(numbers);
         this.numbers = numbers;
     }
 
@@ -16,5 +18,10 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    private void validateDuplicate(List<Integer> numbers) {
+        List<Integer> distinctList = numbers.stream().distinct().toList();
+        if(distinctList.size() != numbers.size()) throw new IllegalArgumentException("[ERROR] 로또 번호는 중복숫자가 없어야 합니다.");
+    }
+
+    public List<Integer> getNumbers() {return numbers;}
 }
