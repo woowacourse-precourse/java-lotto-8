@@ -12,8 +12,8 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        numbers.sort(Integer::compareTo);
-        this.numbers = numbers;
+        this.numbers = new java.util.ArrayList<>(numbers);
+        this.numbers.sort(Integer::compareTo);
     }
 
     private void validate(List<Integer> numbers) {
@@ -30,5 +30,8 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<Integer> getNumbers() {
+        return List.copyOf(numbers);
+    }
+
 }

@@ -1,5 +1,6 @@
 package lotto;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
@@ -26,5 +27,11 @@ class LottoTest {
         assertThatThrownBy(() -> new Lotto(numbers))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageStartingWith("[ERROR]");
+    }
+
+    @Test
+    void 로또_번호는_자동으로_오름차순_정렬된다() {
+        Lotto lotto = new Lotto(List.of(45, 1, 3, 2, 5, 4));
+        assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 45);
     }
 }
