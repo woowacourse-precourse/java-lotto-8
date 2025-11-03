@@ -12,6 +12,7 @@ public class LottoController {
 
     public void run() {
         int purchaseAmount = readPurchaseAmount();
+        int numberOfLottos = calculateNumberOfLottos(purchaseAmount);
         // TODO 추후 구현 예정
     }
 
@@ -35,6 +36,10 @@ public class LottoController {
         }
 
         return parsedAmount;
+    }
+
+    private int calculateNumberOfLottos(int purchaseAmount) {
+        return purchaseAmount / Constants.LOTTO_PRICE;
     }
 
 }
