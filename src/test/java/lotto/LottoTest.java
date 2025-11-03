@@ -22,4 +22,24 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+
+    @DisplayName("로또 번호가 1~45 범위를 벗어나면 예외가 발생한다.")
+    @Test
+    void createLottoWithOutOfRangeNumber() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("로또 번호는 생성 시 오름차순으로 정렬된다.")
+    @Test
+    void lottoNumbersShouldBeSortedOnCreation() {
+        // given
+        java.util.List<Integer> unsortedNumbers = java.util.List.of(6, 5, 4, 3, 2, 1);
+
+        // when
+        Lotto lotto = new Lotto(unsortedNumbers);
+
+        // then
+        org.assertj.core.api.Assertions.assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
+    }
 }
