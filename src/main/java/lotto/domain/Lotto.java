@@ -23,5 +23,13 @@ public class Lotto {
 		return lottos;
 	}
 
+	public List<Integer> goalNumbers() {
+		return input.readInputGoalNumber();
+	}
+
+	public int bonusNumber() {
+		return input.readInputBonus(goalNumbers());
+	}
+
 }
 
