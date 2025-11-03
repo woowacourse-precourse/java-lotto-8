@@ -36,4 +36,8 @@ public enum LottoRank {
     public int getRank(){
         return rank;
     }
+
+    public boolean isWinning() {
+        return this != MISS;
+    }
 }
