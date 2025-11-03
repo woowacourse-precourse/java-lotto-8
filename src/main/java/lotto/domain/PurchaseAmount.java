@@ -15,6 +15,10 @@ public class PurchaseAmount {
         return new PurchaseAmount(number);
     }
 
+    public int getAmount() {
+        return this.amount;
+    }
+
     public int getLottoCount() {
         return this.amount / LottoConfig.LOTTO_PRICE;
     }

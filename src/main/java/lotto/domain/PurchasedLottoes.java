@@ -20,6 +20,10 @@ public class PurchasedLottoes {
         return new PurchasedLottoes(lottoes);
     }
 
+    public List<Lotto> getLottoes() {
+        return lottoes;
+    }
+
     private static void validate(List<Lotto> lottoes) {
         if (lottoes == null || lottoes.isEmpty()) {
             throw new IllegalArgumentException(ErrorMessage.INPUT_IS_EMPTY.getMessage());
@@ -33,12 +37,5 @@ public class PurchasedLottoes {
             stats.put(rank, stats.getOrDefault(rank, 0) + 1);
         }
         return new LottoResults(stats);
-    }
-
-    @Override
-    public String toString() {
-        return lottoes.stream()
-            .map(Lotto::toString)
-            .collect(Collectors.joining("\n"));
     }
 }

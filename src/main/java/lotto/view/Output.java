@@ -2,6 +2,7 @@ package lotto.view;
 
 import java.util.List;
 import java.util.Map;
+import lotto.domain.Lotto;
 import lotto.domain.LottoRank;
 import lotto.domain.LottoResults;
 
@@ -19,31 +20,32 @@ public class Output {
         System.out.println(String.format(CONFIRM_PURCHASE_MESSAGE, count));
     }
 
-    public static void printLottoTickets(List<List<Integer>> tickets) {
-        for (List<Integer> ticket : tickets) {
-            System.out.println(ticket);
+    public static void printPurchasedLottoes(List<Lotto> tickets) {
+        for (Lotto ticket : tickets) {
+            System.out.println(ticket.toString());
         }
     }
 
+    public static void printResultHeader() {
+        System.out.println(RESULTS_HEADER);
+        System.out.println(SEPARATOR);
+    }
+
      public static void printWinningStatistics(LottoResults lottoResults) {
-         System.out.println(RESULTS_HEADER);
-         System.out.println(SEPARATOR);
+         Map<LottoRank, Integer> results = lottoResults.results();
+         List<LottoRank> ranksToDisplay = List.of(LottoRank.FIFTH, LottoRank.FOURTH, LottoRank.THIRD, LottoRank.SECOND, LottoRank.FIRST);
 
-         Map<LottoRank, Integer> results = lottoResults.getResults();
-         LottoRank[] ranks = {LottoRank.FIFTH, LottoRank.FOURTH, LottoRank.THIRD, LottoRank.SECOND, LottoRank.FRIST};
-
-         for (LottoRank rank : ranks) {
+         for (LottoRank rank : ranksToDisplay) {
              if (rank == LottoRank.SECOND) {
                  System.out.println(String.format(RESULT_BONUS_FORMAT, rank.getMatchCount(), rank.getPrizeMoney(),
                         results.getOrDefault(rank, 0)));
+                 continue;
              }
-             else if (rank != LottoRank.MISS) {
-                 System.out.println(String.format(
-                         RESULT_FORMAT,
-                         rank.getMatchCount(),
-                         rank.getPrizeMoney(),
-                         results.getOrDefault(rank, 0)));
-             }
+             System.out.println(String.format(
+                     RESULT_FORMAT,
+                     rank.getMatchCount(),
+                     rank.getPrizeMoney(),
+                     results.getOrDefault(rank, 0)));
          }
      }
 

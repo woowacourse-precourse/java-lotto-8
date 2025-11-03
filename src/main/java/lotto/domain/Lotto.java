@@ -18,12 +18,10 @@ public class Lotto {
             LottoConfig.LOTTO_SIZE,
             ErrorMessage.LOTTO_SIZE_INVALID.getMessage(LottoConfig.LOTTO_SIZE)
         );
-
         Validator.validateDuplicates(
             numbers,
             ErrorMessage.LOTTO_NUMBER_DUPLICATE.getMessage()
         );
-
         for (Integer number : numbers) {
             Validator.validateNumberRange(
                 number,

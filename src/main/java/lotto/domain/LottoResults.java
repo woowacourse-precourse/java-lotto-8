@@ -2,12 +2,8 @@ package lotto.domain;
 
 import java.util.Map;
 
-public class LottoResults {
-    private final Map<LottoRank, Integer> results;
-
-    public LottoResults(Map<LottoRank, Integer> results) {
-        this.results = results;
-    }
+public record LottoResults(Map<LottoRank, Integer> results) {
+    private static final double RATE = 100.0;
 
     public long calculateTotalPrize() {
         long totalPrize = 0;
@@ -25,10 +21,6 @@ public class LottoResults {
         if (amount == 0) {
             return 0.0;
         }
-        return (double) totalPrize / amount * 100.0;
-    }
-
-    public Map<LottoRank, Integer> getResults() {
-        return results;
+        return (double) totalPrize / amount * RATE;
     }
 }

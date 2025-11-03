@@ -39,8 +39,8 @@
   - [x] `%d개 일치 (%,d원) - %d개`
   - [x] `%d개 일치, 보너스 볼 일치 (%,d원) - %d개`
   - [x] `총 수익률은 %f%%입니다.`
-- [ ] Parser
-- [ ] Validator
+- [x] Parser
+- [x] Validator
 
 > **코드 체크리스트**
 
@@ -81,10 +81,3 @@
   - `Stream API` 로 코드를 간결화 한다.
   - 비슷한 유형의 테스트는 `@ParameterizedTest` 어노테이션을 사용해 간결히 표시한다.
   - 컨벤션에서 `static final` 을 권장하는 점을 기억한다. (순서)
-
-feat: onUrlChange event
-
-Added new event to $browser:
-- forward popstate event if available
-- forward hashchange event if popstate not available
-- do polling when neither popstate nor hashchange available
