@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.global.constant.LottoConstant;
+
 public class Money {
     private final int amount;
 
@@ -20,7 +22,7 @@ public class Money {
     }
 
     private void validateUnit(long amount) {
-        if (amount % 1000 != 0) {
+        if (amount % LottoConstant.LOTTO_PRICE != 0) {
             throw new IllegalArgumentException("[ERROR] 금액은 1000원 단위여야 합니다.");
         }
     }
@@ -30,6 +32,6 @@ public class Money {
     }
 
     public int getQuantity() {
-        return amount / 1000;
+        return amount / LottoConstant.LOTTO_PRICE;
     }
 }

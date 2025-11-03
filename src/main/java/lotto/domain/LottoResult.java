@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Map;
 
 public class LottoResult {
+    private static final double ROUNDING_MULTIPLIER = 1000.0;
+    private static final double ROUNDING_DIVISOR = 10.0;
+
     private final List<Rank> lottoResults;
     private final Money money;
 
@@ -17,7 +20,7 @@ public class LottoResult {
         double totalPrize = totalPrizeMoney();
         double amount = money.getAmount();
 
-        return Math.round((totalPrize / amount) * 1000.0) / 10.0;
+        return Math.round((totalPrize / amount) * ROUNDING_MULTIPLIER) / ROUNDING_DIVISOR;
     }
 
     private long totalPrizeMoney() {
