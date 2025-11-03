@@ -1,5 +1,7 @@
 package lotto.controller;
 
+import java.util.List;
+import lotto.domain.Lotto;
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -17,6 +19,7 @@ public class LottoController {
 
     public void run() {
         int money = readMoneyWithRetry();
+        List<Lotto> lottos = buyLottosWithRetry(money);
     }
 
     private int readMoneyWithRetry() {
@@ -24,6 +27,16 @@ public class LottoController {
             try {
                 String moneyInput = inputView.readMoney();
                 return lottoService.validateAndParseMoney(moneyInput);
+            } catch (IllegalArgumentException e) {
+                outputView.writeError(e.getMessage());
+            }
+        }
+    }
+
+    private List<Lotto> buyLottosWithRetry(int money) {
+        while (true) {
+            try {
+                return lottoService.buyLottos(money);
             } catch (IllegalArgumentException e) {
                 outputView.writeError(e.getMessage());
             }
