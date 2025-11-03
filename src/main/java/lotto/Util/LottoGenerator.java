@@ -4,8 +4,10 @@ import lotto.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 import camp.nextstep.edu.missionutils.Randoms;
+import lotto.view.OutputView;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class LottoGenerator {
@@ -15,11 +17,13 @@ public class LottoGenerator {
         int lottoCount = purchaseAmount.getLottoCount(LOTTO_PRICE);
 
         List<Lotto> lottos = new ArrayList<>();
-        for (int i = 0 ; i < lottoCount ; i++) {
+        for (int i = 0; i < lottoCount; i++) {
             List<Integer> lottoNumber = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            Collections.sort(lottoNumber);
             lottos.add(new Lotto(lottoNumber));
         }
 
+        OutputView.printLottos(lottoCount, lottos);
         return new Lottos(lottos);
     }
 }
