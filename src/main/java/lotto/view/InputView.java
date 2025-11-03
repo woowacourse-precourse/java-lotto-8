@@ -10,9 +10,8 @@ public class InputView {
 
         String price = Console.readLine();
 
-        if (!price.matches("\\d+")) throw new IllegalArgumentException(ErrorMessage.of("구입 금액은 숫자만 입력할 수 있습니다."));
+        return validatePrice(price);
 
-        return Integer.parseInt(price);
     }
 
     public String getWinningNumber() {
@@ -25,5 +24,13 @@ public class InputView {
         System.out.println("\n보너스 번호를 입력해 주세요.");
 
         return Integer.parseInt(Console.readLine());
+    }
+
+    private int validatePrice(String price) {
+        try {
+            return Integer.parseInt(price);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자만 입력할 수 있습니다.");
+        }
     }
 }
