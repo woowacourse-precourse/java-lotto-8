@@ -2,6 +2,9 @@ package lotto.controller;
 
 import lotto.Util.LottoGenerator;
 import lotto.domain.*;
+import lotto.domain.winning.BonusNumber;
+import lotto.domain.winning.WinningLotto;
+import lotto.domain.winning.WinningNumbers;
 import lotto.exception.LottoException;
 import lotto.view.InputView;
 
