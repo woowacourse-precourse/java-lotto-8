@@ -5,7 +5,8 @@ import lotto.global.constant.message.LottoMessage;
 
 public class InputView {
 
-    public InputView() {}
+    public InputView() {
+    }
 
     public String readPurchaseAmount() {
         System.out.println(LottoMessage.INPUT_MONEY_AMOUNT.getText());

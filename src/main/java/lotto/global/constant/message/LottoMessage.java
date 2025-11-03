@@ -10,7 +10,7 @@ public enum LottoMessage {
 
     private final String text;
 
-    LottoMessage(String text)  {
+    LottoMessage(String text) {
         this.text = text;
     }
 

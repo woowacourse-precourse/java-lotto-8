@@ -38,11 +38,11 @@ public enum Rank {
         return LOSE;
     }
 
-    public int getPrizeMoney () {
+    public int getPrizeMoney() {
         return prizeMoney;
     }
 
-    public String getWinningMassage () {
+    public String getWinningMassage() {
         return winningMassage;
     }
 }
