@@ -3,7 +3,9 @@ package lotto;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Round {
     private final Set<Integer> winningNumbers;
@@ -34,6 +36,13 @@ public class Round {
         return makeRound(winningNumbers, bonusNumber);
     }
 
+
+    public void checkAndPrintLottoResult(List<Lotto> lottos) {
+        Checker checker = new Checker(this);
+        checker.calculateResult(lottos);
+        checker.printResult();
+    }
+
     private void validateWinningNumbers(List<Integer> winningNumbers) {
         if (winningNumbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
@@ -56,6 +65,72 @@ public class Round {
         }
         if (bonusNumber < 1 || bonusNumber > 45) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+    }
+
+    static class Checker {
+        private final Set<Integer> winningNumbers;
+        private final int bonusNumber;
+        final Map<Rank, Integer> results;
+        long sum;
+        double rateOfReturn;
+        boolean calculated;
+
+        Checker(Round round) {
+            this.winningNumbers = round.winningNumbers;
+            this.bonusNumber = round.bonusNumber;
+            this.results = Arrays.stream(Rank.values()).collect(Collectors.toMap(rank -> rank, value -> 0));
+            this.sum = 0;
+            this.rateOfReturn = 0;
+            this.calculated = false;
+        }
+
+        public void printResult() {
+            if (!calculated) {
+                throw new IllegalStateException("[ERROR] 당첨 결과를 확인 후 결과를 출력해주세요");
+            }
+
+            for (Rank value : Rank.values()) {
+                System.out.println(value.message + " - " + results.get(value) + "개");
+            }
+            System.out.println(String.format("총 수익률은 %.1f%%입니다.", rateOfReturn));
+        }
+
+        public void calculateResult(List<Lotto> lottos) {
+            if (calculated) {
+                throw new IllegalStateException("[ERROR] 이미 당첨 결과를 확인했습니다.");
+            }
+            checkLottos(lottos);
+            calculateRateOfReturn(lottos.size());
+            calculated = true;
+        }
+
+        private void calculateRateOfReturn(int count) {
+            this.rateOfReturn = (double) sum / (count * 1000) * 100;
+        }
+
+        private void checkLottos(List<Lotto> lottos) {
+            for (Lotto lotto : lottos) {
+                Rank rank = checkALotto(lotto);
+                if (rank == null) {
+                    continue;
+                }
+
+                results.put(rank, results.get(rank) + 1);
+                sum += rank.prize;
+            }
+        }
+
+        private Rank checkALotto(Lotto lotto) {
+            return Rank.getRank(checkWinningNumbers(lotto), checkBonusNumbers(lotto));
+        }
+
+        private int checkWinningNumbers(Lotto lotto) {
+            return lotto.checkCount(winningNumbers);
+        }
+
+        private boolean checkBonusNumbers(Lotto lotto) {
+            return lotto.checkBonusNumber(bonusNumber);
         }
     }
 }

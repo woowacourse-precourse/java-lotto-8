@@ -46,4 +46,12 @@ public class Lotto {
     public String lottoNumberString() {
         return numbers.stream().map(String::valueOf).collect(Collectors.joining(", "));
     }
+
+    public int checkCount(Set<Integer> winningNumbers) {
+        return (int) numbers.stream().filter(winningNumbers::contains).count();
+    }
+
+    public boolean checkBonusNumber(int bonusNumber) {
+        return numbers.contains(bonusNumber);
+    }
 }
