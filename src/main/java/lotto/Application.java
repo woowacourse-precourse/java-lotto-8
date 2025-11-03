@@ -8,19 +8,17 @@ import lotto.service.LottoGameService;
 
 public class Application {
 
-    private static LottoGameController gameController;
+    private LottoGameController gameController;
 
     public static void main(String[] args) {
-        init();
-        gameController.run();
-    }
+        LottoGameController controller =
+                new LottoGameController(
+                        new InputView(),
+                        new OutputView(),
+                        new OutputFormatter(),
+                        new LottoGameService()
+                );
 
-    private static void init() {
-        gameController = new LottoGameController(
-                new InputView(),
-                new OutputView(),
-                new OutputFormatter(),
-                new LottoGameService()
-        );
+        controller.run();
     }
 }
