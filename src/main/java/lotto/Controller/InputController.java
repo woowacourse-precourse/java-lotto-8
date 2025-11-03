@@ -35,12 +35,23 @@ public class InputController {
                 totalValidateMun(lottoNumber);
                 List<Integer> numberlist = getLottoNumber(lottoNumber);
                 validateList(numberlist);
-                Lotto myLottoNumber = new Lotto(numberlist);
-                return myLottoNumber;
+                return new Lotto(numberlist);
             } catch (Exception e) {
                 System.err.println("[ERROR] " + e.getMessage());
             }
         }
+    }
+    public static Lotto inputBonusNumber() {
+        while (true) {
+            System.out.println("보너스 번호를 입력해 주세요.");
+            String lottoBonusNumber = readLine();
+            try {
+
+            } catch (Exception e) {
+                System.err.println("[ERROR] " + e.getMessage());
+            }
+        }
+
     }
 
     private static List<Integer> getLottoNumber(String lottoNumber) {
