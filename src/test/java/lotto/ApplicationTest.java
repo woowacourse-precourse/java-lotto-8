@@ -54,6 +54,49 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 일등이_2번_이상_발생시_결과값이_제대로_표기되어야_한다() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    run("3000", "1,2,3,4,5,6", "7");
+                    assertThat(output()).contains(
+                            "3개를 구매했습니다.",
+                            "[1, 2, 3, 4, 5, 6]",
+                            "[1, 2, 3, 4, 5, 6]",
+                            "[1, 2, 3, 4, 5, 6]",
+                            "3개 일치 (5,000원) - 0개",
+                            "4개 일치 (50,000원) - 0개",
+                            "5개 일치 (1,500,000원) - 0개",
+                            "5개 일치, 보너스 볼 일치 (30,000,000원) - 0개",
+                            "6개 일치 (2,000,000,000원) - 3개",
+                            "총 수익률은 200000000.0%입니다."
+                    );
+                },
+                List.of(1, 2, 3, 4, 5, 6),
+                List.of(1, 2, 3, 4, 5, 6),
+                List.of(1, 2, 3, 4, 5, 6)
+        );
+    }
+
+    @Test
+    void 입력값이_잘못되었을때_정상_입력을_할때까지_재질문한다() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    run("3100", "900", "3000", "1,2,3,4,5,6", "7");
+                    assertThat(output()).containsSubsequence(
+                            "구입금액을 입력해 주세요.",
+                            "[ERROR] 구입 금액은 1,000원 단위로 입력해야 합니다.",
+                            "구입금액을 입력해 주세요.",
+                            "[ERROR] 구입 금액은 1,000원 이상이여야 합니다.",
+                            "구입금액을 입력해 주세요."
+                    );
+                },
+                List.of(1, 2, 3, 4, 5, 6),
+                List.of(1, 2, 3, 4, 5, 6),
+                List.of(1, 2, 3, 4, 5, 6)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
