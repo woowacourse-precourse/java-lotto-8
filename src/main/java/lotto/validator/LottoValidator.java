@@ -38,7 +38,6 @@ public class LottoValidator {
     }
 
     public void checkDuplication(List<Integer> numbers, int bonus) {
-        checkDuplication(numbers);
         numbers.forEach(number -> {
             if (number == bonus) {
                 throw new IllegalArgumentException(Error.INVALID_BONUS_BALL.getMessage());
@@ -46,7 +45,7 @@ public class LottoValidator {
         });
     }
 
-    private void checkDuplication(List<Integer> numbers) {
+    public void checkDuplication(List<Integer> numbers) {
         Set<Integer> checker = new HashSet<>(numbers);
         if (checker.size() != numbers.size()) {
             throw new IllegalArgumentException(Error.DUPLICATE_BALL_NUMBER.getMessage());

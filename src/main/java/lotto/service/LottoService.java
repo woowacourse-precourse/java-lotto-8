@@ -45,6 +45,7 @@ public class LottoService {
 
     public void validateLotto(List<Integer> numbers) {
         validator.checkBallCount(numbers);
+        validator.checkDuplication(numbers);
         validator.checkBallNumber(numbers);
     }
 
