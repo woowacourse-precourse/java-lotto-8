@@ -69,9 +69,9 @@ class LottoServiceTest {
 
         assertThat(winningLottoRow.numbers()).isEqualTo(WINNING_NUMBERS);
         assertThat(winningLottoRow.bonusNumber()).isEqualTo(BONUS_NUMBER);
-        assertThat(result.totalAmountPercentage().compareTo(BigDecimal.valueOf(62.5)) == 0).isTrue();
+        assertThat(result.profitRate().compareTo(BigDecimal.valueOf(62.5)) == 0).isTrue();
 
-        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.totalAmountPercentage()))
+        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.profitRate()))
                 .isEqualTo("""
                         구입금액을 입력해 주세요.
                         
@@ -114,8 +114,8 @@ class LottoServiceTest {
         Result result = lottoUseCase.compute(money, lottoRows, winningLottoRow);
 
         // then
-        assertThat(result.totalAmountPercentage().compareTo(BigDecimal.valueOf(375_000)) == 0).isTrue();
-        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.totalAmountPercentage()))
+        assertThat(result.profitRate().compareTo(BigDecimal.valueOf(375_000)) == 0).isTrue();
+        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.profitRate()))
                 .isEqualTo("""
                         구입금액을 입력해 주세요.
                         
@@ -158,8 +158,8 @@ class LottoServiceTest {
         Result result = lottoUseCase.compute(money, lottoRows, winningLottoRow);
 
         // then
-        assertThat(result.totalAmountPercentage().compareTo(BigDecimal.valueOf(18_750)) == 0).isTrue();
-        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.totalAmountPercentage()))
+        assertThat(result.profitRate().compareTo(BigDecimal.valueOf(18_750)) == 0).isTrue();
+        assertThat(output(purchaseAbleLottoCount, lottoRows, result.winningStatistics(), result.profitRate()))
                 .isEqualTo("""
                         구입금액을 입력해 주세요.
                         

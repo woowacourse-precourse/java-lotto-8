@@ -51,8 +51,8 @@ public class ConsoleLottoPresenter implements LottoOutput {
                 .sorted(BY_ORDINAL_DESCENDING)
                 .forEach(this::winningStatisticDisplayBody);
 
-        String profit = decimalFormat.format(result.totalAmountPercentage());
-        System.out.print(OutputMessages.WINNING_RESULT_PROFIT_BODY.formatObject(profit));
+        String profitRate = decimalFormat.format(result.profitRate());
+        System.out.print(OutputMessages.WINNING_RESULT_PROFIT_BODY.formatObject(profitRate));
 
     }
 
