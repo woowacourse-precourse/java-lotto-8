@@ -61,3 +61,8 @@
   - [x] "[ERROR]"로 시작하는 에러 메시지 출력 후 그 부분부터 입력 다시 받기
 
 💡 `Exception`이 아닌 `IllegalArgumentException`, `IllegalStateException` 등과 같은 명확한 유형 처리
+
+## 🎯 테스트
+- 로또 생성 시
+- [x] 양수 외의 값이 입력된 경우
+- [x] 1~45 범위를 넘어선 값이 입력된 경우

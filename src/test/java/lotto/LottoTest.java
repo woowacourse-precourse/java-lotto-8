@@ -29,4 +29,11 @@ class LottoTest {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, -3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("로또 번호에 범위를 넘어선 값이 입력되었다면 예외가 발생한다.")
+    @Test
+    void 로또_번호에_범위를_넘어선_값이_입력되었다면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 58, 6)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
