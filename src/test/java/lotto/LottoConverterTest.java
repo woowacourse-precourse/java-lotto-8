@@ -2,6 +2,9 @@ package lotto;
 
 import lotto.util.LottoConverter;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -47,5 +50,41 @@ class LottoConverterTest {
         // when & then
         assertThatThrownBy(() -> LottoConverter.stringToInt(input))
                 .isInstanceOf(NumberFormatException.class);
+    }
+
+    @Test
+    void 정수_리스트가_정렬되어_쉼표와_공백으로_연결된_문자열로_변환된다() {
+        // given
+        List<Integer> numbers = List.of(6, 1, 45, 2, 30, 11);
+
+        // when
+        String result = LottoConverter.integerListToString(numbers);
+
+        // then
+        assertThat(result).isEqualTo("1, 2, 6, 11, 30, 45");
+    }
+
+    @Test
+    void 빈_리스트는_빈_문자열로_변환된다() {
+        // given
+        List<Integer> numbers = List.of();
+
+        // when
+        String result = LottoConverter.integerListToString(numbers);
+
+        // then
+        assertThat(result).isEqualTo("");
+    }
+
+    @Test
+    void 한_개의_요소가_있는_리스트는_쉼표없이_변환된다() {
+        // given
+        List<Integer> numbers = List.of(42);
+
+        // when
+        String result = LottoConverter.integerListToString(numbers);
+
+        // then
+        assertThat(result).isEqualTo("42");
     }
 }

@@ -5,6 +5,8 @@ import lotto.constants.LottoGameConstants;
 import lotto.util.LottoValidator;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThatCode;
 
@@ -53,6 +55,40 @@ class LottoValidatorTest {
     @Test
     void 구매금액_정상입력_12000원_예외없음() {
         assertThatCode(() -> LottoValidator.validatePurchaseAmountRules(12000))
+                .doesNotThrowAnyException();
+    }
+
+    @Test
+    void 로또번호가_6개가_아니면_예외() {
+        assertThatThrownBy(() -> LottoValidator.validateLottoNumbersRules(List.of(1, 2, 3, 4, 5)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.NUMBERS_COUNT_INVALID);
+    }
+
+    @Test
+    void 로또번호가_1보다_작으면_예외() {
+        assertThatThrownBy(() -> LottoValidator.validateLottoNumbersRules(List.of(0, 1, 2, 3, 4, 5)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.NUMBERS_OUT_OF_RANGE);
+    }
+
+    @Test
+    void 로또번호가_45보다_크면_예외() {
+        assertThatThrownBy(() -> LottoValidator.validateLottoNumbersRules(List.of(46, 1, 2, 3, 4, 5)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.NUMBERS_OUT_OF_RANGE);
+    }
+
+    @Test
+    void 로또번호에_중복이_있으면_예외() {
+        assertThatThrownBy(() -> LottoValidator.validateLottoNumbersRules(List.of(1, 2, 3, 4, 5, 5)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.NUMBERS_DUPLICATED);
+    }
+
+    @Test
+    void 로또번호가_정상이면_예외없음() {
+        assertThatCode(() -> LottoValidator.validateLottoNumbersRules(List.of(1, 2, 3, 4, 5, 6)))
                 .doesNotThrowAnyException();
     }
 }

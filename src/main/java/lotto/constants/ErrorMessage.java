@@ -13,6 +13,13 @@ public final class ErrorMessage {
     public static final String AMOUNT_NOT_DIVISIBLE =
             "구입 금액은 " + LottoGameConstants.LOTTO_PRICE + "원 단위여야 합니다.";
 
+    // 로또 번호
+    public static final String NUMBERS_COUNT_INVALID =
+            "로또 번호는 " + LottoGameConstants.LOTTO_NUMBER_COUNT + "개여야 합니다.";
+    public static final String NUMBERS_OUT_OF_RANGE =
+            "로또 번호는 " + LottoGameConstants.LOTTO_NUMBER_MIN + "부터 " + LottoGameConstants.LOTTO_NUMBER_MAX + " 사이여야 합니다.";
+    public static final String NUMBERS_DUPLICATED = "로또 번호에 중복된 숫자가 있습니다.";
+
     private ErrorMessage() {
     }
 }
