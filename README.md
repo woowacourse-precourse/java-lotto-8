@@ -19,11 +19,13 @@
   - [x] `Map<LottoRank, int> results`: 당첨결과를 짝지어 정리한다.
   - [x] 총 수익을 계산한다.
   - [x] 총 수익률을 계산한다.
-- **WinningLottoNumbers**: 당첨번호와 보너스번호를 관리한다.
-  - [ ] `LottoNumbers winningNumbers`: 당첨 넘버 리스트 (1줄)
-  - [ ] `BonusNumber bonusNumber`: 보너스 넘버
-    - [ ] 보너스 넘버는 기존 당첨 넘버 리스트와 중복되면 안됨
-  - [ ] `calculateRank(LottoNumbers)` LottoNumbers 를 받아 당첨 결과를 반환한다.
+- [x] **BonusNumber**: 보너스 넘버를 관리한다.
+  - [x] 범위 제한
+- [x] **WinningLottoNumbers**: 당첨번호와 보너스번호를 관리한다.
+  - [x] `LottoNumbers winningNumbers`: 당첨 넘버 리스트 (1줄)
+  - [x] `BonusNumber bonusNumber`: 보너스 넘버
+    - [x] 보너스 넘버는 기존 당첨 넘버 리스트와 중복되면 안됨
+  - [x] `calculateRank(LottoNumbers)` LottoNumbers 를 받아 당첨 결과를 반환한다.
 - [x] **LottoRank**
   - [x] 당첨 랭크별 데이터를 이넘으로 관리한다.
   - [x] `valueOf(int matchCount, boolean bonusMatch)`: LottoRank를 결정한다.
