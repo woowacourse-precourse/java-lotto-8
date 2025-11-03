@@ -1,5 +1,9 @@
 package lotto.lotto.controller;
 
+import lotto.lotto.entity.LottoPurchaseResult;
+import lotto.lotto.entity.Lottos;
+import lotto.lotto.entity.Money;
+import lotto.number.generator.RandomNumberGenerator;
 import lotto.view.Terminal;
 
 public class LottoController {
@@ -10,6 +14,9 @@ public class LottoController {
     }
 
     public void run() {
-        terminal.inputPurchaseAmount();
+        Money purchaseAmount = Money.of(terminal.inputPurchaseAmount());
+        LottoPurchaseResult purchaseResult = Lottos.purchase(purchaseAmount, new RandomNumberGenerator())
+                .purchaseResult();
+        terminal.printPurchaseResult(purchaseResult);
     }
 }

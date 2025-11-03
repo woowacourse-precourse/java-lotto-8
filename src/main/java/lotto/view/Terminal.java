@@ -1,6 +1,7 @@
 package lotto.view;
 
 import java.util.function.Supplier;
+import lotto.lotto.entity.LottoPurchaseResult;
 import lotto.view.io.Reader;
 import lotto.view.io.Writer;
 
@@ -40,5 +41,9 @@ public class Terminal {
 
     private String makeErrorMessage(IllegalArgumentException e) {
         return "[Error] " + e.getMessage();
+    }
+
+    public void printPurchaseResult(LottoPurchaseResult purchaseResult) {
+        writer.printMessage(purchaseResult.toString());
     }
 }
