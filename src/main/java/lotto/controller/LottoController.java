@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.WinningLotto;
 import lotto.util.Constants;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -27,6 +28,8 @@ public class LottoController {
         outputView.printPurchasedLottos(purchasedLottos);
 
         Lotto winningLottoNumbers = readWinningNumbers();
+        int bonusNumber = readBonusNumber(winningLottoNumbers);
+        WinningLotto winningLotto = new WinningLotto(winningLottoNumbers, bonusNumber);
     }
 
     private int readPurchaseAmount() {
@@ -73,6 +76,31 @@ public class LottoController {
                 .map(String::trim)
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(Constants.ERROR_INVALID_NUMBER_FORMAT);
+        }
+    }
+
+    private int readBonusNumber(Lotto winningLottoNumbers) {
+        while (true) {
+            try {
+                String bonusInput = inputView.readBonusNumber();
+                int bonusNumber = parseBonusNumber(bonusInput);
+                new WinningLotto(winningLottoNumbers, bonusNumber);
+                return bonusNumber;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private int parseBonusNumber(String input) {
+        try {
+            int parsedNumber = Integer.parseInt(input.trim());
+            if (parsedNumber < Constants.MIN_LOTTO_NUMBER || parsedNumber > Constants.MAX_LOTTO_NUMBER) {
+                throw new IllegalArgumentException(Constants.ERROR_INVALID_LOTTO_NUMBER_RANGE);
+            }
+            return parsedNumber;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(Constants.ERROR_INVALID_NUMBER_FORMAT);
         }
