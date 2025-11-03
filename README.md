@@ -26,7 +26,7 @@ chore: 빌드, 설정, 패키지 등 수정
 - 로또 1장 가격은 1,000원
 - 입력한 로또 번호와 당첨 번호를 비교하여 당첨내역 및 수익률을 출력하고 로또게임 종료 
 - 사용자가 잘못된 값을 입력할 경우, `IllegalArgumentException`을 발생시키고, "[ERROR]"로 시작하는 에러 메세지 출력 후 그 부분부터 다시 입력받음
-  - Exception이 아닌 `IllegalArgumentException`, `IllegalStateException` 등과 같은 명확한 유형을 처리한다.Illea
+  - Exception이 아닌 `IllegalArgumentException`, `IllegalStateException` 등과 같은 명확한 유형을 처리한다.
 
 ## 입출력 요구 사항
 ### 입력
@@ -80,16 +80,17 @@ chore: 빌드, 설정, 패키지 등 수정
 
 ## 구현해야 할 기능 목록
 - 입력
-  - [ ] camp.nextstep.edu.missionutils.Console의 readLine()을 활용
-  - [ ] 당첨 번호 입력
+  - camp.nextstep.edu.missionutils.Console의 readLine()을 활용
+  - [ ] 로또 구입 금액, 당첨 번호, 보너스 번호 입력
 - Lotto 객체
-  - [ ] 속성: 랜덤 숫자 6개
-  - camp.nextstep.edu.missionutils.Randoms의 pickUniqueNumbersInRange()를 활용
-- LottoArray 객체
-  - [ ] 속성: Lotto 객체
-  - [ ] 로또 당첨 확인
+  - [x] 속성: 로또 1장의 번호
+  - [x] validate(): 중복된 숫자 있는지 확인, 번호 6개인지 확인, 1 이상 45 이하인지 확인
+- LottoGenerator 객체
+  - [x] 속성: 로또 번호 6개
+  - [x] generate(): 로또 번호 6개 랜덤 생성
+    - camp.nextstep.edu.missionutils.Randoms의 pickUniqueNumbersInRange()를 활용
 - 출력
-  - [ ] 로또 번호 출력
+  - [ ] 발행한 로또 수량 및 번호 출력
   - [ ] 당첨 내역 출력
   - [ ] 수익률 출력
   - [ ] 에러 문구 출력
@@ -97,4 +98,4 @@ chore: 빌드, 설정, 패키지 등 수정
   - [ ] 로또 구입 금액이 1,000원 단위가 아닌 경우
   - [ ] 당첨 번호가 6개가 아니거나, 숫자가 아니거나, 쉼표로 구분하지 않았을 경우
   - [ ] 보너스 번호가 1개가 아니거나, 숫자가 아닌 경우
-- [x] 단위 테스트 통과 `gradlew.bat clean test`
+- [ ] 단위 테스트 통과 `gradlew.bat clean test`
