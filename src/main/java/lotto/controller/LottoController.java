@@ -40,8 +40,8 @@ public class LottoController {
     }
 
     private void validatePurchaseAmount(int purchaseAmount) {
-        if (purchaseAmount % LOTTO_PRICE != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+        if (purchaseAmount < LOTTO_PRICE || purchaseAmount % LOTTO_PRICE != 0) {
+            throw new IllegalArgumentException("구입 금액은 1,000원 단위여야 합니다.");
         }
     }
 
@@ -66,6 +66,7 @@ public class LottoController {
         long totalPrize = result.entrySet().stream()
                 .mapToLong(e -> (long) e.getKey().getPrize() * e.getValue())
                 .sum();
-        return Math.round(((double) totalPrize / purchaseAmount) * 1000) / 10.0; // 소수점 첫째 자리까지
+        // 소수점 첫째 자리까지 반올림 (예: 62.5%)
+        return Math.round(((double) totalPrize / purchaseAmount) * 1000) / 10.0;
     }
 }
