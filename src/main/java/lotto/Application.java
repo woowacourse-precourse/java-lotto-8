@@ -14,6 +14,7 @@ public class Application {
         int bonusNumber = getBonusNumber();
 
         List<Lotto> lottoList = issueLotto(lottoCount);
+        int[] rankCount = checkRank(lottoList, winningNumbers, bonusNumber);
     }
 
     static int getAmount() {
@@ -51,5 +52,15 @@ public class Application {
 
     private static List<Integer> getNumbers() {
         return Randoms.pickUniqueNumbersInRange(1, 45, 6);
+    }
+
+    static int[] checkRank(List<Lotto> lottoList, List<Integer> winningNumbers, int bonusNumber) {
+        int[] rankCount = new int[6];
+        for (Lotto lotto : lottoList) {
+            int matchCount = lotto.compare(winningNumbers);
+            boolean bonus = lotto.containBonusNumber(bonusNumber);
+            rankCount[LottoConfig.DEFAULT.rank(matchCount, bonus)]++;
+        }
+        return rankCount;
     }
 }
