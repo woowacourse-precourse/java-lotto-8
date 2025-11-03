@@ -1,9 +1,13 @@
 package lotto.Input;
 
-import java.util.ArrayList;
+import lotto.ErrorMessage;
+
 import java.util.List;
 
 public class BonusNumberStrategy implements InputStrategy<Integer>{
+
+    private static final int MAX_NUMBER = 45;
+    private static final int MIN_NUMBER = 1;
 
     private final List<Integer> winningNumbers;
 
@@ -16,17 +20,17 @@ public class BonusNumberStrategy implements InputStrategy<Integer>{
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 숫자 형태여야합니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_BONUS_NUMBER_FORMAT.getMessage());
         }
     }
 
     @Override
     public void validate(Integer bonusNumber) {
         if(winningNumbers.contains(bonusNumber)){
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨번호와 중복될수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.BONUS_DUPLICATED.getMessage());
         }
-        if (bonusNumber < 1 || bonusNumber>45){
-            throw new IllegalArgumentException("[ERROR] 보너스 번호 범위는 1~45 사이여야합니다.");
+        if (bonusNumber < MIN_NUMBER || bonusNumber>MAX_NUMBER){
+            throw new IllegalArgumentException(ErrorMessage.BONUS_RANGE.getMessage());
         }
     }
 }

@@ -1,12 +1,20 @@
 package lotto.Input;
 
+import lotto.ErrorMessage;
+
 import java.util.Arrays;
 import java.util.List;
 
 public class WinningNumbersStrategy implements InputStrategy<List<Integer>>{
+
+    private static final String SEPARATOR = ",";
+    private static final int WINNING_NUMBER_COUNT = 6;
+    private static final int MAX_NUMBER = 45;
+    private static final int MIN_NUMBER = 1;
+
     @Override
     public List<Integer> parseInput(String input) {
-        return Arrays.stream(input.split(","))
+        return Arrays.stream(input.split(SEPARATOR))
                 .map(this::parserInt)
                 .toList();
     }
@@ -15,18 +23,18 @@ public class WinningNumbersStrategy implements InputStrategy<List<Integer>>{
         try {
             return Integer.parseInt(input.trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 잘못된 당첨번호 형식입니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_WINNING_NUMBER_FORMAT.getMessage());
         }
     }
 
     @Override
     public void validate(List<Integer> winningNumbers) {
-        if(winningNumbers.size() != 6){
-            throw new IllegalArgumentException("[ERROR] 당첨 번호의 개수는 6개여야 합니다..");
+        if(winningNumbers.size() != WINNING_NUMBER_COUNT){
+            throw new IllegalArgumentException(ErrorMessage.WINNING_COUNT.getMessage());
         }
         for (Integer number : winningNumbers) {
-            if(number < 1 || number > 45){
-                throw new IllegalArgumentException("[ERROR] 당첨 번호의 범위는 1~45입니다.");
+            if(number < MIN_NUMBER || number > MAX_NUMBER){
+                throw new IllegalArgumentException(ErrorMessage.WINNING_RANGE.getMessage());
             }
         }
     }
