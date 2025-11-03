@@ -17,7 +17,6 @@ import lotto.ui.MoneyParser;
 import lotto.ui.OutputView;
 import lotto.ui.WinningNumberParser;
 
-
 public class LottoController {
 
     private final LottoPurchaseService purchaseService = new LottoPurchaseService(new LottoGenerator());
