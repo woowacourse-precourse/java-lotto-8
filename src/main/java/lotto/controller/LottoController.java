@@ -20,29 +20,29 @@ public class LottoController {
     }
 
     public void run() {
-        int money = readMoney();
+        int money = inputMoney();
         Lottos lottos = lottoService.buy(money);
         outputView.printLottos(lottos);
 
-        WinningLotto winningLotto = readWinningLotto();
+        WinningLotto winningLotto = inputWinningLotto();
         Ranking ranking = lottoService.calculate(lottos, winningLotto, money);
         outputView.printRanking(ranking);
     }
 
-    private int readMoney() {
+    private int inputMoney() {
         while (true) {
             try {
-                return inputView.readMoney();
+                return inputView.inputMoney();
             } catch (IllegalArgumentException e) {
                 outputView.printError(e.getMessage());
             }
         }
     }
 
-    private WinningLotto readWinningLotto() {
+    private WinningLotto inputWinningLotto() {
         while (true) {
             try {
-                return inputView.readWinningLotto();
+                return inputView.inputWinningLotto();
             } catch (IllegalArgumentException e) {
                 outputView.printError(e.getMessage());
             }
