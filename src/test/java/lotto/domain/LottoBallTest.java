@@ -32,4 +32,30 @@ class LottoBallTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(exceptionMessage);
     }
+    
+    @DisplayName("validateNonBlank() : 로또 볼에 빈 문자열이 들어가는 경우")
+    @ParameterizedTest
+    @ValueSource(strings = {"", "    "})
+    void validateNonBlank_lotto_ball_fail(String amount) throws Exception {
+        //given
+        String exceptionMessage = "[ERROR] 로또 공은 비어있거나 공백일 수 없습니다.";
+
+        //when && then
+        assertThatThrownBy(() -> LottoBall.parse(amount))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(exceptionMessage);
+    }
+
+    @DisplayName("validateDigits() : 로또 볼에 문자가 들어가는 경우")
+    @ParameterizedTest
+    @ValueSource(strings = {"1e", "one", ";"})
+    void validateDigits_lotto_ball_fail(String amount) throws Exception {
+        //given
+        String exceptionMessage = "[ERROR] 로또 공은 문자를 입력할 수 없습니다.";
+
+        //when //then
+        assertThatThrownBy(() -> LottoBall.parse(amount))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(exceptionMessage);
+    }
 }

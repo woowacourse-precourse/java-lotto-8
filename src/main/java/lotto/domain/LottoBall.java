@@ -1,5 +1,6 @@
 package lotto.domain;
 
+
 import java.util.Objects;
 
 public class LottoBall {
@@ -18,6 +19,26 @@ public class LottoBall {
         return new LottoBall(amount);
     }
 
+    public static LottoBall parse(final String input) {
+        String trimmedLottoBall = validateNonBlank(input);
+        validateDigits(trimmedLottoBall);
+        return of(parseInt(trimmedLottoBall));
+    }
+
+    private static String validateNonBlank(final String lottoBall) {
+        if (lottoBall == null || lottoBall.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] 로또 공은 비어있거나 공백일 수 없습니다.");
+        }
+        return lottoBall.strip();
+    }
+
+    private static void validateDigits(final String lottoBall) {
+        if (!lottoBall.chars()
+                .allMatch(Character::isDigit)) {
+            throw new IllegalArgumentException("[ERROR] 로또 공은 문자를 입력할 수 없습니다.");
+        }
+    }
+
     private void validateRange(final int lottoBall) {
         if (lottoBall < MIN_LOTTO_NUMBER || lottoBall > MAX_LOTTO_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 로또 공은 1~45 사이의 숫자만 가능합니다.");
@@ -31,6 +52,10 @@ public class LottoBall {
         }
         LottoBall lottoBall = (LottoBall) o;
         return number == lottoBall.number;
+    }
+
+    private static int parseInt(String amount) {
+        return Integer.parseInt(amount);
     }
 
     @Override
