@@ -15,6 +15,7 @@ public class Application {
 
         List<Lotto> lottoList = issueLotto(lottoCount);
         int[] rankCount = checkRank(lottoList, winningNumbers, bonusNumber);
+        print(rankCount);
     }
 
     static int getAmount() {
@@ -62,5 +63,22 @@ public class Application {
             rankCount[LottoConfig.DEFAULT.rank(matchCount, bonus)]++;
         }
         return rankCount;
+    }
+
+    static void print(int[] rankCount) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("당첨 통계\n---\n");
+
+        sb.append("3개 일치 (5,000원) - ").append(rankCount[5]).append("개\n");
+        sb.append("4개 일치 (50,000원) - ").append(rankCount[4]).append("개\n");
+        sb.append("5개 일치 (1,500,000원) - ").append(rankCount[3]).append("개\n");
+        sb.append("5개 일치, 보너스 볼 일치 (30,000,000원) - ").append(rankCount[2]).append("개\n");
+        sb.append("6개 일치 (2,000,000,000원) - ").append(rankCount[1]).append("개\n");
+
+        sb.append("총 수익률은 ").append(calculate(rankCount)).append("%입니다.\n");
+    }
+
+    static int calculate(int[] rankCount) {
+        return 0;
     }
 }
