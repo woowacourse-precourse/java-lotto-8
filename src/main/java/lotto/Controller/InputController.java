@@ -19,4 +19,17 @@ public class InputController {
             }
         }
     }
+
+    public static void inputNumber() {
+        while (true) {
+            System.out.println("당첨 번호를 입력해 주세요.");
+            String lottoNumber = readLine();
+            try {
+
+            } catch (Exception e) {
+                System.err.println("[ERROR] " + e.getMessage());
+            }
+
+        }
+    }
 }
