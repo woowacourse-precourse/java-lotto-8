@@ -87,4 +87,14 @@ public class LottoGame {
             result.addCount();
         }
     }
+
+    public void printStatistics() {
+        for (Rank rank : Rank.values()) {
+            if (rank == Rank.OTHERS) continue;
+            System.out.printf("%s (%,d원) - %d개%n",
+                    rank.getDescription(),
+                    rank.getPrize(),
+                    rank.getCount());
+        }
+    }
 }
