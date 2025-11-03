@@ -29,19 +29,14 @@ public class Application {
             try {
                 System.out.println("구입금액을 입력해 주세요.");
                 String moneyinput = Console.readLine();
-
                 this.money = Integer.parseInt(moneyinput);
-
                 validateMoney();
 
                 this.lottoCount = money/1000;
-
                 return lottoCount;
             }
             catch (NumberFormatException e) {
             System.out.println("[ERROR] 숫자만 입력해야 합니다.");
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
             }
         }
     }
@@ -68,20 +63,44 @@ public class Application {
     }
 
     public void answerNumbers() {
-        System.out.println();
-        System.out.println("당첨 번호를 입력해주세요.");
-        String correctNums = Console.readLine();
-
-        String[] tokens = correctNums.split(",");
-
-        List<Integer> correctNumsList = new ArrayList<>();
-
-        for (String token : tokens) {
-            correctNumsList.add(Integer.parseInt(token));
+        while (true) {
+            try {
+                System.out.println();
+                System.out.println("당첨 번호를 입력해주세요.");
+                String correctNums = Console.readLine();
+                List<Integer> numbers = parseNumbers(correctNums);
+                validateNumbers(numbers);
+                this.lotto = new Lotto(numbers);
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("[ERROR] 숫자만 입력해야 합니다.");
+            }
         }
-
-        this.lotto = new Lotto(correctNumsList);
     }
+
+    private List<Integer> parseNumbers(String input) {
+        String[] tokens = input.split(",");
+        List<Integer> result = new ArrayList<>();
+        for (String token : tokens) {
+            result.add(Integer.parseInt(token.trim()));
+        }
+        return result;
+    }
+
+    private void validateNumbers(List<Integer> numbers) {
+        if (numbers.size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+        }
+        for (int num : numbers) {
+            if (num < 1 || num > 45) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이여야 합니다.");
+            }
+        }
+        if (numbers.size() != numbers.stream().distinct().count()) {
+            throw new IllegalArgumentException("[ERROR] 중복된 숫자가 존재합니다.");
+        }
+    }
+
 
     public void bonusNumber() {
         System.out.println();
