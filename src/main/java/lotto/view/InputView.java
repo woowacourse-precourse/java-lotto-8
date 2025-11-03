@@ -12,7 +12,20 @@ public class InputView {
 
     public static int readPurchaseAmount() {
         System.out.println("구입 금액을 입력해주세요.");
-        return parseInt(Console.readLine());
+        String input = Console.readLine();
+        //null 또는 공백 입력
+        if(input==null||input.trim().equals("")) {
+            throw new IllegalArgumentException("[ERROR] 금액을 입력해주세요.");
+        }
+        //숫자가 아닐 때
+        try{
+            Integer.parseInt(input);
+
+        }catch (NumberFormatException e){
+            throw new IllegalArgumentException("[ERROR] 숫자가 아닙니다.");
+        }
+
+        return Integer.parseInt(input);
     }
 
     public static Lotto readWinNumbers() {

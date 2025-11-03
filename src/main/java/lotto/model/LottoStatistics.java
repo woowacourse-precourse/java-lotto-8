@@ -20,10 +20,11 @@ public class LottoStatistics {
     }
 
     public double calculate(int purchaseAmount) {
+
         double totalLottoPrice = 0;
         for (Rank rank : rankNumCount.keySet()) {
             totalLottoPrice += rankNumCount.get(rank)* rank.getPrize();
         }
-        return (double) totalLottoPrice / purchaseAmount *100;
+        return (double) totalLottoPrice /purchaseAmount *100;
     }
 }
