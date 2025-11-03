@@ -7,7 +7,7 @@ import java.util.*;
 
 public class Application {
     public static void main(String[] args) {
-        List<Lotto> lottos = new ArrayList<Lotto>();
+        List<Lotto> lottos = new ArrayList<>();
 
         int purchasePrice = readPurchasePrice();
         int amount = purchasePrice / 1000;
@@ -23,8 +23,8 @@ public class Application {
         List<Integer> lottoNumbers = readLottoNumbers();
         int bonusNumber = readBonusNumber(lottoNumbers);
 
-        long correctNumberCount = 0;
-        boolean bonusNumberCorrect = false;
+        long correctNumberCount;
+        boolean bonusNumberCorrect;
 
         Map<LottoResult, Integer> results = new EnumMap<>(LottoResult.class);
         for (LottoResult result : LottoResult.values()) {
@@ -113,7 +113,7 @@ public class Application {
         }
     }
 
-    private static int readBonusNumber(List<Integer> winningNumbers) {
+    private static int readBonusNumber(List<Integer> lottoNumbers) {
         while (true) {
             try {
                 System.out.println("보너스 번호를 입력해 주세요.");
@@ -123,7 +123,7 @@ public class Application {
                 if (bonusNumber < 1 || bonusNumber > 45) {
                     throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
                 }
-                if (winningNumbers.contains(bonusNumber)) {
+                if (lottoNumbers.contains(bonusNumber)) {
                     throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
                 }
                 return bonusNumber;
