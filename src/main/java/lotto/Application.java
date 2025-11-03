@@ -1,5 +1,6 @@
-package lotto.controller;
+package lotto;
 
+import lotto.controller.LottoGame;
 import lotto.model.*;
 import lotto.view.*;
 
