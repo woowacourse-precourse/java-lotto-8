@@ -1,20 +1,20 @@
 package lotto.Enum;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public enum LOTTO_WIN {
-    THREE_NUMS(5000),
-    FOUR_NUMS(50000),
-    FIVE_NUMS(1500000),
-    FIVE_NUMS_BONUS(30000000),
-    SIX_NUMS(2000000000);
+    LOTTO_PRICE(new long[]{2000000000, 30000000, 1500000, 50000, 5000});
 
+    private final List<Long> value = new ArrayList<Long>();
 
-    private final int value;
-
-    LOTTO_WIN(int value){
-        this.value = value;
+    LOTTO_WIN(long[] value){
+        for (long l : value) {
+            this.value.add(l);
+        }
     }
 
-    public int getValue(){
-        return value;
+    public long getValue(int index){
+        return value.get(index);
     }
 }
