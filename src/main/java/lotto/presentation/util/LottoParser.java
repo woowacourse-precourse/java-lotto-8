@@ -37,4 +37,9 @@ public class LottoParser {
                 .collect(Collectors.toList());
     }
 
+    // 숫자를 천 단위로 쪼개서 반환해주는 메서드
+    public static String formatPrize(int amount) {
+        return String.format("%,d", amount); // 1000단위 콤마
+    }
+
 }
