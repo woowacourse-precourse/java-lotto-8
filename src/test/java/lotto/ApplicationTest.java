@@ -47,6 +47,17 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 잘못된_입력은_재시도_후_계속된다() {
+        assertSimpleTest(() -> {
+            run("800", "8000", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(
+                    "[ERROR] 구매 금액은 1,000원 단위여야 합니다.",
+                    "8개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() -> {
             runException("1000j");
