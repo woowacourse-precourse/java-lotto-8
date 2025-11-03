@@ -33,12 +33,24 @@ public enum Rank {
     public static Rank findRank(int count, boolean bonus) {
         Rank[] values = Rank.values();
 
+        if (count == 5) {
+            return findFiveRank(bonus);
+        }
+
         for (Rank value : values) {
-            if (value.getMatchCount() == count && value.isBonus() == bonus) {
+            if (value.getMatchCount() == count){
                 return value;
             }
         }
 
         return null;
+    }
+
+    private static Rank findFiveRank(boolean bonus) {
+        if (bonus) {
+            return Rank.MATCH_FIVE_AND_BONUS;
+        }
+
+        return Rank.MATCH_FIVE;
     }
 }
