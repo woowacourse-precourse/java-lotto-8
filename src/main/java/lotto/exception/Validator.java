@@ -12,12 +12,19 @@ public class Validator {
     }
 
     // 당첨 번호 검증
-    public void validateWinningNumbers(String input) {
+    public Integer[] validateWinningNumbers(String input) {
         isNullOrEmpty(input, "[ERROR] 당첨 번호를 입력해주세요."); // 1. 공백을 입력한 경우
         Integer[] numbers = isInvalidCharacterWinningNumbers(input); // 2. 숫자와 쉼표를 제외한 다른 문자가 포함된 경우
         isSixWinningNumbers(numbers); // 3. 당첨 번호의 개수가 6개가 아닌 경우
         checkDuplicateWinningNumbers(numbers); // 4. 당첨 번호에 중복된 값이 포함된 경우
         isOutOfRangeWinningNumbers(numbers); // 5. 당첨 번호에 1~45 범위 밖의 값이 포함된 경우
+
+        return numbers;
+    }
+
+    // 보너스 번호 검증
+    public void validateBonusNumber(String input, Integer[] winningNumbers) {
+
     }
 
     // ================== 공통 메서드 [S] ==================

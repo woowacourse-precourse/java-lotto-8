@@ -54,11 +54,25 @@ public class LottoController {
 
             // 당첨 번호 입력
             String winningNumbers;
+            Integer[] winningNumbersArray;
 
             while (true) {
                 winningNumbers = input.readWinningNumbers();
                 try {
-                    validator.validateWinningNumbers(winningNumbers);
+                    winningNumbersArray = validator.validateWinningNumbers(winningNumbers);
+                    break; // 유효성 검증 통과 시 루프 종료
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage()); // 에러 메시지 출력 후 재입력 요청
+                }
+            }
+
+            // 보너스 번호 입력
+            String bonusNumber;
+
+            while (true) {
+                bonusNumber = input.readBonusNumber();
+                try {
+                    validator.validateBonusNumber(bonusNumber, winningNumbersArray);
                     break; // 유효성 검증 통과 시 루프 종료
                 } catch (IllegalArgumentException e) {
                     System.out.println(e.getMessage()); // 에러 메시지 출력 후 재입력 요청
