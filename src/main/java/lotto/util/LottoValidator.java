@@ -21,6 +21,11 @@ public final class LottoValidator {
         validateNumberRules(numbers);
     }
 
+    public static void validateBonusNumberRules(int bonusNumber, List<Integer> winningNumbers) {
+        validateNumberInRange(bonusNumber);
+        validateBonusNumberNotDuplicated(bonusNumber, winningNumbers);
+    }
+
     private static void validateNumberRules(List<Integer> numbers) {
         validateNumbersCount(numbers);
         validateNumbersInRange(numbers);
@@ -61,6 +66,12 @@ public final class LottoValidator {
         Set<Integer> uniqueNumbers = new HashSet<>(numbers);
         if (uniqueNumbers.size() != numbers.size()) {
             throw new IllegalArgumentException(ErrorMessage.ERROR_PREFIX + ErrorMessage.NUMBERS_DUPLICATED);
+        }
+    }
+
+    private static void validateBonusNumberNotDuplicated(int bonusNumber, List<Integer> winningNumbers) {
+        if (winningNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException(ErrorMessage.ERROR_PREFIX + ErrorMessage.BONUS_NUMBER_DUPLICATED);
         }
     }
 

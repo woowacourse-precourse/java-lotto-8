@@ -26,6 +26,11 @@ public final class InputValidator {
         validatePartsAreNumeric(parts);
     }
 
+    public static void validateBonusNumberFormat(String input) {
+        validateIsNotBlank(input);
+        validateIsNumeric(input);
+    }
+
     private static void validateIsNotBlank(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException(ErrorMessage.ERROR_PREFIX + ErrorMessage.INPUT_IS_BLANK);

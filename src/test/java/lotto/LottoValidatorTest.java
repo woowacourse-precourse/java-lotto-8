@@ -91,4 +91,51 @@ class LottoValidatorTest {
         assertThatCode(() -> LottoValidator.validateLottoNumbersRules(List.of(1, 2, 3, 4, 5, 6)))
                 .doesNotThrowAnyException();
     }
+
+    @Test
+    void 보너스번호가_1보다_작으면_예외() {
+        // given
+        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        int bonusNumber = 0;
+
+        // when & then
+        assertThatThrownBy(() -> LottoValidator.validateBonusNumberRules(bonusNumber, winningNumbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.NUMBERS_OUT_OF_RANGE);
+    }
+
+    @Test
+    void 보너스번호가_45보다_크면_예외() {
+        // given
+        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        int bonusNumber = 46;
+
+        // when & then
+        assertThatThrownBy(() -> LottoValidator.validateBonusNumberRules(bonusNumber, winningNumbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.NUMBERS_OUT_OF_RANGE);
+    }
+
+    @Test
+    void 보너스번호가_당첨번호와_중복되면_예외() {
+        // given
+        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        int bonusNumber = 6; // 중복
+
+        // when & then
+        assertThatThrownBy(() -> LottoValidator.validateBonusNumberRules(bonusNumber, winningNumbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.BONUS_NUMBER_DUPLICATED);
+    }
+
+    @Test
+    void 보너스번호가_정상이면_예외없음() {
+        // given
+        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        int bonusNumber = 7;
+
+        // when & then
+        assertThatCode(() -> LottoValidator.validateBonusNumberRules(bonusNumber, winningNumbers))
+                .doesNotThrowAnyException();
+    }
 }

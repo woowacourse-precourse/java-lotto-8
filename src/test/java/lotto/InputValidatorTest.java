@@ -117,4 +117,36 @@ class InputValidatorTest {
                 .doesNotThrowAnyException();
     }
 
+    @Test
+    void 보너스번호_입력이_비어있으면_예외_발생() {
+        // given
+        String input = "";
+
+        // when & then
+        assertThatThrownBy(() -> InputValidator.validateBonusNumberFormat(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INPUT_IS_BLANK);
+    }
+
+    @Test
+    void 보너스번호에_문자가_있으면_예외_발생() {
+        // given
+        String input = "7a";
+
+        // when & then
+        assertThatThrownBy(() -> InputValidator.validateBonusNumberFormat(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INPUT_NOT_NUMERIC);
+    }
+
+    @Test
+    void 보너스번호가_정상_형식이면_통과() {
+        // given
+        String input = "45";
+
+        // when & then
+        assertThatCode(() -> InputValidator.validateBonusNumberFormat(input))
+                .doesNotThrowAnyException();
+    }
+
 }

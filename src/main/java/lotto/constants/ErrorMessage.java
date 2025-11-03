@@ -22,6 +22,9 @@ public final class ErrorMessage {
             "로또 번호는 " + LottoGameConstants.LOTTO_NUMBER_MIN + "부터 " + LottoGameConstants.LOTTO_NUMBER_MAX + " 사이여야 합니다.";
     public static final String NUMBERS_DUPLICATED = "로또 번호에 중복된 숫자가 있습니다.";
 
+    // 보너스 번호
+    public static final String BONUS_NUMBER_DUPLICATED = "보너스 번호가 당첨 번호와 중복됩니다.";
+
     private ErrorMessage() {
     }
 }

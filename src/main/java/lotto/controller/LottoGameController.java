@@ -61,7 +61,7 @@ public class LottoGameController {
 
     private WinningLotto readWinningLottoWithRetry() {
         List<Integer> winningNumbers = readWinningNumbersWithRetry();
-        int bonusNumber = 0; // TODO: 보너스 넘버 입력 로직 구현
+        int bonusNumber = readBonusNumberWithRetry(winningNumbers);
 
         return new WinningLotto(winningNumbers, bonusNumber);
     }
@@ -86,6 +86,28 @@ public class LottoGameController {
         List<Integer> numbers = LottoConverter.stringToIntegerList(input);
         LottoValidator.validateLottoNumbersRules(numbers);
         return numbers;
+    }
+
+    private int readBonusNumberWithRetry(List<Integer> winningNumbers) {
+        while (true) {
+            try {
+                String input = readRawBonusNumber();
+                return parseAndValidateBonusNumber(input, winningNumbers);
+            } catch (IllegalArgumentException e) {
+                outputView.printError(e.getMessage());
+            }
+        }
+    }
+
+    private String readRawBonusNumber() {
+        return inputView.readBonusNumber();
+    }
+
+    private int parseAndValidateBonusNumber(String input, List<Integer> winningNumbers) {
+        InputValidator.validateBonusNumberFormat(input);
+        int bonusNumber = LottoConverter.stringToInt(input);
+        LottoValidator.validateBonusNumberRules(bonusNumber, winningNumbers);
+        return bonusNumber;
     }
 
 }
