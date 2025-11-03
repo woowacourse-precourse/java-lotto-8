@@ -80,7 +80,7 @@
 - [x] `LottoResult` 클래스 (당첨 통계 및 수익률 계산)
 - [x] `InputValidator` 클래스 (입력 검증)
 - [x] `InputView` 클래스 (입력 담당)
-- [ ] `OutputView` 클래스 (출력 담당)
+- [x] `OutputView` 클래스 (출력 담당)
 - [ ] `LottoController` 클래스 (전체 흐름 제어)
 
 ## 커밋 히스토리
@@ -91,4 +91,5 @@
 - feat: LottoResult 클래스 구현 (당첨 통계 및 수익률 계산)
 - feat: InputValidator 클래스 구현 (입력 검증)
 - feat: InputView 클래스 구현 (입력 담당)
+- feat: OutputView 클래스 구현 (출력 담당)
 
