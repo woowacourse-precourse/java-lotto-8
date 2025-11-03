@@ -22,7 +22,7 @@ public class LottoController {
         this.lottoPublisher = lottoPublisher;
     }
 
-    public void run(){
+    public void run() {
         int budget = requestBudget();
         List<Lotto> purchasedLottos = purchaseLotto(budget);
         WinningInfo winningInfo = requestWinningInfo();
@@ -30,24 +30,24 @@ public class LottoController {
         printResult(result);
     }
 
-    private int requestBudget(){
+    private int requestBudget() {
         return Input.readValue(new BudgetStrategy());
     }
 
-    private List<Lotto> purchaseLotto(int budget){
+    private List<Lotto> purchaseLotto(int budget) {
         List<Lotto> purchasedLottos = lottoPublisher.publishLotto(budget);
         Output.printPurchasedLottoCount(purchasedLottos.size());
         Output.printPurchasedLottoNumbersASC(purchasedLottos);
         return purchasedLottos;
     }
 
-    private WinningInfo requestWinningInfo(){
+    private WinningInfo requestWinningInfo() {
         List<Integer> winningNumbers = Input.readValue(new WinningNumbersStrategy());
         int bonusNumber = Input.readValue(new BonusNumberStrategy(winningNumbers));
         return new WinningInfo(winningNumbers, bonusNumber);
     }
 
-    private LottoResult calculateResult(WinningInfo winningInfo, List<Lotto> purchasedLottos, int budget){
+    private LottoResult calculateResult(WinningInfo winningInfo, List<Lotto> purchasedLottos, int budget) {
         LottoResultCalculator lottoResultCalculator = new LottoResultCalculator(
                 winningInfo.getWinningNumbers(), winningInfo.getBonusNumber()
         );
@@ -57,8 +57,8 @@ public class LottoController {
         return new LottoResult(statistics, profitRate);
     }
 
-    private void printResult(LottoResult result){
+    private void printResult(LottoResult result) {
         Output.printLottoStatistics(result.getStatistics());
-        Output.printLottoProfitRate(Math.round(result.getProfitRate()*100)/100.0);
+        Output.printLottoProfitRate(Math.round(result.getProfitRate() * 100) / 100.0);
     }
 }

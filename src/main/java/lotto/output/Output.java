@@ -9,18 +9,18 @@ import java.util.Map;
 
 public class Output {
 
-    public static void printPurchasedLottoCount(int lottoCount){
+    public static void printPurchasedLottoCount(int lottoCount) {
         System.out.println(Prompt.getLottoPurchaseMessage(lottoCount));
     }
 
-    public static void printPurchasedLottoNumbersASC(List<Lotto> lottos){
+    public static void printPurchasedLottoNumbersASC(List<Lotto> lottos) {
         lottos.stream()
                 .map(Lotto::getNumbers) // getNumbersAsc 등 정렬된 리스트 반환
                 .map(numbers -> numbers.stream().sorted().toList())
                 .forEach(System.out::println);
     }
 
-    public static void printLottoStatistics(Map<LottoRank, Integer> statistics){
+    public static void printLottoStatistics(Map<LottoRank, Integer> statistics) {
         System.out.println(Prompt.OUTPUT_LOTTO_STATISTICS.getMessage());
 
         System.out.println(Prompt.OUTPUT_LOTTO_STATISTICS_FIFTH.getMessage().formatted(statistics.get(LottoRank.FIFTH)));
@@ -31,7 +31,7 @@ public class Output {
 
     }
 
-    public static void printLottoProfitRate(double profitRate){
+    public static void printLottoProfitRate(double profitRate) {
         System.out.println(Prompt.getLottoProfitRateMessage(profitRate));
     }
 }

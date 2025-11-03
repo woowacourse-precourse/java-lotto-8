@@ -27,11 +27,11 @@ public class Lotto {
     public LottoRank calculateLottoRank(List<Integer> winningNumbers, int bonusNumber) {
         int matchingNumberCount = 0;
         boolean bonusNumberMatched = false;
-        for(Integer number : numbers) {
-            if(winningNumbers.contains(number)) {
+        for (Integer number : numbers) {
+            if (winningNumbers.contains(number)) {
                 matchingNumberCount++;
             }
-            if(bonusNumber == number) {
+            if (bonusNumber == number) {
                 bonusNumberMatched = true;
             }
         }
