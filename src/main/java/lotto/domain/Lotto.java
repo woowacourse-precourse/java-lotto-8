@@ -27,4 +27,11 @@ public class Lotto {
                 .sorted()
                 .collect(Collectors.toList());
     }
+
+    // 다른 로또와 일치하는 번호 개수
+    public int countMatches(Lotto other) {
+        return (int) numbers.stream()
+                .filter(other.numbers::contains)
+                .count();
+    }
 }
