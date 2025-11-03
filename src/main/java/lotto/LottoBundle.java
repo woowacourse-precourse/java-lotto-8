@@ -1,6 +1,5 @@
 package lotto;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -31,8 +30,12 @@ public class LottoBundle {
             int matched = winning.matchedCount(t);
             boolean bonusHit = (matched == 5) && winning.isBonusHit(t);
             Rank rank = Rank.of(matched, bonusHit);
-            counts.put(rank, counts.getOrDefault(rank, 0) + 1);
+            inc(counts, rank);
         }
         return Result.of(counts);
+    }
+
+    private void inc(Map<Rank, Integer> map, Rank r) {
+        map.put(r, map.getOrDefault(r, 0) + 1);
     }
 }

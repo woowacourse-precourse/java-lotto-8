@@ -1,10 +1,11 @@
 package lotto;
 
-import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class WinningNumbers {
+    private static final int MIN = 1;
+    private static final int MAX = 45;
+
     private final Set<Integer> main; // 당첨 6개
     private final int bonus;         // 보너스 1개
 
@@ -19,18 +20,18 @@ public class WinningNumbers {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 정확히 6개여야 합니다.");
         }
         if (!isInRange(main)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
-        if (bonus < 1 || bonus > 45) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이여야 합니다.");
+        if (bonus < MIN || bonus > MAX) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
         if (main.contains(bonus)) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 
-    private boolean isInRange(Set<Integer> nums) {
-        for (int n : nums) if (n < 1 || n > 45) return false;
+    private static boolean isInRange(Set<Integer> nums) {
+        for (int n : nums) if (n < MIN || n > MAX) return false;
         return true;
     }
 
