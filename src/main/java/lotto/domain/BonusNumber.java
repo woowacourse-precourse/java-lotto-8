@@ -2,6 +2,7 @@ package lotto.domain;
 
 import lotto.exception.ErrorMessage;
 import lotto.util.LottoNumberValidator;
+import lotto.util.StringNullValidator;
 
 public class BonusNumber {
     private final int number;
@@ -12,10 +13,7 @@ public class BonusNumber {
     }
 
     public static BonusNumber from(String input) {
-        if (input == null) {
-            throw new IllegalArgumentException(ErrorMessage.ERROR_BONUS_NOT_NUMBER);
-        }
-
+        StringNullValidator.validateNull(input, ErrorMessage.ERROR_BONUS_NOT_NUMBER);
         try {
             int number = Integer.parseInt(input.trim());
             return new BonusNumber(number);
