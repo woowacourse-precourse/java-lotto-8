@@ -7,10 +7,10 @@ public class Parser {
     private static final String ERROR_PREFIX = "[ERROR]";
 
     public static int parseInt(String input) {
-        if (input == null || input.trim().isEmpty()) {
+        String trimmed = input == null ? "" : input.trim();
+        if (trimmed.isEmpty()) {
             throw new IllegalArgumentException(ERROR_PREFIX + " 숫자를 입력해야 합니다.");
         }
-        String trimmed = input.trim();
         for (int i = 0; i < trimmed.length(); i++) {
             if (!Character.isDigit(trimmed.charAt(i))) {
                 throw new IllegalArgumentException(ERROR_PREFIX + " 숫자를 입력해야 합니다.");
@@ -20,10 +20,11 @@ public class Parser {
     }
 
     public static List<Integer> parseNumbersCSV(String input) {
-        if (input == null || input.trim().isEmpty()) {
+        String raw = input == null ? "" : input;
+        if (raw.trim().isEmpty()) {
             throw new IllegalArgumentException(ERROR_PREFIX + " 빈 값은 허용되지 않습니다.");
         }
-        String[] tokens = input.split(",");
+        String[] tokens = raw.split(",");
         List<Integer> nums = new ArrayList<>();
         for (String token : tokens) {
             String t = token == null ? "" : token.trim();
