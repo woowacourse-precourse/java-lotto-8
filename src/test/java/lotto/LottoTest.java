@@ -1,11 +1,13 @@
 package lotto;
 
+import static org.assertj.core.api.Assertions.*;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import lotto.domain.Lotto;
 
 class LottoTest {
     @Test
@@ -21,5 +23,19 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("두 로또 간 일치하는 번호 개수를 계산할 수 있다.")
+    @Test
+    void 로또_번호_일치_개수_확인() {
+        Lotto lotto1 = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto2 = new Lotto(List.of(2, 3, 4, 7, 8, 9));
+        assertThat(lotto1.countMatch(lotto2)).isEqualTo(3);
+    }
+
+    @DisplayName("보너스 번호 포함 여부를 확인할 수 있다.")
+    @Test
+    void 보너스_번호_포함_확인() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(lotto.contains(3)).isTrue();
+        assertThat(lotto.contains(10)).isFalse();
+    }
 }
