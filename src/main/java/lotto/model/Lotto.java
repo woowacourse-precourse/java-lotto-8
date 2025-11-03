@@ -3,11 +3,11 @@ package lotto.model;
 import static lotto.constants.LottoConstant.LOTTO_NUMBER_COUNT;
 import static lotto.constants.LottoConstant.MAXIMUM_NUMBER;
 import static lotto.constants.LottoConstant.MINIMUM_NUMBER;
-import static lotto.exception.LottoErrorMessage.INVALID_LOTTO_SIZE;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
+import lotto.validator.LottoValidator;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -30,9 +30,10 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != LOTTO_NUMBER_COUNT) {
-            throw new IllegalArgumentException(INVALID_LOTTO_SIZE.getMessage());
-        }
+        int count = numbers.size();
+
+        LottoValidator.validateLottoCount(count);
+        LottoValidator.validateDuplicatedLottoNumber(numbers);
     }
 
     public void sort() {
