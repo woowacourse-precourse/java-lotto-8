@@ -9,7 +9,8 @@ public enum ErrorMessage {
     NUMBER_OUT_OF_RANGE("번호는 " + LottoConstants.MIN_LOTTO_NUMBER + " ~ " + LottoConstants.MAX_LOTTO_NUMBER + " 범위의 숫자만 가능합니다."),
     DUPLICATE_NUMBERS("중복된 번호가 포함된 로또는 등록할 수 없습니다."),
 
-    NUMBERS_NOT_NUMERIC("숫자가 아닌 값은 입력할 수 없습니다."),;
+    NUMBERS_NOT_NUMERIC("숫자가 아닌 값은 입력할 수 없습니다."),
+    BONUS_DUPLICATE("보너스 번호는 당첨 번호와 중복될 수 없습니다."),;
 
     private final String message;
 
