@@ -7,7 +7,7 @@ import lotto.dto.StatisticsDTO;
 public class OutputView {
 
     public void printPurchaseAmount(int count) {
-
+        
     }
 
     public void printLottos(List<LottoDTO> lottos) {
