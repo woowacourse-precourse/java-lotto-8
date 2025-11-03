@@ -20,6 +20,7 @@ public class LottoController {
     public void run() {
         int money = readMoneyWithRetry();
         List<Lotto> lottos = buyLottosWithRetry(money);
+        outputView.writeLottos(lottos);
     }
 
     private int readMoneyWithRetry() {
