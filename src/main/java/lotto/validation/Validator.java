@@ -56,7 +56,7 @@ public class Validator {
             return Integer.parseInt(num);
         }
         catch (NumberFormatException e){
-            throw new IllegalArgumentException("[ERROR] 숫자는 정수만 입력할 수 있습니다.");
+            throw new IllegalArgumentException("[ERROR] 정수만 입력할 수 있습니다.");
         }
     }
 
