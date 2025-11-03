@@ -16,6 +16,7 @@ public class InputView {
     }
 
     public String enterBonusNumber() {
+        System.out.println();
         System.out.println(ViewMessages.ENTER_BONUS_NUMBER.get());
         return Console.readLine();
     }

@@ -9,7 +9,8 @@ import lotto.util.ViewMessages;
 public class OutputView {
 
     public void printLottoQuantity(int quantity) {
-        System.out.println(String.format(ViewMessages.LOTTO_QUANTITY.get(), quantity));
+        System.out.println();
+        System.out.printf((ViewMessages.LOTTO_QUANTITY.get()) + "%n", quantity);
     }
 
     public void printIssuedLotto(List<LottoDto> issuedLotto) {
@@ -20,6 +21,7 @@ public class OutputView {
     }
 
     public void printWinningStatistics(Map<LottoRank, Integer> results) {
+        System.out.println();
         System.out.println(ViewMessages.WINNING_STATISTICS_HEADER.get());
         System.out.println(String.format(ViewMessages.FIFTH_RANK_MESSAGE.get(), results.get(LottoRank.FIFTH)));
         System.out.println(String.format(ViewMessages.FOURTH_RANK_MESSAGE.get(), results.get(LottoRank.FOURTH)));
