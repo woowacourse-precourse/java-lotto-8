@@ -18,18 +18,38 @@ public class LottoController {
     }
 
     public void run() {
-        // 1. 구입 금액 입력
-        String amount = InputView.readPurchaseAmount();
-        LottoTickets lottoTickets = lottoService.purchaseLotto(amount);
+        // 1. 구입 금액 입력 및 로또 구매
+        LottoTickets lottoTickets = purchaseLottoWithRetry();
         OutputView.printLottoTickets(lottoTickets);
 
         // 2. 당첨 번호 입력
-        String winningNumbers = InputView.readWinningNumbers();
-        String bonusNumber = InputView.readBonusNumber();
-        WinningLotto winningLotto = lottoService.createWinningLotto(winningNumbers, bonusNumber);
+        WinningLotto winningLotto = inputWinningLottoWithRetry();
 
         // 3. 당첨 통계 출력
         LottoResult lottoResult = lottoResultService.calculateLottoResult(lottoTickets, winningLotto);
         OutputView.printLottoResult(lottoResult);
+    }
+
+    private LottoTickets purchaseLottoWithRetry() {
+        while (true) {
+            try {
+                String amount = InputView.readPurchaseAmount();
+                return lottoService.purchaseLotto(amount);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private WinningLotto inputWinningLottoWithRetry() {
+        while (true) {
+            try {
+                String winningNumbers = InputView.readWinningNumbers();
+                String bonusNumber = InputView.readBonusNumber();
+                return lottoService.createWinningLotto(winningNumbers, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 }

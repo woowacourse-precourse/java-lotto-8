@@ -2,7 +2,6 @@ package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import lotto.constants.LottoConstants;
 import lotto.domain.Bonus;
@@ -21,6 +20,7 @@ public class LottoService {
     public WinningLotto createWinningLotto(String winningNumbersInput, String bonusNumberInput) {
         Lotto winningLotto = parseWinningLotto(winningNumbersInput);
         Bonus bonusNumber = parseBonusNumber(bonusNumberInput);
+        LottoValidator.validateBonusNotInWinningNumbers(winningLotto, bonusNumber);
         return new WinningLotto(winningLotto, bonusNumber);
     }
 
@@ -48,16 +48,9 @@ public class LottoService {
     }
 
     private Lotto parseWinningLotto(String input) {
-        List<Integer> winningNumbers = parseNumbers(input);
+        List<Integer> winningNumbers = LottoValidator.parseWinningNumbers(input);
         LottoValidator.validateWinningNumbers(winningNumbers);
         return new Lotto(winningNumbers);
-    }
-
-    private List<Integer> parseNumbers(String input) {
-        return Arrays.stream(input.split(","))
-                .map(String::trim)
-                .map(Integer::parseInt)
-                .toList();
     }
 
     private Bonus parseBonusNumber(String input) {

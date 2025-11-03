@@ -1,7 +1,10 @@
 package lotto.validator;
 
+import java.util.Arrays;
 import java.util.List;
 import lotto.constants.LottoConstants;
+import lotto.domain.Bonus;
+import lotto.domain.Lotto;
 
 public class LottoValidator {
 
@@ -16,6 +19,17 @@ public class LottoValidator {
             return Integer.parseInt(amount);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
+        }
+    }
+
+    public static List<Integer> parseWinningNumbers(String input) {
+        try {
+            return Arrays.stream(input.split(","))
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .toList();
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.");
         }
     }
 
@@ -36,6 +50,12 @@ public class LottoValidator {
     public static void validateBonusNumberRange(int bonusNumber) {
         if (bonusNumber < LottoConstants.MIN_LOTTO_NUMBER || bonusNumber > LottoConstants.MAX_LOTTO_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+    }
+
+    public static void validateBonusNotInWinningNumbers(Lotto winningLotto, Bonus bonusNumber) {
+        if (winningLotto.containsNumber(bonusNumber.getNumber())) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 
