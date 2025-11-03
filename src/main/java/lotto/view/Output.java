@@ -35,10 +35,15 @@ public class Output {
 
     private static void printResultLine(LottoRank rank, int count) {
         if (rank == LottoRank.MISS) return;
+        String bonusSuffix = "";
+        if (rank == LottoRank.SECOND) {
+            bonusSuffix = ", 보너스 볼 일치";
+        }
+
         System.out.printf(
                 "%d개 일치%s (%s원) - %d개%n",
                 rank.getMatchCount(),
-                rank == LottoRank.SECOND ? ", 보너스 볼 일치" : "",
+                bonusSuffix,
                 String.format("%,d", rank.getPrize()),
                 count
         );
