@@ -19,7 +19,8 @@ public class UserSystem {
 
     public void startSystem() {
         int cash = inputCash();
-        lottoController.generateLotto(cash);
+        List<LottoInfo> LottoInfos = lottoController.generateLotto(cash);
+        OutputView.printGeneratedLotto(LottoInfos);
     }
 
     private int inputCash() {

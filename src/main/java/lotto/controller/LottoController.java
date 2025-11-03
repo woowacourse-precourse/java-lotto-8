@@ -1,6 +1,8 @@
 package lotto.controller;
 
+import java.util.List;
 import lotto.domain.ticket.LottoTicket;
+import lotto.dto.LottoInfo;
 import lotto.facade.LottoFacadeService;
 
 public class LottoController {
@@ -10,8 +12,9 @@ public class LottoController {
         this.lottoFacadeService = lottoFacadeService;
     }
 
-    public void generateLotto(int cash) {
+    public List<LottoInfo> generateLotto(int cash) {
         LottoTicket lottoTicket = new LottoTicket(cash);
+        return lottoFacadeService.purchaseLotto(lottoTicket);
     }
 
 }
