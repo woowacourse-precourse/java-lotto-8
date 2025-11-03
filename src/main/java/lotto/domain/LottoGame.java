@@ -17,12 +17,15 @@ public class LottoGame implements GamePack {
 
     @Override
     public void start() {
-        // 로또 게임 시작 로직 구현
+        Lottos lottos = purchaseLottos();
+        predictResults(lottos);
     }
 
     private Lottos purchaseLottos() {
         // 로또 구매 로직 구현
-        return null;
+        int money = viewer.readPurchaseAmount();
+        return lottoSeller.sellLottos(money);
+
     }
 
     private void predictResults(Lottos lottos) {
