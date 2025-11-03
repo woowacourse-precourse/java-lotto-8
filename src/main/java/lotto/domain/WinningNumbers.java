@@ -29,19 +29,17 @@ public class WinningNumbers {
         }
     }
 
-    // 보너스 번호 제외, 6개의 숫자 중 일치하는 것이 몇 개인지 카운트
-    public int countMatchedMainNumbers(Lotto userLotto) {
-        return userLotto.countMatches(mainNumbers);
-    }
-
-    // 보너스 번호가 로또 번호에 포함되어 있는지 확인
-    public boolean isBonusNumberMatched(Lotto userLotto) {
-        return userLotto.containsNumber(bonusNumber);
-    }
-
     public Rank compare(Lotto userLotto) {
         int matchCount = countMatchedMainNumbers(userLotto);
         boolean matchesBonus = isBonusNumberMatched(userLotto);
         return Rank.rank(matchCount, matchesBonus);
+    }
+
+    private int countMatchedMainNumbers(Lotto userLotto) {
+        return userLotto.countMatches(mainNumbers);
+    }
+
+    private boolean isBonusNumberMatched(Lotto userLotto) {
+        return userLotto.containsNumber(bonusNumber);
     }
 }
