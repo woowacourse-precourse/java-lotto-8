@@ -8,17 +8,12 @@ import java.util.*;
 
 
 public class LottoService {
-    private final RandomLottoNumber randomLottoNumber;
-
-    public LottoService(RandomLottoNumber randomLottoNumber){
-        this.randomLottoNumber = randomLottoNumber;
-    }
 
     public List<Lotto> generateAutoLottoNumbers(int ticketCount){
         List<Lotto> list = new ArrayList<>();
 
         for(int i = 0 ; i < ticketCount ; i++) {
-            Lotto lottoNumbers = new Lotto(randomLottoNumber.getLottoNumbers());
+            Lotto lottoNumbers = new Lotto(RandomLottoNumber.getLottoNumbers());
             list.add(lottoNumbers);
         }
         return list;
