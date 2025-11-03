@@ -1,5 +1,8 @@
 package lotto.model;
 
+/**
+ * 당첨 등수와 상금을 보관한다.
+ */
 public enum Rank {
 
     FIRST(2_000_000_000),

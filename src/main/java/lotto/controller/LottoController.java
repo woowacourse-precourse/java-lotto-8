@@ -9,8 +9,14 @@ import lotto.view.OutputView;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 콘솔 입출력을 제어하며 로또 게임 흐름을 조율한다.
+ */
 public class LottoController {
 
+    /**
+     * 구매 → 발행 → 당첨 입력 → 결과 출력 순으로 게임을 진행한다.
+     */
     public void run() {
         int purchaseAmount = readPurchaseAmount();
         int lottoQuantity = purchaseAmount / 1_000;
@@ -25,6 +31,9 @@ public class LottoController {
         OutputView.printLottoResult(lottoResult);
     }
 
+    /**
+     * 구매 금액을 검증하며 입력받는다.
+     */
     private int readPurchaseAmount() {
         while (true) {
             try {
@@ -35,6 +44,9 @@ public class LottoController {
         }
     }
 
+    /**
+     * 지정된 수량만큼 자동 로또를 발행한다.
+     */
     private List<Lotto> createLottos(int quantity) {
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < quantity; i++) {
@@ -43,6 +55,9 @@ public class LottoController {
         return lottos;
     }
 
+    /**
+     * 당첨 번호 입력을 검증하며 받는다.
+     */
     private Lotto readWinningNumbers() {
         while (true) {
             try {
@@ -53,6 +68,9 @@ public class LottoController {
         }
     }
 
+    /**
+     * 당첨 번호와 중복되지 않는 보너스 번호를 입력받는다.
+     */
     private int readBonusNumber(Lotto winningNumbers) {
         while (true) {
             try {
@@ -65,12 +83,18 @@ public class LottoController {
         }
     }
 
+    /**
+     * 보너스 번호가 당첨 번호와 겹치지 않는지 확인한다.
+     */
     private void validateBonusNumber(Lotto winningNumbers, int bonusNumber) {
         if (winningNumbers.contains(bonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 
+    /**
+     * 구매한 로또 목록을 순회하며 등수를 집계한다.
+     */
     private LottoResult LottoLogic(List<Lotto> lottos, Lotto winningNumbers, int bonusNumber, int purchaseAmount) {
         int first = 0;
         int second = 0;
@@ -113,6 +137,9 @@ public class LottoController {
         return new LottoResult(first, second, third, fourth, fifth, profitRate);
     }
 
+    /**
+     * 한 장의 로또가 당첨 번호와 몇 개나 일치하는지 계산한다.
+     */
     private int countMatches(Lotto lotto, Lotto winningNumbers) {
         int matchCount = 0;
         for (int index = 0; index < 6; index++) {
@@ -123,6 +150,9 @@ public class LottoController {
         return matchCount;
     }
 
+    /**
+     * 총 수익 대비 수익률을 소수 첫째 자리까지 계산한다.
+     */
     private double calculateProfitRate(int totalReward, int purchaseAmount) {
         if (purchaseAmount == 0) {
             return 0.0;

@@ -5,11 +5,17 @@ import lotto.model.LottoResult;
 
 import java.util.List;
 
+/**
+ * 콘솔 출력을 담당한다.
+ */
 public class OutputView {
 
     private OutputView() {
     }
 
+    /**
+     * 예외 메시지를 에러 포맷으로 출력한다.
+     */
     public static void printError(String message) {
         if (message.startsWith("[ERROR]")) {
             System.out.println(message);
@@ -18,6 +24,9 @@ public class OutputView {
         System.out.println("[ERROR] " + message);
     }
 
+    /**
+     * 구매한 로또 목록을 출력한다.
+     */
     public static void Lottos(List<Lotto> lottos) {
         System.out.println(lottos.size() + "개를 구매했습니다.");
         for (Lotto lotto : lottos) {
@@ -26,6 +35,9 @@ public class OutputView {
         System.out.println();
     }
 
+    /**
+     * 당첨 통계와 수익률을 출력한다.
+     */
     public static void printLottoResult(LottoResult result) {
         System.out.println("당첨 통계");
         System.out.println("---");
