@@ -6,9 +6,9 @@ import java.util.Set;
 import lotto.exception.ErrorMessage;
 
 public class Lotto {
-    private static final int LOTTO_NUMBER_COUNT = LottoConfig.LOTTO_SIZE.getValue();
-    private static final int MIN_LOTTO_NUMBER = LottoConfig.MIN_NUMBER.getValue();
-    private static final int MAX_LOTTO_NUMBER = LottoConfig.MAX_NUMBER.getValue();
+    private static final int LOTTO_NUMBER_COUNT = LottoValueConfig.LOTTO_SIZE.getValue();
+    private static final int MIN_LOTTO_NUMBER = LottoValueConfig.MIN_NUMBER.getValue();
+    private static final int MAX_LOTTO_NUMBER = LottoValueConfig.MAX_NUMBER.getValue();
 
     private final List<Integer> numbers;
 

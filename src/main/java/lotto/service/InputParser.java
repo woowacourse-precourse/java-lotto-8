@@ -3,7 +3,7 @@ package lotto.service;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import lotto.config.LottoConfig;
+import lotto.domain.LottoValueConfig;
 import lotto.exception.ErrorMessage;
 
 public class InputParser {
@@ -49,7 +49,7 @@ public class InputParser {
     }
 
     private void validatePurchaseUnit(int amount) {
-        int unit = LottoConfig.LOTTO_PRICE.getValue();
+        int unit = LottoValueConfig.LOTTO_PRICE.getValue();
         if (amount % unit != 0) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_PURCHASE_AMOUNT_UNIT.getMessage(unit));
         }

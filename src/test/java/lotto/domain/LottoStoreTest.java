@@ -1,6 +1,5 @@
 package lotto.domain;
 
-import lotto.config.LottoConfig;
 import lotto.exception.ErrorMessage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -27,7 +26,7 @@ class LottoStoreTest {
     @DisplayName("구입 금액만큼 로또를 발행해야 한다")
     void purchaseLotto_ShouldReturnCorrectCount(int purchaseAmount) {
         // given
-        int expectedCount = purchaseAmount / LottoConfig.LOTTO_PRICE.getValue();
+        int expectedCount = purchaseAmount / LottoValueConfig.LOTTO_PRICE.getValue();
 
         // when
         Lottos purchasedLottos = lottoStore.purchaseLotto(purchaseAmount);

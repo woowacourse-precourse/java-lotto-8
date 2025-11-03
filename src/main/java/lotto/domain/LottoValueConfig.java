@@ -1,6 +1,6 @@
-package lotto.config;
+package lotto.domain;
 
-public enum LottoConfig {
+public enum LottoValueConfig {
     MIN_NUMBER(1),
     MAX_NUMBER(45),
     LOTTO_SIZE(6),
@@ -8,7 +8,7 @@ public enum LottoConfig {
 
     private final int value;
 
-    LottoConfig(int value) {
+    LottoValueConfig(int value) {
         this.value = value;
     }
 

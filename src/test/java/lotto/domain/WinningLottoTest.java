@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
-import lotto.config.LottoConfig;
 import lotto.exception.ErrorMessage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -52,8 +51,8 @@ class WinningLottoTest {
         // given
         String expectedMessage = ErrorMessage.INVALID_LOTTO_NUMBER_RANGE.getMessage(
                 outOfRangeBonusNumber,
-                LottoConfig.MIN_NUMBER.getValue(),
-                LottoConfig.MAX_NUMBER.getValue()
+                LottoValueConfig.MIN_NUMBER.getValue(),
+                LottoValueConfig.MAX_NUMBER.getValue()
         );
 
         // when & then

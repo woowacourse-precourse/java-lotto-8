@@ -1,13 +1,12 @@
 package lotto.domain;
 
 import java.util.stream.Collectors;
-import lotto.config.LottoConfig;
 import lotto.exception.ErrorMessage;
 
 import java.util.stream.IntStream;
 
 public class LottoStore {
-    private static final int LOTTO_PRICE = LottoConfig.LOTTO_PRICE.getValue();
+    private static final int LOTTO_PRICE = LottoValueConfig.LOTTO_PRICE.getValue();
 
     private final LottoNumberGenerator lottoNumberGenerator;
 

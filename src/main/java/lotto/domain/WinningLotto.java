@@ -1,11 +1,10 @@
 package lotto.domain;
 
-import lotto.config.LottoConfig;
 import lotto.exception.ErrorMessage;
 
 public class WinningLotto {
-    private static final int MIN_NUMBER = LottoConfig.MIN_NUMBER.getValue();
-    private static final int MAX_NUMBER = LottoConfig.MAX_NUMBER.getValue();
+    private static final int MIN_NUMBER = LottoValueConfig.MIN_NUMBER.getValue();
+    private static final int MAX_NUMBER = LottoValueConfig.MAX_NUMBER.getValue();
 
     private final Lotto winningLotto;
     private final int bonusNumber;
