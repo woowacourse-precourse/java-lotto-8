@@ -1,6 +1,7 @@
 package lotto.view.io;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.common.exception.LottoException;
 
 /**
  * low 입력을 담당하는 클래스
