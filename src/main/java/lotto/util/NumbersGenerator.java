@@ -4,5 +4,5 @@ import java.util.List;
 
 public interface NumbersGenerator {
 
-     List<Integer> generateRandomNumbers();
+    List<Integer> generateRandomNumbers();
 }
