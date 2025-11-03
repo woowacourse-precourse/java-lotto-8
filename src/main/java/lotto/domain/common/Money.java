@@ -47,6 +47,9 @@ public class Money implements Comparable<Money> {
     public boolean lt(Money other) {
         return compareTo(other) < 0;
     }
+    public boolean gt(Money other) {
+        return compareTo(other) > 0;
+    }
 
     public BigDecimal value() {
         return money;

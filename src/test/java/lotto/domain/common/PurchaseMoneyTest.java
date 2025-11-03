@@ -1,6 +1,7 @@
 package lotto.domain.common;
 
 import lotto.domain.exception.common.MinimumMoneyException;
+import lotto.domain.exception.common.PurChaseLimitException;
 import lotto.domain.exception.common.RemainMoneyException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -71,5 +72,20 @@ class PurchaseMoneyTest {
     void 최소_주문_금액_테스트(long n) {
         assertThatThrownBy(() -> createPurchaseMoney(n))
                 .isInstanceOf(MinimumMoneyException.class);
+    }
+
+    @ParameterizedTest
+    @DisplayName("1인 최대 구매한도를 초과할 경우 예외")
+    @ValueSource(longs = {10_1000, 10_2000, 110_000})
+    void 최대_구매한도를_초과_할_경우(long n) {
+        assertThatThrownBy(() -> createPurchaseMoney(n))
+                .isInstanceOf(PurChaseLimitException.class);
+    }
+
+    @ParameterizedTest
+    @DisplayName("1인 최대 구매한도를 초과하지 않을 경우 예외")
+    @ValueSource(longs = {99_000, 100_000})
+    void 최대_구매한도를_초과하지_않을_경우(long n) {
+        createPurchaseMoney(n);
     }
 }
