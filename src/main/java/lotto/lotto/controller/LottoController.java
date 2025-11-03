@@ -14,7 +14,7 @@ public class LottoController {
     }
 
     public void run() {
-        Money purchaseAmount = Money.of(terminal.inputPurchaseAmount());
+        Money purchaseAmount = Money.of(terminal.readPurchaseAmount());
         LottoPurchaseResult purchaseResult = Lottos.purchase(purchaseAmount, new RandomNumberGenerator())
                 .purchaseResult();
         terminal.printPurchaseResult(purchaseResult);

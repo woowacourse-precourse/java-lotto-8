@@ -18,7 +18,7 @@ public class Terminal {
         this.writer = writer;
     }
 
-    public Integer inputPurchaseAmount() {
+    public Integer readPurchaseAmount() {
         writer.printMessage("구입금액을 입력해 주세요.");
         return handleInput(reader::inputNumber);
     }
