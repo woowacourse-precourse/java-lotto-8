@@ -8,7 +8,7 @@ import lotto.common.exception.LottoException;
  */
 public class Reader {
 
-    public Integer inputNumber() {
+    public Integer readNumber() {
         String s = Console.readLine();
         return parseInt(s);
     }
