@@ -37,8 +37,7 @@ public class Input {
 		System.out.println(amount);
 		return amount;
 	}
-	//당첨 번호 입력
-	// 당첨 번호 입력
+
 	public List<Integer> readInputGoalNumber() {
 		System.out.println(InputMessage.INPUT_WINNING_MESSAGE);
 		String goal = Console.readLine();
@@ -79,9 +78,15 @@ public class Input {
 			goalNumbers.add(number);
 		}
 
+		// 총 6개인지 확인
+		if (goalNumbers.size() != 6) {
+			throw new IllegalArgumentException(ErrorMessage.MORE_TEHN_SIX.toString());
+		}
+
 		System.out.println(goalNumbers);
 		return goalNumbers;
 	}
+
 	//보너스 번호 입력
 	public int readInputBonus(List<Integer> goalNumbers) {
 		System.out.println(InputMessage.INPUT_BONUS_MESSAGE);

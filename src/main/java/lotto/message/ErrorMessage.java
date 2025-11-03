@@ -10,7 +10,8 @@ public enum ErrorMessage {
 	IF_GOAL_NUMBER_IS_EMPTY("[ERROR] 당첨 번호를 입력하지 않았습니다"),
 	OUT_OF_RANGE_NUMBER("[ERROR] 번호는 1부터 45 사이여야 합니다"),
 	DUPLICATE_NUMBER("[ERROR] 당첨 번호에 중복된 숫자가 있습니다"),
-	BONUS_DUPLICATE_WITH_GOAL("[ERROR] 보너스 번호가 당첨 번호와 중복됩니다");
+	BONUS_DUPLICATE_WITH_GOAL("[ERROR] 보너스 번호가 당첨 번호와 중복됩니다"),
+	MORE_TEHN_SIX("[ERROR] 당첨 번호는 6개여야 합니다");
 
 	private final String message;
 
