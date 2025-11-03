@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -18,5 +19,12 @@ public class Lotto {
 
     public boolean contains(int number) {
         return numbers.contains(number);
+    }
+
+    // 오름차순으로 로또 번호 정렬
+    public List<Integer> getSortedNumbers() {
+        return numbers.stream()
+                .sorted()
+                .collect(Collectors.toList());
     }
 }

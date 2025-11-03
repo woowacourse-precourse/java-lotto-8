@@ -1,18 +1,27 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
+import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
+import java.util.List;
+
 public class LottoGameController {
 
+    private final LottoService lottoService;
+
     public LottoGameController() {
+        this.lottoService = new LottoService();
     }
 
     public void run() {
         int purchaseAmount = readPurchaseAmountWithRetry();
         Lotto winningNumbers = readWinningNumbersWithRetry();
         int bonusNumber = readBonusNumberWithRetry(winningNumbers);
+
+        List<Lotto> purchasedLottos = lottoService.buyLottos(purchaseAmount);
+        OutputView.printPurchasedLottos(purchasedLottos);
 
     }
 
