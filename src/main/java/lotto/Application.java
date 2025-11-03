@@ -11,7 +11,6 @@ public class Application {
     int bonusNum;
     int money;
     List<List<Integer>> lottoList = new ArrayList<>();
-    List<Integer> correctNumsList = new ArrayList<>();
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -46,9 +45,13 @@ public class Application {
 
         String[] tokens = correctNums.split(",");
 
+        List<Integer> correctNumsList = new ArrayList<>();
+
         for (String token : tokens) {
             correctNumsList.add(Integer.parseInt(token));
         }
+
+        Lotto lotto = new Lotto(correctNumsList);
     }
 
     public void bonusNumber() {
