@@ -11,6 +11,7 @@ public class Application {
         int amount = getAmount();
         int lottoCount = getLottoCount(amount);
         List<Integer> winningNumbers = getWinningNumbers();
+        int bonusNumber = getBonusNumber();
 
         List<Lotto> lottoList = issueLotto(lottoCount);
     }
@@ -30,6 +31,13 @@ public class Application {
         List<Integer> numbers = Parser.parseNumbers(Console.readLine());
         LottoValidator.validateNumbers(numbers);
         return numbers;
+    }
+
+    static int getBonusNumber() {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        int number = Parser.parseNumber(Console.readLine());
+        LottoValidator.validateNumber(number);
+        return number;
     }
 
     static List<Lotto> issueLotto(int count) {

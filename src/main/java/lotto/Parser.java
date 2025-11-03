@@ -24,4 +24,12 @@ class Parser {
         }
     }
 
+    static int parseNumber(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 범위의 숫자로 입력해주세요.");
+        }
+    }
+
 }

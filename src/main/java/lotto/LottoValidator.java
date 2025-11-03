@@ -24,4 +24,10 @@ public class LottoValidator {
         }
     }
 
+    static void validateNumber(int number) {
+        if (LottoConfig.DEFAULT.isValidNumber(number)) {
+            throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
+        }
+    }
+
 }

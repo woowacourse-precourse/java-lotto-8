@@ -37,10 +37,14 @@ public enum LottoConfig {
 
     public boolean isValidNumber (List<Integer> numbers) {
         for (Integer number : numbers) {
-            if (number < rangeStart && number > rangeEnd)
+            if (number < rangeStart || number > rangeEnd)
                 return false;
         }
         return true;
+    }
+
+    public boolean isValidNumber (int number) {
+        return number >= rangeStart && number <= rangeEnd;
     }
 
     public boolean isValidSize (List<Integer> numbers) {
