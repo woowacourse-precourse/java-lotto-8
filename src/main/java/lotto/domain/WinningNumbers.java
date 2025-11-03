@@ -1,71 +1,67 @@
 package lotto.domain;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import lotto.util.ErrorMessage;
+
+import java.util.*;
 
 public class WinningNumbers {
-    private static final int size = 6;
-    private static final int min = 1;
-    private static final int max = 45;
+    private static final int SIZE = 6;
+    private static final int MIN = 1;
+    private static final int MAX = 45;
 
-    private List<Integer> main;
-    private int bonus;
+    private final List<Integer> main;
+    private final int bonus;
 
     public WinningNumbers(List<Integer> main, int bonus) {
         validateMain(main);
         validateBonus(bonus, main);
-        this.main = main;
+        this.main = Collections.unmodifiableList(new ArrayList<>(main));
         this.bonus = bonus;
     }
 
-    private void validateMain(List<Integer> main) {
+    // 컨트롤러에서 단계별 루프를 돌리기 위해 공개
+    public static void validateMain(List<Integer> main) {
         requireSize(main);
         requireNoDuplicate(main);
         checkRange(main);
     }
 
-    private void validateBonus(int bonus, List<Integer> main) {
+    public static void validateBonus(int bonus, List<Integer> main) {
         requireRange(bonus);
         requireNotOverlapWithMain(bonus, main);
     }
 
-    private void requireSize(List<Integer> main) {
-        if (main == null || main.size() != size) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+    private static void requireSize(List<Integer> main) {
+        if (main == null || main.size() != SIZE) {
+            throw new IllegalArgumentException(ErrorMessage.WIN_SIZE_6.message());
         }
     }
 
-    private void requireNoDuplicate(List<Integer> main) {
+    private static void requireNoDuplicate(List<Integer> main) {
         Set<Integer> set = new HashSet<>(main);
-        if (set.size() != size) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호에 중복이 있습니다.");
+        if (set.size() != SIZE) {
+            throw new IllegalArgumentException(ErrorMessage.WIN_DUPLICATE.message());
         }
     }
 
-    private void checkRange(List<Integer> main) {
+    private static void checkRange(List<Integer> main) {
         for (int n : main) {
             requireRange(n);
         }
     }
 
-    private void requireRange(int n) throws IllegalArgumentException {
-        if (n < min || n > max) {
-            throw new IllegalArgumentException("[ERROR] 번호는 1부터 45 사이여야 합니다.");
+    private static void requireRange(int n) {
+        if (n < MIN || n > MAX) {
+            throw new IllegalArgumentException(ErrorMessage.NUMBER_OUT_OF_RANGE.message());
         }
     }
 
-    private void requireNotOverlapWithMain(int bonus, List<Integer> main) {
+    private static void requireNotOverlapWithMain(int bonus, List<Integer> main) {
         if (main.contains(bonus)) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.BONUS_DUPLICATE_WITH_WIN.message());
         }
     }
 
-    public List<Integer> main() {
-        return main;
-    }
-
-    public int bonus() {
-        return bonus;
-    }
+    public List<Integer> main() { return main; }
+    public int bonus() { return bonus; }
 }

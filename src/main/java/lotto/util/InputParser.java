@@ -1,5 +1,6 @@
 package lotto.util;
 
+import lotto.util.ErrorMessage;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,13 +13,23 @@ public class InputParser {
         }
     }
 
-    public static List<Integer> parseCsvToInts(String raw) {
-        String[] tokens = raw.split(",");
-        List<Integer> numbers = new ArrayList<>();
-
-        for (String token : tokens) {
-            numbers.add(Integer.parseInt(token.trim()));
+    public static List<Integer> parseCsvToInts(String rawCsv) {
+        try {
+            String[] tokens = rawCsv.split(",");
+            List<Integer> result = new ArrayList<>();
+            for (String t : tokens) {
+                if (t == null || t.isBlank()) {
+                    throw new IllegalArgumentException(ErrorMessage.INVALID_CSV_FORMAT.message());
+                }
+                result.add(parseToInt(t.trim()));
+            }
+            return result;
+        } catch (IllegalArgumentException e) {
+            if (ErrorMessage.NOT_A_NUMBER.message().equals(e.getMessage())
+                    || ErrorMessage.INVALID_CSV_FORMAT.message().equals(e.getMessage())) {
+                throw e;
+            }
+            throw new IllegalArgumentException(ErrorMessage.INVALID_CSV_FORMAT.message());
         }
-        return numbers;
     }
 }

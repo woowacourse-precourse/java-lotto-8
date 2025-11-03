@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.util.ErrorMessage;
+
 public class Money {
     private static final int ticket_price = 1000;
     private final int amount;
@@ -18,11 +20,11 @@ public class Money {
     }
 
     private void validate(int amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 이상이어야 합니다.");
+        if (amount < ticket_price) {
+            throw new IllegalArgumentException(ErrorMessage.AMOUNT_MIN_1000.message());
         }
         if (amount % ticket_price != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.AMOUNT_UNIT_1000.message());
         }
     }
 

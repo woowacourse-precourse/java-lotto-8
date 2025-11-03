@@ -16,76 +16,92 @@ public class LottoController {
     private final LottoGenerator generator = new LottoGenerator();
 
     public void run() {
-        // 1. 구입 금액 입력
-        String rawAmount = inputView.readPurchaseAmount();
-        int amount = InputParser.parseToInt(rawAmount);
-        Money money = Money.from(amount);
+        // 1) 구입 금액 입력
+        Money money = readValidMoney();
 
-        // 2. 장수 계산
+        // 2) 장수 계산
         int count = money.calculateTicketCount();
 
-        // 3. 로또 발행
+        // 3) 로또 발행
         List<Lotto> tickets = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             tickets.add(generator.generate());
         }
-        // 4. 발행 티켓 출력
+
+        // 4) 발행 티켓 출력
         outputView.printPurchaseCount(count);
         outputView.printLottos(tickets);
 
-        // 5. 당첨 번호/보너스 입력
-        WinningNumbers winningNumbers = readValidWinningNumbers();
+        // 5) 당첨 번호/보너스 입력
+        List<Integer> main = readValidWinningMain();
+        int bonus = readValidBonus(main);
+        WinningNumbers winningNumbers = new WinningNumbers(main, bonus);
 
-        // 6. 등수별 결과 집계
+        // 6) 등수별 결과 집계
         Map<Rank, Integer> result = calculateResults(tickets, winningNumbers);
 
-        // 7. 통계 출력
+        // 7) 통계/수익률 출력
         outputView.printStatistics(result);
-
         double profitRate = calculateProfitRate(result, money);
         outputView.printProfitRate(profitRate);
     }
 
-    private WinningNumbers readValidWinningNumbers() {
+    // --- 입력/검증 루프들 ---
+
+    private Money readValidMoney() {
         while (true) {
             try {
-                String rawWinning = inputView.readWinningNumbers();
-                String rawBonus = inputView.readBonusNumber();
-
-                return new WinningNumbers(
-                        InputParser.parseCsvToInts(rawWinning),
-                        InputParser.parseToInt(rawBonus)
-                );
+                String rawAmount = inputView.readPurchaseAmount();
+                int amount = InputParser.parseToInt(rawAmount);
+                return Money.from(amount);
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                outputView.printError(e.getMessage());
             }
         }
     }
 
+    private List<Integer> readValidWinningMain() {
+        while (true) {
+            try {
+                String rawWinning = inputView.readWinningNumbers();
+                List<Integer> parsed = InputParser.parseCsvToInts(rawWinning);
+                WinningNumbers.validateMain(parsed); // 메인만 검증
+                return parsed;
+            } catch (IllegalArgumentException e) {
+                outputView.printError(e.getMessage());
+            }
+        }
+    }
+
+    private int readValidBonus(List<Integer> main) {
+        while (true) {
+            try {
+                String rawBonus = inputView.readBonusNumber();
+                int bonus = InputParser.parseToInt(rawBonus);
+                WinningNumbers.validateBonus(bonus, main); // 보너스만 검증
+                return bonus;
+            } catch (IllegalArgumentException e) {
+                outputView.printError(e.getMessage());
+            }
+        }
+    }
+
+    // --- 계산/출력 보조 ---
+
     private Map<Rank, Integer> calculateResults(List<Lotto> tickets, WinningNumbers winning) {
         Map<Rank, Integer> result = new EnumMap<>(Rank.class);
-
         for (Lotto ticket : tickets) {
             Rank rank = Judge.judge(ticket, winning);
-
-            Integer count = result.get(rank);
-            if (count == null) {
-                count = 0;
-            }
-            result.put(rank, count + 1);
+            result.merge(rank, 1, Integer::sum);
         }
-
         return result;
     }
 
     private double calculateProfitRate(Map<Rank, Integer> counts, Money money) {
-        int totalPrize = 0;
+        long totalPrize = 0L;
         for (Map.Entry<Rank, Integer> e : counts.entrySet()) {
-            Rank rank = e.getKey();
-            int cnt = e.getValue();
-            totalPrize += rank.prize() * cnt;
+            totalPrize += (long) e.getKey().prize() * e.getValue();
         }
-        int spent = money.totalAmount();
-        return (totalPrize * 100.0) / spent;
+        return (totalPrize * 100.0) / money.totalAmount();
     }
 }
