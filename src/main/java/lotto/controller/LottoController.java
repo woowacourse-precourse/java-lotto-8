@@ -4,7 +4,9 @@ import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoBall;
 import lotto.domain.LottoPurchaseAmount;
+import lotto.domain.LottoResult;
 import lotto.domain.LottoTicket;
+import lotto.domain.WinningLottoNumbers;
 import lotto.util.LottoAgency;
 import lotto.util.LottoNumbersSplitter;
 import lotto.view.InputView;
@@ -36,6 +38,8 @@ public class LottoController {
         Lotto winningLotto = createLotto();
         LottoBall bonusBall = createBonusBall();
         WinningLottoNumbers winningLottoNumbers = new WinningLottoNumbers(winningLotto, bonusBall);
+        LottoResult lottoResultSummary = LottoResult.from(autoTicket, winningLottoNumbers, lottoPurchaseAmount);
+        outputView.printStatistics(lottoResultSummary);
     }
 
     private LottoPurchaseAmount readPurchaseAmount() {
