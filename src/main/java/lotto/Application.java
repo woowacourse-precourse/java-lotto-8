@@ -36,7 +36,9 @@ public class Application {
                 return lottoCount;
             }
             catch (NumberFormatException e) {
-            System.out.println("[ERROR] 숫자만 입력해야 합니다.");
+                System.out.println("[ERROR] 숫자만 입력해야 합니다.");
+            }catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
@@ -74,6 +76,8 @@ public class Application {
                 break;
             } catch (NumberFormatException e) {
                 System.out.println("[ERROR] 숫자만 입력해야 합니다.");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
@@ -82,7 +86,7 @@ public class Application {
         String[] tokens = input.split(",");
         List<Integer> result = new ArrayList<>();
         for (String token : tokens) {
-            result.add(Integer.parseInt(token.trim()));
+            result.add(Integer.parseInt(token));
         }
         return result;
     }
@@ -108,17 +112,19 @@ public class Application {
                 System.out.println();
                 System.out.println("보너스 번호를 입력해 주세요.");
                 String bonus = Console.readLine();
-                int num = Integer.parseInt(bonus.trim());
+                int num = Integer.parseInt(bonus);
                 validateBonus(num);
                 this.bonusNum = num;
                 break;
             } catch (NumberFormatException e) {
                 System.out.println("[ERROR] 숫자만 입력해야 합니다.");
-            }
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+}
         }
     }
 
-    private void validateBonus(int num) {
+    void validateBonus(int num) {
         if (num < 1 || num > 45) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이여야 합니다.");
         }
