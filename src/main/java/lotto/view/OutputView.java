@@ -32,6 +32,6 @@ public class OutputView {
         System.out.printf("%s (%,d원) - %d개\n",
                 rank.getResultComment(),
                 rank.getPrize().longValue(),
-                statisticsDto.rankCounts().get(rank));
+                statisticsDto.rankCounts().getOrDefault(rank, 0));
     }
 }
