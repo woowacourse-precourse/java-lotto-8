@@ -35,6 +35,10 @@ public class Game {
 
 
         output.printLottoBundle(lottoBundleDto);
+
+        output.requestWinningNumber();
+        String inputWinningNumber = input.consoleInput();
+        List<Integer> winningNumber = validator.winningNumber(inputWinningNumber);
     }
 
     private int savePurchaseAmount() {

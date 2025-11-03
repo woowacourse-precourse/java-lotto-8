@@ -1,5 +1,11 @@
 package lotto.model;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 public class Validator {
 
 
@@ -9,6 +15,42 @@ public class Validator {
         isNotZeroOrNegative(digitPurchaseAmount);
 
         return digitPurchaseAmount;
+    }
+
+    public List<Integer> winningNumber(String winningNumber) {
+        String[] split = canSeparate(winningNumber);
+        List<Integer> digit = isAllDigit(split);
+        //isNotDuplicate(digit);
+
+        for (Integer number : digit) {
+            isOverRange(number);
+        }
+
+        return digit;
+    }
+
+    private void isOverRange(int number) {
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("[ERROR] 1 ~ 45 사이 숫자만 입력 가능합니다.");
+        }
+    }
+
+    /*private void isNotDuplicate(List<Integer> digit) {
+        Set<Integer> deduplication = new HashSet<>(digit);
+        if (digit.size() != deduplication.size()) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복된 값이 입력될 수 없습니다.");
+        }
+    }*/
+
+    private List<Integer> isAllDigit(String[] split) {
+        return Arrays.stream(split)
+                .map(this::isDigit)
+                .collect(Collectors.toList());
+    }
+
+    private String[] canSeparate(String winningNumber) {
+        return winningNumber.split(",", -1);
+
     }
 
     private void isNotZeroOrNegative(int digitPurchaseAmount) {

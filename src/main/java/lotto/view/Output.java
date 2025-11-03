@@ -20,4 +20,9 @@ public class Output {
     public void printLottoBundle(List<LottoDto> lottoBundleDto) {
         lottoBundleDto.forEach(lottoDto -> System.out.println(lottoDto.numbers()));
     }
+
+    public void requestWinningNumber() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+    }
+
 }
