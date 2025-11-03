@@ -21,12 +21,12 @@ public class Lotto {
     }
 
     public Rank calculateRank(WinningNumbers winningNumbers) {
-        int matchCount = MatchManager.countMatches(winningNumbers.numbers(),this.numbers);
-        boolean bonusMatched = MatchManager.bonusMatch(winningNumbers.bonusNumber(),this.numbers);
-        return Rank.of(matchCount,bonusMatched);
+        int matchCount = MatchManager.countMatches(winningNumbers.numbers(), this.numbers);
+        boolean bonusMatched = MatchManager.bonusMatch(winningNumbers.bonusNumber(), this.numbers);
+        return Rank.of(matchCount, bonusMatched);
     }
 
-    public long amount(WinningNumbers winningNumbers){
+    public long amount(WinningNumbers winningNumbers) {
         Rank rank = calculateRank(winningNumbers);
         return rank.prize();
     }

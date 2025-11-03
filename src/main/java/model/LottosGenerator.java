@@ -11,14 +11,14 @@ public class LottosGenerator {
         List<Lotto> lottos = new ArrayList<Lotto>(ticketCount);
 
         for (int i = 0; i < ticketCount; i++) {
-            Lotto tempLotto = new Lotto(pickRandomNumbers(1,45,6));
+            Lotto tempLotto = new Lotto(pickRandomNumbers(1, 45, 6));
             lottos.add(tempLotto);
         }
 
         return new Lottos(lottos);
     }
 
-    private static List<Integer> pickRandomNumbers(int min, int max,int count) {
+    private static List<Integer> pickRandomNumbers(int min, int max, int count) {
         return Randoms.pickUniqueNumbersInRange(min, max, count);
     }
 }

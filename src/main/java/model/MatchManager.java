@@ -13,7 +13,7 @@ public class MatchManager {
                 .count();
     }
 
-    public static boolean bonusMatch(int bonusNumber,List<Integer> lotto) {
+    public static boolean bonusMatch(int bonusNumber, List<Integer> lotto) {
         return lotto.contains(bonusNumber);
     }
 }
