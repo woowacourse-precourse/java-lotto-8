@@ -1,5 +1,7 @@
 package lotto;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Lotto {
@@ -7,7 +9,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = toSortedUnmodifiable(numbers);
     }
 
     private void validate(List<Integer> numbers) {
@@ -17,6 +19,12 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
+    private List<Integer> toSortedUnmodifiable(List<Integer> input) {
+        List<Integer> copy = new ArrayList<>(input); // 방어적 복사
+        Collections.sort(copy);                      // 오름차순 정렬
+        return List.copyOf(copy);                    // 불변 리스트
+    }
+
     public List<Integer> numbers() {
         return numbers;
     }
