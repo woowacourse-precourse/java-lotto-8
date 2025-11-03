@@ -12,7 +12,9 @@ public enum ErrorMessage {
     DUPLICATE_NUMBER("로또 번호는 중복될 수 없습니다."),
     OUT_OF_RANGE_NUMBER("로또 번호는 %d 이상 %d 이하의 숫자여야 합니다."),
 
-    DUPLICATE_BONUS_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+    DUPLICATE_BONUS_NUMBER("보너스 번호는 당첨 번호와 중복될 수 없습니다."),
+
+    UTILITY_CLASS_INSTANTIATION_ERROR("유틸리티 클래스는 생성할 수 없습니다.");
 
     private static final String PREFIX = "[ERROR] ";
 
