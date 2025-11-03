@@ -11,11 +11,11 @@ public class AutoLottoFactory implements LottoFactory {
 
     @Override
     public List<Lotto> printLotto(int amount) {
-        List<Lotto> lotto = new ArrayList<>();
+        List<Lotto> lottos = new ArrayList<>();
         for(int i = 0; i < amount; i++){
-            lotto.add(generateRandomLotto());
+            lottos.add(generateRandomLotto());
         }
-        return lotto;
+        return lottos;
     }
 
     private Lotto generateRandomLotto() {
