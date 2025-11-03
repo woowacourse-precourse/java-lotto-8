@@ -1,12 +1,11 @@
 package lotto.util;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class InputParserTest {
 
@@ -71,6 +70,13 @@ class InputParserTest {
     @DisplayName("빈 문자열은 예외가 발생한다")
     void parseNumbersEmpty() {
         assertThatThrownBy(() -> InputParser.parseNumbers(""))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("로또 번호입력값이 쉼표로 끝나면 예외가 발생한다")
+    void parseNumbersTrailingComma() {
+        assertThatThrownBy(() -> InputParser.parseNumbers("1,2,3,4,5,6,"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
