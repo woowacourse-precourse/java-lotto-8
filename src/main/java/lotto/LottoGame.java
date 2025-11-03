@@ -46,4 +46,11 @@ public class LottoGame {
         }
     }
 
+    public void printLottos() {
+        System.out.printf("%d개를 구매했습니다.%n", amount / 1000);
+        for (Lotto lotto : lottos) {
+            System.out.println(lotto);
+        }
+    }
+
 }
