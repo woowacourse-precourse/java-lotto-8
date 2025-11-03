@@ -57,4 +57,8 @@ public final class ProfitRate {
     public int hashCode() {
         return Objects.hash(value.stripTrailingZeros());
     }
+
+    public BigDecimal value() {
+        return value;
+    }
 }

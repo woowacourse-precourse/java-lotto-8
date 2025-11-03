@@ -13,7 +13,7 @@ import lotto.domain.Money;
 import lotto.domain.ProfitRate;
 import lotto.domain.PurchasedLottos;
 import lotto.domain.Rank;
-import lotto.util.LottoFormatter;
+import lotto.formatter.LottoFormatter;
 
 public class ConsoleOutputView implements OutputView {
 

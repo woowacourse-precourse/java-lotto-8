@@ -8,7 +8,7 @@ import lotto.domain.LottosStatistic;
 import lotto.domain.Money;
 import lotto.domain.PurchasedLottos;
 import lotto.domain.WinningLotto;
-import lotto.util.LottoParser;
+import lotto.parser.LottoParser;
 import lotto.view.input.InputView;
 import lotto.view.output.OutputView;
 

@@ -1,8 +1,10 @@
-package lotto.util;
+package lotto.parser;
 
 import java.util.Arrays;
 import java.util.List;
 import lotto.domain.Lotto;
+import lotto.util.NumberUtil;
+import lotto.util.StringUtil;
 
 public final class LottoParser {
 

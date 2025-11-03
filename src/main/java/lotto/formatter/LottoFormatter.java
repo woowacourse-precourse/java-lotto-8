@@ -1,4 +1,4 @@
-package lotto.util;
+package lotto.formatter;
 
 import java.util.stream.Collectors;
 import lotto.domain.Lotto;
