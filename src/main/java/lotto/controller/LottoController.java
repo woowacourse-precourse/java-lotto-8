@@ -15,8 +15,7 @@ public class LottoController {
         this.lottoFacadeService = lottoFacadeService;
     }
 
-    public List<LottoInfo> generateLotto(int cash) {
-        LottoTicket lottoTicket = new LottoTicket(cash);
+    public List<LottoInfo> generateLotto(LottoTicket lottoTicket) {
         return lottoFacadeService.purchaseLotto(lottoTicket);
     }
 
@@ -26,5 +25,9 @@ public class LottoController {
 
     public List<LottoResultInfo> matchLottoRank(List<LottoInfo> userLotto, WinningLotto winningLotto) {
         return lottoFacadeService.figureLottoResult(userLotto, winningLotto);
+    }
+
+    public BigDecimal calculateReturns(List<LottoResultInfo> lottoResult, LottoTicket lottoTicket) {
+        return lottoFacadeService.calculateReturns(lottoResult, lottoTicket);
     }
 }

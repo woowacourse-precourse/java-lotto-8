@@ -1,5 +1,6 @@
 package lotto.ui;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 import lotto.dto.LottoInfo;
@@ -21,8 +22,10 @@ public class OutputView {
     private static final String BONUS_BALL_PHRASE = ", 보너스 볼 일치";
     private static final String WON_SUFFIX = "원";
 
-    private static final String RESULT_FORMAT = "%s (%s) - %lf개";
+    private static final String RESULT_FORMAT = "%s (%s) - %d개";
     private static final String PRIZE_FORMAT = "%,d%s";
+
+    private static final String TOTAL_RETURN_FORMAT = "총 수익률은 %.1f%%입니다.%n";
 
     public void printGeneratedLotto(List<LottoInfo> generatedLottoInfos) {
         System.out.printf(PURCHASE_CASH_SHOW + "%n", generatedLottoInfos.size());
@@ -41,6 +44,10 @@ public class OutputView {
                 .forEach(System.out::println);
 
         System.out.println();
+    }
+
+    public void printLottReturns(BigDecimal lottoReturn) {
+        System.out.printf(TOTAL_RETURN_FORMAT, lottoReturn);
     }
 
     private String makeUserLottoView(LottoInfo lottoInfo) {

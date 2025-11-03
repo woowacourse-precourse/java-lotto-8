@@ -1,11 +1,14 @@
 package lotto.domain.winning;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import lotto.domain.lotto.Lotto;
 import lotto.domain.rank.LottoRank;
+import lotto.domain.ticket.LottoTicket;
 import lotto.dto.LottoInfo;
 import lotto.dto.LottoResultInfo;
 
@@ -27,6 +30,22 @@ public class WinningLottoCalculator {
                 .filter(entry -> entry.getKey() != LottoRank.NONE)
                 .map(entry -> makeLottoResultInfo(entry.getKey(), entry.getValue()))
                 .toList();
+    }
+
+    public BigDecimal calculateReturns(List<LottoResultInfo> lottoResult, LottoTicket lottoTicket) {
+        BigDecimal totalCash = BigDecimal.valueOf(lottoTicket.cash);
+        long totalPrize = 0L;
+
+        for (LottoResultInfo result : lottoResult) {
+            totalPrize += result.totalPrize();
+        }
+
+        BigDecimal totalPrizeDecimal = BigDecimal.valueOf(totalPrize);
+
+        return totalPrizeDecimal
+                .divide(totalCash, DECIMAL_SCALE + 2, RoundingMode.HALF_UP)
+                .multiply(BigDecimal.valueOf(100))
+                .setScale(DECIMAL_SCALE, RoundingMode.HALF_UP);
     }
 
     private EnumMap<LottoRank, Integer> initRankMap() {

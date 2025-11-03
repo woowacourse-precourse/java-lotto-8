@@ -2,7 +2,7 @@ package lotto;
 
 import lotto.controller.LottoController;
 import lotto.domain.factory.LottoFactory;
-import lotto.domain.winning.WinningLottoService;
+import lotto.domain.winning.WinningLottoCalculator;
 import lotto.facade.LottoFacadeService;
 import lotto.system.UserSystem;
 import lotto.ui.InputView;
@@ -13,9 +13,9 @@ public class Application {
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
         LottoFactory lottoFactory = new LottoFactory();
-        WinningLottoService winningLottoService = new WinningLottoService();
+        WinningLottoCalculator winningLottoCalculator = new WinningLottoCalculator();
 
-        LottoFacadeService lottoFacadeService = new LottoFacadeService(winningLottoService, lottoFactory);
+        LottoFacadeService lottoFacadeService = new LottoFacadeService(winningLottoCalculator, lottoFactory);
         LottoController lottoController = new LottoController(lottoFacadeService);
         UserSystem userSystem = new UserSystem(inputView, outputView, lottoController);
 

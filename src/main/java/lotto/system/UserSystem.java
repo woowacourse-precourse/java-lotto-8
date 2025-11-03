@@ -1,9 +1,11 @@
 package lotto.system;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import lotto.controller.LottoController;
+import lotto.domain.ticket.LottoTicket;
 import lotto.domain.winning.WinningLotto;
 import lotto.dto.LottoInfo;
 import lotto.dto.LottoResultInfo;
@@ -24,7 +26,8 @@ public class UserSystem {
 
     public void startSystem() {
         int cash = inputCash();
-        List<LottoInfo> userLotto = lottoController.generateLotto(cash);
+        LottoTicket lottoTicket = new LottoTicket(cash);
+        List<LottoInfo> userLotto = lottoController.generateLotto(lottoTicket);
         outputView.printGeneratedLotto(userLotto);
 
         List<Integer> winningNumbers = inputWinningNum();
@@ -34,6 +37,8 @@ public class UserSystem {
         List<LottoResultInfo> lottoResult = lottoController.matchLottoRank(userLotto, winningLotto);
         outputView.printRankMatchResult(lottoResult);
 
+        BigDecimal lottReturns = lottoController.calculateReturns(lottoResult, lottoTicket);
+        outputView.printLottReturns(lottReturns);
     }
 
     private int inputCash() {

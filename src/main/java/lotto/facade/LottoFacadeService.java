@@ -1,5 +1,6 @@
 package lotto.facade;
 
+import java.math.BigDecimal;
 import java.util.EnumMap;
 import java.util.List;
 import lotto.domain.bounsball.BonusBall;
@@ -36,6 +37,10 @@ public class LottoFacadeService {
     public List<LottoResultInfo> figureLottoResult(List<LottoInfo> userLotto, WinningLotto winningLotto) {
         EnumMap<LottoRank, Integer> lottoRanks = winningLottoCalculator.matchLottoRank(userLotto, winningLotto);
         return winningLottoCalculator.organizeLottoResult(lottoRanks);
+    }
+
+    public BigDecimal calculateReturns(List<LottoResultInfo> lottoResult, LottoTicket lottoTicket) {
+        return winningLottoCalculator.calculateReturns(lottoResult, lottoTicket);
     }
 
 
