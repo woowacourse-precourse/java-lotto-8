@@ -36,6 +36,9 @@ public class LottoController {
 
         Map<LottoResult, Integer> results = calculateLottoResults(purchasedLottos, winningLotto);
         printWinningStatistics(results);
+
+        double totalReturnRate = calculateTotalReturnRate(results, purchaseAmount);
+        outputView.printTotalReturnRate(totalReturnRate);
     }
 
     private int readPurchaseAmount() {
@@ -136,4 +139,19 @@ public class LottoController {
         }
     }
 
+    private double calculateTotalReturnRate(Map<LottoResult,Integer> results, int purchaseAmount) {
+        long totalPrizeMoney = 0;
+        for (Map.Entry<LottoResult, Integer> entry : results.entrySet()) {
+            LottoResult result = entry.getKey();
+            int count = entry.getValue();
+            totalPrizeMoney += result.getPrizeMoney() * count;
+        }
+
+        if (purchaseAmount == 0) {
+            return 0.0;
+        }
+
+        double returnRate = (double) totalPrizeMoney / purchaseAmount * 100.0;
+        return Math.round(returnRate * 10.0) / 10.0;
+    }
 }
