@@ -48,9 +48,9 @@ public class Lotto {
         return numbers.contains(lottoNumber);
     }
 
-    public int countMatchNumber(Lotto winnerNumber) {
+    public int countMatchNumber(Lotto otherLotto) {
         return (int) numbers.stream()
-                .filter(winnerNumber.numbers::contains)
+                .filter(otherLotto.numbers::contains)
                 .count();
     }
 }
