@@ -11,7 +11,6 @@ public enum ErrorMessage {
     INVALID_BONUS_NUMBER_FORMAT("잘못된 보너스 번호 형식입니다."),
     BONUS_DUPLICATED("보너스 번호는 당첨번호와 중복될수 없습니다."),
     BONUS_RANGE("보너스 번호 범위는 1~45 사이여야합니다."),
-    LOTTO_SIZE("로또 번호는 6개여야 합니다."),
     LOTTO_NUMBER_DUPLICATED("로또 번호는 중복될 수 없습니다."),
     LOTTO_NUMBER_SIZE("로또 번호는 6개여야 합니다.");
 
