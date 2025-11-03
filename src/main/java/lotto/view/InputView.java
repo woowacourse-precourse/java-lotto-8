@@ -26,6 +26,15 @@ public final class InputView {
         return numbers;
     }
 
+    public int readBonusNumber(List<Integer> winningNumbers) {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        String line = Console.readLine();
+        if (line == null) throw new IllegalArgumentException(ErrorMessage.PREFIX + "입력이 비어 있습니다.");
+        int bonus = parseInt(line.trim());
+        validateBonus(bonus, winningNumbers);
+        return bonus;
+    }
+
     private int parseInt(String s) {
         try {
             return Integer.parseInt(s);
@@ -62,6 +71,15 @@ public final class InputView {
         Set<Integer> unique = new TreeSet<>(numbers);
         if (unique.size() != 6) {
             throw new IllegalArgumentException(ErrorMessage.PREFIX + "당첨 번호는 중복될 수 없습니다.");
+        }
+    }
+
+    private void validateBonus(int bonus, List<Integer> winningNumbers) {
+        if (bonus < 1 || bonus > 45) {
+            throw new IllegalArgumentException(ErrorMessage.PREFIX + "보너스 번호는 1부터 45 사이여야 합니다.");
+        }
+        if (winningNumbers.contains(bonus)) {
+            throw new IllegalArgumentException(ErrorMessage.PREFIX + "보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 }
