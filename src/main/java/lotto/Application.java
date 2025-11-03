@@ -14,7 +14,14 @@ public class Application {
     List<List<Integer>> lottoList = new ArrayList<>();
 
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        Application run = new Application();
+
+        run.inputMoney();
+        run.randomLotto();
+        run.answerNumbers();
+        run.bonusNumber();
+        run.correctCount();
+        run.calculateMoney();
     }
 
     public int inputMoney() {
@@ -100,7 +107,7 @@ public class Application {
         return count;
     }
 
-    public void calculateMoney {
+    public void calculateMoney() {
         int[] matchCount = countResults(lotto.getNumbers(), bonusNum);
 
         int totalPrize = matchCount[0] * 5000
