@@ -1,7 +1,6 @@
 # java-lotto-precourse
 
 ## 기능 정의서
-
 | 기능 ID | 주요 기능 | 기능 정의 |
 |---|------------|------------|
 | 1-1 | 구입 금액 입력 | 사용자의 로또 구입 금액을 입력받는다. |
@@ -46,3 +45,35 @@
 | 당첨 번호 | 중복된 숫자 입력 시           | `[ERROR] 당첨 번호는 중복되지 않아야 합니다.`              |
 | 보너스 번호 | 1–45 범위 초과 시          | `[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.`      |
 | 보너스 번호 | 당첨 번호와 중복될 경우         | `[ERROR] 보너스 번호는 당첨 번호와 중복되지 않아야 합니다.` |
+
+
+## 📂 폴더 구조
+```
+src
+└── main
+    └── java
+        └── lotto
+            ├── domain
+            │   ├── Lotto              // 로또 한 장(6개 번호)의 유효성 및 비교 로직
+            │   ├── LottoGenerator     // 랜덤 로또 번호 생성기
+            │   ├── PurchaseAmount     // 구입 금액 검증 및 로또 개수 계산
+            │   ├── Rank               // 일치 개수별 당첨 등수 정의(Enum)
+            │   └── WinningNumbers     // 당첨 번호 + 보너스 번호 관리
+            │
+            ├── util
+            │   └── Parser             // 입력 문자열을 파싱하고 숫자 혹은 숫자 리스트로 변환
+            │
+            ├── view
+            │   ├── InputView          // 사용자 입력 처리
+            │   └── OutputView         // 결과 출력 처리
+            │
+            └── Application            // 전체 프로그램 실행 흐름 제어 (main)
+└── test
+    └── java
+        └── lotto
+            ├── LottoTest              // Lotto 도메인 테스트
+            ├── ParserTest             // Parser 유틸 테스트
+            ├── PurchaseAmountTest     // 구입 금액 검증 테스트
+            ├── WinningNumbersTest     // 당첨 번호 관련 테스트
+            └── ApplicationTest        // 통합 실행 테스트
+```
