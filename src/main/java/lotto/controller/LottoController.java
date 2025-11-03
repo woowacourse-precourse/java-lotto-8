@@ -8,7 +8,6 @@ import lotto.input.Input;
 import lotto.input.WinningNumbersStrategy;
 import lotto.domain.LottoResultCalculator;
 import lotto.output.Output;
-import lotto.common.Prompt;
 import lotto.common.LottoRank;
 import lotto.domain.Lotto;
 import lotto.domain.LottoPublisher;
