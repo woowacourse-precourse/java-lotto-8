@@ -1,7 +1,6 @@
 package lotto.io;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
-import lotto.domain.Lotto;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -43,8 +42,8 @@ class InputReaderTest extends NsTest {
     void readWinningNumbers_정상_케이스() {
         assertSimpleTest(() -> {
             run("1,2,3,4,5,6");
-            Lotto lotto = reader.readWinningNumbers();
-            assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
+            List<Integer> winningNumbers = reader.readWinningNumbers();
+            assertThat(winningNumbers).containsExactly(1, 2, 3, 4, 5, 6);
         });
     }
 
@@ -76,8 +75,8 @@ class InputReaderTest extends NsTest {
     void readBonusNumber_정상_케이스() {
         assertSimpleTest(() -> {
             run("7");
-            Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-            int bonusNumber = reader.readBonusNumber(winningLotto);
+            List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+            int bonusNumber = reader.readBonusNumber(winningNumbers);
             assertThat(bonusNumber).isEqualTo(7);
         });
     }
@@ -86,24 +85,24 @@ class InputReaderTest extends NsTest {
     void readBonusNumber_에러_케이스() {
         assertSimpleTest(() -> {
             run("46");
-            Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-            assertThatThrownBy(() -> reader.readBonusNumber(winningLotto))
+            List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+            assertThatThrownBy(() -> reader.readBonusNumber(winningNumbers))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining("[ERROR]");
         });
 
         assertSimpleTest(() -> {
             run("abc");
-            Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-            assertThatThrownBy(() -> reader.readBonusNumber(winningLotto))
+            List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+            assertThatThrownBy(() -> reader.readBonusNumber(winningNumbers))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining("[ERROR]");
         });
 
         assertSimpleTest(() -> {
             run("6");
-            Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-            assertThatThrownBy(() -> reader.readBonusNumber(winningLotto))
+            List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+            assertThatThrownBy(() -> reader.readBonusNumber(winningNumbers))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining("[ERROR]");
         });
