@@ -33,7 +33,7 @@ public class Application {
             }
         }
 
-        System.out.println("\n"+buyNum+"개를 구매했습니다");
+        System.out.println("\n"+buyNum+"개를 구매했습니다.");
 
         MyLotto myLotto = new MyLotto(cash);
 
@@ -43,13 +43,42 @@ public class Application {
             myLotto.addLotto(lotto);
         }
 
+
         System.out.println("\n당첨 번호를 입력해 주세요");
-        String corrStr = Console.readLine();
-        String[] arr = corrStr.split(",");
-        List<Integer> corr = new ArrayList<>();
-        for(String s : arr){
-            corr.add(Integer.parseInt(s.trim()));
+        List<Integer> corr;
+        while(true){
+            String corrStr = Console.readLine();
+            try{
+                String[] arr = corrStr.split(",");
+
+                if(arr.length != 6){
+                    throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개 입니다.");
+                }
+
+                List<Integer> temp = new ArrayList<>();
+
+                for(String s : arr){
+                    int num;
+                    try{
+                        num = Integer.parseInt(s.trim());
+                    }catch(NumberFormatException e){
+                        throw new IllegalArgumentException("[ERROR} 숫자만 입력하세요");
+                    }
+
+                    if(temp.contains(num)){
+                        throw new IllegalArgumentException("[ERROR] 숫자는 중복될 수 없습니다.");
+                    }
+
+                    temp.add(num);
+                }
+                corr = temp;
+                break;
+            }catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
         }
+
+
 
         System.out.println("\n보너스 번호를 입력해 주세요.");
         int bonus = Integer.parseInt(Console.readLine());
