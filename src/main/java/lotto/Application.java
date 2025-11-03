@@ -2,8 +2,8 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 public class Application {
 
@@ -11,7 +11,18 @@ public class Application {
         int purchaseAmount = readPurchaseAmount();
         List<Integer> userInputLottoNumbers = readLottoNumber();
         int bonusNumber = readBonusNumber(userInputLottoNumbers);
-        System.out.println(userInputLottoNumbers);
+        Lotto userLotto = new Lotto(userInputLottoNumbers);
+        List<Lotto> lottos = generateLottos(purchaseAmount);
+        System.out.println(purchaseAmount + "개를 구매했습니다.");
+    }
+
+
+    private static List<Lotto> generateLottos(int amount) {
+        List<Lotto> lottos = new ArrayList<>();
+        for (int i = 0; i < amount; i++) {
+            lottos.add(new Lotto());
+        }
+        return lottos;
     }
 
     private static int readPurchaseAmount() {
