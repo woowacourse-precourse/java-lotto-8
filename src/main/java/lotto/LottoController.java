@@ -15,7 +15,7 @@ public class LottoController {
     }
 
     public int moneyToLottoAmount(int money) {
-        if (isInThousands(money)) {
+        if (!isInThousands(money)) {
             throw new IllegalArgumentException();
         }
         return money / 1000;
