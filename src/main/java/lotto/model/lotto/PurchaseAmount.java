@@ -1,4 +1,4 @@
-package lotto.model;
+package lotto.model.lotto;
 
 public class PurchaseAmount {
     private static final int LOTTO_PRICE = 1000;

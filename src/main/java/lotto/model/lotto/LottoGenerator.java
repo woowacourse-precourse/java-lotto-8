@@ -1,10 +1,10 @@
-package lotto.model;
+package lotto.model.lotto;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.*;
 
-import static lotto.model.LottoConstant.*;
+import static lotto.model.lotto.LottoConstant.*;
 
 public class LottoGenerator {
 
