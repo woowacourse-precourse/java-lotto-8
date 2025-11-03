@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Application {
+    Lotto lotto;
     int lottoCount;
     int bonusNum;
     int money;
@@ -51,7 +52,7 @@ public class Application {
             correctNumsList.add(Integer.parseInt(token));
         }
 
-        Lotto lotto = new Lotto(correctNumsList);
+        this.lotto = new Lotto(correctNumsList);
     }
 
     public void bonusNumber() {
@@ -64,7 +65,7 @@ public class Application {
         System.out.println("당첨 통계");
         System.out.println("---");
 
-        List<Integer> correctNums = correctNumsList.subList(0, 6);
+        List<Integer> correctNums = lotto.getNumbers();
 
         int[] result = countResults(correctNums, bonusNum);
 
@@ -78,9 +79,9 @@ public class Application {
     public int[] countResults(List<Integer> correctNums, int bonusNum) {
         int three = 0, four = 0, five = 0, fiveBonus = 0, six = 0;
 
-        for (List<Integer> lotto : lottoList) {
-            int matchCount = countMatches(lotto, correctNums);
-            boolean bonusMatch = lotto.contains(bonusNum);
+        for (List<Integer> lottoNumber : lottoList) {
+            int matchCount = countMatches(lottoNumber, correctNums);
+            boolean bonusMatch = lottoNumber.contains(bonusNum);
 
             if (matchCount == 3) three++;
             if (matchCount == 4) four++;
