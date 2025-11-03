@@ -16,6 +16,16 @@ public final class LottoGameService {
                                        final List<Integer> winning,
                                        final int bonus,
                                        final NumberGenerator generator) {
-        throw new UnsupportedOperationException("not implemented yet");
+        List<Lotto> tickets = LottoIssuer.issueTickets(amount, generator);
+        Map<Rank, Integer> counts = ResultAggregator.aggregate(tickets, winning, bonus);
+        long totalPrize = ProfitCalculator.totalPrize(counts);
+        double yield = YieldCalculator.yieldRate(totalPrize, amount);
+
+        return new LottoGameResult(
+                List.copyOf(tickets),
+                counts,
+                totalPrize,
+                yield
+        );
     }
 }
