@@ -10,7 +10,6 @@ public class Validator {
     // 구입 금액 검증
     public static void validatePurchaseAmount(String input) {
         int amount;
-
         try {
             amount = Integer.parseInt(input);
         } catch (NumberFormatException e) {
@@ -43,7 +42,7 @@ public class Validator {
         }
     }
 
-    // 보너스 번호 검증
+    // 보너스 번호 검증 (문자열 입력)
     public static void validateBonusNumber(String bonusInput, String winningInput) {
         validateLottoNumber(bonusInput);
 
@@ -54,23 +53,7 @@ public class Validator {
         }
 
         int bonus = Integer.parseInt(bonusInput.trim());
-        if (winningSet.contains(bonus)) {
-            throw new IllegalArgumentException(ERROR_PREFIX + "보너스 번호는 당첨 번호와 중복될 수 없습니다.");
-        }
-    }
-
-    // 단일 로또 번호 검증
-    public static void validateLottoNumber(String number) {
-        int num;
-        try {
-            num = Integer.parseInt(number);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 숫자여야 합니다.");
-        }
-
-        if (num < 1 || num > 45) {
-            throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 1부터 45 사이여야 합니다.");
-        }
+        validateBonusNotDuplicate(bonus, winningSet);
     }
 
     // Lotto 객체용 리스트 검증
@@ -81,12 +64,41 @@ public class Validator {
 
         Set<Integer> uniqueNumbers = new HashSet<>();
         for (int num : numbers) {
-            if (num < 1 || num > 45) {
-                throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 1부터 45 사이여야 합니다.");
-            }
+            validateNumberRange(num);
             if (!uniqueNumbers.add(num)) {
                 throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 중복될 수 없습니다.");
             }
+        }
+    }
+
+    // 보너스 번호 검증 (도메인 객체 생성 시 사용)
+    public static void validateBonusNumber(int bonus, List<Integer> winningNumbers) {
+        validateNumberRange(bonus);
+        validateBonusNotDuplicate(bonus, new HashSet<>(winningNumbers));
+    }
+
+    // 단일 로또 번호 검증
+    public static void validateLottoNumber(String number) {
+        int num;
+        try {
+            num = Integer.parseInt(number);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 숫자여야 합니다.");
+        }
+        validateNumberRange(num);
+    }
+
+    // 공통: 1~45 범위 검증
+    private static void validateNumberRange(int num) {
+        if (num < 1 || num > 45) {
+            throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 1부터 45 사이여야 합니다.");
+        }
+    }
+
+    // 공통: 보너스 번호 중복 검증
+    private static void validateBonusNotDuplicate(int bonus, Set<Integer> winningNumbers) {
+        if (winningNumbers.contains(bonus)) {
+            throw new IllegalArgumentException(ERROR_PREFIX + "보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 }
