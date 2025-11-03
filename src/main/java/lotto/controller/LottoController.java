@@ -26,10 +26,7 @@ public class LottoController {
 
         outputView.printPurchasedLottos(lottosDto);
 
-        List<Integer> winningNumbers = requestWinningNumbers();
-        int bonusNumber = requestBonusNumber();
-
-        StatisticsDto statisticsDto = lottoService.calculateStatistics(winningNumbers, bonusNumber);
+        StatisticsDto statisticsDto = requestWinningLottoAndCalculateStatistics();
 
         outputView.printStatistics(statisticsDto);
     }
@@ -48,6 +45,22 @@ public class LottoController {
                 outputView.printErrorMessage(e.getMessage());
             }
         }
+    }
+
+    private StatisticsDto requestWinningLottoAndCalculateStatistics() {
+        while (true) {
+            try {
+                List<Integer> winningNumbers = requestWinningNumbers();
+                int bonusNumber = requestBonusNumber();
+
+                StatisticsDto statisticsDto = lottoService.calculateStatistics(winningNumbers, bonusNumber);
+
+                return statisticsDto;
+            } catch (IllegalArgumentException e) {
+                outputView.printErrorMessage(e.getMessage());
+            }
+        }
+
     }
 
     private List<Integer> requestWinningNumbers() {

@@ -9,7 +9,7 @@ public class Parser {
 
     public long parsePuchaseAmount(String rawUserInput) {
         try {
-            return Long.parseLong(rawUserInput);
+            return Long.parseLong(rawUserInput.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 구입금액은 숫자만 입력 가능합니다");
         }
@@ -25,7 +25,7 @@ public class Parser {
 
     public int parseBonusNumber(String rawUserInput) {
         try {
-            return Integer.parseInt(rawUserInput);
+            return Integer.parseInt(rawUserInput.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자만 입력 가능합니다");
         }
@@ -33,6 +33,7 @@ public class Parser {
 
     private List<Integer> parseNumbers(String rawUserInput) {
         return Arrays.stream(rawUserInput.split(DELIMITER))
+                .map(String::trim)
                 .map(Integer::parseInt)
                 .toList();
     }
