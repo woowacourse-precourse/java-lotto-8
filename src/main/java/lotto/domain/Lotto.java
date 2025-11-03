@@ -52,4 +52,18 @@ public class Lotto {
     public List<Integer> getNumbers() {
         return Collections.unmodifiableList(numbers);
     }
+
+    public int countMatchingNumbers(Lotto winningLotto) {
+        int matchCount = 0;
+        for (Integer number : numbers) {
+            if (winningLotto.numbers.contains(number)) {
+                matchCount++;
+            }
+        }
+        return matchCount;
+    }
+
+    public boolean containsNumber(int number) {
+        return numbers.contains(number);
+    }
 }

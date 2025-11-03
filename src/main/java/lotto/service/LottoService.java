@@ -6,7 +6,9 @@ import java.util.Arrays;
 import java.util.List;
 import lotto.domain.Bonus;
 import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
 import lotto.domain.LottoTickets;
+import lotto.domain.Rank;
 import lotto.domain.WinningLotto;
 
 public class LottoService {
@@ -26,6 +28,19 @@ public class LottoService {
         Lotto winningLotto = createLotto(winningNumbersInput);
         Bonus bonusNumber = createBonus(bonusNumberInput);
         return new WinningLotto(winningLotto, bonusNumber);
+    }
+
+    public LottoResult calculateLottoResult(LottoTickets lottoTickets, WinningLotto winningLotto) {
+        double interestRate = 0.0;
+        List<Rank> ranks = new ArrayList<>();
+        for (Lotto lotto : lottoTickets.getLottoTickets()) {
+            int matchCount = lotto.countMatchingNumbers(winningLotto.getWinningLotto());
+            boolean hasBonus = lotto.containsNumber(winningLotto.getBonusNumber().getNumber());
+            Rank rank = Rank.getRankByMatchCount(matchCount, hasBonus);
+            ranks.add(rank);
+            interestRate += rank.getPrize() / (double) LOTTO_PRICE;
+        }
+        return new LottoResult(interestRate, ranks);
     }
 
     private Lotto createLotto(String input) {

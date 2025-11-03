@@ -15,4 +15,27 @@ public enum Rank {
         this.matchCount = matchCount;
         this.prize = prize;
     }
+
+    public int getPrize() {
+        return prize;
+    }
+
+    public static Rank getRankByMatchCount(int matchCount, boolean hasBonus) {
+        if (matchCount == 6) {
+            return FIRST;
+        }
+        if (matchCount == 5 && hasBonus) {
+            return SECOND;
+        }
+        if (matchCount == 5) {
+            return THIRD;
+        }
+        if (matchCount == 4) {
+            return FOURTH;
+        }
+        if (matchCount == 3) {
+            return FIFTH;
+        }
+        return MISS;
+    }
 }
