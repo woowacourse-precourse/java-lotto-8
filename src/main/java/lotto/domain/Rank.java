@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import java.util.List;
+
 public enum Rank {
     FIRST(6, 2_000_000_000L, false),
     SECOND(5, 30_000_000L, true),
@@ -9,6 +11,9 @@ public enum Rank {
     MISS(0, 0L, false);
 
     private static final int MATCH_FIVE = 5;
+    private static final List<Rank> DISPLAY_RANKS = List.of(
+            FIFTH, FOURTH, THIRD, SECOND, FIRST
+    );
     private final int matchCount;
     private final long prizeMoney;
     private final boolean matchBonus;
@@ -35,6 +40,14 @@ public enum Rank {
         }
 
         return MISS;
+    }
+
+    public static List<Rank> getDisplayRanks() {
+        return DISPLAY_RANKS;
+    }
+
+    public int getMatchCount() {
+        return matchCount;
     }
 
     public long getPrizeMoney() {

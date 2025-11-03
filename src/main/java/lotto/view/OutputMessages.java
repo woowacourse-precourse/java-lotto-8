@@ -6,6 +6,8 @@ public enum OutputMessages {
     WINNING_HEADER("당첨 번호를 입력해 주세요."),
     BONUS_HEADER("보너스 번호를 입력해 주세요."),
     STATISTICS_HEADER("당첨 통계\n---"),
+    RANK_RESULT("%d개 일치 (%,d원) - %d개"),
+    SECOND_RESULT("%d개 일치, 보너스 볼 일치 (%,d원) - %d개"),
     PROFIT_RATE("총 수익률은 %.1f%입니다");
 
 
