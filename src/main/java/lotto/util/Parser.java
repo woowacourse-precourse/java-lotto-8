@@ -1,12 +1,12 @@
-package lotto;
+package lotto.util;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-class Parser {
+public class Parser {
 
-    static int parseAmount(String input) {
+    public static int parseAmount(String input) {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
@@ -14,7 +14,7 @@ class Parser {
         }
     }
 
-    static List<Integer> parseNumbers(String input) {
+    public static List<Integer> parseNumbers(String input) {
         try {
             return Arrays.stream(input.split(","))
                          .map(Integer::parseInt)
@@ -24,7 +24,7 @@ class Parser {
         }
     }
 
-    static int parseNumber(String input) {
+    public static int parseNumber(String input) {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {

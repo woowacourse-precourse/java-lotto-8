@@ -1,4 +1,4 @@
-package lotto;
+package lotto.model;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ public class LottoValidator {
         }
     }
 
-    static void validateBonusNumber(List<Integer> numbers, int bonusNumber) {
+    public static void validateBonusNumber(List<Integer> numbers, int bonusNumber) {
         if (!LottoConfig.DEFAULT.isValidNumber(bonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 숫자의 범위는 1~45 입니다.");
         }
