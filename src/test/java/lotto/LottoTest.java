@@ -5,9 +5,20 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
+    @Test
+    void 로또번호_1_45_범위외_예외발생(){
+        assertThatThrownBy(() -> new Lotto(List.of(9, 2, 3, 4, 5, 46)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+    @Test
+    void 로또번호_정렬되어_생성(){
+        Lotto lotto = Lotto.makeLotto(List.of(42,31,23,21,11,1));
+        assertThat(lotto.getNumbers()).isEqualTo(List.of(1,11,21,23,31,42));
+    }
     @Test
     void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6, 7)))
@@ -21,5 +32,5 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+   
 }
