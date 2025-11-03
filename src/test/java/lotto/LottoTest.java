@@ -44,4 +44,20 @@ class LottoTest {
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
     }
+
+    @DisplayName("당첨 번호와 일치하는 개수를 반환한다.")
+    @Test
+    void 당첨_번호와_일치하는_개수를_반환한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 7, 8, 9));
+        assertThat(lotto.countMatch(winningLotto)).isEqualTo(3);
+    }
+
+    @DisplayName("로또가 특정 번호를 포함하는지 확인한다.")
+    @Test
+    void 로또가_특정_번호를_포함하는지_확인한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(lotto.contains(1)).isTrue();
+        assertThat(lotto.contains(7)).isFalse();
+    }
 }

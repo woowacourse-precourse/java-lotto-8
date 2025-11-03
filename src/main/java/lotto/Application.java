@@ -5,7 +5,9 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class Application {
@@ -23,6 +25,9 @@ public class Application {
         Lotto winningLotto = readWinningNumbers();
         System.out.println();
         int bonusNumber = readBonusNumber(winningLotto);
+        System.out.println();
+        Map<Rank, Integer> result = calculateResult(lottos, winningLotto, bonusNumber);
+        printResult(result, purchaseAmount);
     }
 
     private static int readPurchaseAmount() {
@@ -158,5 +163,74 @@ public class Application {
         if (winningLotto.getNumbers().contains(bonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
+    }
+
+    private static Map<Rank, Integer> calculateResult(List<Lotto> lottos, Lotto winningLotto, int bonusNumber) {
+        Map<Rank, Integer> result = initializeResult();
+        for (Lotto lotto : lottos) {
+            Rank rank = calculateRank(lotto, winningLotto, bonusNumber);
+            updateResult(result, rank);
+        }
+        return result;
+    }
+
+    private static Map<Rank, Integer> initializeResult() {
+        Map<Rank, Integer> result = new EnumMap<>(Rank.class);
+        for (Rank rank : Rank.values()) {
+            result.put(rank, 0);
+        }
+        return result;
+    }
+
+    private static Rank calculateRank(Lotto lotto, Lotto winningLotto, int bonusNumber) {
+        int matchCount = lotto.countMatch(winningLotto);
+        boolean bonusMatch = lotto.contains(bonusNumber);
+        return Rank.valueOf(matchCount, bonusMatch);
+    }
+
+    private static void updateResult(Map<Rank, Integer> result, Rank rank) {
+        result.put(rank, result.get(rank) + 1);
+    }
+
+    private static void printResult(Map<Rank, Integer> result, int purchaseAmount) {
+        System.out.println("당첨 통계");
+        System.out.println("---");
+        printRankStatistics(result);
+        printProfitRate(result, purchaseAmount);
+    }
+
+    private static void printRankStatistics(Map<Rank, Integer> result) {
+        for (Rank rank : Rank.values()) {
+            if (rank.isWinning()) {
+                printRankResult(rank, result.get(rank));
+            }
+        }
+    }
+
+    private static void printRankResult(Rank rank, int count) {
+        System.out.println(rank.getDescription() + " (" 
+                + formatPrize(rank.getPrize()) + "원) - " + count + "개");
+    }
+
+    private static String formatPrize(int prize) {
+        return String.format("%,d", prize);
+    }
+
+    private static void printProfitRate(Map<Rank, Integer> result, int purchaseAmount) {
+        double profitRate = calculateProfitRate(result, purchaseAmount);
+        System.out.println("총 수익률은 " + String.format("%.1f", profitRate) + "%입니다.");
+    }
+
+    private static double calculateProfitRate(Map<Rank, Integer> result, int purchaseAmount) {
+        long totalPrize = calculateTotalPrize(result);
+        return (double) totalPrize / purchaseAmount * 100;
+    }
+
+    private static long calculateTotalPrize(Map<Rank, Integer> result) {
+        long total = 0;
+        for (Rank rank : Rank.values()) {
+            total += (long) rank.getPrize() * result.get(rank);
+        }
+        return total;
     }
 }
