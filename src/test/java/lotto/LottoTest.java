@@ -1,11 +1,14 @@
 package lotto;
 
+import lotto.model.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 class LottoTest {
     @Test
@@ -21,5 +24,18 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    void Lotto는_List_Integer_객체를_생성자로_받는다(){
+        //given
+        List<Integer> list = new ArrayList(List.of(1, 2, 3, 4, 5, 6));
+
+        //when
+        Lotto lotto = new Lotto(list);
+
+        //then
+        boolean allIntegers = lotto.getNumbers().stream()
+                .allMatch(num -> num instanceof Integer);
+
+        assertThat(allIntegers).isTrue();
+    }
 }
