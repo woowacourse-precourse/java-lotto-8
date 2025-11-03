@@ -1,6 +1,10 @@
-package lotto.domain;
+package lotto.domain.GamePack;
 
-import lotto.dto.Lottos;
+import lotto.domain.LottoPredictor;
+import lotto.domain.LottoSeller;
+import lotto.domain.Lottos;
+import lotto.domain.Result;
+import lotto.factory.Factory;
 import lotto.view.Viewer;
 
 public class LottoGame implements GamePack {
@@ -18,18 +22,19 @@ public class LottoGame implements GamePack {
     @Override
     public void start() {
         Lottos lottos = purchaseLottos();
+        viewer.printLottos(lottos);
         predictResults(lottos);
     }
 
     private Lottos purchaseLottos() {
-        // 로또 구매 로직 구현
         int money = viewer.readPurchaseAmount();
         return lottoSeller.sellLottos(money);
-
     }
 
     private void predictResults(Lottos lottos) {
         // 로또 결과 예측 로직 구현
+        Result result = lottoPredictor.predict(lottos, Factory.customStrategy());
+        viewer.printResult(result);
     }
 
 }
