@@ -50,7 +50,7 @@ public class Application {
         while(true){
             try {
                 String input = IoHandler.readBonusWinningNumber();
-                bonusNumber = LottoValidator.validateBonusNumber(input);
+                bonusNumber = LottoValidator.validateBonusNumber(input, winningNumbers);
                 break;
             } catch (IllegalArgumentException e) {
                 handleInputError(e);

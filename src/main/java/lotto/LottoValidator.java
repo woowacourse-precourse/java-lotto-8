@@ -50,11 +50,14 @@ public class LottoValidator {
         return numbers;
     }
 
-    public static int validateBonusNumber(String input){
+    public static int validateBonusNumber(String input, List<Integer> winningNumbers){
         try {
             int number = Integer.parseInt(input);
             if (number < 1 || number > 45) {
                 throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다. 다시 시도해주세요.");
+            }
+            if (winningNumbers.contains(number)) {
+                throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다. 다시 시도해주세요.");
             }
             return number;
         } catch (NumberFormatException e) {
