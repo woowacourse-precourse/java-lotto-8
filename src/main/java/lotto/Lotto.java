@@ -34,4 +34,8 @@ public class Lotto {
         return List.copyOf(numbers);
     }
 
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
 }

@@ -16,7 +16,7 @@ public class LottoController {
         List<Lotto> purchasedLottos = makeLottos(ticketCount);
         view.printPurchasedLottos(ticketCount, purchasedLottos);
         Lotto WinningLotto = calculateWinningLotto();
-        int BonusNumber = PromptAndVerifyBonusNumber();
+        int BonusNumber = PromptAndVerifyBonusNumber(WinningLotto);
 
     }
 
@@ -53,8 +53,20 @@ public class LottoController {
         }
     }
 
-    private int PromptAndVerifyBonusNumber() {
-        String input = view.promptBonusNumber();
-        return winningNumberParser.parseBonusNumber(input);
+    private int PromptAndVerifyBonusNumber(Lotto winningLotto) {
+        while (true) {
+            try {
+                String input = view.promptBonusNumber();
+                int bonusNumber = winningNumberParser.parseBonusNumber(input);
+
+                if (winningLotto.contains(bonusNumber)) {
+                    System.out.println("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+                    continue;
+                }
+                return bonusNumber;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 }

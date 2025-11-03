@@ -42,7 +42,7 @@ public class WinningNumberParser {
 
     private void validateBonusNumber(int bonusNumber) {
         if (bonusNumber < 1 || bonusNumber > 45) {
-            throw new IllegalArgumentException("[ERROR] [ERROR] 보서스 숫자는 1~45 사이의 양수여야합니다");
+            throw new IllegalArgumentException("[ERROR] 보서스 숫자는 1~45 사이의 양수여야합니다");
         }
     }
 }
