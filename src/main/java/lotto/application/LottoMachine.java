@@ -1,15 +1,22 @@
 package lotto.application;
 
-import lotto.domain.Lotto;
+import lotto.Lotto;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static lotto.support.Constants.PRICE_PER_TICKET;
+import static lotto.support.Messages.ERR_AMOUNT_POSITIVE;
+import static lotto.support.Messages.ERR_AMOUNT_UNIT;
+
 public final class LottoMachine {
 
-    private static final int PRICE_PER_TICKET = 1_000;
-
     private LottoMachine() { }
+
+    public static void validatePurchaseAmount(int purchaseAmount) {
+        if (purchaseAmount <= 0) throw new IllegalArgumentException(ERR_AMOUNT_POSITIVE);
+        if (purchaseAmount % PRICE_PER_TICKET != 0) throw new IllegalArgumentException(ERR_AMOUNT_UNIT);
+    }
 
     public static List<Lotto> generate(int purchaseAmount) {
         return generate(purchaseAmount, new RandomNumberGenerator());
@@ -24,14 +31,5 @@ public final class LottoMachine {
             result.add(new Lotto(generator.generate()));
         }
         return result;
-    }
-
-    private static void validatePurchaseAmount(int purchaseAmount) {
-        if (purchaseAmount <= 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 이상의 양수여야 한다.");
-        }
-        if (purchaseAmount % PRICE_PER_TICKET != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 한다.");
-        }
     }
 }
