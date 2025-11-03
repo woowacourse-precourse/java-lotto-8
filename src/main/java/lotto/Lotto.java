@@ -44,4 +44,8 @@ public class Lotto {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }
     }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
 }
