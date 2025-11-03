@@ -79,9 +79,9 @@ public class Application {
     public int[] countResults(List<Integer> correctNums, int bonusNum) {
         int three = 0, four = 0, five = 0, fiveBonus = 0, six = 0;
 
-        for (List<Integer> lottoNumber : lottoList) {
-            int matchCount = countMatches(lottoNumber, correctNums);
-            boolean bonusMatch = lottoNumber.contains(bonusNum);
+        for (List<Integer> lotto : lottoList) {
+            int matchCount = countMatches(lotto, correctNums);
+            boolean bonusMatch = lotto.contains(bonusNum);
 
             if (matchCount == 3) three++;
             if (matchCount == 4) four++;
@@ -98,5 +98,20 @@ public class Application {
             if (correctNums.contains(num)) count++;
         }
         return count;
+    }
+
+    public void calculateMoney {
+        int[] matchCount = countResults(lotto.getNumbers(), bonusNum);
+
+        int totalPrize = matchCount[0] * 5000
+                        + matchCount[1] * 50000
+                        + matchCount[2] * 1500000
+                        + matchCount[3] * 30000000
+                        + matchCount[4] * 2000000000;
+
+        int usedMoney = lottoCount * 1000;
+        double rate = (double) totalPrize / usedMoney * 100;
+
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", rate);
     }
 }
