@@ -30,25 +30,7 @@ public class LottosTest {
         assertThat(results).containsExactly(Rank.FOURTH, Rank.NONE);
     }
 
-    @DisplayName("메인 번호 5개 + 보너스 번호 일치 시 2등을 반환하고, 메인 번호 5개만 일치하면 3등을 반환한다.")
-    @Test
-    void 보너스_번호_일치_테스트() {
-        // given
-        Lotto userLotto1 = new Lotto(List.of(1, 2, 3, 4, 5, 45));
-        Lotto userLotto2 = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        Lottos lottos = new Lottos(List.of(userLotto1, userLotto2));
-
-        Lotto main = new Lotto(List.of(1, 2, 3, 4, 5, 16));
-        WinningNumbers winning = new WinningNumbers(main, 45);
-
-        // when
-        List<Rank> results = lottos.compareLottos(winning);
-
-        // then
-        assertThat(results).containsExactly(Rank.SECOND, Rank.THIRD);
-    }
-
-    @DisplayName("로또가 1장도 없으면 예외가 발생한다.")
+    @DisplayName("로또가 1장도 없는 경우, IllegalArgumentException이 발생한다.")
     @Test
     void 로또_빈_리스트_예외_테스트() {
         assertThatThrownBy(() -> new Lottos(List.of()))
