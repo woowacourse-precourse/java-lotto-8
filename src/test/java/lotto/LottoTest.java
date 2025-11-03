@@ -7,6 +7,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 
 class LottoTest {
     @Test
@@ -33,6 +34,22 @@ class LottoTest {
     @Test
     void 정상생성() {
         assertThatNoException().isThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 45)));
+    }
+
+    @DisplayName("Lotto.issue()가 유효한 6개의 로또 번호를 생성한다")
+    @Test
+    void issue_정상_생성() {
+        Lotto lotto = Lotto.issue();
+        List<Integer> numbers = lotto.getNumbers();
+
+        // 번호가 6개인지 확인
+        assertThat(numbers).hasSize(6);
+
+        // 모든 숫자가 1~45 범위 내에 있는지 확인
+        assertThat(numbers).allMatch(num -> num >= 1 && num <= 45);
+
+        // 중복이 없는지 확인
+        assertThat(numbers).doesNotHaveDuplicates();
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
