@@ -9,18 +9,18 @@ import lotto.model.LottoRank;
 import lotto.util.NumberUtil;
 
 public class OutputView {
-    private final String purchasedLottoMessage = "개를 구매했습니다.";
-    private final String winningResultMessage = "당첨 통계\n---";
-    private final String rateOfReturnMessage = "총 수익률은 %s%%입니다.";
+    private static final String PURCHASED_LOTTO_MESSAGE = "개를 구매했습니다.";
+    private static final String WINNING_RESULT_MESSAGE = "당첨 통계\n---";
+    private static final String RATE_OF_RETURN_MESSAGE = "총 수익률은 %s%%입니다.";
 
     public void purchasedLottos(List<Lotto> lottos) {
-        System.out.println(lottos.size() + purchasedLottoMessage);
+        System.out.println(lottos.size() + PURCHASED_LOTTO_MESSAGE);
 
         lottos.forEach((lotto -> System.out.println(lotto.getNumbers())));
     }
 
     public void showWinningResult(Map<LottoRank, Integer> lottoResult) {
-        System.out.println(winningResultMessage);
+        System.out.println(WINNING_RESULT_MESSAGE);
 
         LottoRank[] ranks = LottoRank.values();
         List<LottoRank> lottoRankList = Arrays.stream(ranks).toList();
@@ -33,7 +33,7 @@ public class OutputView {
 
     public void showReturnOfRate(BigDecimal rate) {
         BigDecimal roundedRate = NumberUtil.roundToOneDecimal(rate);
-        System.out.printf(rateOfReturnMessage, roundedRate.toPlainString());
+        System.out.printf(RATE_OF_RETURN_MESSAGE, roundedRate.toPlainString());
     }
 
     private void getWinningMessage(int count, LottoRank rank) {
