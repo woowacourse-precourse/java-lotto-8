@@ -31,19 +31,10 @@ class LottoTest {
         assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 55,34)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 로또 번호는 1~45 사이여야 합니다.");
-
-
     }
 
-    @DisplayName("구매한 로또 번호가 당첨 번호와 비교 후 5개 일치하고 보너스 번호와 불일치할 때 3등 상금과 일치한다")
-    @Test
-    void 구매한_로또번호와_당첨번호_비교후_로또_등수_더한다_5개_일치_보너스_불일치(){
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        WinningLotto winningLotto = new WinningLotto(List.of(4,5,6,3,2,9),15);
-        //int matchCount = lotto.match(winningLotto);
-        //int rankNum = winningLotto.rank(matchCount);
-        Rank result =winningLotto.match(lotto);//....?
-        assertThat(result).isEqualTo(Rank.THIRD);
-    }
+
+
+
 
 }

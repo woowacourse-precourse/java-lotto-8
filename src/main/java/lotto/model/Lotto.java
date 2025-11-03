@@ -36,5 +36,17 @@ public class Lotto {
         }
     }
 
+    public boolean contains(int bonusNumber) {
+        return numbers.contains(bonusNumber);
+    }
 
+    public int countMatch(Lotto other) {  //일치하는 개수 반환
+        int count = 0;
+        for(int i : numbers){
+            if(other.numbers.contains(i)) {
+                count++;
+            }
+        }
+        return count;
+    }
 }

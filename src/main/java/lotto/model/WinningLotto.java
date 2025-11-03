@@ -1,25 +1,18 @@
 package lotto.model;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
 
 public class WinningLotto { //당첨 번호
     private static final int LOTTO_MIN = 1;
     private static final int LOTTO_MAX = 45;
-    private static final int LOTTO_SIZE = 6;
-    private final List<Integer> winningNumbers; //6개  . 왜 private final?
+    private final Lotto winningLotto;
 
-    private final int bonusNumber; //보너스 번호. 왜 private final?
+    private final int bonusNumber;
 
 
-    public WinningLotto(List<Integer> winningNumbers, int bonusNumber) {
-        validateSize(winningNumbers,bonusNumber);
-        validateDuplicateWinningNumbers(winningNumbers);
-        validateDuplicateBonusNum(winningNumbers,bonusNumber);
-        validateRangeWinningNumbers(winningNumbers);
+    public WinningLotto(Lotto winningLotto, int bonusNumber) {
+        validateDuplicateBonusNum(winningLotto,bonusNumber);
         validateRangeBonusNum(bonusNumber);
         //bonusNum 예외 처리 안해줘도 되나?(개수. 입력 안했을 때)
-        this.winningNumbers = new ArrayList<>(winningNumbers); //방어적 복사...?
+        this.winningLotto = winningLotto; //방어적 복사...?
         this.bonusNumber = bonusNumber;
     }
 
@@ -28,27 +21,16 @@ public class WinningLotto { //당첨 번호
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 사이여야 합니다.");
         }
     }
-
-    private void validateDuplicateBonusNum(List<Integer> winningNumbers, int bonusNumber) {
-        if(winningNumbers.contains(bonusNumber)) {
+    private void validateDuplicateBonusNum(Lotto winningLotto, int bonusNumber) {
+        if(winningLotto.contains(bonusNumber)) {
             throw new IllegalArgumentException("[ERROR] 이미 당첨 번호에 있는 번호입니다.");
         }
     }
-    private void validateRangeWinningNumbers(List<Integer> winningNumbers) {
-        for(Integer winningNumber : winningNumbers) {
-            if(winningNumber<LOTTO_MIN||winningNumber>LOTTO_MAX) {
-                throw new IllegalArgumentException("[ERROR] 당첨 번호는 1~45 사이여야 합니다.");
-            }
-        }
-    }
-    private void validateDuplicateWinningNumbers(List<Integer> winningNumbers) {
-        if(new HashSet<>(winningNumbers).size() != winningNumbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 중복된 번호가 있습니다.");
-        }
-    }
-    private void validateSize(List<Integer> winningNumbers, int bonusNumber) {
-        if (winningNumbers.size() != LOTTO_SIZE) { //숫자 상수화!(매직넘버)
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
-        }
+
+    public Rank match(Lotto lotto) {
+        int matchCount = lotto.countMatch(winningLotto);
+        boolean bonusMatch = lotto.contains(bonusNumber);
+        return Rank.of(matchCount,bonusMatch);
+ 
     }
 }
