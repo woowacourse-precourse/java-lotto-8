@@ -8,7 +8,9 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = numbers.stream()
+                .sorted()
+                .toList(); // 정렬 + 불변
     }
 
     private void validate(List<Integer> numbers) {
@@ -46,5 +48,9 @@ public class Lotto {
         return (int) numbers.stream()
                 .filter(otherLotto::containsNumber)
                 .count();
+    }
+
+    public List<Integer> getNumbers() {
+        return numbers;
     }
 }
