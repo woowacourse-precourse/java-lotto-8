@@ -1,5 +1,8 @@
 package lotto;
 
+import lotto.constant.LottoConstants;
+import lotto.constant.Message;
+
 import java.util.HashSet;
 import java.util.List;
 

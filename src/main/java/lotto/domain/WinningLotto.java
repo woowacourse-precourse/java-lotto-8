@@ -1,8 +1,8 @@
 package lotto.domain;
 
 import lotto.Lotto;
-import lotto.LottoConstants;
-import lotto.Message;
+import lotto.constant.LottoConstants;
+import lotto.constant.Message;
 
 public class WinningLotto {
     private final Lotto winningNumbers;

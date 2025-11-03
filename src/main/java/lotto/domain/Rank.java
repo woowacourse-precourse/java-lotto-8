@@ -1,7 +1,7 @@
 package lotto.domain;
 
 import java.util.Arrays;
-import lotto.LottoConstants;
+import lotto.constant.LottoConstants;
 
 public enum Rank {
     FIRST(6, false, LottoConstants.FIRST_PRIZE),
