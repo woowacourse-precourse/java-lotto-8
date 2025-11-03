@@ -36,7 +36,5 @@ public enum Rank {
         return NONE;
     }
 
-    public boolean isBonusRequired() {
-        return bonusRequired;
-    }
+
 }

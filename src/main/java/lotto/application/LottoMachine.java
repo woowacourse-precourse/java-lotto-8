@@ -18,9 +18,7 @@ public final class LottoMachine {
         if (purchaseAmount % PRICE_PER_TICKET != 0) throw new IllegalArgumentException(ERR_AMOUNT_UNIT);
     }
 
-    public static List<Lotto> generate(int purchaseAmount) {
-        return generate(purchaseAmount, new RandomNumberGenerator());
-    }
+
 
     public static List<Lotto> generate(int purchaseAmount, NumberGenerator generator) {
         validatePurchaseAmount(purchaseAmount);

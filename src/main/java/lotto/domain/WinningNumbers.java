@@ -79,7 +79,5 @@ public class WinningNumbers {
         return numbers;
     }
 
-    public int getBonus() {
-        return bonus;
-    }
+
 }
