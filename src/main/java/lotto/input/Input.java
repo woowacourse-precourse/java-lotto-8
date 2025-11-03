@@ -5,17 +5,13 @@ import camp.nextstep.edu.missionutils.Console;
 public class Input {
 
     public static <T> T readValue(String prompt, InputStrategy<T> strategy){
-        T result = null;
         while (true){
             try {
-                result = readAndValidateOnce(prompt, strategy);
+                return readAndValidateOnce(prompt, strategy);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
-                continue;
             }
-            break;
         }
-        return result;
     }
 
     private static <T> T readAndValidateOnce(String prompt, InputStrategy<T> strategy){
