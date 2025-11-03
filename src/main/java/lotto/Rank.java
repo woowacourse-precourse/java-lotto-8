@@ -4,6 +4,7 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 public enum Rank {
+    NONE(0, "미당첨"),
     FIFTH(5_000, "3개 일치"),
     FOURTH(50_000, "4개 일치"),
     THIRD(1_500_000, "5개 일치"),
@@ -35,6 +36,6 @@ public enum Rank {
         if (hit == 3) {
             return FIFTH;
         }
-        return null;
+        return NONE;
     }
 }

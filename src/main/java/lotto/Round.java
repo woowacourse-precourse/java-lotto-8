@@ -112,9 +112,6 @@ public class Round {
         private void checkLottos(List<Lotto> lottos) {
             for (Lotto lotto : lottos) {
                 Rank rank = checkALotto(lotto);
-                if (rank == null) {
-                    continue;
-                }
 
                 results.put(rank, results.get(rank) + 1);
                 sum += rank.prize;
