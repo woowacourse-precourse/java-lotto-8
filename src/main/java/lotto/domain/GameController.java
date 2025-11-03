@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.domain.GamePack.GamePack;
+
 public class GameController {
 
     private final GamePack gamePack;

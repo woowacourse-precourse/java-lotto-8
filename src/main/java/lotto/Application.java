@@ -1,7 +1,13 @@
 package lotto;
 
+import lotto.domain.GameController;
+import lotto.factory.Factory;
+
 public class Application {
+
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        GameController gameController = Factory.gameController();
+        gameController.run();
+
     }
 }
