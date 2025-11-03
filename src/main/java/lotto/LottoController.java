@@ -13,7 +13,7 @@ public class LottoController {
     public void run() {
         int ticketCount = calculateTicketCount();
         List<Lotto> purchasedLottos = makeLottos(ticketCount);
-
+        view.printPurchasedLottos(ticketCount, purchasedLottos);
     }
 
     private int calculateTicketCount() {
