@@ -13,15 +13,6 @@ public class LottoInput {
         return readLine();
     }
 
-    public List<Integer> readLottoNums(int cnt) {
-        System.out.println((cnt + 1)+"번째 로또 번호를 입력해주세요.");
-        List<Integer> input;
-
-        input = Validator.validateLottoNums(readLine());
-
-        return input;
-    }
-
     public String readWinningNums() {
         System.out.println("정답 번호를 입력해주세요.");
 
