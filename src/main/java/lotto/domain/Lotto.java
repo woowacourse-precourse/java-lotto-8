@@ -13,4 +13,18 @@ public class Lotto {
     public List<Integer> getNumbers() {
         return new ArrayList<>(numbers);
     }
+
+    public int countMatchingNumbers(List<Integer> winningNumbers) {
+        int matchCount = 0;
+        for (Integer number : winningNumbers) {
+            if (numbers.contains(number)) {
+                matchCount++;
+            }
+        }
+        return matchCount;
+    }
+
+    public boolean containsNumber(Integer bonusNumber) {
+        return numbers.contains(bonusNumber);
+    }
 }

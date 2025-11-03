@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import java.util.Arrays;
+
 public enum WinningGrade {
     FIRST(6, false, 2_000_000_000, "6개 일치"),
     SECOND(5, true, 30_000_000, "5개 일치, 보너스 볼 일치"),
@@ -18,6 +20,13 @@ public enum WinningGrade {
         this.hasBonus = hasBonus;
         this.prize = prize;
         this.description = description;
+    }
+
+    public static WinningGrade findGrade(int matchCount, boolean hasBonus) {
+        return Arrays.stream(values())
+            .filter(grade -> grade.matchCount == matchCount && grade.hasBonus == hasBonus)
+            .findFirst()
+            .orElse(NONE);
     }
 
     public long getPrize() {

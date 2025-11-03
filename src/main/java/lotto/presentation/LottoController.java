@@ -1,12 +1,14 @@
 package lotto.presentation;
 
 import lotto.domain.Lotto;
+import lotto.domain.WinningResult;
 import lotto.domain.dto.BonusNumberDto;
 import lotto.domain.dto.PurchaseAmountDto;
 import lotto.domain.dto.WinningNumbersDto;
 import lotto.io.InputReader;
 import lotto.io.OutputWriter;
 import lotto.service.LottoService;
+import lotto.service.WinningService;
 import lotto.util.LottoConstant;
 
 import java.util.List;
@@ -16,11 +18,13 @@ public class LottoController {
     private final InputReader inputReader;
     private final OutputWriter outputWriter;
     private final LottoService lottoService;
+    private final WinningService winningService;
 
     public LottoController() {
         this.inputReader = new InputReader();
         this.outputWriter = new OutputWriter();
         this.lottoService = new LottoService();
+        this.winningService = new WinningService();
     }
 
     public void run() {
@@ -39,6 +43,9 @@ public class LottoController {
 
         outputWriter.printMessage(LottoConstant.MESSAGE_ENTER_BONUS_NUMBER);
         BonusNumberDto bonusNumber = getBonusNumber();
+
+        WinningResult winningResult =
+            winningService.calculateWinningResult(lottos, winningNumbers.getNumbers(), bonusNumber.getBonusNumber());
     }
 
     private PurchaseAmountDto getPurchaseAmount() {
