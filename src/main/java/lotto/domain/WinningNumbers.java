@@ -30,6 +30,26 @@ public class WinningNumbers {
         return bonus;
     }
 
+    // 매칭 로직
+    public int matchCount(Lotto lotto) {
+        int count = 0;
+        for (int n : lottoNumbers(lotto)) {
+            if (main.contains(n)) count++;
+        }
+        return count;
+    }
+
+    public boolean bonusMatched(Lotto lotto) {
+        for (int n : lottoNumbers(lotto)) {
+            if (n == bonus) return true;
+        }
+        return false;
+    }
+
+    private List<Integer> lottoNumbers(Lotto lotto) {
+        return lotto.numbers(); // Lotto는 제공 클래스. 오름차순/불변 등은 외부에서 관리.
+    }
+
     private void validateMain(List<Integer> numbers) {
         if (numbers == null || numbers.size() != LottoRule.LOTTO_SIZE) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
