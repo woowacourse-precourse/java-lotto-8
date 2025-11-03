@@ -1,5 +1,7 @@
 package lotto.game;
 
+import lotto.Lotto;
+import lotto.domain.LottoGenerator;
 import lotto.domain.LottoValidator;
 import lotto.view.InputView;
 
@@ -8,16 +10,13 @@ import java.util.List;
 public class LottoGame {
 
     public void run() {
-        // 1. 구입 금액 입력 (예외 처리 및 재시도 포함)
+        // 입력
         int purchaseAmount = readValidPurchaseAmount();
-
-        // 2. 당첨 번호 입력 (예외 처리 및 재시도 포함)
         List<Integer> winningNumbers = readValidWinningNumbers();
-
-        // 3. 보너스 번호 입력 (예외 처리 및 재시도 포함)
         int bonusNumber = readValidBonusNumber(winningNumbers);
 
-        // (TODO: 2. 로또 발급)
+        // 로또 발급
+        List<Lotto> purchasedLottos = LottoGenerator.generateLottos(purchaseAmount);
         // (TODO: 3. 당첨 로직)
         // (TODO: 4. 출력)
     }
