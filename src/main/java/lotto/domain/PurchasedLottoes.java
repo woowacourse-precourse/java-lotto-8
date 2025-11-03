@@ -2,7 +2,9 @@ package lotto.domain;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import lotto.util.ErrorMessage;
 
 public class PurchasedLottoes {
@@ -27,7 +29,12 @@ public class PurchasedLottoes {
         return this.lottoes;
     }
 
-    public void checkResult() {
-
+    public LottoResults checkResults(WinningLotto winningLotto) {
+        Map<LottoRank, Integer> stats = new EnumMap<>(LottoRank.class);
+        for (Lotto lotto : this.lottoes) {
+            LottoRank rank = winningLotto.calculateRank(lotto);
+            stats.put(rank, stats.getOrDefault(rank, 0) + 1);
+        }
+        return new LottoResults(stats);
     }
 }

@@ -12,9 +12,9 @@
     - [x] 길이는 6 인지 검증한다.
   - [x] `isInNumbers(int num)`: `num` 이 `numbers` 안에 있는지 검사한다.
   - [x] `countMatches(Lotto other)`: `other` 과 `this.numbers` 의 교집합 갯수를 반환한다.
-- [ ] **PurchasedLottoes**: 로또 숫자 묶음을 관리한다.
+- [x] **PurchasedLottoes**: 로또 숫자 묶음을 관리한다.
   - [x] `List<Lotto> lottoes`: `Lotto` 의 묶음
-  - [ ] `checkResults`: 로또 리스트를 순회해서 LottoResult를 반환한다.
+  - [x] `checkResults`: 로또 리스트를 순회해서 LottoResult를 반환한다.
 - [x] **LottoResult**: Lotto 결과를 관리한다. (결과, 총수익률)
   - [x] `Map<LottoRank, int> results`: 당첨결과를 짝지어 정리한다.
   - [x] 총 수익을 계산한다.
