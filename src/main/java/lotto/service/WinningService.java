@@ -7,14 +7,21 @@ import lotto.domain.WinningResult;
 import java.util.List;
 
 public class WinningService {
-    public WinningResult calculateWinningResult(List<Lotto> lottos, List<Integer> winningNumbers, Integer bonusNumber) {
+
+    public WinningResult calculateResults(List<Lotto> lottos, Lotto winningLotto, int bonusNumber) {
         WinningResult winningResult = new WinningResult();
+        List<Integer> winningNumbers = winningLotto.getNumbers();
         for (Lotto lotto : lottos) {
-            int matchCount = lotto.countMatchingNumbers(winningNumbers);
-            boolean hasBonus = shouldCheckBonus(matchCount) && lotto.containsNumber(bonusNumber);
-            winningResult.addWinning(WinningGrade.findGrade(matchCount, hasBonus));
+            WinningGrade grade = determineGrade(lotto, winningNumbers, bonusNumber);
+            winningResult.addWinning(grade);
         }
         return winningResult;
+    }
+
+    private WinningGrade determineGrade(Lotto lotto, List<Integer> winningNumbers, int bonusNumber) {
+        int matchCount = lotto.countMatchingNumbers(winningNumbers);
+        boolean hasBonus = shouldCheckBonus(matchCount) && lotto.containsNumber(bonusNumber);
+        return WinningGrade.findGrade(matchCount, hasBonus);
     }
 
     private boolean shouldCheckBonus(int matchCount) {

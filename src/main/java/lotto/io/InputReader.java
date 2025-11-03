@@ -1,9 +1,8 @@
 package lotto.io;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.domain.dto.BonusNumberDto;
-import lotto.domain.dto.PurchaseAmountDto;
-import lotto.domain.dto.WinningNumbersDto;
+import lotto.domain.Lotto;
+import lotto.util.LottoConstant;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -12,34 +11,49 @@ import java.util.Set;
 
 public class InputReader {
 
-    public PurchaseAmountDto readPurchaseAmount() {
+    public int readPurchaseAmount() {
         String input = Console.readLine().replaceAll(" ", "");
-        try {
-            int amount = Integer.parseInt(input);
-            validatePurchaseAmount(amount);
+        int amount = parseInteger(input);
+        validatePurchaseAmount(amount);
+        return amount;
+    }
 
-            return new PurchaseAmountDto(amount);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
+    public Lotto readWinningNumbers() {
+        String input = Console.readLine().replaceAll(" ", "");
+        String[] parts = input.split(",");
+        validatePartsCount(parts);
+        List<Integer> numbers = parseNumbers(parts);
+        validateDuplicateWinningNumbers(numbers);
+        return new Lotto(numbers);
+    }
+
+    public int readBonusNumber(Lotto winningLotto) {
+        String input = Console.readLine().replaceAll(" ", "");
+        int bonusNumber = parseInteger(input);
+        validateBonusNumber(bonusNumber, winningLotto);
+        return bonusNumber;
+    }
+
+    private void validatePartsCount(String[] parts) {
+        if (parts.length != LottoConstant.LOTTO_SIZE) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개의 숫자여야 합니다.");
         }
     }
 
-    public WinningNumbersDto readWinningNumbers() {
-        String input = Console.readLine().replaceAll(" ", "");
-        String[] parts = input.split(",");
-        if (parts.length != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개의 숫자여야 합니다.");
-        }
-
+    private List<Integer> parseNumbers(String[] parts) {
         List<Integer> numbers = new ArrayList<>();
+        for (String part : parts) {
+            int number = parseInteger(part);
+            numbers.add(number);
+        }
+        return numbers;
+    }
+
+    private int parseInteger(String input) {
         try {
-            for (String part : parts) {
-                numbers.add(Integer.parseInt(part));
-            }
-            validateDuplicateWinningNumbers(numbers);
-            return new WinningNumbersDto(numbers);
+            return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 입력 값은 숫자여야 합니다.");
         }
     }
 
@@ -50,28 +64,18 @@ public class InputReader {
         }
     }
 
-    public BonusNumberDto readBonusNumber() {
-        String input = Console.readLine().replaceAll(" ", "");
-        try {
-            int bonusNumber = Integer.parseInt(input);
-            validateBonusNumber(bonusNumber);
-
-            return new BonusNumberDto(bonusNumber);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
-        }
-    }
-
     private void validatePurchaseAmount(int amount) {
-        if (amount < 1000 || amount % 1000 != 0) {
+        if (amount < LottoConstant.LOTTO_PRICE || amount % LottoConstant.LOTTO_PRICE != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위의 양수여야 합니다.");
         }
     }
 
-    private void validateBonusNumber(int bonusNumber) {
-        if (bonusNumber < 1 || bonusNumber > 45) {
+    private void validateBonusNumber(int bonusNumber, Lotto winningLotto) {
+        if (bonusNumber < LottoConstant.MIN_NUMBER || bonusNumber > LottoConstant.MAX_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
+        if (winningLotto.containsNumber(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
     }
-
 }

@@ -24,9 +24,13 @@ public enum WinningGrade {
 
     public static WinningGrade findGrade(int matchCount, boolean hasBonus) {
         return Arrays.stream(values())
-            .filter(grade -> grade.matchCount == matchCount && grade.hasBonus == hasBonus)
+            .filter(grade -> matchesGrade(grade, matchCount, hasBonus))
             .findFirst()
             .orElse(NONE);
+    }
+
+    private static boolean matchesGrade(WinningGrade grade, int matchCount, boolean hasBonus) {
+        return grade.matchCount == matchCount && grade.hasBonus == hasBonus;
     }
 
     public long getPrize() {

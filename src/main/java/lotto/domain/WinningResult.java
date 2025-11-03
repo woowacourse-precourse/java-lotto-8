@@ -13,9 +13,13 @@ public class WinningResult {
 
     private void initializeResults() {
         for (WinningGrade grade : WinningGrade.values()) {
-            if (grade != WinningGrade.NONE) {
-                results.put(grade, 0);
-            }
+            addInitialGrade(grade);
+        }
+    }
+
+    private void addInitialGrade(WinningGrade grade) {
+        if (grade != WinningGrade.NONE) {
+            results.put(grade, 0);
         }
     }
 
@@ -33,9 +37,13 @@ public class WinningResult {
     public long calculateTotalPrize() {
         long totalPrize = 0;
         for (WinningGrade grade : results.keySet()) {
-            totalPrize += (long) results.get(grade) * grade.getPrize();
+            totalPrize += calculateGradePrize(grade);
         }
         return totalPrize;
+    }
+
+    private long calculateGradePrize(WinningGrade grade) {
+        return (long) results.get(grade) * grade.getPrize();
     }
 
     public Map<WinningGrade, Integer> getResults() {
