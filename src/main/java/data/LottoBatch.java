@@ -10,7 +10,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class LottoBatch {
-    private int price;
     private LottoNumberGeneratingStrategy numberGenerator;
     private List<Lotto> batch = new ArrayList<Lotto>();
 
@@ -20,21 +19,28 @@ public class LottoBatch {
 
     public LottoBatch(int money, LottoNumberGeneratingStrategy numberGenerator) {
         validatePrice(money);
-        for (int i = 0; i < money / LottoSettingConstants.LOTTO_PRICE; i++) {
-            batch.add(new Lotto(numberGenerator.generate()));
-        }
         this.numberGenerator = numberGenerator;
+        this.batch = generateBatch(money);
+    }
+
+    private List<Lotto> generateBatch(int money) {
+        List<Lotto> newBatch= new ArrayList<Lotto>();
+        for (int i = 0; i < money / LottoSettingConstants.LOTTO_PRICE; i++) {
+            newBatch.add(new Lotto(numberGenerator.generate()));
+        }
+
+        return newBatch;
     }
 
     private void validatePrice(int money) {
-        if (money % LottoSettingConstants.LOTTO_PRICE != 0){
+        if (money % LottoSettingConstants.LOTTO_PRICE != 0) {
             throw new IllegalArgumentException(LottoBatchErrorMessage.PRICE_IS_NOT_RIGHT);
         }
     }
 
-    public List<Lotto>getBatch() {
+    public List<Lotto> getBatch() {
         List<Lotto> batchBuffer = new ArrayList<>();
-        for (Lotto single: this.batch) {
+        for (Lotto single : this.batch) {
             batchBuffer.add(new Lotto(single.getNumbers()));
         }
 
@@ -44,7 +50,7 @@ public class LottoBatch {
     public List<List<Integer>> getBatchAsMatrix() {
         List<List<Integer>> result = new ArrayList<>();
 
-        for (Lotto single: this.batch){
+        for (Lotto single : this.batch) {
             List<Integer> lottoNumberBuffer = new ArrayList<>(single.getNumbers());
             result.add(lottoNumberBuffer);
         }

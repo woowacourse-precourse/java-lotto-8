@@ -33,7 +33,7 @@ public class Lotto {
     }
 
     private void checkNumbersInRange(List<Integer> numbers) {
-        for (int number: numbers) {
+        for (int number : numbers) {
             if (number < LottoSettingConstants.LOTTO_NUMBER_MIN || number > LottoSettingConstants.LOTTO_NUMBER_MAX) {
                 throw new IllegalArgumentException(LottoErrorMessage.NUMBER_OUT_OF_RANGE);
             }

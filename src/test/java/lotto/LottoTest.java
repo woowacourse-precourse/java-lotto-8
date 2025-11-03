@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class LottoTest {
     @Test
     void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
-        assertThatThrownBy(() -> new Lotto(List.of(1,2,3,4,5,6,7)))
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6, 7)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(LottoErrorMessage.NOT_LOTTO_NUMBER_COUNT);
     }
@@ -28,28 +28,28 @@ class LottoTest {
     @DisplayName("로또 번호가 1보다 작거나 45 보다 크면 예외가 발생한다.")
     @Test
     void checkIfNumbersAreInRange() {
-        assertThatThrownBy(() -> new Lotto(List.of(1,2,3,4,5,100)))
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 100)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(LottoErrorMessage.NUMBER_OUT_OF_RANGE);
 
-        assertThatThrownBy(() -> new Lotto(List.of(-1,2,3,4,5,6)))
+        assertThatThrownBy(() -> new Lotto(List.of(-1, 2, 3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(LottoErrorMessage.NUMBER_OUT_OF_RANGE);
     }
 
     @DisplayName("로또 번호가 중복 되면")
     void checkIfDuplicate() {
-        assertThatThrownBy(()->new Lotto(List.of(1,1,2,3,4,5)))
+        assertThatThrownBy(() -> new Lotto(List.of(1, 1, 2, 3, 4, 5)))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @DisplayName("Lotto 클래스의 getNumbers 함수는 저장된 숫자를 오름차순으로 반환한다.")
     @Test
     void getNumbersTest() {
-        Lotto testLotto = new Lotto(List.of(6,5,4,3,2,1));
+        Lotto testLotto = new Lotto(List.of(6, 5, 4, 3, 2, 1));
 
         assertThat(testLotto.getNumbers())
-                .contains(1,2,3,4,5,6)
+                .contains(1, 2, 3, 4, 5, 6)
                 .isSorted();
     }
 }

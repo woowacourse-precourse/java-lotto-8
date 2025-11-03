@@ -29,16 +29,16 @@ class LottoResultArgumentProvider implements ArgumentsProvider {
     @Override
     public Stream<? extends Arguments> provideArguments(ExtensionContext context) throws Exception {
         return Stream.of(
-                Arguments.of(6,0, LottoResult.FIRST_PLACE),
-                Arguments.of(6,0, LottoResult.FIRST_PLACE),
-                Arguments.of(6,1, LottoResult.FIRST_PLACE),
-                Arguments.of(5,1, LottoResult.SECOND_PLACE),
-                Arguments.of(5,0, LottoResult.THIRD_PLACE),
-                Arguments.of(4,0, LottoResult.FOURTH_PLACE),
-                Arguments.of(4,1, LottoResult.FOURTH_PLACE),
-                Arguments.of(3,0, LottoResult.FIFTH_PLACE),
-                Arguments.of(3,1, LottoResult.FIFTH_PLACE),
-                Arguments.of(1,1, LottoResult.NO_WIN)
+                Arguments.of(6, 0, LottoResult.FIRST_PLACE),
+                Arguments.of(6, 0, LottoResult.FIRST_PLACE),
+                Arguments.of(6, 1, LottoResult.FIRST_PLACE),
+                Arguments.of(5, 1, LottoResult.SECOND_PLACE),
+                Arguments.of(5, 0, LottoResult.THIRD_PLACE),
+                Arguments.of(4, 0, LottoResult.FOURTH_PLACE),
+                Arguments.of(4, 1, LottoResult.FOURTH_PLACE),
+                Arguments.of(3, 0, LottoResult.FIFTH_PLACE),
+                Arguments.of(3, 1, LottoResult.FIFTH_PLACE),
+                Arguments.of(1, 1, LottoResult.NO_WIN)
         );
     }
 }

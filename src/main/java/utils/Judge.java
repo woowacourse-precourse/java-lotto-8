@@ -53,7 +53,10 @@ public class Judge {
     }
 
     private void checkBonusNumberInRange(int inputBonusNumber) {
-        if (inputBonusNumber < LottoSettingConstants.LOTTO_NUMBER_MIN || inputBonusNumber > LottoSettingConstants.LOTTO_NUMBER_MAX) {
+        boolean isNumberInRange = inputBonusNumber < LottoSettingConstants.LOTTO_NUMBER_MIN ||
+                inputBonusNumber > LottoSettingConstants.LOTTO_NUMBER_MAX;
+
+        if (isNumberInRange) {
             throw new IllegalArgumentException(JudgeErrorMessage.BONUS_NUMBERS_OUT_OF_RANGE);
         }
     }

@@ -16,7 +16,7 @@ public class LottoBatchTest {
     @Test
     @DisplayName("구입금액은 1000의 배수여야 한다.")
     public void checkPrice() {
-        assertThatThrownBy(()-> new LottoBatch(1100))
+        assertThatThrownBy(() -> new LottoBatch(1100))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(LottoBatchErrorMessage.PRICE_IS_NOT_RIGHT);
     }
@@ -34,15 +34,15 @@ public class LottoBatchTest {
     @DisplayName("LottoBatch 내 저장되어 있는 Lotto를 List<List<Integer>> 형식으로 반환")
     public void getBatchAsMatrixTest() {
         List<List<Integer>> testLottoNumbers = new ArrayList<>();
-        testLottoNumbers.add(List.of(1,2,3,4,5,6));
-        testLottoNumbers.add(List.of(4,5,6,7,8,9));
+        testLottoNumbers.add(List.of(1, 2, 3, 4, 5, 6));
+        testLottoNumbers.add(List.of(4, 5, 6, 7, 8, 9));
 
         LottoBatch testBatch = new LottoBatch(2000, new LottoNumberGeneratorForTestImplement(testLottoNumbers));
 
         assertThat(testBatch.getBatchAsMatrix())
                 .hasSize(2)
                 .allMatch(row -> row.size() == 6)
-                .containsExactly(testLottoNumbers.get(0),testLottoNumbers.get(1));
+                .containsExactly(testLottoNumbers.get(0), testLottoNumbers.get(1));
     }
 
 }

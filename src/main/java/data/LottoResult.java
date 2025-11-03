@@ -6,7 +6,7 @@ public enum LottoResult {
     THIRD_PLACE(5, 0, 1_500_000),
     FOURTH_PLACE(4, 0, 50_000),
     FIFTH_PLACE(3, 0, 5_000),
-    NO_WIN(0,0,0);
+    NO_WIN(0, 0, 0);
 
 
     private int matchCount;
@@ -26,9 +26,9 @@ public enum LottoResult {
     }
 
     LottoResult(int matchCount, int neededBonusMatchCount, int prizeMoney) {
-        this.matchCount= matchCount;
-        this.neededBonusMatchCount= neededBonusMatchCount;
-        this.prizeMoney= prizeMoney;
+        this.matchCount = matchCount;
+        this.neededBonusMatchCount = neededBonusMatchCount;
+        this.prizeMoney = prizeMoney;
     }
 
     public static LottoResult getResult(int matchCount, int bonusMatchCount) {

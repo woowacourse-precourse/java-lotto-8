@@ -27,10 +27,10 @@ public class LottoController {
     private void printResults() {
         List<List<Integer>> lottoBatchMatrix = batch.getBatchAsMatrix();
         List<Integer> winningNumberCountPerLotto = results.winningNumberCountsOfBatch(lottoBatchMatrix);
-        List<Integer> bonusNumbersPerLotto= results.bonusNumberCountsOfBatch(lottoBatchMatrix );
+        List<Integer> bonusNumbersPerLotto = results.bonusNumberCountsOfBatch(lottoBatchMatrix);
 
-        outputHandler.printResult(winningNumberCountPerLotto , bonusNumbersPerLotto);
-        outputHandler.printYield(winningNumberCountPerLotto , bonusNumbersPerLotto);
+        outputHandler.printResult(winningNumberCountPerLotto, bonusNumbersPerLotto);
+        outputHandler.printYield(winningNumberCountPerLotto, bonusNumbersPerLotto);
     }
 
     private LottoBatch getBatchFromUserPriceInput() {
@@ -57,22 +57,20 @@ public class LottoController {
 
     private List<Integer> receiveWinningNumberUntilNoError() {
         while (true) {
-            try{
+            try {
                 List<Integer> winningNumber = inputHandler.receiveWinningNumbers();
                 Judge.validateWinningNumber(winningNumber);
                 return winningNumber;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
-                continue;
             }
-
         }
     }
 
     private Judge getJudgeFromUserInput() {
         List<Integer> winningNumber = receiveWinningNumberUntilNoError();
 
-        while(true) {
+        while (true) {
             int bonusNumber = receiveBonusNumberUntilNoError();
 
             try {

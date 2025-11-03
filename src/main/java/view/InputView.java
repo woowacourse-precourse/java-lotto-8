@@ -46,7 +46,7 @@ public class InputView {
     }
 
     private void checkIfNumber(String userInput) {
-        try{
+        try {
             Integer.parseInt(userInput);
         } catch (Exception e) {
             throw new IllegalArgumentException(InputMessage.INPUT_IS_NOT_INTEGER);
@@ -55,7 +55,7 @@ public class InputView {
 
     private void checkIfBlank(String userInput) {
         String strippedInput = userInput.strip();
-        if (strippedInput.isBlank()){
+        if (strippedInput.isBlank()) {
             throw new IllegalArgumentException(InputMessage.INPUT_CONTAINS_BLANKS);
         }
     }
