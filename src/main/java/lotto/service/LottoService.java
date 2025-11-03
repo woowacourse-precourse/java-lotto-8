@@ -7,9 +7,7 @@ import java.util.List;
 import lotto.constants.LottoConstants;
 import lotto.domain.Bonus;
 import lotto.domain.Lotto;
-import lotto.domain.LottoResult;
 import lotto.domain.LottoTickets;
-import lotto.domain.Rank;
 import lotto.domain.WinningLotto;
 import lotto.validator.LottoValidator;
 
@@ -24,12 +22,6 @@ public class LottoService {
         Lotto winningLotto = parseWinningLotto(winningNumbersInput);
         Bonus bonusNumber = parseBonusNumber(bonusNumberInput);
         return new WinningLotto(winningLotto, bonusNumber);
-    }
-
-    public LottoResult calculateLottoResult(LottoTickets lottoTickets, WinningLotto winningLotto) {
-        List<Rank> ranks = calculateRanks(lottoTickets, winningLotto);
-        int purchaseAmount = calculatePurchaseAmount(lottoTickets);
-        return new LottoResult(ranks, purchaseAmount);
     }
 
     private int parsePurchaseAmount(String amount) {
@@ -72,24 +64,5 @@ public class LottoService {
         int bonusNumber = LottoValidator.parseBonusNumber(input);
         LottoValidator.validateBonusNumberRange(bonusNumber);
         return new Bonus(bonusNumber);
-    }
-
-    private List<Rank> calculateRanks(LottoTickets lottoTickets, WinningLotto winningLotto) {
-        List<Rank> ranks = new ArrayList<>();
-        for (Lotto lotto : lottoTickets.getLottoTickets()) {
-            Rank rank = matchLotto(lotto, winningLotto);
-            ranks.add(rank);
-        }
-        return ranks;
-    }
-
-    private Rank matchLotto(Lotto lotto, WinningLotto winningLotto) {
-        int matchCount = lotto.countMatchingNumbers(winningLotto.getWinningLotto());
-        boolean hasBonus = lotto.containsNumber(winningLotto.getBonusNumber().getNumber());
-        return Rank.getRankByMatchCount(matchCount, hasBonus);
-    }
-
-    private int calculatePurchaseAmount(LottoTickets lottoTickets) {
-        return lottoTickets.getLottoTickets().size() * LottoConstants.LOTTO_PRICE;
     }
 }

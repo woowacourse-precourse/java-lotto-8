@@ -3,15 +3,18 @@ package lotto.controller;
 import lotto.domain.LottoResult;
 import lotto.domain.LottoTickets;
 import lotto.domain.WinningLotto;
+import lotto.service.LottoResultService;
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
 public class LottoController {
     private final LottoService lottoService;
+    private final LottoResultService lottoResultService;
 
-    public LottoController(LottoService lottoService) {
+    public LottoController(LottoService lottoService, LottoResultService lottoResultService) {
         this.lottoService = lottoService;
+        this.lottoResultService = lottoResultService;
     }
 
     public void run() {
@@ -26,7 +29,7 @@ public class LottoController {
         WinningLotto winningLotto = lottoService.createWinningLotto(winningNumbers, bonusNumber);
 
         // 3. 당첨 통계 출력
-        LottoResult lottoResult = lottoService.calculateLottoResult(lottoTickets, winningLotto);
+        LottoResult lottoResult = lottoResultService.calculateLottoResult(lottoTickets, winningLotto);
         OutputView.printLottoResult(lottoResult);
     }
 }
