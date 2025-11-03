@@ -72,4 +72,29 @@ public class InputView {
 			throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
 		}
 	}
+
+	public int inputBonusNumber(Lotto winningLotto) {
+		System.out.println("보너스 번호를 입력해 주세요");
+		String input = scanner.nextLine().trim();
+		int bonusNumber = parseBonusNumber(input);
+		validateBonusNumber(bonusNumber, winningLotto);
+		return bonusNumber;
+	}
+
+	private int parseBonusNumber(String input) {
+		try {
+			return Integer.parseInt(input);
+		} catch (NumberFormatException e) {
+			throw new IllegalArgumentException("[ERROR] 숫자를 입력해주세요.");
+		}
+	}
+
+	private void validateBonusNumber(int bonusNumber, Lotto winningLotto) {
+		if (bonusNumber < 1 || bonusNumber > 45) {
+			throw new IllegalArgumentException("ERROR] 보너스 번호는 1부터 45 사이여야 합니다.");
+		}
+		if (winningLotto.getNumbers().contains(bonusNumber)) {
+			throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+		}
+	}
 }
