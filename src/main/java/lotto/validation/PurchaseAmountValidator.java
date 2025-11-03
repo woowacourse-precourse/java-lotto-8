@@ -3,7 +3,7 @@ package lotto.validation;
 public class PurchaseAmountValidator extends AbstractValidator<String> {
 
     private static final int LOTTO_PRICE = 1_000;
-    private static final int MAX_PURCHASE_AMOUNT = 10_000;
+    private static final int MAX_PURCHASE_AMOUNT = 20_000;
 
     @Override
     public void validate(String input) {
