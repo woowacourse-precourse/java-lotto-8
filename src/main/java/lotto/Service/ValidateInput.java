@@ -1,5 +1,7 @@
 package lotto.Service;
 
+import lotto.Lotto;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -50,4 +52,19 @@ public class ValidateInput {
             throw new IllegalArgumentException("로또 번호에 중복된 숫자가 있습니다.");
         }
     }
+//        - 1~45사이의 숫자가 아닌 수가 들어간 경우
+    protected static void validateBonusRange(int number){
+        if (number < 1 || number > 45){
+            throw new IllegalArgumentException("보너스 숫자는 1~45 사이의 숫자만 가능합니다.");
+        }
+    }
+
+//    - 당첨번호와 중복된 번호가 들어간 경우
+    protected static void validateBonusDuration(int number, Lotto lotto){
+        List<Integer> listNum = lotto.getNumbers();
+        if (listNum.contains(number)){
+            throw new IllegalArgumentException("당첨번호와 보너스 번호가 중복됩니다.");
+        }
+    }
+
 }

@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
 import static lotto.Controller.PrintController.printMoney;
+import static lotto.LottoNumber.setBonusNumber;
 import static lotto.LottoNumber.setLottoNumber;
 import static lotto.Service.Totalvalidate.*;
 
@@ -41,12 +42,14 @@ public class InputController {
             }
         }
     }
-    public static Lotto inputBonusNumber() {
+    public static Lotto inputBonusNumber(Lotto lotto) {
         while (true) {
             System.out.println("보너스 번호를 입력해 주세요.");
             String lottoBonusNumber = readLine();
             try {
-
+                int bonusNumber = validateBonusNumber(lottoBonusNumber, lotto);
+                setBonusNumber(bonusNumber);
+                return lotto;
             } catch (Exception e) {
                 System.err.println("[ERROR] " + e.getMessage());
             }
