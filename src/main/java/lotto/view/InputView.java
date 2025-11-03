@@ -12,4 +12,10 @@ public class InputView {
         System.out.println(LottoMessages.INPUT_MONEY_MESSAGE);
         return RetryHandler.retry(() -> InputValidator.parseInteger(Console.readLine()));
     }
+
+    public List<Integer> inputWinningNumbers() {
+        System.out.println(LottoMessages.INPUT_WINNING_NUMBER_MESSAGE);
+        return RetryHandler.retry(() -> InputValidator.parseIntegerList(Console.readLine()));
+    }
+
 }
