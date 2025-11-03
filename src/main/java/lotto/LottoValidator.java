@@ -22,32 +22,35 @@ public class LottoValidator {
     }
 
     public static List<Integer> validateWinningNumbers(String input) {
-        List<Integer> numbers;
+        List<Integer> numbers = parseNumbers(input);
+        validateNumbers(numbers);
+        return numbers;
+    }
 
+    private static List<Integer> parseNumbers(String input) {
         try {
-            numbers = Arrays.stream(input.split(","))
+            return Arrays.stream(input.split(","))
                     .map(String::trim)
                     .map(Integer::parseInt)
                     .collect(Collectors.toList());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자만 입력해야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자만 입력해야 합니다. 다시 시도해주세요.");
         }
+    }
 
+    private static void validateNumbers(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다. 다시 시도해주세요.");
         }
 
         if (numbers.stream().distinct().count() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호에 중복된 숫자가 있습니다.");
+            throw new IllegalArgumentException("[ERROR] 당첨 번호에 중복된 숫자가 있습니다. 다시 시도해주세요.");
         }
 
-        boolean invalidRange = numbers.stream()
-                .anyMatch(n -> n < 1 || n > 45);
-        if (invalidRange) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+        boolean invalid = numbers.stream().anyMatch(n -> n < 1 || n > 45);
+        if (invalid) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다. 다시 시도해주세요.");
         }
-
-        return numbers;
     }
 
     public static int validateBonusNumber(String input, List<Integer> winningNumbers){
