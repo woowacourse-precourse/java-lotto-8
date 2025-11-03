@@ -26,7 +26,7 @@ public class Lotto {
         }
     }
 
-    public List<Integer> getNubers(){
+    public List<Integer> getNumbers(){
         return new ArrayList<>(numbers);
     }
 }
