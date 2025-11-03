@@ -21,7 +21,7 @@ public class LottoController {
     public void play() {
         String input = inputView.getPurchaseAmount();
         try {
-            validator.isRightPurchaseAmount(input);
+            validator.isValidatePurchaseAmount(input);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
