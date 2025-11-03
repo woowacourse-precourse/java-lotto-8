@@ -4,6 +4,7 @@ import static lotto.validator.NumberValidator.validateNumerical;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
+import java.util.Set;
 import lotto.util.ListUtil;
 import lotto.validator.LottoValidator;
 
@@ -44,7 +45,7 @@ public class InputView {
         }
     }
 
-    public int getBonusNumbers() {
+    public int getBonusNumbers(Set<Integer> lottoNumbers) {
         while (true) {
             try {
                 System.out.println(bonusNumberInputMessage);
@@ -54,6 +55,7 @@ public class InputView {
 
                 int bonusNumber = Integer.parseInt(input);
                 LottoValidator.validateRangeOfLottoNumber(bonusNumber);
+                LottoValidator.validateDuplicatedBonusNumber(bonusNumber, lottoNumbers);
 
                 return bonusNumber;
             } catch (IllegalArgumentException e) {

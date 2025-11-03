@@ -40,7 +40,7 @@ public class LottoController {
         List<Integer> winningNumbers = inputView.getLottoNumbers();
         Set<Integer> uniqueWinningNumbers = new HashSet<>(winningNumbers);
 
-        int bonusNumber = inputView.getBonusNumbers();
+        int bonusNumber = inputView.getBonusNumbers(uniqueWinningNumbers);
         Set<Lotto> purchasedUniqueLottos = new HashSet<>(purchasedLottos);
 
         // 로또 당첨 결과 집계
