@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -10,9 +11,10 @@ import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class ApplicationTest extends NsTest {
-    private static final String ERROR_MESSAGE = "[ERROR]";
+    private static final String ERROR_MESSAGE_PREFIX = "[ERROR]";
 
     @Test
+    @DisplayName("기능 테스트: 정상적인 구매 및 통계 출력")
     void 기능_테스트() {
         assertRandomUniqueNumbersInRangeTest(
                 () -> {
@@ -47,10 +49,86 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 예외_테스트() {
+    @DisplayName("예외 테스트: 구입 금액이 숫자가 아닐 경우 재입력")
+    void 예외_구입금액_숫자아님() {
         assertSimpleTest(() -> {
-            runException("1000j");
-            assertThat(output()).contains(ERROR_MESSAGE);
+            run("1000j", "1000", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(
+                    ERROR_MESSAGE_PREFIX + " 구입 금액은 숫자여야 합니다.",
+                    "1개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    @DisplayName("예외 테스트: 구입 금액이 1000원 단위가 아닐 경우 재입력")
+    void 예외_구입금액_1000원단위() {
+        assertSimpleTest(() -> {
+            run("1500", "1000", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(
+                    ERROR_MESSAGE_PREFIX + " 구입 금액은 1,000원 단위여야 합니다.",
+                    "1개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    @DisplayName("예외 테스트: 구입 금액이 0 이하일 경우 재입력")
+    void 예외_구입금액_0이하() {
+        assertSimpleTest(() -> {
+            run("0", "1000", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(
+                    ERROR_MESSAGE_PREFIX + " 구입 금액은 0보다 커야 합니다.",
+                    "1개를 구매했습니다."
+            );
+        });
+    }
+
+    @Test
+    @DisplayName("예외 테스트: 당첨 번호가 6개가 아닐 경우 재입력")
+    void 예외_당첨번호_6개() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(
+                    ERROR_MESSAGE_PREFIX + " 로또 번호는 6개여야 합니다.",
+                    "보너스 번호를 입력해 주세요."
+            );
+        });
+    }
+
+    @Test
+    @DisplayName("예외 테스트: 당첨 번호에 중복이 있을 경우 재입력")
+    void 예외_당첨번호_중복() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,5", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(
+                    ERROR_MESSAGE_PREFIX + " 로또 번호는 중복될 수 없습니다.",
+                    "보너스 번호를 입력해 주세요."
+            );
+        });
+    }
+
+    @Test
+    @DisplayName("예외 테스트: 보너스 번호가 당첨 번호와 중복될 경우 재입력")
+    void 예외_보너스번호_중복() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,6", "6", "7");
+            assertThat(output()).contains(
+                    ERROR_MESSAGE_PREFIX + " 보너스 번호는 당첨 번호와 중복될 수 없습니다.",
+                    "당첨 통계"
+            );
+        });
+    }
+
+    @Test
+    @DisplayName("예외 테스트: 보너스 번호가 1~45 범위를 벗어날 경우 재입력")
+    void 예외_보너스번호_범위() {
+        assertSimpleTest(() -> {
+            run("1000", "1,2,3,4,5,6", "46", "7");
+            assertThat(output()).contains(
+                    ERROR_MESSAGE_PREFIX + " 보너스 번호는 1부터 45 사이의 숫자여야 합니다.",
+                    "당첨 통계"
+            );
         });
     }
 
