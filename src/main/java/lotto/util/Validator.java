@@ -33,14 +33,19 @@ public class Validator {
         return numbers;
     }
 
-    public static int validateBonusNumber(int bonus, List<Integer> winningNumbers) {
-        if (bonus < 1 || bonus > 45) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+    public static int validateBonusNumber(String input, List<Integer> winningNumbers) {
+        try {
+            int bonus = Integer.parseInt(input.trim());
+            if (bonus < 1 || bonus > 45) {
+                throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+            }
+            if (winningNumbers.contains(bonus)) {
+                throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            }
+            return bonus;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
         }
-        if (winningNumbers.contains(bonus)) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
-        }
-        return bonus;
     }
 
     private static boolean hasDuplicate(List<Integer> numbers) {
