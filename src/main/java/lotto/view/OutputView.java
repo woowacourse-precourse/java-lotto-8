@@ -15,6 +15,10 @@ public class OutputView {
     private static final String STATISTICS_LINE_FORMAT = "%d개 일치 (%s원) - %d개";
     private static final String STATISTICS_LINE_WITH_BONUS_FORMAT = "%d개 일치, 보너스 볼 일치 (%s원) - %d개";
     private static final String PROFIT_RATE_MESSAGE = "총 수익률은 %.1f%%입니다.";
+    private static final String NUMBER_DELIMITER = ", ";
+    private static final String LOTTO_NUMBER_OPEN_BRACKET = "[";
+    private static final String LOTTO_NUMBER_CLOSE_BRACKET = "]";
+    private static final String PRIZE_FORMAT = "#,###";
 
     private OutputView() {
     }
@@ -28,16 +32,16 @@ public class OutputView {
     }
 
     private static void printLottoNumbers(lotto.Lotto lotto) {
-        List<Integer> numbers = lotto.getNumbers();
-        String numbersString = formatNumbers(numbers);
-        System.out.println(numbersString);
+        List<Integer> lottoNumbers = lotto.getNumbers();
+        String formattedNumbers = formatNumbers(lottoNumbers);
+        System.out.println(formattedNumbers);
     }
 
     private static String formatNumbers(List<Integer> numbers) {
-        String numbersString = String.join(", ", numbers.stream()
+        String joinedNumbers = String.join(NUMBER_DELIMITER, numbers.stream()
                 .map(String::valueOf)
                 .toList());
-        return "[" + numbersString + "]";
+        return LOTTO_NUMBER_OPEN_BRACKET + joinedNumbers + LOTTO_NUMBER_CLOSE_BRACKET;
     }
 
     public static void printStatistics(LottoStatistics statistics, int purchaseAmount) {
@@ -72,7 +76,7 @@ public class OutputView {
     }
 
     private static String formatPrize(long prize) {
-        DecimalFormat formatter = new DecimalFormat("#,###");
+        DecimalFormat formatter = new DecimalFormat(PRIZE_FORMAT);
         return formatter.format(prize);
     }
 
