@@ -25,6 +25,6 @@
 - [x] **총 수익률**을 출력
   - [x] 수익률은 소수점 둘째 자리에서 반올림
   - [x] 수익률 = 당청금 / 구입 금액 * 100
--[ ] `Exception`이 아닌 `IllegalArgumentException`, `IllegalStateException` 등과 같은 명확한 유형을 처리
-- [ ] 에러 문구는 `[ERROR]`로 시작
-- [ ] 예외가 발생하면 출력 후 그 부분부터 다시 입력
+-[x] `Exception`이 아닌 `IllegalArgumentException`, `IllegalStateException` 등과 같은 명확한 유형을 처리
+- [x] 에러 문구는 `[ERROR]`로 시작
+- [x] 예외가 발생하면 출력 후 그 부분부터 다시 입력
