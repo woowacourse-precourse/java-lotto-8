@@ -16,7 +16,7 @@
 - [x] `Application` 및 기본 클래스 뼈대 생성
 
 ### 핵심 도메인 구현
-- [ ] **LottoGenerator** – 1~45 사이의 중복 없는 랜덤 번호 6개 생성  
+- [x] **LottoGenerator** – 1~45 사이의 중복 없는 랜덤 번호 6개 생성  
   -> `Randoms.pickUniqueNumbersInRange()` 활용
 - [ ] **LottoValidator** – 번호 개수, 범위, 중복 검증  
   -> 잘못된 입력 시 `IllegalArgumentException` 발생
