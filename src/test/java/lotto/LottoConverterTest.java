@@ -1,0 +1,51 @@
+package lotto;
+
+import lotto.util.LottoConverter;
+import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class LottoConverterTest {
+
+    @Test
+    void 숫자_문자열을_int로_정확히_변환() {
+        // given
+        String input = "8000";
+
+        // when
+        int result = LottoConverter.stringToInt(input);
+
+        // then
+        assertThat(result).isEqualTo(8000);
+    }
+
+    @Test
+    void 숫자가_아닌_문자열_변환_시도_시_예외_발생() {
+        // given
+        String input = "1000j";
+
+        // when & then
+        assertThatThrownBy(() -> LottoConverter.stringToInt(input))
+                .isInstanceOf(NumberFormatException.class);
+    }
+
+    @Test
+    void 빈_문자열_변환_시도_시_예외_발생() {
+        // given
+        String input = "";
+
+        // when & then
+        assertThatThrownBy(() -> LottoConverter.stringToInt(input))
+                .isInstanceOf(NumberFormatException.class);
+    }
+
+    @Test
+    void null_변환_시도_시_예외_발생() {
+        // given
+        String input = null;
+
+        // when & then
+        assertThatThrownBy(() -> LottoConverter.stringToInt(input))
+                .isInstanceOf(NumberFormatException.class);
+    }
+}
