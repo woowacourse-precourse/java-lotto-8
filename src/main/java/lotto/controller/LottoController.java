@@ -5,6 +5,7 @@ import lotto.Input.BudgetStrategy;
 import lotto.Input.Input;
 import lotto.Input.WinningNumbersStrategy;
 import lotto.domain.LottoResultCalculator;
+import lotto.generator.LottoNumberGenerator;
 import lotto.output.Output;
 import lotto.common.Prompt;
 import lotto.common.LottoRank;
@@ -18,9 +19,8 @@ public class LottoController {
 
     private final LottoPublisher lottoPublisher;
 
-
-    public LottoController() {
-        this.lottoPublisher = new LottoPublisher(new RandomLottoNumberGenerator());
+    public LottoController(LottoPublisher lottoPublisher) {
+        this.lottoPublisher = lottoPublisher;
     }
 
     public void run(){
