@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -38,7 +39,7 @@ public class WinningStatisticsCalculator {
         BigDecimal initialInvestmentAmount = initialInvestment.getAmount();
 
         BigDecimal profitRate = totalPrize.multiply(PERCENTAGE)
-                .divide(initialInvestmentAmount, PROFIT_RATE_SCALE, BigDecimal.ROUND_HALF_UP);
+                .divide(initialInvestmentAmount, PROFIT_RATE_SCALE, RoundingMode.HALF_UP);
 
         return profitRate;
     }
