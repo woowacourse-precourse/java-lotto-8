@@ -29,9 +29,6 @@ public class LottoValidator {
     }
 
     public static void validateWinningNumbers(List<Integer> winningNumbers) {
-        if (winningNumbers == null || winningNumbers.isEmpty()) {
-            throw new IllegalArgumentException(Errors.WINNING_NUMBER_NULL);
-        }
         if (winningNumbers.size() != Numbers.LOTTO_NUMBERS_COUNT) {
             throw new IllegalArgumentException(Errors.WINNING_NUMBER_SIZE);
         }
@@ -59,6 +56,26 @@ public class LottoValidator {
         if (number < Numbers.MIN_NUMBER || number > Numbers.MAX_NUMBER) {
             throw new IllegalArgumentException(Errors.WINNING_BONUS_NUMBER_RANGE);
         }
+    }
+
+    public static void ifWinningNumbersNull(String winningNumbers) {
+        if (winningNumbers == null || winningNumbers.isEmpty()) {
+            throw new IllegalArgumentException(Errors.WINNING_NUMBER_NULL);
+        }
+    }
+
+    public static String[] ifBonusNumberSingle(String bonusNumber) {
+        if (bonusNumber == null || bonusNumber.isEmpty()) {
+            throw new IllegalArgumentException(Errors.BONUS_NUMBER_NULL);
+        }
+
+        String[] numbers = bonusNumber.trim().split("[,\\s]+");
+
+        if (numbers.length != 1) {
+            throw new IllegalArgumentException(Errors.BONUS_NUMBER_SINGLE);
+        }
+
+        return numbers;
     }
 
     private static boolean isNumberInRange(List<Integer> numbers) {
