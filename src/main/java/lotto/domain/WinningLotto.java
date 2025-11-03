@@ -3,8 +3,8 @@ package lotto.domain;
 import java.util.List;
 
 public class WinningLotto {
-    private static final String BONUS_DUPLICATE_ERROR = "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.";
-    private static final String RANGE_ERROR = "[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.";
+    private static final String BONUS_DUPLICATE_ERROR = "보너스 번호는 당첨 번호와 중복될 수 없습니다.";
+    private static final String RANGE_ERROR = "보너스 번호는 1부터 45 사이의 숫자여야 합니다.";
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
 

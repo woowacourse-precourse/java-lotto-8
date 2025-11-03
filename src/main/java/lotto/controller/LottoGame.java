@@ -13,7 +13,7 @@ public class LottoGame {
     private final OutputView outputView;
     private final LottoMachine lottoMachine;
 
-    private static final String BONUS_NOT_NUMBER_ERROR = "[ERROR] 보너스 번호는 숫자여야 합니다.";
+    private static final String BONUS_NOT_NUMBER_ERROR = "보너스 번호는 숫자여야 합니다.";
 
     public LottoGame() {
         this.inputView = new InputView();

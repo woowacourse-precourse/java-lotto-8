@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 
 public class LottoParser {
     private static final String DELIMITER = ",";
-    private static final String NOT_NUMBER_ERROR = "[ERROR] 당첨 번호는 숫자여야 합니다.";
+    private static final String NOT_NUMBER_ERROR = "당첨 번호는 숫자여야 합니다.";
 
     public static List<Integer> parseWinningNumbers(String input) {
         try {

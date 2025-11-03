@@ -1,9 +1,6 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.domain.PurchaseAmount;
-
-import java.util.List;
 
 public class InputView {
 
