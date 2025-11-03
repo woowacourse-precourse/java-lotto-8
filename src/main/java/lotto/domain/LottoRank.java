@@ -24,6 +24,13 @@ public enum LottoRank {
         this.message = message;
     }
 
+    private static final Map<Integer, LottoRank> BASIC = Map.of(
+        6, FIRST_RANK,
+        5, THIRD_RANK,
+        4, FOURTH_RANK,
+        3, FIFTH_RANK
+    );
+
     public long prize() {
         return prize;
     }
@@ -53,11 +60,4 @@ public enum LottoRank {
                 .thenComparing(lottoRank -> lottoRank.isBonusBallSame))
             .toArray(LottoRank[]::new);
     }
-
-    private static final Map<Integer, LottoRank> BASIC = Map.of(
-        6, FIRST_RANK,
-        5, THIRD_RANK,
-        4, FOURTH_RANK,
-        3, FIFTH_RANK
-    );
 }

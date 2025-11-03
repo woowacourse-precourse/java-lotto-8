@@ -4,8 +4,8 @@ import java.util.Set;
 import lotto.validator.LottoValidator;
 
 public class WinningNumber {
-    Set<Integer> winningNumbers;
-    int winningBonusNumber;
+    private final Set<Integer> winningNumbers;
+    private final int winningBonusNumber;
 
     public WinningNumber(Set<Integer> winningNumbers, int winningBonusNumber) {
         LottoValidator.validateWinningAndBonusNumbers(winningNumbers, winningBonusNumber);

@@ -3,8 +3,8 @@ package lotto.domain;
 import lotto.validator.LottoValidator;
 
 public class Money {
-    int lottoPrice = 1000;
-    int amount;
+    private static final int LOTTO_PRICE = 1000;
+    private final int amount;
 
     public Money(int amount) {
         LottoValidator.validateMoney(amount);
@@ -16,6 +16,6 @@ public class Money {
     }
 
     public int lottoPrice() {
-        return lottoPrice;
+        return LOTTO_PRICE;
     }
 }
