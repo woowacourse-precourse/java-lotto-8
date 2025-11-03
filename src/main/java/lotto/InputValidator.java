@@ -7,10 +7,6 @@ import java.util.List;
  * 사용자 입력값을 검증하는 클래스
  */
 public class InputValidator {
-    private static final int LOTTO_PRICE = 1000;
-    private static final int MIN_NUMBER = 1;
-    private static final int MAX_NUMBER = 45;
-    private static final int LOTTO_NUMBER_COUNT = 6;
 
     /**
      * 로또 구입 금액을 검증한다.
@@ -76,13 +72,13 @@ public class InputValidator {
     }
 
     private void validateAmountDivisible(int amount) {
-        if (amount % LOTTO_PRICE != 0) {
+        if (amount % LottoConstants.LOTTO_PRICE != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
         }
     }
 
     private void validateNumberCount(List<Integer> numbers) {
-        if (numbers.size() != LOTTO_NUMBER_COUNT) {
+        if (numbers.size() != LottoConstants.LOTTO_NUMBER_COUNT) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
@@ -94,7 +90,7 @@ public class InputValidator {
     }
 
     private void validateNumberInRange(int number) {
-        if (number < MIN_NUMBER || number > MAX_NUMBER) {
+        if (number < LottoConstants.MIN_NUMBER || number > LottoConstants.MAX_NUMBER) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
