@@ -1,8 +1,10 @@
-package util;
+package lotto.util;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import lotto.util.NumbersGenerator;
+import lotto.util.RandomNumbersGenerator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
