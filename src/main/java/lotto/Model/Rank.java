@@ -37,4 +37,7 @@ public enum Rank {
     public int getPrizeMoney() {
         return prize;
     }
+    public String getPrizeMoneyFormatted() {
+        return String.format("%,d", prize);
+    }
 }

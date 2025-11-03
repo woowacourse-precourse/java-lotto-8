@@ -47,4 +47,15 @@ public class RankTest {
         assert (!Rank.FIFTH.getMatchBonus());
         assert (!Rank.MISS.getMatchBonus());
     }
+
+    @Test
+    @DisplayName("콤마로 구분된 문자열을 통한 상금 반환 테스트")
+    void Rank_getPrizeMoneyFormattedTest() {
+        assert (Rank.FIRST.getPrizeMoneyFormatted().equals("2,000,000,000"));
+        assert (Rank.SECOND.getPrizeMoneyFormatted().equals("30,000,000"));
+        assert (Rank.THIRD.getPrizeMoneyFormatted().equals("1,500,000"));
+        assert (Rank.FOURTH.getPrizeMoneyFormatted().equals("50,000"));
+        assert (Rank.FIFTH.getPrizeMoneyFormatted().equals("5,000"));
+        assert (Rank.MISS.getPrizeMoneyFormatted().equals("0"));
+    }
 }
