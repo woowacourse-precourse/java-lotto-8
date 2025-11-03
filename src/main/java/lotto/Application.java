@@ -21,7 +21,8 @@ public class Application {
         WinningStatistics statistics = new WinningStatistics(
                 lottos,
                 winningNumbers,
-                bonusNumber.getNumber()
+                bonusNumber.getNumber(),
+                purchaseAmount.getAmount()
         );
         
         System.out.println();
@@ -32,6 +33,7 @@ public class Application {
             }
         }
         System.out.println("총 당첨 금액: " + statistics.getTotalPrize() + "원");
+        System.out.println("총 수익률은 " + statistics.calculateProfitRate() + "%입니다.");
     }
 
     private static PurchaseAmount createPurchaseAmount(InputView inputView) {

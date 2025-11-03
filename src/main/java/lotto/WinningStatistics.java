@@ -5,9 +5,11 @@ import java.util.List;
 
 public class WinningStatistics {
     private final List<LottoResult> results;
+    private final int purchaseAmount;
 
-    public WinningStatistics(Lottos lottos, List<Integer> winningNumbers, int bonusNumber) {
+    public WinningStatistics(Lottos lottos, List<Integer> winningNumbers, int bonusNumber, int purchaseAmount) {
         this.results = calculateResults(lottos, winningNumbers, bonusNumber);
+        this.purchaseAmount = purchaseAmount;
     }
 
     private List<LottoResult> calculateResults(Lottos lottos, List<Integer> winningNumbers, int bonusNumber) {
@@ -28,6 +30,11 @@ public class WinningStatistics {
         return results.stream()
                 .mapToInt(result -> result.getRank().getPrize())
                 .sum();
+    }
+
+    public double calculateProfitRate() {
+        double profitRate = (double) getTotalPrize() / purchaseAmount * 100;
+        return Math.round(profitRate * 10) / 10.0;
     }
 }
 
