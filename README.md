@@ -18,9 +18,9 @@
 ### 핵심 도메인 구현
 - [x] **LottoGenerator** – 1~45 사이의 중복 없는 랜덤 번호 6개 생성  
   -> `Randoms.pickUniqueNumbersInRange()` 활용
-- [ ] **LottoValidator** – 번호 개수, 범위, 중복 검증  
+- [x] **LottoValidator** – 번호 개수, 범위, 중복 검증  
   -> 잘못된 입력 시 `IllegalArgumentException` 발생
-- [ ] **Lotto** – 유효성 검증 후 불변 리스트로 번호 저장
+- [x] **Lotto** – 유효성 검증 후 불변 리스트로 번호 저장
 
 ###  입출력 로직
 - [ ] **InputView** – 구입 금액, 당첨 번호, 보너스 번호 입력 처리  
