@@ -61,16 +61,23 @@ public class InputParser {
         }
     }
 
-    public static int parseBonusNumber(String input) {
+    public static int parseBonusNumber(String input, List<Integer> winningNumbers) {
         validateIsNumber(input, "[ERROR] 보너스 번호는 숫자여야 합니다.");
         int bonusNumber = Integer.parseInt(input);
         validateLottoNumberRange(bonusNumber);
+        validateBonusNumber(bonusNumber, winningNumbers);
         return bonusNumber;
     }
 
     private static void validateLottoNumberRange(int number) {
         if (number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+    }
+
+    private static void validateBonusNumber(int bonusNumber, List<Integer> winningNumbers) {
+        if (winningNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호와 보너스 번호는 중복될 수 없습니다.");
         }
     }
 }
