@@ -4,9 +4,7 @@ public class WinningLotto { //당첨 번호
     private static final int LOTTO_MIN = 1;
     private static final int LOTTO_MAX = 45;
     private final Lotto winningLotto;
-
     private final int bonusNumber;
-
 
     public WinningLotto(Lotto winningLotto, int bonusNumber) {
         validateDuplicateBonusNum(winningLotto,bonusNumber);
@@ -31,6 +29,6 @@ public class WinningLotto { //당첨 번호
         int matchCount = lotto.countMatch(winningLotto);
         boolean bonusMatch = lotto.contains(bonusNumber);
         return Rank.of(matchCount,bonusMatch);
- 
+
     }
 }

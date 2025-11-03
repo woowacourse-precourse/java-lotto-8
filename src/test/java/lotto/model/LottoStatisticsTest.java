@@ -27,7 +27,7 @@ class LottoStatisticsTest {
         lottoStatistics.add(Rank.FOURTH);
         lottoStatistics.add(Rank.THIRD);
 
-        double revenueRate = lottoStatistics.calculate(lottoStatistics, 10000);//10000원은 purchaseAmount
+        double revenueRate = lottoStatistics.calculate(10000);//10000원은 purchaseAmount
         assertThat(revenueRate).isEqualTo(15600);
 
     }
