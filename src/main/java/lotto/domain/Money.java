@@ -20,4 +20,7 @@ public class Money {
         return amount;
     }
 
+    public int ticketCount() {
+        return amount / UNIT;
+    }
 }
