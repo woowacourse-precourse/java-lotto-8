@@ -2,14 +2,17 @@ package lotto;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 
 enum Messages {
     PURCHASEABLE_INPUT_MESSAGE("구입금액을 입력해 주세요."),
     ANSWER_INPUT_MESSAGE("당첨 번호를 입력해 주세요."),
-    BONUS_INPUT_MESSAGE("보너스 번호를 입력해 주세요.");
+    BONUS_INPUT_MESSAGE("보너스 번호를 입력해 주세요."),
+    STATISTICS_HEADER("당첨 통계\n---");
 
     private final String description;
 
@@ -21,6 +24,57 @@ enum Messages {
         return description;
     }
 }
+
+enum Prize {
+    FIRST(6, 2_000_000_000, "6개 일치"),
+    SECOND(5, 30_000_000, "5개 일치, 보너스 볼 일치"),
+    THIRD(5, 1_500_000, "5개 일치"),
+    FOURTH(4, 50_000, "4개 일치"),
+    FIFTH(3, 5_000, "3개 일치"),
+    NONE(0, 0, "일치하는 번호 없음");
+
+    private final int matchCount;
+    private final int prizeMoney;
+    private final String description;
+
+    Prize(int matchCount, int prizeMoney, String description) {
+        this.matchCount = matchCount;
+        this.prizeMoney = prizeMoney;
+        this.description = description;
+    }
+
+    public static Prize of(int matchCount, boolean matchBonus) {
+        if (matchCount == 6) {
+            return FIRST;
+        }
+        if (matchCount == 5 && matchBonus) {
+            return SECOND;
+        }
+        if (matchCount == 5) {
+            return THIRD;
+        }
+        if (matchCount == 4) {
+            return FOURTH;
+        }
+        if (matchCount == 3) {
+            return FIFTH;
+        }
+        return NONE;
+    }
+
+    public int getPrizeMoney() {
+        return prizeMoney;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+}
+
+record WinningStatistics(
+        Map<Prize, Integer> prizeCount,
+        double profitRate
+) {}
 
 public class Application {
     private static final int TICKET_PRICE = 1000;
@@ -42,6 +96,12 @@ public class Application {
 
         // 보너스 번호 입력받기
         int bonusNum = lotto.addBonusNumbers(getBonusNumber());
+
+        // 당첨 여부 판단
+        WinningStatistics statistics = calculateResults(extractedLottoNums, lotto.getNumbers(), bonusNum);
+
+        // 당첨 여부 출력
+        printStatistics(statistics);
 
     }
 
@@ -148,5 +208,67 @@ public class Application {
         System.out.println(Messages.BONUS_INPUT_MESSAGE.getDescription());
     }
 
+    private static WinningStatistics calculateResults(
+            List<List<Integer>> purchasedLottos,
+            List<Integer> winningNumbers,
+            int bonusNumber
+    ) {
+        Map<Prize, Integer> prizeCount = initializePrizeCount();
+
+        for (List<Integer> lotto : purchasedLottos) {
+            int matchCount = countMatches(lotto, winningNumbers);
+            boolean matchBonus = (matchCount == 5) && lotto.contains(bonusNumber);
+            Prize prize = Prize.of(matchCount, matchBonus);
+            prizeCount.merge(prize, 1, Integer::sum);
+        }
+
+        int totalPrize = calculateTotalPrize(prizeCount);
+        double profitRate = calculateProfitRate(purchasedLottos.size() * TICKET_PRICE, totalPrize);
+
+        return new WinningStatistics(prizeCount, profitRate);
+    }
+
+    private static Map<Prize, Integer> initializePrizeCount() {
+        return Arrays.stream(Prize.values())
+                .collect(Collectors.toMap(
+                        prize -> prize,
+                        prize -> 0,
+                        (prev, current) -> current,
+                        HashMap::new
+                ));
+    }
+
+    private static int countMatches(List<Integer> lotto, List<Integer> winningNumbers) {
+        return (int) lotto.stream()
+                .filter(winningNumbers::contains)
+                .count();
+    }
+
+    private static int calculateTotalPrize(Map<Prize, Integer> prizeCount) {
+        return prizeCount.entrySet().stream()
+                .mapToInt(entry -> entry.getKey().getPrizeMoney() * entry.getValue())
+                .sum();
+    }
+
+    private static double calculateProfitRate(int totalCost, int totalPrize) {
+        return ((double) totalPrize / totalCost) * 100;
+    }
+
+    private static void printStatistics(WinningStatistics statistics) {
+        System.out.println(Messages.STATISTICS_HEADER.getDescription());
+
+        Arrays.stream(Prize.values())
+                .filter(prize -> prize != Prize.NONE)
+                .forEach(prize -> printPrizeResult(prize, statistics.prizeCount().get(prize)));
+
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", statistics.profitRate());
+    }
+
+    private static void printPrizeResult(Prize prize, int count) {
+        System.out.printf("%s (%,d원) - %d개%n",
+                prize.getDescription(),
+                prize.getPrizeMoney(),
+                count);
+    }
 
 }
