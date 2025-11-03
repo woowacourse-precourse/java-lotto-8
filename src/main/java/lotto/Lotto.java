@@ -1,9 +1,12 @@
 package lotto;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Lotto {
     private final List<Integer> numbers;
+    private int bonusNum;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
@@ -14,7 +17,34 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+
+        // ✅ 중복된 숫자 검증 추가
+        Set<Integer> uniqueNumbers = new HashSet<>(numbers);
+        if (uniqueNumbers.size() != numbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호에 중복된 숫자가 있습니다.");
+        }
     }
 
-    // TODO: 추가 기능 구현
+    public boolean checkDuplicationBonusNum(int bonusNum)
+    {
+        if(numbers.contains(bonusNum))
+            return true;
+
+        return false;
+    }
+
+    public void setBonusNum(int bonusNum)
+    {
+        this.bonusNum = bonusNum;
+    }
+
+    public int getBonusNum()
+    {
+        return this.bonusNum;
+    }
+
+    public List<Integer> getNumbers()
+    {
+        return this.numbers;
+    }
 }
