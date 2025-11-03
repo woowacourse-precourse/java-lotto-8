@@ -13,6 +13,7 @@ public enum Rank {
     private static final String MESSAGE_THIRD  = "5개 일치 (1,500,000원)";
     private static final String MESSAGE_FOURTH = "4개 일치 (50,000원)";
     private static final String MESSAGE_FIFTH  = "3개 일치 (5,000원)";
+    private static final String MESSAGE_NONE  = "";
 
     private final int count;
     private final boolean bonus;
@@ -45,6 +46,25 @@ public enum Rank {
 
     public int getPrize(){
         return prize;
+    }
+
+    public String getMessage() {
+        if (this==FIRST) {
+            return MESSAGE_FIRST;
+        }
+        if (this==SECOND) {
+            return MESSAGE_SECOND;
+        }
+        if (this==THIRD) {
+            return MESSAGE_THIRD;
+        }
+        if (this==FOURTH) {
+            return MESSAGE_FOURTH;
+        }
+        if (this==FIFTH) {
+            return MESSAGE_FIFTH;
+        }
+        return MESSAGE_NONE;
     }
 
 
