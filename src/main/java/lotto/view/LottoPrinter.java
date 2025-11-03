@@ -12,7 +12,7 @@ public class LottoPrinter {
     private static final String WINNING_NUMBER_PROMPT = "당첨 번호를 입력해 주세요.";
     private static final String BONUS_NUMBER_PROMPT = "보너스 번호를 입력해 주세요.";
     private static final String PURCHASE_RESULT_SUFFIX = "개를 구매했습니다.";
-    private static final String STATISTICS_HEADER = "당첨 통계";
+    private static final String STATISTICS_HEADER = "\n당첨 통계";
     private static final String STATISTICS_DIVIDER = "---";
     private static final String PROFIT_RATE_FORMAT = "총 수익률은 %.1f%%입니다.";
     private static final String UNIT_COUNT = "개";
