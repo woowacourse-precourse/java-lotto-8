@@ -4,6 +4,9 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Input {
 
+    private Input() {
+    }
+
     public static <T> T readValue(InputStrategy<T> strategy) {
         while (true) {
             try {

@@ -9,6 +9,9 @@ import java.util.Map;
 
 public class Output {
 
+    private Output() {
+    }
+
     public static void printPurchasedLottoCount(int lottoCount) {
         System.out.println(Prompt.getLottoPurchaseMessage(lottoCount));
     }
