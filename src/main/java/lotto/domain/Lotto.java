@@ -15,6 +15,16 @@ public class Lotto {
         validate(numbers);
         this.numbers = new HashSet<>(numbers);
     }
+
+    public static Lotto of(Set<LottoNumber> numbers) {
+        return new Lotto(numbers);
+    }
+
+    public static Lotto of(List<Integer> numbers) {
+        Set<LottoNumber> lottoNumbers = numbers.stream()
+                .map(LottoNumber::from)
+                .collect(Collectors.toSet());
+        return new Lotto(lottoNumbers);
     }
 
     private void validate(Set<LottoNumber> numbers) {
