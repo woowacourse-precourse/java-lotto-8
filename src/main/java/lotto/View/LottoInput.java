@@ -1,0 +1,23 @@
+package lotto.View;
+
+import static camp.nextstep.edu.missionutils.Console.readLine;
+
+public class LottoInput {
+    public String readPurchasePrice() {
+        System.out.println("구입급액을 입력해주세요.");
+
+        return readLine();
+    }
+
+    public String readWinningNums() {
+        System.out.println("정답 번호를 입력해주세요.");
+
+        return readLine();
+    }
+
+    public String readBonusNum() {
+        System.out.println("보너스 번호를 입력해주세요.");
+
+        return readLine();
+    }
+}
