@@ -4,14 +4,12 @@ import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.List;
 
-public class RandomNumberGenerator implements NumberGenerator {
+import static lotto.support.Constants.*;
 
-    private static final int MIN = 1;
-    private static final int MAX = 45;
-    private static final int SIZE = 6;
+public class RandomNumberGenerator implements NumberGenerator {
 
     @Override
     public List<Integer> generate() {
-        return Randoms.pickUniqueNumbersInRange(MIN, MAX, SIZE);
+        return Randoms.pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_SIZE);
     }
 }
