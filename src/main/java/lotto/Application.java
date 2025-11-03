@@ -1,6 +1,7 @@
 package lotto;
 
-import java.util.List; // import
+import java.util.List;
+import lotto.domain.WinningLotto; // import
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -19,5 +20,12 @@ public class Application {
         // 2. 로또 발급 및 출력
         List<Lotto> lottos = lottoService.generateLottos(lottoCount);
         outputView.printLottos(lottos);
+
+        // 3. 당첨 번호 및 보너스 번호 입력
+        Lotto winningNumbers = inputView.readWinningLotto();
+        int bonusNumber = inputView.readBonusNumber(winningNumbers);
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+
+        // (다음 단계: 4. 당첨 통계 계산)
     }
 }
