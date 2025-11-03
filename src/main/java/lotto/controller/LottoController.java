@@ -51,6 +51,19 @@ public class LottoController {
                 List<Integer> lottoNumberList = lottoNumberStream.toList();
                 System.out.println(lottoNumberList);
             }
+
+            // 당첨 번호 입력
+            String winningNumbers;
+
+            while (true) {
+                winningNumbers = input.readWinningNumbers();
+                try {
+                    validator.validateWinningNumbers(winningNumbers);
+                    break; // 유효성 검증 통과 시 루프 종료
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage()); // 에러 메시지 출력 후 재입력 요청
+                }
+            }
         } catch (Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }
