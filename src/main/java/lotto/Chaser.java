@@ -89,4 +89,9 @@ public class Chaser {
         }
     }
 
+    // 테스트용 getter
+    public List<Lotto> getPurchasedLotto() {
+        return purchasedLotto;
+    }
+
 }
