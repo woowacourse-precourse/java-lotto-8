@@ -1,5 +1,6 @@
 package lotto.facade;
 
+import java.util.EnumMap;
 import java.util.List;
 import lotto.domain.bounsball.BonusBall;
 import lotto.domain.lotto.Lotto;
@@ -7,30 +8,35 @@ import lotto.domain.factory.LottoFactory;
 import lotto.domain.rank.LottoRank;
 import lotto.domain.ticket.LottoTicket;
 import lotto.domain.winning.WinningLotto;
-import lotto.domain.winning.WinningLottoService;
+import lotto.domain.winning.WinningLottoCalculator;
 import lotto.dto.LottoInfo;
+import lotto.dto.LottoResultInfo;
 
 public class LottoFacadeService {
-    private final WinningLottoService winningLottoService;
+    private final WinningLottoCalculator winningLottoCalculator;
     private final LottoFactory lottoFactory;
-    private List<Lotto> purchasedLotto;
-    private WinningLotto winningLotto;
 
-    public LottoFacadeService(WinningLottoService winningLottoService, LottoFactory lottoFactory) {
-        this.winningLottoService = winningLottoService;
+    public LottoFacadeService(WinningLottoCalculator winningLottoCalculator, LottoFactory lottoFactory) {
+        this.winningLottoCalculator = winningLottoCalculator;
         this.lottoFactory = lottoFactory;
     }
 
     public List<LottoInfo> purchaseLotto(LottoTicket lottoTicket) {
-        this.purchasedLotto = lottoFactory.generateLotto(lottoTicket);
+        List<Lotto> purchasedLotto = lottoFactory.generateLotto(lottoTicket);
         return LottoInfo.from(purchasedLotto);
     }
 
-    public void generateWinningLotto(List<Integer> numbers, int bonusNumber) {
+    public WinningLotto generateWinningLotto(List<Integer> numbers, int bonusNumber) {
         Lotto lotto = lottoFactory.generateWinningLotto(numbers);
         BonusBall bonusBall = new BonusBall(bonusNumber);
 
-        this.winningLotto = new WinningLotto(lotto, bonusBall);
+        return new WinningLotto(lotto, bonusBall);
     }
+
+    public List<LottoResultInfo> figureLottoResult(List<LottoInfo> userLotto, WinningLotto winningLotto) {
+        EnumMap<LottoRank, Integer> lottoRanks = winningLottoCalculator.matchLottoRank(userLotto, winningLotto);
+        return winningLottoCalculator.organizeLottoResult(lottoRanks);
+    }
+
 
 }

@@ -1,0 +1,74 @@
+package lotto.domain.winning;
+
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import lotto.domain.lotto.Lotto;
+import lotto.domain.rank.LottoRank;
+import lotto.dto.LottoInfo;
+import lotto.dto.LottoResultInfo;
+
+public class WinningLottoCalculator {
+    private final static int DECIMAL_SCALE = 1;
+
+    public WinningLottoCalculator() {
+    }
+
+    public EnumMap<LottoRank, Integer> matchLottoRank(List<LottoInfo> userLottos, WinningLotto winningLotto) {
+        EnumMap<LottoRank, Integer> result = initRankMap();
+        userLottos.stream()
+                .forEach(lotto -> updateRankCount(result, lotto, winningLotto));
+        return result;
+    }
+
+    public List<LottoResultInfo> organizeLottoResult(EnumMap<LottoRank, Integer> lottoRankResult) {
+        return lottoRankResult.entrySet().stream()
+                .filter(entry -> entry.getKey() != LottoRank.NONE)
+                .map(entry -> makeLottoResultInfo(entry.getKey(), entry.getValue()))
+                .toList();
+    }
+
+    private EnumMap<LottoRank, Integer> initRankMap() {
+        EnumMap<LottoRank, Integer> rankMap = new EnumMap<>(LottoRank.class);
+
+        for (LottoRank rank : LottoRank.values()) {
+            rankMap.put(rank, 0);
+        }
+        return rankMap;
+    }
+
+    private void updateRankCount(EnumMap<LottoRank, Integer> rankMap, LottoInfo userLotto, WinningLotto winningLotto) {
+        LottoRank rank = determineLottoRank(userLotto, winningLotto);
+        rankMap.put(rank, rankMap.get(rank) + 1);
+    }
+
+    private LottoRank determineLottoRank(LottoInfo lottoInfo, WinningLotto winningLotto) {
+        Lotto winning = winningLotto.winningLotto;
+        int matchCount = countMatch(lottoInfo.lottoNumbers(), winning.getNumbers());
+        boolean matchBonus = winningLotto.isMatchBonusBall();
+        return LottoRank.matchRank(matchCount, matchBonus);
+    }
+
+    private int countMatch(List<Integer> userNumbers, List<Integer> winningNumbers) {
+        Set<Integer> intersection = new HashSet<>(userNumbers);
+        intersection.retainAll(winningNumbers);
+        return intersection.size();
+    }
+
+    private LottoResultInfo makeLottoResultInfo(LottoRank rank, Integer rankCount) {
+        long totalPrize = calculateTotalPrize(rank, rankCount);
+
+        return new LottoResultInfo(
+                rank.matchCount(),
+                rankCount,
+                rank.requireBonus(),
+                rank.getPrize(),
+                totalPrize
+        );
+    }
+
+    private long calculateTotalPrize(LottoRank rank, int count) {
+        return (long) rank.getPrize() * count;
+    }
+}

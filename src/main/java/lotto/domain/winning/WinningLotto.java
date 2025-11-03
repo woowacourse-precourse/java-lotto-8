@@ -5,10 +5,10 @@ import lotto.domain.bounsball.BonusBall;
 import lotto.domain.lotto.Lotto;
 
 public class WinningLotto {
-    private final Lotto winningLotto;
+    public final Lotto winningLotto;
     private final BonusBall bonusBall;
 
-    public WinningLotto(Lotto winningLotto, BonusBall bonusBall) {
+    public WinningLotto(final Lotto winningLotto, final BonusBall bonusBall) {
         validate(winningLotto, bonusBall);
         this.winningLotto = winningLotto;
         this.bonusBall = bonusBall;
@@ -18,6 +18,11 @@ public class WinningLotto {
         validateLottoNull(winningLotto);
         validateBonusBallNull(bonusBall);
         validateDuplicate(winningLotto, bonusBall);
+    }
+
+    public boolean isMatchBonusBall() {
+        List<Integer> winningNumbers = winningLotto.getNumbers();
+        return winningNumbers.contains(bonusBall.getNumber());
     }
 
     private void validateLottoNull(Lotto winningLotto) {

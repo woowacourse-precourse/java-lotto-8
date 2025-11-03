@@ -4,7 +4,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import lotto.controller.LottoController;
+import lotto.domain.winning.WinningLotto;
 import lotto.dto.LottoInfo;
+import lotto.dto.LottoResultInfo;
 import lotto.ui.InputView;
 import lotto.ui.OutputView;
 import lotto.util.Parser;
@@ -22,24 +24,28 @@ public class UserSystem {
 
     public void startSystem() {
         int cash = inputCash();
-        List<LottoInfo> LottoInfos = lottoController.generateLotto(cash);
-        OutputView.printGeneratedLotto(LottoInfos);
+        List<LottoInfo> userLotto = lottoController.generateLotto(cash);
+        outputView.printGeneratedLotto(userLotto);
 
         List<Integer> winningNumbers = inputWinningNum();
         int bonusNumber = inputBonusNum();
-        lottoController.generateWinningLotto(winningNumbers, bonusNumber);
+        WinningLotto winningLotto = lottoController.generateWinningLotto(winningNumbers, bonusNumber);
+
+        List<LottoResultInfo> lottoResult = lottoController.matchLottoRank(userLotto, winningLotto);
+        outputView.printRankMatchResult(lottoResult);
+
     }
 
     private int inputCash() {
         System.out.println(OutputView.PURCHASE_CASH_PROMPT);
-        String inputCash = InputView.input();
+        String inputCash = inputView.input();
 
         return validateInteger(inputCash);
     }
 
     private List<Integer> inputWinningNum() {
         System.out.println(OutputView.WINNING_NUM_PROMPT);
-        String inputWinningNum = InputView.input();
+        String inputWinningNum = inputView.input();
         String[] splitInput = Parser.parserByComma(inputWinningNum);
 
         return Arrays.stream(splitInput)
@@ -49,7 +55,7 @@ public class UserSystem {
 
     private int inputBonusNum() {
         System.out.println(OutputView.BONUS_NUM_PROMPT);
-        String bonusNum = InputView.input();
+        String bonusNum = inputView.input();
 
         return validateInteger(bonusNum);
     }
