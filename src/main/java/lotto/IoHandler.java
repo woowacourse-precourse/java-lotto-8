@@ -4,9 +4,9 @@ import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 
 public class IoHandler {
-    public static int getMoney(){
+    public static String readMoney(){
         System.out.println("구입금액을 입력해 주세요.");
-        return LottoValidator.validateMoney(Console.readLine());
+        return Console.readLine();
     }
 
     public static void printLotto(int lottoCounts, List<Lotto> publishedLottos){
@@ -21,8 +21,8 @@ public class IoHandler {
         return Console.readLine();
     }
 
-    public static int readBonusWinningNumber(){
+    public static String readBonusWinningNumber(){
         System.out.println("보너스 번호를 입력해 주세요.");
-        return LottoValidator.validateBonusNumber(Console.readLine());
+        return Console.readLine();
     }
 }

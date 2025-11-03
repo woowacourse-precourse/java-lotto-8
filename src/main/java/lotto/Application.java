@@ -24,7 +24,8 @@ public class Application {
         /// 구입 금액 입력
         while (true) {
             try {
-                money = IoHandler.getMoney();
+                String input = IoHandler.readMoney();
+                money = LottoValidator.validateMoney(input);
                 break;
             } catch (IllegalArgumentException e) {
                 handleInputError(e);
@@ -45,7 +46,8 @@ public class Application {
         /// 보너스 번호 입력
         while(true){
             try {
-                bonusNumber = IoHandler.readBonusWinningNumber();
+                String input = IoHandler.readBonusWinningNumber();
+                bonusNumber = LottoValidator.validateBonusNumber(input);
                 break;
             } catch (IllegalArgumentException e) {
                 handleInputError(e);
