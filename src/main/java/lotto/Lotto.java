@@ -5,6 +5,7 @@ import java.util.List;
 public class Lotto {
     private final List<Integer> numbers;
     private static int lottoNumber;
+    private static int[][] pickUpNumbers;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
@@ -27,4 +28,13 @@ public class Lotto {
     public static void setLottoNumber(int lottoNumber) {
         Lotto.lottoNumber = lottoNumber / 1000;
     }
+
+    public static int[][] getPickUpNumbers() {
+        return pickUpNumbers;
+    }
+
+    public static void setPickUpNumbers(int[][] pickUpNumbers) {
+        Lotto.pickUpNumbers = pickUpNumbers;
+    }
+
 }

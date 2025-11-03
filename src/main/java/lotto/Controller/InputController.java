@@ -15,7 +15,6 @@ public class InputController {
             try {
                 setLottoNumber(totalValidateMoney(lottoMoney));
                 printMoney();
-                printLottoMoney();
                 break;
             } catch (Exception e) {
                 System.err.println("[ERROR] " + e.getMessage());
