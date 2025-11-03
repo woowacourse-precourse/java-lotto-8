@@ -30,7 +30,7 @@ public class WinningNumbers {
 
     private void validateSize(List<Integer> numbers) {
         if (numbers.size() != NUMBER_SIZE) {
-            throw new IllegalArgumentException("당첨 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
         }
     }
 
@@ -39,7 +39,7 @@ public class WinningNumbers {
             .distinct()
             .count();
         if (distinctCount != numbers.size() || numbers.contains(bonusNumber)) {
-            throw new IllegalArgumentException("중복된 당첨 번호가 있습니다.");
+            throw new IllegalArgumentException("[ERROR] 중복된 당첨 번호가 있습니다.");
         }
     }
 
