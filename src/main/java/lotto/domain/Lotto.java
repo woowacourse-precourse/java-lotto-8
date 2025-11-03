@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -60,7 +61,8 @@ public class Lotto {
     }
 
     private List<Integer> sortNumbers(List<Integer> numbers) {
-        Collections.sort(numbers);
-        return Collections.unmodifiableList(numbers);
+        List<Integer> newNumbers = new ArrayList<>(numbers);
+        Collections.sort(newNumbers);
+        return newNumbers;
     }
 }
