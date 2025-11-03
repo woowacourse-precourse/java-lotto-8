@@ -34,11 +34,9 @@ public class WinningRecord {
         long rewardSum = records.entrySet().stream()
                 .mapToLong(entry -> entry.getKey().getPrize() * entry.getValue())
                 .sum();
-        System.out.println("rewardSum = " + rewardSum);
-        System.out.println("purchaseAmount = " + purchaseAmount);
         if (purchaseAmount == 0) {
             return 0f;
         }
-        return rewardSum / (float) purchaseAmount;
+        return rewardSum / (float) purchaseAmount * 100;
     }
 }

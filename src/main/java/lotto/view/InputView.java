@@ -10,7 +10,7 @@ import static lotto.enums.InfoMessages.*;
 
 public class InputView {
 
-    public static final Integer UNIT = 1_000;
+    public static final Long UNIT = 1_000L;
     private final InputStrategy strategy;
 
     public InputView(InputStrategy strategy) {
@@ -25,11 +25,9 @@ public class InputView {
     public long getPurchaseAmount() {
         System.out.println(REQUEST_PURCHASE_AMOUNT.getMessage());
         String rawAmount = strategy.getPurchaseAmount();
-        return validateAmountUnit(
-                validateAmountRange(
-                        parseLong(rawAmount)
-                )
-        );
+        validateAmountRange(rawAmount);
+        long amount = parseLong(rawAmount);
+        return validateAmountUnit(amount);
     }
 
     private long parseLong(String rawAmount) {
@@ -40,11 +38,14 @@ public class InputView {
         }
     }
 
-    private long validateAmountRange(long amount) {
-        if (amount < 0 || amount > 2_147_483_647_000L) {
+    private void validateAmountRange(String rawAmount) {
+        String trimmed = rawAmount.trim();
+        if (trimmed.isEmpty() || !trimmed.chars().allMatch(Character::isDigit)) {
+            throw new IllegalArgumentException(PURCHASE_AMOUNT_NOT_NUMBER.getMessage());
+        }
+        if (trimmed.length() >= 10) {
             throw new IllegalArgumentException(PURCHASE_AMOUNT_RANGE_ERROR.getMessage());
         }
-        return amount;
     }
 
     private long validateAmountUnit(long amount) {
@@ -55,7 +56,6 @@ public class InputView {
     }
 
     public List<Integer> getWinningNumbers() {
-        System.out.println();
         System.out.println(REQUEST_WINNING_NUMBERS.getMessage());
         String input = strategy.getWinningNumbers();
 

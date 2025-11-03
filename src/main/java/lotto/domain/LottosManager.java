@@ -27,8 +27,8 @@ public class LottosManager {
         lottos.add(lotto);
     }
 
-    public int getLottoNum() {
-        return (int) purchaseAmount / UNIT;
+    public long getLottoNum() {
+        return purchaseAmount / UNIT;
     }
 
     @Override
