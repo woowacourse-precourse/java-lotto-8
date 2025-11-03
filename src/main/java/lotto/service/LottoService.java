@@ -36,7 +36,7 @@ public class LottoService {
     }
 
     public Lotto createLottoFrom(String winning) {
-        List<Integer> numbers = Arrays.stream(winning.split(LottoPolicy.split))
+        List<Integer> numbers = Arrays.stream(winning.split(LottoPolicy.NUMBER_DELIMITER))
                 .map(NumberUtils::parsePositiveInt)
                 .toList();
 

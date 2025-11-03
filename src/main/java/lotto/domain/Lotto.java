@@ -54,10 +54,10 @@ public class Lotto {
     }
 
     private void validateRange(List<Integer> numbers) {
-        boolean hasOutOrRange = numbers.stream()
+        boolean hasOutOfRange = numbers.stream()
                 .anyMatch(number -> number < LottoPolicy.MIN_NUMBER || number > LottoPolicy.MAX_NUMBER);
 
-        if (hasOutOrRange) {
+        if (hasOutOfRange) {
             throw new IllegalArgumentException(
                     OUT_OF_RANGE_NUMBER.getMessage(LottoPolicy.MIN_NUMBER, LottoPolicy.MAX_NUMBER));
         }
