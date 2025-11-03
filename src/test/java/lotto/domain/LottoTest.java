@@ -53,10 +53,10 @@ class LottoTest {
 
     @DisplayName("로또가 다른 로또와 몇개의 번호가 겹치는지 계산")
     @Test
-    void matchCount() {
+    void countMatch() {
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         Lotto lotto2 = new Lotto(List.of(1, 2, 3, 10, 11, 12));
-        assertThat(lotto.matchCount(lotto2)).isEqualTo(3);
+        assertThat(lotto.countMatch(lotto2)).isEqualTo(3);
     }
 
 }

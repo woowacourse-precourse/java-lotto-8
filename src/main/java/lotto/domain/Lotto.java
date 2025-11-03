@@ -20,7 +20,7 @@ public class Lotto {
         validateDuplicate(numbers);
     }
 
-    public Integer matchCount(Lotto lotto) {
+    public Integer countMatch(Lotto lotto) {
         return (int) numbers.stream()
                 .filter(lotto::contains)
                 .count();

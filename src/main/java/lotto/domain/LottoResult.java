@@ -6,20 +6,21 @@ import java.util.Map;
 
 public class LottoResult {
 
-    private Map<Prize, Integer> lottoResult = new HashMap<>();
+    private Map<Prize, Integer> lottoResult;
 
-    public LottoResult(List<Integer> match_count, Integer bonus_match) {
-        lottoResult.put(Prize.fifth, match_count.get(3));
-        lottoResult.put(Prize.forth, match_count.get(4));
-        lottoResult.put(Prize.third, match_count.get(5) - bonus_match);
-        lottoResult.put(Prize.second, bonus_match);
-        lottoResult.put(Prize.first, match_count.get(6));
+    public LottoResult(Map<Prize, Integer> lottoResult) {
+        this.lottoResult = new HashMap<>(lottoResult);
+        for(Prize prize : Prize.values()) {
+            if(!lottoResult.containsKey(prize)) {
+                this.lottoResult.put(prize, 0);
+            }
+        }
     }
 
     public double calculateEarningsRate(PayAmount payAmount) {
         double sum = 0;
         for (Map.Entry<Prize, Integer> entry: lottoResult.entrySet()) {
-            sum += entry.getKey().prize * entry.getValue();
+            sum += entry.getKey().getPrize() * entry.getValue();
         }
         return sum / payAmount.value() * 100;
     }

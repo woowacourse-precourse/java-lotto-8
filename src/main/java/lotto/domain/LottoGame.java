@@ -1,8 +1,9 @@
 package lotto.domain;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import lotto.config.AppConfig;
+import lotto.domain.winningPolicy.WinningPolicy;
+
+import java.util.*;
 
 public class LottoGame {
     private Lotto winningNumbers;
@@ -14,15 +15,24 @@ public class LottoGame {
     }
 
     public LottoResult calculateResult(List<Lotto> all_lottos) {
-        List<Integer> match_count = new ArrayList<>(Collections.nCopies(7,0));
+        Map<Prize, Integer> prizes = new HashMap<Prize, Integer>();
         Integer bonus_match = 0;
         for (Lotto lotto: all_lottos) {
-            Integer match = winningNumbers.matchCount(lotto);
-            match_count.set(match, match_count.get(match) + 1);
-            if (match == 5 && lotto.contains(bonusNumber.value())) {
-                bonus_match += 1;
+            Prize prize = evaluate(lotto);
+            if (prizes.containsKey(prize)) {
+                prizes.put(prize, prizes.get(prize) + 1);
+                continue;
             }
+            prizes.put(prize, 1);
         }
-        return new LottoResult(match_count, bonus_match);
+        return new LottoResult(prizes);
+    }
+
+    private Prize evaluate(Lotto lotto) {
+        return AppConfig.winningPolicies().stream()
+                .filter(policy -> policy.matches(lotto, winningNumbers, bonusNumber))
+                .map(WinningPolicy::getPrize)
+                .findFirst()
+                .orElse(Prize.none);
     }
 }

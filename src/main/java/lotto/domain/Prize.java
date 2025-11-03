@@ -1,12 +1,19 @@
 package lotto.domain;
 
 public enum Prize {
-    fifth(5_000), forth(50_000), third(1_500_000), second(30_000_000), first(2_000_000_000);
+    none(0,0),
+    fifth(5_000,3),
+    forth(50_000,4),
+    third(1_500_000,5),
+    second(30_000_000,5),
+    first(2_000_000_000,6);
 
-    Integer prize;
+    private Integer prize;
+    private Integer matchCount;
 
-    Prize(Integer p) {
-        prize = p;
+    Prize(Integer prize, Integer matchCount) {
+        this.prize = prize;
+        this.matchCount = matchCount;
     }
 
     public Integer getPrize() {
