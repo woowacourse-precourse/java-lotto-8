@@ -44,6 +44,15 @@ class LottoTest {
         assertLottoException(DUPLICATE_NUMBERS);
     }
 
+    @Test
+    @DisplayName("포함되있는 숫자 반환(1 - true, 7 - false)")
+    void containsNumber() {
+        Lotto lotto = Lotto.of(VALID_NUMBERS);
+
+        assertThat(lotto.contains(LottoNumber.from(START_NUMBER))).isTrue();
+        assertThat(lotto.contains(LottoNumber.from(LOTTO_SIZE + 1))).isFalse();
+    }
+
     private static List<Integer> range(int start, int end) {
         return IntStream.rangeClosed(start, end).boxed().toList();
     }
