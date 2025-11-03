@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.model.PurchaseAmount;
+import lotto.model.Result;
 import lotto.model.WinningNumbers;
 import lotto.service.LottoGenerator;
 import lotto.view.InputView;
@@ -15,7 +16,9 @@ public class Application {
         OutputView.printPurchaseResult(lottos);
 
         WinningNumbers winningNumbers = readWinningNumbersWithRetry();
-        // TODO: 다음 단계에서 등수 계산 및 통계 출력 로직 추가
+
+        Result result = Result.calculate(lottos, winningNumbers);
+        OutputView.printStatistics(result, purchaseAmount.toTicketCount() * 1000);
     }
 
     private static PurchaseAmount readPurchaseAmountWithRetry() {
