@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+@DisplayName("로또 결과 관련 기능 테스트")
 public class LottoResultsTest {
 
     LottoResults results;
@@ -23,7 +24,7 @@ public class LottoResultsTest {
                 List.of(FIRST, FIRST, SECOND, FOURTH, FIRST));
     }
 
-    @DisplayName("등수별 당첨 횟수를 집계한다")
+    @DisplayName("[성공] 등수별 당첨 횟수를 집계한다")
     @Test
     void 등수별_당첨_횟수를_집계한다() {
         // act
@@ -37,7 +38,7 @@ public class LottoResultsTest {
                 .doesNotContainKeys(THIRD, FIFTH);
     }
 
-    @DisplayName("총 상금액을 계산한다")
+    @DisplayName("[성공] 총 상금액을 계산한다")
     @Test
     void 총_상금액을_계산한다() {
         // act

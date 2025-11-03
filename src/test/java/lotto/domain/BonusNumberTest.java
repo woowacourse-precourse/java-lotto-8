@@ -10,9 +10,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+@DisplayName("보너스 번호 테스트")
 public class BonusNumberTest {
 
-    @DisplayName("양의 정수가 아니면 예외가 발생한다")
+    @DisplayName("[예외] 양의 정수가 아니면 예외가 발생한다")
     @ParameterizedTest
     @ValueSource(strings = {"0", "   -1 "})
     void 양의_정수가_아니면_예외가_발생한다(String input) {
@@ -22,7 +23,7 @@ public class BonusNumberTest {
                 .hasMessage(NOT_POSITIVE_NUMBER.getMessage());
     }
 
-    @DisplayName("1 ~ 45 범위를 벗어나면 예외가 발생한다")
+    @DisplayName("[예외] 1 ~ 45 범위를 벗어나면 예외가 발생한다")
     @Test
     void 번호가_1부터_45_범위를_벗어나면_예외가_발생한다() {
         // arrange

@@ -16,12 +16,14 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+@DisplayName("당첨 번호 테스트")
 public class WinningLottoTest {
 
     @Nested
     @DisplayName("생성자 유효성 검증")
     class ConstructorValidation {
-        @DisplayName("보너스 번호가 당첨 번호와 중복되면 예외가 발생한다")
+
+        @DisplayName("[예외] 보너스 번호가 당첨 번호와 중복되면 예외가 발생한다")
         @Test
         void 보너스_번호가_당첨_번호와_중복되면_예외가_발생한다() {
             // arrange
@@ -35,7 +37,7 @@ public class WinningLottoTest {
         }
 
 
-        @DisplayName("보너스 번호가 당첨 번호와 중복되지 않으면 예외가 발생하지 않는다")
+        @DisplayName("[성공] 보너스 번호가 당첨 번호와 중복되지 않으면 예외가 발생하지 않는다")
         @Test
         void 보너스_번호가_당첨_번호와_중복되지_않으면_예외가_발생하지_않는다() {
             // arrange
@@ -59,7 +61,7 @@ public class WinningLottoTest {
         }
 
 
-        @DisplayName("일치 개수와 보너스 여부에 따라 올바른 등수를 반환한다")
+        @DisplayName("[성공] 일치 개수와 보너스 여부에 따라 올바른 등수를 반환한다")
         @ParameterizedTest(name = "{0} -> {1}")
         @MethodSource("당첨_케이스")
         void 일치_개수와_보너스_여부에_따라_올바른_등수를_반환한다(List<Integer> targetNumbers, LottoRank expected) {
@@ -84,7 +86,7 @@ public class WinningLottoTest {
             );
         }
 
-        @DisplayName("일치 개수가 3 미만이면 Optional.empty()를 반환한다")
+        @DisplayName("[성공] 일치 개수가 3 미만이면 Optional.empty()를 반환한다")
         @ParameterizedTest(name = "{0} -> empty")
         @MethodSource("미당첨_케이스")
         void 일치_개수가_3_미만이면_빈_값을_반환한다(List<Integer> targetNumbers) {
