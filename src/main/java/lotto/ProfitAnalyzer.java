@@ -16,17 +16,17 @@ public class ProfitAnalyzer {
 
         profitRate = (double) calculateProfit(rankCount) / money * 100;
 
-        return Math.round(profitRate * 100) / 100;
+        return Math.round(profitRate * 100) / 100.0;
     }
 
     public long calculateProfit(Map<String, Integer> rankCount){
         long totalPrize = 0;
 
-        totalPrize += rankCount.get("1") * FIRST_PRIZE;
-        totalPrize += rankCount.get("2") * SECOND_PRIZE;
-        totalPrize += rankCount.get("3") * THIRD_PRIZE;
-        totalPrize += rankCount.get("4") * FOURTH_PRIZE;
-        totalPrize += rankCount.get("5") * FIFTH_PRIZE;
+        totalPrize += rankCount.getOrDefault("1", 0) * FIRST_PRIZE;
+        totalPrize += rankCount.getOrDefault("2", 0) * SECOND_PRIZE;
+        totalPrize += rankCount.getOrDefault("3", 0) * THIRD_PRIZE;
+        totalPrize += rankCount.getOrDefault("4", 0) * FOURTH_PRIZE;
+        totalPrize += rankCount.getOrDefault("5", 0) * FIFTH_PRIZE;
 
         return totalPrize;
     }
