@@ -32,7 +32,10 @@ public enum Rank {
         if (matchCount == SECOND.matchCount && isBonusNumberMatched) {
             return SECOND;
         }
-        return FIRST;
+        if (matchCount == FIRST.matchCount) {
+            return FIRST;
+        }
+        return LOSE;
     }
 
     public int getPrizeMoney () {
