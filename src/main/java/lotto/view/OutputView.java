@@ -16,6 +16,7 @@ public class OutputView {
     }
 
     public void printIssuedLottos(Lottos lottos) {
+        printNewLine();
         printMessageWithLine(MessageFormatter.issuedLottoCountForm(lottos.getLottoCount()));
         printMessagesWithLine(MessageFormatter.lottosForm(lottos));
     }
@@ -38,12 +39,16 @@ public class OutputView {
         printMessageWithLine(MessageFormatter.profitRateForm(profitRate));
     }
 
-    private void printMessagesWithLine(List<String> messages) {
+    public void printMessagesWithLine(List<String> messages) {
         messages.forEach(System.out::println);
     }
 
-    private void printMessageWithLine(String message) {
+    public void printMessageWithLine(String message) {
         System.out.println(message);
+    }
+
+    public void printNewLine() {
+        System.out.println();
     }
 
 }

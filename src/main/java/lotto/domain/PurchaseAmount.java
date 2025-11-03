@@ -1,6 +1,11 @@
 package lotto.domain;
 
 public class PurchaseAmount {
+    private static final String ERROR_BLANK = "[ERROR] 구입금액은 공백일 수 없습니다.";
+    private static final String ERROR_DIGIT = "[ERROR] 구입금액은 숫자(0-9)만으로 이루어져야 합니다.";
+    private static final String ERROR_INTEGER_RANGE = "[ERROR] 구입금액은 int 범위 안에서 입력해주세요.";
+    private static final String ERROR_POSITIVE = "[ERROR] 구입 금액은 0보다 커야 합니다.";
+    private static final String ERROR_DIVIDE = "[ERROR] 구입 금액은 1000으로 나누어 떨어져야합니다.";
     private final int amount;
 
     private PurchaseAmount(int amount) {
@@ -8,6 +13,7 @@ public class PurchaseAmount {
     }
 
     public static PurchaseAmount from(String userInput) {
+        userInput = userInput.strip();
         validateUserInput(userInput);
         int amount = userInputToInteger(userInput);
         return of(amount);
@@ -25,13 +31,13 @@ public class PurchaseAmount {
 
     private static void validateBlank(String userInput) {
         if (userInput == null || userInput.isBlank()) {
-            throw new IllegalArgumentException("[ERROR] 구입금액은 공백일 수 없습니다.");
+            throw new IllegalArgumentException(ERROR_BLANK);
         }
     }
 
     private static void validateDigit(String userInput) {
         if (containsNonDigit(userInput)) {
-            throw new IllegalArgumentException("[ERROR] 구입금액은 숫자(0-9)만으로 이루어져야 합니다.");
+            throw new IllegalArgumentException(ERROR_DIGIT);
         }
     }
 
@@ -39,7 +45,7 @@ public class PurchaseAmount {
         try {
             return Integer.parseInt(userInput);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 구입금액은 int 범위 안에서 입력해주세요.");
+            throw new IllegalArgumentException(ERROR_INTEGER_RANGE);
         }
     }
 
@@ -55,14 +61,14 @@ public class PurchaseAmount {
 
     private static void validatePositiveNumber(int value) {
         if (value <= 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 0보다 커야 합니다.");
+            throw new IllegalArgumentException(ERROR_POSITIVE);
         }
     }
 
     private static void validateDivisibleByPrice(int value) {
         int remainder = value % LottoPolicy.TICKET_PRICE;
         if (remainder != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1000으로 나누어 떨어져야합니다.");
+            throw new IllegalArgumentException(ERROR_DIVIDE);
         }
     }
 
