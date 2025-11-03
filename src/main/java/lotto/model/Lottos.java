@@ -8,4 +8,8 @@ public class Lottos {
     public Lottos(List<Lotto> lottoRepository){
         this.lottoRepository = lottoRepository;
     }
+
+    public List<Lotto> getLottoRepository() {
+        return lottoRepository;
+    }
 }
