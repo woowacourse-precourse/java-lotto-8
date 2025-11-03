@@ -94,7 +94,7 @@
     - [ ]  LottoResult
         - [ ]  getPrizeMoney
         - [ ]  getRankMatches
-- [ ]  Utils
+- [X]  Utils
     - [X]  ErrorMessages
     - [X]  InputParser
         - [X]  parseInt
@@ -104,8 +104,8 @@
         - [X]  validatePositiveInt
         - [X]  validateMultipleInt
         - [X]  validateMultiplePositiveInt
-    - [ ]  RandomsUtil
-        - [ ]  pickUniqueNumbersInRange
+    - [X]  RandomsUtil
+        - [X]  pickUniqueNumbersInRange
 
 ## 예외 처리 및 고려 사항
 
