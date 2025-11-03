@@ -53,6 +53,17 @@ class LottoTest {
         assertThat(lotto.contains(LottoNumber.from(LOTTO_SIZE + 1))).isFalse();
     }
 
+    @Test
+    @DisplayName("두 로또 간 일치 번호 개수를 계산 기능")
+    void match() {
+        Lotto winningLotto = Lotto.of(VALID_NUMBERS);
+        Lotto userLotto = Lotto.of(VALID_NUMBERS);
+
+        int matchCount = winningLotto.match(userLotto);
+
+        assertThat(matchCount).isEqualTo(6);
+    }
+
     private static List<Integer> range(int start, int end) {
         return IntStream.rangeClosed(start, end).boxed().toList();
     }
