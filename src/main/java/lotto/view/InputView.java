@@ -18,4 +18,6 @@ public class InputView {
         return purchaseAmount/1000;
     }
 
+
+
 }
