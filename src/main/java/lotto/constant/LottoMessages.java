@@ -14,6 +14,14 @@ public final class LottoMessages {
     public static final String INPUT_WINNING_NUMBER_MESSAGE = "당첨 번호를 입력해 주세요.";
     public static final String INPUT_BONUS_NUMBER_MESSAGE = "보너스 번호를 입력해 주세요.";
 
+    public static final String BUY_LOTTO_MESSAGE = "%d개를 구매했습니다.\n";
+    public static final String WINNING_RESULT_MESSAGE = "당첨 통계";
+    public static final String SEPARATE_BAR = "---";
+    public static final String RESULT_MESSAGE = "%d개 일치%s(%,d원) - %d개\n";
+    public static final String TOTAL_PROFIT_MESSAGE = "총 수익률은 %.1f%%입니다.";
+    public static final String BONUS_MESSAGE = ", 보너스 볼 일치 ";
+    public static final String BLANK = " ";
+
     public static String moneyError(int money) {
         return ERROR_TAG + SPACE + MONEY_ERROR.formatted(money);
     }
