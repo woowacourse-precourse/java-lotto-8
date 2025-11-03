@@ -72,9 +72,12 @@
 ## 패키지 구조
 Domain
 - Lotto: 로또 한 장을 나타내는 클래스
-- LottoMachine: 로또 발행 클래스
+- LottoMachine: 로또 발행 및 로또 발행에 대한 예외 처리
+- Rank: 로또의 당첨 등수를 갖고있는 열거형
 
-Service
+Controller
+- LottoController: 전체 게임 흐름을 제어하는 클래스
 
 View
 - InputView: 사용자의 입력을 담당하는 클래스
+- OutputView: 사용자의 출력을 담당하는 클래스
