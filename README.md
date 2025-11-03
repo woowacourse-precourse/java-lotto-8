@@ -82,7 +82,7 @@
     - [ ]  getWinningNumbers
     - [ ]  getBonusNumber
     - [ ]  printLottoResult
-- [ ]  Model
+- [X]  Model
     - [X]  Lotto
         - [X]  getRank
     - [X]  Lottos
@@ -91,9 +91,9 @@
     - [X]  WinningLotto
         - [X]  getWinningNumbers
         - [X]  getBonusNumber
-    - [ ]  LottoResult
-        - [ ]  getPrizeMoney
-        - [ ]  getRankMatches
+    - [X]  LottoResult
+        - [X]  getPrizeMoney
+        - [X]  getRankCount
 - [X]  Constant
     - [X]  LottoConstants
 - [X]  Utils
