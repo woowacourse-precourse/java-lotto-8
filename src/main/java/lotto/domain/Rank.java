@@ -3,6 +3,7 @@ package lotto.domain;
 import java.math.BigDecimal;
 
 public enum Rank {
+
     FIRST(6, false, BigDecimal.valueOf(2_000_000_000L), "6개 일치"),
     SECOND(5, true, BigDecimal.valueOf(30_000_000L), "5개 일치, 보너스 볼 일치"),
     THIRD(5, false, BigDecimal.valueOf(1_500_000L), "5개 일치"),
