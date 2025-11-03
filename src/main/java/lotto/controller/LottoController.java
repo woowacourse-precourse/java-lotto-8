@@ -39,7 +39,7 @@ public class LottoController {
         List<Lotto> lottos = LottoMachine.generate(purchaseAmount, generator);
         OutputView.printPurchaseResult(lottos);
 
-        WinningNumbers winningNumbers = readWinningWithRevalidation();
+        WinningNumbers winningNumbers = readWinningNumbersAndBonus();
         Map<lotto.domain.Rank, Integer> tally = ResultCalculator.tallyRanks(lottos, winningNumbers);
         long totalPrize = ResultCalculator.totalPrize(tally);
         String profitRate = ResultCalculator.profitRate(totalPrize, purchaseAmount);
@@ -59,16 +59,31 @@ public class LottoController {
         }
     }
 
-    private WinningNumbers readWinningWithRevalidation() {
+    private WinningNumbers readWinningNumbersAndBonus() {
+        List<Integer> winning = readWinningNumbersOnly();
+        int bonus = readBonusOnly(winning);
+        return new WinningNumbers(winning, bonus);
+    }
+
+    private List<Integer> readWinningNumbersOnly() {
         while (true) {
             try {
                 out.accept(ASK_WINNING);
-                List<Integer> winning = parseCsvSix(in.get());
+                return parseCsvSix(in.get());
+            } catch (IllegalArgumentException e) {
+                out.accept(e.getMessage());
+            }
+        }
+    }
 
+    private int readBonusOnly(List<Integer> winning) {
+        while (true) {
+            try {
                 out.accept(ASK_BONUS);
                 int bonus = parseInt(in.get(), ERR_NAN_BONUS);
-
-                return new WinningNumbers(winning, bonus);
+                // 보너스 검증(범위/중복)을 여기서 수행: 실패 시 '보너스만' 재입력
+                new lotto.domain.WinningNumbers(winning, bonus);
+                return bonus;
             } catch (IllegalArgumentException e) {
                 out.accept(e.getMessage());
             }
