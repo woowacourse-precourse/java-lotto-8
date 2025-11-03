@@ -1,7 +1,6 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
-import javax.swing.text.View;
 import lotto.util.ViewMessages;
 
 public class InputView {

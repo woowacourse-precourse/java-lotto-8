@@ -12,8 +12,7 @@ public class LottoMachine {
     }
 
     public Lotto issueOneSetOfLotto() {
-        Lotto lotto = new Lotto(pickLottoNumbers());
-        return lotto;
+        return new Lotto(pickLottoNumbers());
     }
 
 }

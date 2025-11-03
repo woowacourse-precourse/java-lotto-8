@@ -1,13 +1,11 @@
 package lotto.controller;
 
-import java.util.List;
 import java.util.Map;
 import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
 import lotto.domain.LottoRank;
 import lotto.domain.IssuedLotto;
 import lotto.domain.PurchaseAmount;
-import lotto.dto.LottoDto;
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;

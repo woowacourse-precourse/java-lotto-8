@@ -8,7 +8,6 @@ import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoNumber;
 import lotto.domain.PurchaseAmount;
-import lotto.dto.LottoDto;
 import lotto.util.Configs;
 import lotto.util.ExceptionMessages;
 import lotto.util.InputValidator;
