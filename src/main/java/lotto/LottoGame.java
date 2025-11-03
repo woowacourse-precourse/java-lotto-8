@@ -80,4 +80,11 @@ public class LottoGame {
     public void setBonusNumber(int bonusNumber) {
         this.bonusNumber = bonusNumber;
     }
+
+    public void countMatchedLotto() {
+        for (Lotto lotto : lottos) {
+            Rank result = lotto.matchOther(this.winningLotto, bonusNumber);
+            result.addCount();
+        }
+    }
 }
