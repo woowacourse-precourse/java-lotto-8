@@ -17,7 +17,7 @@ class WinningLottoTest {
   @DisplayName("당첨 번호와 보너스 번호를 입력받아 일치하는 번호의 개수와 보너스 번호 일치 여부를 반환해야 한다.")
   void calculate_match_count_and_bonus_match_result(List<Integer> winningNumbers, Integer bonusNumber,
       List<Integer> lottoNumbers, int matchCount, boolean isBonusMatch) {
-    WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+    WinningLotto winningLotto = new WinningLotto(new Lotto(winningNumbers), bonusNumber);
     Lotto lotto = new Lotto(lottoNumbers);
     LottoMatchResult result = winningLotto.calculateMatchCount(lotto);
 

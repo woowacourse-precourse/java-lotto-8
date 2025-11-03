@@ -2,18 +2,19 @@ package lotto;
 
 import java.util.List;
 
-public class WinningLotto extends Lotto {
+public class WinningLotto {
   private final Integer bonusNumber;
+  private final Lotto winningNumbersOnlyLotto;
 
-  public WinningLotto(List<Integer> numbers, Integer bonusNumber) {
-    super(numbers);
-    validateBonusNumber(numbers, bonusNumber);
+  public WinningLotto(Lotto lotto, Integer bonusNumber) {
+    validateBonusNumber(lotto, bonusNumber);
+    this.winningNumbersOnlyLotto = lotto;
     this.bonusNumber = bonusNumber;
   }
 
-  public LottoMatchResult calculateMatchCount(Lotto lotto) {
-    List<Integer> winningNumbers = super.getNumbers();
-    List<Integer> lottoNumbers = lotto.getNumbers();
+  public LottoMatchResult calculateMatchCount(Lotto targetLotto) {
+    List<Integer> winningNumbers = winningNumbersOnlyLotto.getNumbers();
+    List<Integer> lottoNumbers = targetLotto.getNumbers();
 
     int matchCount = (int) lottoNumbers
         .stream()
@@ -24,8 +25,8 @@ public class WinningLotto extends Lotto {
     return new LottoMatchResult(matchCount, isBonusMatch);
   }
 
-  private void validateBonusNumber(List<Integer> numbers, Integer bonusNumber) {
-    checkNumbersDuplicate(numbers, bonusNumber);
+  private void validateBonusNumber(Lotto lotto, Integer bonusNumber) {
+    checkNumbersDuplicate(lotto.getNumbers(), bonusNumber);
     checkNumbersRange(bonusNumber);
   }
 
