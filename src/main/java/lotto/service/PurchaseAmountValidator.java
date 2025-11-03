@@ -34,4 +34,9 @@ public final class PurchaseAmountValidator {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
         }
     }
+    public static void validateInt(final int amount) {
+        validatePositive(amount);
+        validateUnit(amount);
+    }
+
 }
