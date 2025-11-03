@@ -5,6 +5,8 @@ import lotto.domain.LottoFactory;
 import lotto.factory.RandomLottoFactory;
 import lotto.view.IOView;
 
+import lotto.domain.WinningLotto;
+
 public class LottoController {
 
     private final IOView ioView;
@@ -21,6 +23,20 @@ public class LottoController {
 
         ioView.printLottoCount(lottoBuyer.getLottoCount());
         ioView.printLottos(lottoBuyer.getLottos());
+
+        WinningLotto winningLotto = createWinningLotto();
+    }
+
+    private WinningLotto createWinningLotto() {
+        while (true) {
+            try {
+                String mainNumbersInput = ioView.readWinningNumbers();
+                String bonusNumberInput = ioView.readBonusNumber();
+                return new WinningLotto(mainNumbersInput, bonusNumberInput);
+            } catch (IllegalArgumentException e) {
+                ioView.printError(e.getMessage());
+            }
+        }
     }
 
     private LottoBuyer createLottoBuyer() {
