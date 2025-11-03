@@ -9,9 +9,6 @@ import lotto.view.OutputView;
 
 public class AppConfig {
 
-    public AppConfig() {
-    }
-
     public LottoController lottoController() {
         return new LottoController(
                 lottoService(),
