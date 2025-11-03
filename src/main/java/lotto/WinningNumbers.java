@@ -53,5 +53,9 @@ public class WinningNumbers {
     public Lotto getLotto() {
         return lotto;
     }
+
+    public boolean contains(int number) {
+        return lotto.contains(number);
+    }
 }
 
