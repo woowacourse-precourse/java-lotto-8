@@ -58,4 +58,19 @@ class LottoTest {
         assertThat(count).isEqualTo(8);
     }
 
+    @DisplayName("일치 개수와 보너스 번호에 따라 올바른 등수가 매핑된다.")
+    @Test
+    void 당첨_조건에_따라_등수를_반환한다() {
+        assertAll(
+                () -> assertThat(Prize.of(6, false)).isEqualTo(Prize.FIRST),
+                () -> assertThat(Prize.of(5, true)).isEqualTo(Prize.SECOND),
+                () -> assertThat(Prize.of(5, false)).isEqualTo(Prize.THIRD),
+                () -> assertThat(Prize.of(4, false)).isEqualTo(Prize.FOURTH),
+                () -> assertThat(Prize.of(3, false)).isEqualTo(Prize.FIFTH),
+                () -> assertThat(Prize.of(2, false)).isEqualTo(Prize.NONE),
+                () -> assertThat(Prize.of(1, false)).isEqualTo(Prize.NONE),
+                () -> assertThat(Prize.of(0, false)).isEqualTo(Prize.NONE)
+        );
+    }
+
 }
