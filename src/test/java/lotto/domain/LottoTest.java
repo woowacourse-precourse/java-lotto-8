@@ -26,15 +26,15 @@ class LottoTest {
     void 범위를_벗어나면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(0, 2, 3, 4, 5, 6)))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new Lotto(List.of(1,2,3,4,5,46)))
-                .isInstanceOf(IllegalArgumentException.class)
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 당첨번호는_정렬상태를_유지하고_불변이다() {
         Lotto lotto = new Lotto(List.of(12, 1, 45, 7, 22, 3));
-        assertThat(lotto.getNumber()).containsExactly(1, 3, 7, 12, 22, 45);
-        assertThatThrownBy(() -> lotto.getNumber().add(99))
+        assertThat(lotto.getNumbers()).containsExactly(1, 3, 7, 12, 22, 45);
+        assertThatThrownBy(() -> lotto.getNumbers().add(99))
                 .isInstanceOf(UnsupportedOperationException.class);
     }
 }
