@@ -5,7 +5,7 @@ import java.util.List;
 
 public class LottoMatcher {
 
-    public static  HashMap<LottoRank, Integer> match(List<Lotto> lottos, WinningLotto winningLotto) {
+    public static HashMap<LottoRank, Integer> match(List<Lotto> lottos, WinningLotto winningLotto) {
         HashMap<LottoRank, Integer> result = new HashMap<>();
         for (Lotto lotto : lottos) {
             int matchCount = countMatchedNumbers(lotto, winningLotto);

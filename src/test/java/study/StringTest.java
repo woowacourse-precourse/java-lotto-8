@@ -40,7 +40,7 @@ public class StringTest {
         String input = "(1,2)";
 
         // when
-        String result = input.substring(1, input.length()-1);
+        String result = input.substring(1, input.length() - 1);
 
         // then
         assertThat(result).isEqualTo("1,2");

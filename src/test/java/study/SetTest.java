@@ -31,7 +31,7 @@ public class SetTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {1,2,3})
+    @ValueSource(ints = {1, 2, 3})
     @DisplayName("Set의 contains() 메서드를 이용해 1,2,3의 값이 존재하는지 확인한다.")
     public void contains_Set의_요소를_확인한다(int value) {
         assertTrue(numbers.contains(value));

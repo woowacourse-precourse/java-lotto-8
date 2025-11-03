@@ -76,8 +76,7 @@ public class LottoController {
                 return new WinningNumber(numbers);
             } catch (NumberFormatException e) {
                 System.out.println(ErrorMessage.INVALID_WINNING_NUMBER_FORMAT.getMessage());
-            }
-            catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -91,8 +90,7 @@ public class LottoController {
                 return new BonusNumber(number);
             } catch (NumberFormatException e) {
                 System.out.println(ErrorMessage.INVALID_BONUS_NUMBER_FORMAT.getMessage());
-            }
-            catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }

@@ -28,7 +28,8 @@ public class WinningNumber {
     }
 
     private void validateWinningNumberRange(List<Integer> numbers) {
-        if (numbers.stream().anyMatch(number -> number < LottoConstants.LOTTO_MIN_NUMBER || number > LottoConstants.LOTTO_MAX_NUMBER)) {
+        if (numbers.stream().anyMatch(
+                number -> number < LottoConstants.LOTTO_MIN_NUMBER || number > LottoConstants.LOTTO_MAX_NUMBER)) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_WINNING_NUMBER_RANGE.getMessage());
         }
     }
