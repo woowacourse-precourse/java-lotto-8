@@ -24,7 +24,7 @@ public class LottoWinService {
         Map<LottoRank, Integer> rankResult = new HashMap<>();
 
         for (Lotto lotto : lottos) {
-            List<Integer> lottoNumber = lotto.get();
+            List<Integer> lottoNumber = lotto.getNumbers();
 
             int winningCount = matcher.countWinningNumber(lottoNumber);
             boolean isHasBonus = matcher.isHasBonusNumber(lottoNumber);

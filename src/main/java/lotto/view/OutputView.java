@@ -19,7 +19,7 @@ public class OutputView {
     public void purchasedLottos(List<Lotto> lottos) {
         System.out.println(lottos.size() + purchasedLottoMessage);
 
-        lottos.forEach((lotto -> System.out.println(lotto.get())));
+        lottos.forEach((lotto -> System.out.println(lotto.getNumbers())));
     }
 
     public void showWinningResult(Map<LottoRank, Integer> lottoResult) {
