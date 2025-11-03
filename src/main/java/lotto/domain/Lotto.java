@@ -29,7 +29,7 @@ public class Lotto {
 
     private void validateDuplicated(List<LottoNumber> numbers) {
         Set<LottoNumber> nonDuplicatedNumbers = new HashSet<>(numbers);
-        if (numbers.size() != nonDuplicatedNumbers.size()) {
+        if (nonDuplicatedNumbers.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException(DUPLICATED_LOTTO_NUMBER_ERROR);
         }
     }
