@@ -5,8 +5,13 @@ public final class LottoMessages {
     private static final String SPACE = " ";
 
     private static final String MONEY_ERROR = "구입 금액은 %d원 단위로 입력해야 합니다.";
+    private static final String LOTTO_NUMBER_RANGE_ERROR = "로또 번호는 %d부터 %d 사이의 숫자여야 합니다.";
 
     public static String moneyError(int money) {
         return ERROR_TAG + SPACE + MONEY_ERROR.formatted(money);
+    }
+
+    public static String lottoNumberRangeError(int min, int max) {
+        return ERROR_TAG + SPACE + LOTTO_NUMBER_RANGE_ERROR.formatted(min, max);
     }
 }
