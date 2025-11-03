@@ -140,7 +140,7 @@
 - [x] WinningResultTest - 당첨 통계 도메인 역할 검증
 - [x] LottoServiceTest - 로또 발행 서비스 역할 검증
 - [x] WinningServiceTest - 당첨 확인 서비스 역할 검증
-- [ ] InputReaderTest - 입력 및 DTO 변환 역할 검증 (구입 금액, 당첨 번호, 보너스 번호)
+- [x] InputReaderTest - 입력 및 DTO 변환 역할 검증 (구입 금액, 당첨 번호, 보너스 번호)
 
 #### 통합 테스트
 
