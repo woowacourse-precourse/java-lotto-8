@@ -14,7 +14,7 @@ import lotto.model.Lotto;
 public class LottoService {
 
     public List<Lotto> purchases(int money) {
-        int tickets = getTicketsForExchageLotto(money);
+        int tickets = getTicketsForExchangeLotto(money);
 
         List<Lotto> lottos = new ArrayList<>();
         for (int ticket = 0; ticket < tickets; ticket++) {
@@ -25,7 +25,7 @@ public class LottoService {
         return lottos;
     }
 
-    private int getTicketsForExchageLotto(int money) {
+    private int getTicketsForExchangeLotto(int money) {
         isValidatePurchasingMoney(money);
         return money / 1000;
     }
