@@ -22,7 +22,7 @@ public class InputView {
         String input = Console.readLine();
         List<Integer> num = Arrays.stream(input.split(","))
                 .map(Validator::parseInt)
-                .collect(Collector.toList());
+                .collect(Collectors.toList());
         Validator.validateWinNum(num);
         return num;
     }
