@@ -9,7 +9,7 @@ import java.util.List;
 
 public class InputView {
 
-    public int readLottoCount(){
+    public int readLottoCount() {
         System.out.println("구입금액을 입력해 주세요.");
         String input = Console.readLine();
         System.out.println();
@@ -28,7 +28,7 @@ public class InputView {
         }
     }
 
-    public WinningNumbers readWinningNumbersAndBonus(){
+    public WinningNumbers readWinningNumbersAndBonus() {
         System.out.println("당첨 번호를 입력해 주세요.");
         String winningNumbersInput = Console.readLine();
         System.out.println();

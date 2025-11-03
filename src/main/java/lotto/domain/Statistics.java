@@ -26,7 +26,6 @@ public class Statistics {
     }
 
 
-
     public double getProfitRate(int purchaseAmount) {
         long totalPrize = 0L;
         for (Rank rank : Rank.values()) {
