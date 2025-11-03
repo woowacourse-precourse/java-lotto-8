@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -22,6 +23,12 @@ public class Application {
         String amountStr = Console.readLine();
 
         int amount = validatePurchaseAmount(amountStr);
+        int count = amount/1000;
+        System.out.printf("%d개를 구매했습니다.\n", count);
+
+        //로또 객체 생성 후 구매한 로또 번호 출력하기
+        List<Lotto> tickets = generateTickets(count);   // 발행
+        printTickets(tickets);
 
         List<Integer> winning = readWinningNumbers();   // 재입력 루프 포함
         int bonus = readBonusNumber(winning);
@@ -45,7 +52,7 @@ public class Application {
             throw new IllegalArgumentException("[ERROR] 로또 구매 금액은 1000원 단위의 정수여야 합니다.");
         }
 
-        if (amount <= 1000) {
+        if (amount < 1000) {
             throw new IllegalArgumentException("[ERROR] 로또 구매 금액은 1000원 단위의 정수여야 합니다.");
         }
         if (amount % 1000 != 0) {
@@ -144,6 +151,28 @@ public class Application {
             throw new IllegalArgumentException(ERROR_BONUS);
         }
         return bonus;
+    }
+
+    static List<Lotto> generateTickets(int count) {
+        List<Lotto> tickets = new ArrayList<>(count);
+        for (int i = 0; i < count; i++) {
+            tickets.add(generateTicket());
+        }
+        return tickets;
+    }
+
+    static Lotto generateTicket() {
+        List<Integer> nums = new ArrayList<>(
+                Randoms.pickUniqueNumbersInRange(MIN_NUM, MAX_NUM, PICK_COUNT)
+        );
+        Collections.sort(nums);
+        return new Lotto(nums);
+    }
+
+    static void printTickets(List<Lotto> tickets) {
+        for (Lotto t : tickets) {
+            System.out.println(t.numbers());
+        }
     }
 
 }
