@@ -2,13 +2,28 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+
 public class Application {
+
+    private static final String ERROR_PREFIX = "[ERROR] ";
+    private static final String ERROR_WINNING = ERROR_PREFIX + "당첨 번호는 1~45 사이 중복 없는 6개의 정수여야 합니다.";
+    private static final int MIN_NUM = 1;
+    private static final int MAX_NUM = 45;
+    private static final int PICK_COUNT = 6;
+
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         System.out.println("구입금액을 입력해 주세요.");
         String amountStr = Console.readLine();
 
         int amount = validatePurchaseAmount(amountStr);
+
+        List<Integer> winning = readWinningNumbers();   // 재입력 루프 포함(원하면 사용)
+
     }
 
     public static int validatePurchaseAmount(String input) {
@@ -34,4 +49,59 @@ public class Application {
         }
         return amount;
 
-    }}
+    }
+
+    static List<Integer> readWinningNumbers() {
+        while (true) {
+            System.out.println("당첨 번호를 입력해 주세요.");
+            String line = Console.readLine();
+            try {
+                return validateWinningNumbers(line);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+
+    static List<Integer> validateWinningNumbers(String input) {
+        if (input == null) {
+            throw new IllegalArgumentException(ERROR_WINNING);
+        }
+        String trimmed = input.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException(ERROR_WINNING);
+        }
+
+        String[] tokens = trimmed.split(",");
+        if (tokens.length != PICK_COUNT) {
+            throw new IllegalArgumentException(ERROR_WINNING);
+        }
+
+        List<Integer> numbers = new ArrayList<>(PICK_COUNT);
+        for (String token : tokens) {
+            String t = token.trim();
+            if (t.isEmpty()) {
+                throw new IllegalArgumentException(ERROR_WINNING);
+            }
+            final int n;
+            try {
+                n = Integer.parseInt(t);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(ERROR_WINNING);
+            }
+            if (n < MIN_NUM || n > MAX_NUM) {
+                throw new IllegalArgumentException(ERROR_WINNING);
+            }
+            numbers.add(n);
+        }
+
+        if (new HashSet<>(numbers).size() != PICK_COUNT) {
+            throw new IllegalArgumentException(ERROR_WINNING);
+        }
+
+        Collections.sort(numbers);
+        return numbers;
+    }
+
+}
