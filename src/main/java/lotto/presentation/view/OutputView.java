@@ -7,7 +7,7 @@ import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.MatchedResult;
 import lotto.domain.Rank;
-import lotto.util.LottoNumberConvertor;
+import lotto.util.LottoNumberParser;
 import lotto.util.NumberUtil;
 
 public class OutputView {
@@ -28,7 +28,7 @@ public class OutputView {
     public static void renderLottos(Lottos lottos) {
         System.out.printf(BUY_LOTTO_MESSAGE_PATTERN, lottos.size());
         for (Lotto lotto : lottos.getLottos()) {
-            List<Integer> numbers = LottoNumberConvertor.toInts(lotto.getNumbers());
+            List<Integer> numbers = LottoNumberParser.toInts(lotto.getNumbers());
             List<Integer> sortedNumbers = numbers.stream().sorted().toList();
             System.out.println(sortedNumbers);
         }

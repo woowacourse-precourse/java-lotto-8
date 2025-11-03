@@ -3,9 +3,9 @@ package lotto.util;
 import java.util.List;
 import lotto.domain.LottoNumber;
 
-public class LottoNumberConvertor {
+public class LottoNumberParser {
 
-    private LottoNumberConvertor() {
+    private LottoNumberParser() {
     }
 
     public static List<Integer> toInts(List<LottoNumber> numbers) {

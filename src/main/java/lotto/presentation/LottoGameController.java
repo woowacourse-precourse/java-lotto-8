@@ -28,9 +28,12 @@ public final class LottoGameController {
         PurchaseResult purchaseResult = RepeatProcesser.retryOnInvalidInputAndPrintError(this::buyLottos);
         Lottos lottos = purchaseResult.lottos();
         OutputView.renderLottos(lottos);
-        Lotto lotto = RepeatProcesser.retryOnInvalidInputAndPrintError(this::createWinningLotto);
+
+        Lotto lotto = RepeatProcesser.retryOnInvalidInputAndPrintError(this::inputWinningLottoNumber);
+
         WinningLottos winningLottos = RepeatProcesser.retryOnInvalidInputAndPrintError(
-                () -> this.createWinningLotto(lotto));
+                () -> this.inputBonus(lotto));
+
         MatchedResult matchedResult = lottos.matchAll(winningLottos);
         OutputView.renderStatistics(matchedResult,matchedResult.calcProfitRate(purchaseResult.amount()));
     }
@@ -51,7 +54,7 @@ public final class LottoGameController {
         }
     }
 
-    private ProcessResult<Lotto> createWinningLotto() {
+    private ProcessResult<Lotto> inputWinningLottoNumber() {
         try {
             List<LottoNumber> numbers = InputView.readWinningLottoNumbers();
             return ProcessResult.success(new Lotto(numbers));
@@ -68,7 +71,7 @@ public final class LottoGameController {
         }
     }
 
-    private ProcessResult<WinningLottos> createWinningLotto(Lotto winningLotto) {
+    private ProcessResult<WinningLottos> inputBonus(Lotto winningLotto) {
         try {
             int bounderNumber = InputView.readBonusNumber();
             return ProcessResult.success(new WinningLottos(winningLotto, new LottoNumber(bounderNumber)));
@@ -77,7 +80,7 @@ public final class LottoGameController {
                     LottoNumber.MAX_LOTTO_NUMBER);
             return ProcessResult.error(message);
         } catch (InvalidNumberInputException e) {
-            String message = ErrorMessages.INVALID_NUMBER_INPUT.toMessage();
+            String message = ErrorMessages.INVALID_BOUNDER_NUMBER_INPUT.toMessage();
             return ProcessResult.error(message);
         } catch (DuplicateBonusNumberException e) {
             String message = ErrorMessages.DUPLICATE_BONUS_NUMBER.toMessage();

@@ -14,15 +14,15 @@ public class WinningLottos {
         this.bonusNumber = bonusNumber;
     }
 
-    private void validate(Lotto lotto, LottoNumber bonusNumber) {
-        if (lotto.contains(bonusNumber)) {
-            throw new DuplicateBonusNumberException("Bonus number cannot be duplicate with winning numbers.");
-        }
-    }
-
     public Optional<Rank> match(Lotto lotto) {
         int count = this.lotto.countMatches(lotto);
         boolean matchBonus = lotto.contains(bonusNumber);
         return Rank.find(count, matchBonus);
+    }
+
+    private void validate(Lotto lotto, LottoNumber bonusNumber) {
+        if (lotto.contains(bonusNumber)) {
+            throw new DuplicateBonusNumberException("Bonus number cannot be duplicate with winning numbers.");
+        }
     }
 }

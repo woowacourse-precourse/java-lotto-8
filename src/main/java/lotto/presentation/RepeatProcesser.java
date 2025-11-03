@@ -17,5 +17,4 @@ public class RepeatProcesser {
             ErrorView.renderError(processResult.getMessage());
         }
     }
-
 }

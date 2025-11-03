@@ -28,6 +28,12 @@ public class Lotto {
         return this.numbers.contains(bonusNumber);
     }
 
+    public int countMatches(Lotto lotto) {
+        Set<LottoNumber> intersection = new HashSet<>(this.numbers);
+        intersection.retainAll(lotto.numbers);  // 교집합
+        return intersection.size();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {
@@ -46,11 +52,5 @@ public class Lotto {
         if (numbers.size() != LOTTO_SIZE) {
             throw new InvalidLottoSizeException("lotto size must be " + LOTTO_SIZE);
         }
-    }
-
-    public int countMatches(Lotto lotto) {
-        Set<LottoNumber> intersection = new HashSet<>(this.numbers);
-        intersection.retainAll(lotto.numbers);  // 교집합
-        return intersection.size();
     }
 }

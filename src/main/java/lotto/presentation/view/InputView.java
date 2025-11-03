@@ -5,7 +5,7 @@ import java.util.List;
 import lotto.domain.LottoNumber;
 import lotto.exception.InvalidNumberInputException;
 import lotto.util.InputParser;
-import lotto.util.LottoNumberConvertor;
+import lotto.util.LottoNumberParser;
 import lotto.util.StringUtils;
 
 public class InputView {
@@ -27,7 +27,7 @@ public class InputView {
         System.out.println(WINNING_LOTTO_INPUT_MESSAGE);
         String input = Console.readLine();
         List<Integer> numbers = InputParser.toInts(StringUtils.split(input));
-        return LottoNumberConvertor.toLottoNumbers(numbers);
+        return LottoNumberParser.toLottoNumbers(numbers);
     }
 
     public static int readBonusNumber() throws InvalidNumberInputException {
