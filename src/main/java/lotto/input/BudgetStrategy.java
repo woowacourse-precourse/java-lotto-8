@@ -1,10 +1,16 @@
 package lotto.input;
 
 import lotto.common.ErrorMessage;
+import lotto.common.Prompt;
 
 public class BudgetStrategy implements InputStrategy<Integer>{
 
     private static final int LOTTO_PRICE_UNIT = 1000;
+
+    @Override
+    public String prompt() {
+        return Prompt.INPUT_BUDGET.getMessage();
+    }
 
     @Override
     public Integer parseInput(String input) {

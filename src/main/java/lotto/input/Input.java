@@ -4,21 +4,30 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Input {
 
-    public static <T> T readValue(String prompt, InputStrategy<T> strategy){
-        while (true){
+    public static <T> T readValue(InputStrategy<T> strategy) {
+        while (true) {
             try {
-                return readAndValidateOnce(prompt, strategy);
+                return readAndValidateOnce(strategy);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
     }
 
-    private static <T> T readAndValidateOnce(String prompt, InputStrategy<T> strategy){
-        System.out.println(prompt);
-        String input = Console.readLine();
-        T parsedInput = strategy.parseInput(input);
+    private static <T> T readAndValidateOnce(InputStrategy<T> strategy) {
+        String input = readLine(strategy.prompt());
+        T parsedInput = parse(input, strategy);
         strategy.validate(parsedInput);
         return parsedInput;
     }
+
+    private static String readLine(String prompt) {
+        System.out.println(prompt);
+        return Console.readLine();
+    }
+
+    private static <T> T parse(String input, InputStrategy<T> strategy){
+        return strategy.parseInput(input);
+    }
+
 }

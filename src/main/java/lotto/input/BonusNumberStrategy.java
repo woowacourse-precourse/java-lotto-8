@@ -1,6 +1,7 @@
 package lotto.input;
 
 import lotto.common.ErrorMessage;
+import lotto.common.Prompt;
 
 import java.util.List;
 
@@ -13,6 +14,11 @@ public class BonusNumberStrategy implements InputStrategy<Integer>{
 
     public BonusNumberStrategy(List<Integer> winningNumbers) {
         this.winningNumbers = winningNumbers;
+    }
+
+    @Override
+    public String prompt() {
+        return Prompt.INPUT_BONUS_NUMBERS.getMessage();
     }
 
     @Override

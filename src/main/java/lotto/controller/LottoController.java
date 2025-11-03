@@ -32,7 +32,7 @@ public class LottoController {
     }
 
     private int requestBudget(){
-        return Input.readValue(Prompt.INPUT_BUDGET.getMessage(), new BudgetStrategy());
+        return Input.readValue(new BudgetStrategy());
     }
 
     private List<Lotto> purchaseLotto(int budget){
@@ -43,8 +43,8 @@ public class LottoController {
     }
 
     private WinningInfo requestWinningInfo(){
-        List<Integer> winningNumbers = Input.readValue(Prompt.INPUT_WINNING_NUMBERS.getMessage(), new WinningNumbersStrategy());
-        int bonusNumber = Input.readValue(Prompt.INPUT_BONUS_NUMBERS.getMessage(), new BonusNumberStrategy(winningNumbers));
+        List<Integer> winningNumbers = Input.readValue(new WinningNumbersStrategy());
+        int bonusNumber = Input.readValue(new BonusNumberStrategy(winningNumbers));
         return new WinningInfo(winningNumbers, bonusNumber);
     }
 

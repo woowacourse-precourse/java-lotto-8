@@ -1,6 +1,7 @@
 package lotto.input;
 
 import lotto.common.ErrorMessage;
+import lotto.common.Prompt;
 
 import java.util.Arrays;
 import java.util.List;
@@ -11,6 +12,11 @@ public class WinningNumbersStrategy implements InputStrategy<List<Integer>>{
     private static final int WINNING_NUMBER_COUNT = 6;
     private static final int MAX_NUMBER = 45;
     private static final int MIN_NUMBER = 1;
+
+    @Override
+    public String prompt() {
+        return Prompt.INPUT_WINNING_NUMBERS.getMessage();
+    }
 
     @Override
     public List<Integer> parseInput(String input) {
