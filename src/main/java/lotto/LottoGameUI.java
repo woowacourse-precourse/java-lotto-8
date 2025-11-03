@@ -63,4 +63,33 @@ public class LottoGameUI {
         );
         System.out.println("[" + joinedNumbers + "]");
     }
+
+    public void showResult(List<LottoResult> lottoResults) {
+        System.out.println("\n당첨 통계");
+        System.out.println("---");
+
+        int threeMatch = 0;
+        int fourMatch = 0;
+        int fiveMatch = 0;
+        int fiveMatchWithBonus = 0;
+        int sixMatch = 0;
+
+        for (LottoResult result : lottoResults) {
+            if (result.matchCount == 3) threeMatch++;
+            else if (result.matchCount == 4) fourMatch++;
+            else if (result.matchCount == 5 && result.bonus) fiveMatchWithBonus++;
+            else if (result.matchCount == 5) fiveMatch++;
+            else if (result.matchCount == 6) sixMatch++;
+        }
+
+        System.out.println("3개 일치 (5,000원) - " + threeMatch + "개");
+        System.out.println("4개 일치 (50,000원) - " + fourMatch + "개");
+        System.out.println("5개 일치 (1,500,000원) - " + fiveMatch + "개");
+        System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + fiveMatchWithBonus + "개");
+        System.out.println("6개 일치 (2,000,000,000원) - " + sixMatch + "개");
+    }
+
+    public void printOutRate(double rate) {
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", rate);
+    }
 }
