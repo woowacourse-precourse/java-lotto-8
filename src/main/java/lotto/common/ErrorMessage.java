@@ -1,4 +1,4 @@
-package lotto;
+package lotto.common;
 
 public enum ErrorMessage {
     INVALID_BUDGET_FORMAT("로또 구입 금액은 숫자 형태여야합니다."),

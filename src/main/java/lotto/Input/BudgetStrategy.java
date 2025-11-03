@@ -1,6 +1,6 @@
 package lotto.Input;
 
-import lotto.ErrorMessage;
+import lotto.common.ErrorMessage;
 
 public class BudgetStrategy implements InputStrategy<Integer>{
 

@@ -1,6 +1,6 @@
 package lotto.output;
 
-import lotto.Prompt;
+import lotto.common.Prompt;
 import lotto.common.LottoRank;
 import lotto.domain.Lotto;
 

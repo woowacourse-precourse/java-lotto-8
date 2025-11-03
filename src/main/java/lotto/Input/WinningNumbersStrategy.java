@@ -1,6 +1,6 @@
 package lotto.Input;
 
-import lotto.ErrorMessage;
+import lotto.common.ErrorMessage;
 
 import java.util.Arrays;
 import java.util.List;

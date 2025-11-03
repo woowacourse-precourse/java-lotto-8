@@ -1,6 +1,6 @@
 package lotto.Input;
 
-import lotto.ErrorMessage;
+import lotto.common.ErrorMessage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

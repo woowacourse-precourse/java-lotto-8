@@ -1,9 +1,8 @@
 package lotto.domain;
 
-import lotto.ErrorMessage;
+import lotto.common.ErrorMessage;
 import lotto.common.LottoRank;
 
-import java.util.Comparator;
 import java.util.List;
 
 public class Lotto {
