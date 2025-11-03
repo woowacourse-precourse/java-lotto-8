@@ -61,4 +61,8 @@ public class Lotto {
         boolean hasBonus = contains(bonusNumber);
         return Rank.determineRank(matchCount, hasBonus);
     }
+
+    public List<Integer> getNumbers() {
+        return Collections.unmodifiableList(numbers);
+    }
 }
