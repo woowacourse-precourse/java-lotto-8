@@ -2,11 +2,15 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.List;
+import java.util.Set;
+
 public class Application {
 
     public static void main(String[] args) {
         int purchaseAmount = readPurchaseAmount();
-        System.out.println(purchaseAmount);
+        List<Integer> userInputLottoNumbers = readLottoNumber();
+        System.out.println(userInputLottoNumbers);
     }
 
     private static int readPurchaseAmount() {
@@ -21,4 +25,18 @@ public class Application {
             }
         }
     }
+
+    private static List<Integer> readLottoNumber() {
+        while (true) {
+            try {
+                System.out.println("당첨 번호를 입력해 주세요");
+                String userLottoNumbers = Console.readLine();
+                List<Integer> userNumbers = Validation.validateUserNumbers(userLottoNumbers);
+                return userNumbers;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
 }
