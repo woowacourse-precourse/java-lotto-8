@@ -10,4 +10,8 @@ public class OutputView {
             System.out.println(lotto.getNumbers());
         }
     }
+
+    public void printError(String message) {
+        System.out.println(message);
+    }
 }
