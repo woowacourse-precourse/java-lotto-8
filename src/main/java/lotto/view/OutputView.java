@@ -1,11 +1,6 @@
 package lotto.view;
 
-import static lotto.model.LottoRank.FIFTH_PLACE;
-import static lotto.model.LottoRank.FIRST_PLACE;
-import static lotto.model.LottoRank.FOURTH_PLACE;
-import static lotto.model.LottoRank.SECOND_PLACE;
-import static lotto.model.LottoRank.THIRD_PLACE;
-
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import lotto.model.Lotto;
@@ -25,24 +20,31 @@ public class OutputView {
     public void showWinningResult(Map<LottoRank, Integer> lottoResult) {
         System.out.println(winningResultMessage);
 
-        List<LottoRank> lottoRankList = List.of(FIFTH_PLACE, FOURTH_PLACE, THIRD_PLACE, SECOND_PLACE, FIRST_PLACE);
+        LottoRank[] ranks = LottoRank.values();
+        List<LottoRank> lottoRankList = Arrays.stream(ranks).toList();
 
         for (LottoRank rank : lottoRankList) {
-            String bonusMessage = "";
-            if (rank.getHasBonus()) {
-                bonusMessage = ", 보너스 볼 일치";
-            }
-            if (lottoResult.get(rank) == null) {
-                System.out.printf("%d개 일치%s (%s원) - 0개%n",
-                        rank.getMatchingCount(), bonusMessage, rank.getPrizeToString());
-                continue;
-            }
-            System.out.printf("%d개 일치%s (%s원) - %d개%n",
-                    rank.getMatchingCount(), bonusMessage, rank.getPrizeToString(), lottoResult.get(rank));
+            int count = lottoResult.getOrDefault(rank, 0);
+            getWinningMessage(count, rank);
         }
     }
 
     public void showReturnOfRate(double rate) {
         System.out.printf(rateOfReturnMessage, rate);
+    }
+
+    private void getWinningMessage(int count, LottoRank rank) {
+        if (rank == LottoRank.NO_PRIZE) {
+            return;
+        }
+        System.out.printf("%d개 일치%s (%s원) - %d개%n",
+                rank.getMatchingCount(), getBonusMessage(rank), rank.getPrizeToString(), count);
+    }
+
+    private String getBonusMessage(LottoRank rank) {
+        if (rank.getHasBonus()) {
+            return ", 보너스 볼 일치";
+        }
+        return "";
     }
 }
