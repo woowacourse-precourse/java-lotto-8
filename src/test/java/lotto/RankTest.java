@@ -15,4 +15,6 @@ class RankTest {
         assertThat(Rank.of(3, false)).isEqualTo(Rank.FIFTH);
         assertThat(Rank.of(2, false)).isEqualTo(Rank.NONE);
     }
+
+
 }
