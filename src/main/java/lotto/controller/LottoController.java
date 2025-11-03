@@ -82,6 +82,10 @@ public class LottoController {
     }
 
     private List<Integer> parseNumberList(String input) {
+        if (input.endsWith(",")) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 쉼표로 끝날 수 없습니다.");
+        }
+
         try {
             String[] split = input.split(",");
             List<Integer> numbers = new ArrayList<>();
