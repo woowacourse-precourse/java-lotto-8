@@ -8,24 +8,30 @@ public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         System.out.println("구입금액을 입력해 주세요.");
-        String input = Console.readLine();
         int cash;
         int buyNum;
-        try{
-            cash = Integer.parseInt(input);
-        }catch (NumberFormatException e){
-            throw new IllegalArgumentException("[ERROR] 숫자만 입력하세요");
-        }
 
-        if(cash < 0){
-            throw new IllegalArgumentException("[ERROR] 1,000원 이상만 구입 가능합니다.");
-        }
+        while(true){
+            String input = Console.readLine();
+            try{
+                int c = Integer.parseInt(input);
 
-        if(cash % 1000 != 0){
-            throw new IllegalArgumentException("[ERROR] 1,000원 단위만 구입 가능합니다.");
-        }
+                if(c <= 0){
+                    throw new IllegalArgumentException("[ERROR] 1,000원 이상만 구입 가능합니다.");
+                }
 
-        buyNum = cash/1000;
+                if(c % 1000 != 0){
+                    throw new IllegalArgumentException("[ERROR] 1,000원 단위만 구입 가능합니다.");
+                }
+                cash = c;
+                buyNum = cash / 1000;
+                break;
+            } catch(NumberFormatException e){
+                System.out.println("[ERROR] 숫자만 입력하세요");
+            } catch(IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
 
         System.out.println("\n"+buyNum+"개를 구매했습니다");
 
