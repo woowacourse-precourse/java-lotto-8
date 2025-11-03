@@ -1,11 +1,11 @@
 package lotto.controller;
 
+import java.util.function.Supplier;
 import lotto.dto.GameResultDto;
 import lotto.io.InputView;
 import lotto.io.OutputFormatter;
 import lotto.io.OutputView;
 import lotto.service.LottoGameService;
-import java.util.function.Supplier;
 
 
 public class LottoGameController {
@@ -14,13 +14,6 @@ public class LottoGameController {
     private final OutputView outputView;
     private final OutputFormatter formatter;
     private final LottoGameService gameService;
-
-    public LottoGameController() {
-        this.inputView = new InputView();
-        this.outputView = new OutputView();
-        this.formatter = new OutputFormatter();
-        this.gameService = new LottoGameService();
-    }
 
     public LottoGameController(InputView inputView,
                                OutputView outputView,
@@ -37,7 +30,9 @@ public class LottoGameController {
         String winningNumbers = retryUntilSuccess(inputView::readWinningNumbers);
         String bonusNumber = retryUntilSuccess(inputView::readBonusNumber);
 
-        GameResultDto result = gameService.runGame(purchaseAmount, winningNumbers, bonusNumber);
+        GameResultDto result = gameService.runGame(purchaseAmount,
+                winningNumbers,
+                bonusNumber);
 
         outputView.printLines(formatter.toLottoLines(result.getTickets()));
         outputView.printLines(formatter.toStatisticsLines(result.getRankCounts()));

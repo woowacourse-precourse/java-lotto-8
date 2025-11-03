@@ -1,18 +1,16 @@
 package lotto.domain;
 
-
-import lotto.exception.InputError;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
-import java.util.Set;
 import java.util.List;
+import java.util.Set;
+import lotto.exception.InputError;
 
 public class Lotto {
     private static final int LOTTO_NUMBER_MIN = 1;
     private static final int LOTTO_NUMBER_MAX = 45;
     private static final int LOTTO_NUMBER_SIZE = 6;
-
 
     private final List<Integer> numbers;
 
@@ -70,7 +68,8 @@ public class Lotto {
 
     private void validateNumbersRangeOneToFortyFive(List<Integer> numbers) {
         boolean hasOutOfRangeNumber = numbers.stream()
-                .anyMatch(number -> number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX);
+                .anyMatch(number -> number < LOTTO_NUMBER_MIN ||
+                        number > LOTTO_NUMBER_MAX);
         if (hasOutOfRangeNumber) {
             throw new IllegalArgumentException(InputError.LOTTO_RANGE.getMessage());
         }

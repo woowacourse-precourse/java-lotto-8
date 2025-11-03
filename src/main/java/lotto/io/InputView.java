@@ -1,9 +1,9 @@
 package lotto.io;
 
+import camp.nextstep.edu.missionutils.Console;
 import lotto.validation.BonusNumberInputValidator;
 import lotto.validation.LottoNumbersInputValidator;
 import lotto.validation.PurchaseInputValidator;
-import camp.nextstep.edu.missionutils.Console;
 
 public final class InputView {
     private static final String MESSAGE_INPUT_PURCHASE_AMOUNT = "구입금액을 입력해 주세요.";

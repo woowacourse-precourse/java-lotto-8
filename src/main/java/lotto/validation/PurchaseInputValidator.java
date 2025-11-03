@@ -17,7 +17,6 @@ public class PurchaseInputValidator extends AbstractInputValidator {
         validateAmountByUnit(input);
     }
 
-
     private void validateMinimumAmount(String input) {
         if (Integer.parseInt(input) < UNIT) {
             throw new InvalidInputException(InputError.PURCHASE_MINIMUM.getMessage());

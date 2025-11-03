@@ -1,18 +1,17 @@
 package lotto.validation;
 
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import static org.assertj.core.api.Assertions.assertThatCode;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 public class LottoNumbersInputValidatorTest {
 
     private final LottoNumbersInputValidator inputValidator = new LottoNumbersInputValidator();
 
-    // 예외 케이스
     @Test
     @DisplayName("로또 번호 입력에 null이 들어오면 예외가 발생한다.")
     void numbersInput_null_throwsException() {
@@ -106,7 +105,6 @@ public class LottoNumbersInputValidatorTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // 정상 케이스
     @ParameterizedTest
     @ValueSource(strings = {
             "1,2,3,4,5,6",

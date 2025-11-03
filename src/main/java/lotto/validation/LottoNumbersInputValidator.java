@@ -1,10 +1,11 @@
 package lotto.validation;
 
+import java.util.List;
 import lotto.exception.InputError;
 import lotto.exception.InvalidInputException;
-import java.util.List;
 
 public class LottoNumbersInputValidator extends AbstractInputValidator {
+
     private static final String DELIMITER = ",";
     private static final int LOTTO_NUMBER_MIN = 1;
     private static final int LOTTO_NUMBER_MAX = 45;
@@ -24,8 +25,7 @@ public class LottoNumbersInputValidator extends AbstractInputValidator {
         validateNoDuplicate(numbers);
     }
 
-
-     void validateSizeIsSix(List<String> tokens) {
+    void validateSizeIsSix(List<String> tokens) {
         if (tokens.size() != LOTTO_NUMBER_SIZE) {
             throw new InvalidInputException(InputError.LOTTO_SIZE.getMessage());
         }
@@ -40,7 +40,8 @@ public class LottoNumbersInputValidator extends AbstractInputValidator {
     }
 
     private void validateRange(List<Integer> numbers) {
-        if (numbers.stream().anyMatch(n -> n < LOTTO_NUMBER_MIN || n > LOTTO_NUMBER_MAX)) {
+        if (numbers.stream()
+                .anyMatch(n -> n < LOTTO_NUMBER_MIN || n > LOTTO_NUMBER_MAX)) {
             throw new InvalidInputException(InputError.LOTTO_RANGE.getMessage());
         }
     }
