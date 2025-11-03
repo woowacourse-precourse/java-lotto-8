@@ -3,6 +3,7 @@ package lotto.controller;
 import java.util.HashMap;
 import java.util.List;
 import lotto.common.ErrorMessage;
+import lotto.common.LottoConstants;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
@@ -31,11 +32,20 @@ public class LottoController {
             try {
                 LottoPrinter.printPurchaseAmountPrompt();
                 int purchaseAmount = Input.readPurchaseAmount();
+                validatePurchaseAmount(purchaseAmount);
                 System.out.println();
                 return purchaseAmount;
             } catch (NumberFormatException e) {
                 System.out.println(ErrorMessage.INVALID_PURCHASE_AMOUNT.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
+        }
+    }
+
+    private void validatePurchaseAmount(int amount) {
+        if (amount < LottoConstants.LOTTO_PRICE || amount % LottoConstants.LOTTO_PRICE != 0) {
+            throw new IllegalArgumentException("[ERROR]");
         }
     }
 
