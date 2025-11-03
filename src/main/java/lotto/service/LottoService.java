@@ -10,6 +10,7 @@ import lotto.domain.Lotto;
 import lotto.domain.LottoRank;
 import lotto.domain.Money;
 import lotto.domain.WinningNumber;
+import lotto.domain.constant.Numbers;
 
 public class LottoService {
     private final LottoGenerator lottoGenerator = new LottoGenerator();
@@ -42,7 +43,7 @@ public class LottoService {
         }
 
         int allCost = money.amount();
-        long yield = (income * 1000 + allCost / 2) / allCost;
+        long yield = (income * Numbers.PERCENT_SCALE_DECIMAL + allCost / 2) / allCost;
 
         long integer = yield / 10;
         long firstDecimal = yield % 10;
