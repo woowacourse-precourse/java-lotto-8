@@ -17,4 +17,8 @@ public class LottoTicket {
                         .toList())
                 .toList();
     }
+
+    public List<Lotto> getLottoTicket() {
+        return lottoTicket;
+    }
 }
