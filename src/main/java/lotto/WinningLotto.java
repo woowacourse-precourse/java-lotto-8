@@ -10,9 +10,28 @@ public class WinningLotto {
         this.bonusNumber = bonusNumber;
     }
 
-    private void validateDuplication(Lotto winningNumbers, int bonusNumber) {
+    static int validateBonusNumber(String input, Lotto winningNumbers) {
+        int number = validateRange(input);
+        validateDuplication(winningNumbers, number);
+        return number;
+    }
+
+    private static void validateDuplication(Lotto winningNumbers, int bonusNumber) {
         if (winningNumbers.contains(bonusNumber)) {
             throw new IllegalArgumentException(ErrorMessage.BONUS_DUPLICATE.getMessage());
+        }
+    }
+
+    private static int validateRange(String input) {
+        try {
+            int number = Integer.parseInt(input);
+            if (number < LottoConstants.MIN_LOTTO_NUMBER || number > LottoConstants.MAX_LOTTO_NUMBER) {
+                throw new IllegalArgumentException(ErrorMessage.NUMBER_OUT_OF_RANGE.getMessage());
+            }
+            return number;
+
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.NUMBERS_NOT_NUMERIC.getMessage());
         }
     }
 
