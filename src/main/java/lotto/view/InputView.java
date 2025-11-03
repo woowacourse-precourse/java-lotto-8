@@ -4,18 +4,27 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class InputView {
 
-    public static int readPurchaseAmount() {
-        System.out.println("구입금액을 입력해 주세요.");
-        return Integer.parseInt(Console.readLine());
+    private static final String INPUT_PURCHASE_AMOUNT = "구입금액을 입력해 주세요.";
+    private static final String INPUT_WINNING_NUMBERS = "당첨 번호를 입력해 주세요.";
+    private static final String INPUT_BONUS_NUMBER = "보너스 번호를 입력해 주세요.";
+
+    private InputView() {
     }
 
-    public static String readWinningNumbers() {
-        System.out.println("\n당첨 번호를 입력해 주세요.");
+    public static String readPurchaseAmount() {
+        System.out.println(INPUT_PURCHASE_AMOUNT);
         return Console.readLine();
     }
 
-    public static int readBonusNumber() {
-        System.out.println("\n보너스 번호를 입력해 주세요.");
-        return Integer.parseInt(Console.readLine());
+    public static String readWinningNumbers() {
+        System.out.println();
+        System.out.println(INPUT_WINNING_NUMBERS);
+        return Console.readLine();
+    }
+
+    public static String readBonusNumber() {
+        System.out.println();
+        System.out.println(INPUT_BONUS_NUMBER);
+        return Console.readLine();
     }
 }
