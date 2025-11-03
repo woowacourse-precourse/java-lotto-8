@@ -114,6 +114,11 @@ public class LottoController {
             System.out.println("5개 일치 (1,500,000원) - " + third + "개");
             System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + second + "개");
             System.out.println("6개 일치 (2,000,000,000원) - " + first + "개");
+
+            // 수익률 계산
+            int totalPrize = fifth * 5000 + fourth * 50000 + third * 1500000 + second * 30000000 + first * 2000000000;
+            double yield = (double) totalPrize / (purchaseCount * 1000) * 100;
+            System.out.printf("총 수익률은 %.1f%%입니다.%n", yield);
         } catch (Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }
