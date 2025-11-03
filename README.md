@@ -1,6 +1,9 @@
-# 로또 발매기
+# 💰 로또 발매기
 
-### 기능 요구 사항
+> 로또 시뮬레이션 애플리케이션입니다.  
+> 사용자가 금액을 입력하면, 해당 금액만큼 로또를 발행하고 당첨 결과와 수익률을 계산합니다.
+
+## 기능 요구 사항
 
 - 로또 번호의 숫자 범위는 1 ~ 45까지이다.
 - 1개의 로또를 발행할 때 중복되지 않는 6개의 숫자를 뽑는다.
@@ -23,9 +26,9 @@
 
 ---
 
-### 입출력 요구 사항
+## 입출력 요구 사항
 
-#### 입력
+### 입력
 
 - 로또 구입 금액을 입력 받는다. 구입 금액은 1,000원 단위로 입력 받으며 1,000원으로 나누어 떨어지지 않는 경우 예외 처리한다.
 
@@ -45,7 +48,7 @@
 7
 ```
 
-#### 출력
+### 출력
 
 - 발행한 로또 수량 및 번호를 출력한다. 로또 번호는 오름차순으로 정렬하여 보여준다.
 
@@ -83,7 +86,7 @@
 [ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.
 ```
 
-#### 실행 결과 예시
+### 실행 결과 예시
 
 ```
 구입금액을 입력해 주세요.
@@ -119,7 +122,7 @@
 
 ---
 
-### 프로그래밍 요구 사항
+## 프로그래밍 요구 사항
 
 - indent depth가 3이 넘지 않도록 구현한다.
 - 3항 연산자를 쓰지 않는다.
@@ -133,7 +136,7 @@
 
 ---
 
-### 기능 목록
+## 기능 목록
 
 - [x] 구입 금액 입력 기능
     - [x] 사용자에게서 구입 금액을 입력받는다.
@@ -143,7 +146,7 @@
 - [x] 로또 발행 기능
     - [x] 구입 금액에 따라 발행할 로또 개수를 계산한다.
     - [x] 각 로또는 1 ~ 45 사이의 중복되지 않는 6개의 번호로 구성한다.
-    - [x 발행된 로또 번호를 오름차순으로 정렬한다.
+    - [x] 발행된 로또 번호를 오름차순으로 정렬한다.
     - [x] 발행된 로또 목록을 출력한다.
 
 - [x] 당첨 번호 입력 기능
@@ -168,3 +171,133 @@
 - [x] 결과 출력 기능
     - [x] 등수별 당첨 내역과 수익률을 형식에 맞게 출력한다.
     - [x] 수익률을 소수점 둘째 자리에서 반올림한다.
+
+<br>
+
+---
+
+## 패키지 구조
+
+```
+└── src
+    ├── main
+    │   └── java
+    │       └── lotto
+    │           ├── Application.java
+    │           ├── constant
+    │           │   ├── LottoConstants.java
+    │           │   └── Message.java
+    │           ├── controller
+    │           │   └── LottoController.java
+    │           ├── domain
+    │           │   ├── Lotto.java
+    │           │   ├── LottoMachine.java
+    │           │   ├── LottoNumber.java
+    │           │   ├── LottosStatistic.java
+    │           │   ├── Money.java
+    │           │   ├── ProfitRate.java
+    │           │   ├── PurchasedLottos.java
+    │           │   ├── Rank.java
+    │           │   └── WinningLotto.java
+    │           ├── formatter
+    │           │   └── LottoFormatter.java
+    │           ├── generator
+    │           │   ├── LottoGenerator.java
+    │           │   └── RandomLottoGenerator.java
+    │           ├── parser
+    │           │   └── LottoParser.java
+    │           ├── util
+    │           │   ├── NumberUtil.java
+    │           │   └── StringUtil.java
+    │           ├── validator
+    │           │   └── InputValidator.java
+    │           └── view
+    │               ├── input
+    │               │   ├── ConsoleInputView.java
+    │               │   └── InputView.java
+    │               └── output
+    │                   ├── ConsoleOutputView.java
+    │                   └── OutputView.java
+    └── test
+        └── java
+            └── lotto
+                ├── ApplicationTest.java
+                ├── domain
+                │   ├── LottoMachineTest.java
+                │   ├── LottoNumberTest.java
+                │   ├── LottosStatisticTest.java
+                │   ├── LottoTest.java
+                │   ├── MoneyTest.java
+                │   ├── ProfitRateTest.java
+                │   ├── PurchasedLottosTest.java
+                │   ├── RankTest.java
+                │   └── WinningLottoTest.java
+                ├── formatter
+                │   └── LottoFormatterTest.java
+                ├── parser
+                │   └── LottoParserTest.java
+                ├── util
+                │   └── NumberUtilTest.java
+                └── validator
+                    └── InputValidatorTest.java
+```
+
+<br>
+
+---
+
+## 패키지별 클래스 설명
+
+### lotto
+
+- **Application**: 로또 애플리케이션의 진입점
+
+#### constant
+
+- **LottoConstants**: 로또 관련 상수 정의 (예: 번호 범위, 로또 가격)
+- **Message**: 사용자에게 출력할 메시지 상수 정의
+
+#### controller
+
+- **LottoController**: 입력과 출력을 조정하고 도메인 객체와 상호작용
+
+#### domain
+
+- **Lotto**: 하나의 로또 번호 집합을 나타내며, 번호 검증 및 일치 개수 계산 기능 제공
+- **LottoMachine**: 사용자가 구입한 금액에 맞춰 로또를 발행
+- **LottoNumber**: 로또 번호 단일 값 객체, 범위 검증 수행
+- **LottosStatistic**: 로또 결과 통계를 관리하며 등수별 개수와 수익률 계산
+- **Money**: 금액 값 객체, 로또 구입 수량 계산 기능 포함
+- **ProfitRate**: 수익률 계산 및 출력 형식 제공
+- **PurchasedLottos**: 사용자가 구입한 로또 컬렉션 관리, 통계 계산 가능
+- **Rank**: 당첨 등수와 상금 정의, 매칭 결과로부터 등수 결정
+- **WinningLotto**: 당첨 로또 번호와 보너스 번호 관리, 매칭 결과 반환
+
+#### formatter
+
+- **LottoFormatter**: 로또 객체를 문자열 형태로 포맷
+
+#### generator
+
+- **LottoGenerator**: 로또 생성 인터페이스
+- **RandomLottoGenerator**: 무작위 로또 번호 생성 구현체
+
+#### parser
+
+- **LottoParser**: 문자열 입력을 Lotto 객체로 변환, 공백 및 빈 문자열 처리
+
+#### util
+
+- **NumberUtil**: 숫자 관련 유틸, 문자열을 정수로 변환
+- **StringUtil**: 문자열 관련 공통 유틸
+
+#### validator
+
+- **InputValidator**: 사용자 입력 검증, 비어있거나 잘못된 입력 예외 처리
+
+#### view
+
+- **InputView**: 입력 인터페이스 정의
+- **ConsoleInputView**: 콘솔 입력 구현체
+- **OutputView**: 출력 인터페이스 정의
+- **ConsoleOutputView**: 콘솔 출력 구현체
