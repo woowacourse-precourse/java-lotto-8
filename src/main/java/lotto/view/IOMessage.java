@@ -10,7 +10,7 @@ public enum IOMessage {
     OUTPUT_PURCHASED_LOTTO_COUNT("개를 구매했습니다."),
     OUTPUT_WINNING_STATISTIC_HEADER("당첨 통계\n---"),
     OUTPUT_WINNING_STATISTIC_FORMAT("%s (%s원) - %d개\n"),
-    OUTPUT_RATE_OF_RETURN("총 수익률은 $s%%d입니다.");
+    OUTPUT_PROFIT_RATE("총 수익률은 %,.1f%%입니다.");
 
     private final String message;
 

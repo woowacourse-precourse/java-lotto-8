@@ -11,7 +11,7 @@ public class LottoStore {
     private static final int LOTTO_MAX_NUMBER = 45;
     private static final int LOTTO_NUMBER_COUNT = 6;
 
-    public List<Lotto> buyAuto(int amount) {
+    public static List<Lotto> buyAuto(int amount) {
         List<Lotto> lottos = new ArrayList<>();
 
         for (int i = 0; i < amount; i++) {

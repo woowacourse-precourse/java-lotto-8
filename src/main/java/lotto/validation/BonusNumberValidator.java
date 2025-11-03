@@ -2,7 +2,7 @@ package lotto.validation;
 
 import java.util.List;
 
-public class BonusNumberValidator extends AbstractValidator<Integer> {
+public class BonusNumberValidator extends AbstractValidator<String> {
 
     private static final int LOTTO_MIN_NUMBER = 1;
     private static final int LOTTO_MAX_NUMBER = 45;
@@ -13,7 +13,12 @@ public class BonusNumberValidator extends AbstractValidator<Integer> {
     }
 
     @Override
-    public void validate(Integer bonusNumber) {
+    public void validate(String input) {
+        validateNotEmpty(input);
+
+        // 입력이 정수가 아닐 시 예외
+        int bonusNumber = parseInt(input);
+
         // 보너스 번호가 1~45가 아닌 값일 시 예외
         validateNumberInRange(bonusNumber, LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER,
                 ErrorMessage.ERROR_LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
@@ -22,5 +27,11 @@ public class BonusNumberValidator extends AbstractValidator<Integer> {
         if (winningNumbers.contains(bonusNumber)) {
             throw new IllegalArgumentException(ErrorMessage.ERROR_LOTTO_NUMBER_DUPLICATED.getMessage());
         }
+    }
+
+    public int getBonusNumber(String input) {
+        validateNotEmpty(input);
+
+        return Integer.parseInt(input);
     }
 }
