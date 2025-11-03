@@ -17,8 +17,8 @@ public class Application {
 
             Map<Rank, Integer> result = checkWinning(lottos, winningNumbers, bonusNumber);
             printResult(result, amount);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            System.out.println("[ERROR]");
         }
     }
 
