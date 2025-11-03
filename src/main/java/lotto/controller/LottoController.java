@@ -1,6 +1,7 @@
 package lotto.controller;
 
 import lotto.Util.LottoGenerator;
+import lotto.domain.BonusNumber;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningLotto;
@@ -17,6 +18,7 @@ public class LottoController {
         Lottos lottos = LottoGenerator.generate(purchaseAmount);
 
         WinningLotto winningLotto = getWinningLotto();
+        BonusNumber bonusNumber = getBonusNumber();
     }
 
     private PurchaseAmount getPurchaseAmount() {
@@ -35,6 +37,18 @@ public class LottoController {
             try {
                 String input = InputView.getWinningLotto();
                 return new WinningLotto(input);
+            } catch (LottoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+
+    private BonusNumber getBonusNumber() {
+        while(true) {
+            try {
+                String input = InputView.getBonusNumber();
+                return new BonusNumber(input);
             } catch (LottoException e) {
                 System.out.println(e.getMessage());
             }
