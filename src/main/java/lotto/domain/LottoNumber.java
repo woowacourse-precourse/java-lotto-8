@@ -11,7 +11,7 @@ public final class LottoNumber {
     private final int value;
 
     public LottoNumber(int value) {
-        if (value < 1 || value > 45) {
+        if (value < MIN_VALUE || value > MAX_VALUE) {
             throw new IllegalArgumentException(ErrorMessage.PREFIX + 
                 "로또 번호는 " + MIN_VALUE + "부터 " + MAX_VALUE + " 사이의 숫자여야 합니다.");
 

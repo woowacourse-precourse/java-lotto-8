@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 import lotto.util.ErrorMessage;
 
 public final class WinningNumbers {
-    private static final int REQUIRED_SIZE = 6;
+    public static final int REQUIRED_SIZE = 6;
 
     private final List<Integer> numbers;
     private final int bonus;
