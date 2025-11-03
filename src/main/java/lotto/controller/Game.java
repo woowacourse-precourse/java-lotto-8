@@ -52,6 +52,8 @@ public class Game {
         Map<Rank, Integer> rank = lottoStatistic.findRank(winningNumber, bonusNumber);
 
         output.printLottoStatistic(rank);
+        double totalPrizeRate = lottoStatistic.totalPrizeRate(rank, purchaseAmount);
+        output.printTotalPrizeRate(totalPrizeRate);
     }
 
     private int savePurchaseAmount() {

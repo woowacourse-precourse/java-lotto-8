@@ -37,4 +37,13 @@ public class LottoStatistic {
 
         return statistic;
     }
+
+    public double totalPrizeRate(Map<Rank, Integer> rank, int purchaseAmount) {
+        double totalPrize = 0;
+        for (Rank rankKey : rank.keySet()) {
+            totalPrize += rankKey.getPrize() * rank.get(rankKey);
+        }
+
+        return totalPrize / purchaseAmount * 100;
+    }
 }

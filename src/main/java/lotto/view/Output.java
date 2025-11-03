@@ -38,4 +38,8 @@ public class Output {
         System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) -" + statistic.get(Rank.MATCH_FIVE_AND_BONUS) + "개");
         System.out.println("6개 일치 (2,000,000,000원) - " + statistic.get(Rank.MATCH_SIX) + "개");
     }
+
+    public void printTotalPrizeRate(double totalPrizeRate) {
+        System.out.println("총 수익률은 " + String.format("%,.1f", totalPrizeRate) + "%입니다.");
+    }
 }
