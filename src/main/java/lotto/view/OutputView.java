@@ -4,7 +4,6 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
-
 import java.util.Map;
 import lotto.domain.LottoPurchaseAmount;
 import lotto.domain.LottoResult;
@@ -20,17 +19,17 @@ public class OutputView {
     private static final String WINNING_RESULT_TITLE = "당첨 통계";
     private static final String WINNING_RESULT_CONTOUR = "---";
     private static final String RANK_LINE_FMT = "%s (%s원) - %d개%n";
-    private static final String TOTAL_YIELD_FMT     = "총 수익률은 %s%%입니다.%n";
+    private static final String TOTAL_YIELD_FMT = "총 수익률은 %s%%입니다.%n";
 
     private static final List<Ranking> ORDER = List.of(
             Ranking.FIFTH, Ranking.FOURTH, Ranking.THIRD, Ranking.SECOND, Ranking.FIRST
     );
     private static final Map<Ranking, String> LABELS = Map.of(
-            Ranking.FIFTH,  "3개 일치",
+            Ranking.FIFTH, "3개 일치",
             Ranking.FOURTH, "4개 일치",
-            Ranking.THIRD,  "5개 일치",
+            Ranking.THIRD, "5개 일치",
             Ranking.SECOND, "5개 일치, 보너스 볼 일치",
-            Ranking.FIRST,  "6개 일치"
+            Ranking.FIRST, "6개 일치"
     );
 
     public void printBuyingLottoQuantity(LottoPurchaseAmount purchaseAmount) {
