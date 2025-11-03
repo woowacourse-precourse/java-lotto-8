@@ -36,7 +36,7 @@ class StatisticsTest {
             // FIRST~MISS 각 1개씩
             Map<Rank, Integer> counts = countsOf(1, 1, 1, 1, 1, 1);
 
-            Statistics stats = Statistics.of(counts, Money.of(1_000)); // 구매금액은 합산과 무관
+            Statistics stats = Statistics.of(counts, Money.of(1_000));
 
             long expected =
                     Rank.FIRST.prize() +
@@ -45,7 +45,7 @@ class StatisticsTest {
                             Rank.FOURTH.prize() +
                             Rank.FIFTH.prize() +
                             Rank.MISS.prize();
-            assertThat(stats.totalPrize()).isEqualTo(expected); // 2,031,555,000
+            assertThat(stats.totalPrize()).isEqualTo(expected);
         }
     }
 
@@ -56,20 +56,20 @@ class StatisticsTest {
         @Test
         @DisplayName("예시: 8,000원 구매에 5,000원 당첨 → 62.5%")
         void example_625() {
-            Map<Rank, Integer> counts = countsOf(0, 0, 0, 0, 1, 0); // FIFTH 1개 = 5,000원
+            Map<Rank, Integer> counts = countsOf(0, 0, 0, 0, 1, 0);
             Money purchase = Money.of(8_000);
 
             Statistics stats = Statistics.of(counts, purchase);
 
-            assertThat(stats.yieldPercent())         // BigDecimal(scale=1)
+            assertThat(stats.yieldPercent())
                     .isEqualByComparingTo(new BigDecimal("62.5"));
         }
 
         @Test
         @DisplayName("큰 상금/작은 구매금액에서도 정확히 계산되고 스케일=1 유지")
         void large_ratio_scale_is_one() {
-            Map<Rank, Integer> counts = countsOf(1, 0, 0, 0, 0, 0); // FIRST 1개 = 2,000,000,000
-            Money purchase = Money.of(1_000); // 1장
+            Map<Rank, Integer> counts = countsOf(1, 0, 0, 0, 0, 0);
+            Money purchase = Money.of(1_000);
 
             Statistics stats = Statistics.of(counts, purchase);
 

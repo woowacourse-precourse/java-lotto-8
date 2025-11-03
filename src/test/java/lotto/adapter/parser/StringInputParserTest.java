@@ -38,7 +38,6 @@ class StringInputParserTest {
         void valid_inputs_ok(String text) {
             Money money = parser.parseMoney(text);
             assertThat(money.value()).isEqualTo(Long.parseLong(text.replaceFirst("^0+(?!$)", "")));
-            // 위 비교는 선행 0 제거 후 long 변환(“001000” → 1000)
         }
 
         @Test
@@ -57,7 +56,7 @@ class StringInputParserTest {
         @DisplayName("정상 입력은 6개 정수 리스트로 반환(패딩/공백 허용, 내부 정렬은 강제하지 않음)")
         void ok() {
             List<Integer> nums = parser.parseWinningSix("1, 02, 3 , 4,05,6");
-            assertThat(nums).containsExactlyInAnyOrder(1,2,3,4,5,6);
+            assertThat(nums).containsExactlyInAnyOrder(1, 2, 3, 4, 5, 6);
         }
 
         @ParameterizedTest(name = "[{index}] 개수 6개가 아니면 예외: \"{0}\"")
@@ -96,28 +95,28 @@ class StringInputParserTest {
         @Test
         @DisplayName("정상 입력은 정수 반환")
         void ok() {
-            int bonus = parser.parseBonus("07", List.of(1,2,3,4,5,6));
+            int bonus = parser.parseBonus("07", List.of(1, 2, 3, 4, 5, 6));
             assertThat(bonus).isEqualTo(7);
         }
 
         @ParameterizedTest(name = "[{index}] 숫자 아님/공백/부호/콤마 → 예외: \"{0}\"")
         @ValueSource(strings = {"", " ", "-7", "+7", "7,", "a7"})
         void invalid_bonus_text(String text) {
-            assertThatThrownBy(() -> parser.parseBonus(text, List.of(1,2,3,4,5,6)))
+            assertThatThrownBy(() -> parser.parseBonus(text, List.of(1, 2, 3, 4, 5, 6)))
                     .isInstanceOf(IllegalArgumentException.class);
         }
 
         @ParameterizedTest(name = "[{index}] 범위(1~45) 위반 → 예외: \"{0}\"")
         @ValueSource(strings = {"0", "46", "-1"})
         void out_of_range(String text) {
-            assertThatThrownBy(() -> parser.parseBonus(text, List.of(1,2,3,4,5,6)))
+            assertThatThrownBy(() -> parser.parseBonus(text, List.of(1, 2, 3, 4, 5, 6)))
                     .isInstanceOf(IllegalArgumentException.class);
         }
 
         @Test
         @DisplayName("보너스는 당첨 6개와 중복 불가 → 예외")
         void bonus_must_not_duplicate_main() {
-            assertThatThrownBy(() -> parser.parseBonus("06", List.of(1,2,3,4,5,6)))
+            assertThatThrownBy(() -> parser.parseBonus("06", List.of(1, 2, 3, 4, 5, 6)))
                     .isInstanceOf(IllegalArgumentException.class);
         }
     }

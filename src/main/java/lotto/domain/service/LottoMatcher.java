@@ -34,8 +34,16 @@ public final class LottoMatcher {
         int i = 0, j = 0, cnt = 0;
         while (i < a.size() && j < b.size()) {
             int x = a.get(i), y = b.get(j);
-            if (x == y) { cnt++; i++; j++; continue; }
-            if (x < y) { i++; continue; }
+            if (x == y) {
+                cnt++;
+                i++;
+                j++;
+                continue;
+            }
+            if (x < y) {
+                i++;
+                continue;
+            }
             j++;
         }
         return cnt;
@@ -43,6 +51,6 @@ public final class LottoMatcher {
 
     private EnumMap<Rank, Integer> zeroedCounts() {
         return Arrays.stream(Rank.values())
-             .collect(Collectors.toMap(r -> r, r -> 0, (a, b)->a, () -> new EnumMap<>(Rank.class)));
+                .collect(Collectors.toMap(r -> r, r -> 0, (a, b) -> a, () -> new EnumMap<>(Rank.class)));
     }
 }

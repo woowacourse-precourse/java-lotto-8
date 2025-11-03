@@ -61,10 +61,14 @@ public final class StringInputParser {
     }
 
     private static String[] tokensOrThrow(String text) {
-        if (text == null) throw new IllegalArgumentException(MSG_WIN_SIX_FORMAT);
+        if (text == null) {
+            throw new IllegalArgumentException(MSG_WIN_SIX_FORMAT);
+        }
         final String[] tokens = text.split(",", -1); // 빈 토큰 보존
-        if (tokens.length != REQUIRED_WIN_COUNT) throw new IllegalArgumentException(
-                MSG_WIN_SIX_FORMAT);
+        if (tokens.length != REQUIRED_WIN_COUNT) {
+            throw new IllegalArgumentException(
+                    MSG_WIN_SIX_FORMAT);
+        }
         return tokens;
     }
 

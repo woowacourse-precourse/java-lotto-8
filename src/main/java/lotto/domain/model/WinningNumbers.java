@@ -31,7 +31,9 @@ public final class WinningNumbers {
     }
 
     private void requireNonNull(List<Integer> numbers) {
-        if (numbers == null) throw new IllegalArgumentException(MSG_NULL);
+        if (numbers == null) {
+            throw new IllegalArgumentException(MSG_NULL);
+        }
     }
 
     private void requireSize(List<Integer> numbers) {
@@ -42,16 +44,24 @@ public final class WinningNumbers {
 
     private List<Integer> toValidatedSortedImmutable(List<Integer> source) {
         for (Integer n : source) {
-            if (n == null || n < MIN || n > MAX) throw new IllegalArgumentException(MSG_RANGE);
+            if (n == null || n < MIN || n > MAX) {
+                throw new IllegalArgumentException(MSG_RANGE);
+            }
         }
         TreeSet<Integer> sorted = new TreeSet<>(source);
-        if (sorted.size() != source.size()) throw new IllegalArgumentException(MSG_DUPLICATE);
+        if (sorted.size() != source.size()) {
+            throw new IllegalArgumentException(MSG_DUPLICATE);
+        }
         return List.copyOf(new ArrayList<>(sorted));
     }
 
     private int validateBonus(int bonus, List<Integer> sortedWinning) {
-        if (bonus < MIN || bonus > MAX) throw new IllegalArgumentException(MSG_BONUS_RANGE);
-        if (sortedWinning.contains(bonus)) throw new IllegalArgumentException(MSG_BONUS_DUP);
+        if (bonus < MIN || bonus > MAX) {
+            throw new IllegalArgumentException(MSG_BONUS_RANGE);
+        }
+        if (sortedWinning.contains(bonus)) {
+            throw new IllegalArgumentException(MSG_BONUS_DUP);
+        }
         return bonus;
     }
 

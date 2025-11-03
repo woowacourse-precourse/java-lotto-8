@@ -14,6 +14,19 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class LottoTest {
 
+    @Test
+    void 로또_번호의_개수가_6개가_넘어가면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6, 7)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("로또 번호에 중복된 숫자가 있으면 예외가 발생한다.")
+    @Test
+    void 로또_번호에_중복된_숫자가_있으면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 5)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
     @Nested
     @DisplayName("생성 검증")
     class CreationValidation {
@@ -63,10 +76,8 @@ class LottoTest {
             List<Integer> original = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
             Lotto lotto = new Lotto(original);
 
-            // 원본 변경 시도
             original.set(0, 45);
 
-            // 내부는 변하지 않아야 함 (정렬까지 적용되어 있음)
             assertThat(lotto.numbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
         }
 
@@ -76,7 +87,6 @@ class LottoTest {
             Lotto lotto = new Lotto(List.of(3, 1, 2, 5, 4, 6));
             List<Integer> view = lotto.numbers();
 
-            // 변경 시도 시 UnsupportedOperationException 기대
             assertThatThrownBy(() -> view.add(7))
                     .isInstanceOf(UnsupportedOperationException.class);
         }

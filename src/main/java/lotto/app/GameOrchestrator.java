@@ -34,11 +34,17 @@ public final class GameOrchestrator {
         printStatistics(counts, money);
     }
 
-    private Money readMoney() { return in.readMoney(); }
+    private Money readMoney() {
+        return in.readMoney();
+    }
 
-    private List<Integer> readWinningSix() { return in.readWinningSix(); }
+    private List<Integer> readWinningSix() {
+        return in.readWinningSix();
+    }
 
-    private int readBonus(List<Integer> winningSix) { return in.readBonus(winningSix); }
+    private int readBonus(List<Integer> winningSix) {
+        return in.readBonus(winningSix);
+    }
 
     private Lottos generateAndPrintPurchase(Money money) {
         int count = money.tickets();

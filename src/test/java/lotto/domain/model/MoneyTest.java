@@ -58,8 +58,7 @@ class MoneyTest {
         @Test
         @DisplayName("큰 금액도 안전하게 장수 계산 (long 기반 보관)")
         void ticketsCount_largeAmount_safe() {
-            // 충분히 큰(현실적 범위) 금액도 정확히 장수 계산됨
-            long large = 9_000_000_000L; // 90억 원
+            long large = 9_000_000_000L;
             Money money = Money.of(large);
             assertThat(money.value()).isEqualTo(large);
             assertThat(money.tickets()).isEqualTo((int) (large / 1_000));

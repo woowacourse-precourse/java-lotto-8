@@ -16,7 +16,6 @@ import org.junit.jupiter.api.Test;
 
 class LottoGeneratorTest {
 
-    /** 간단한 Fake: 미리 넣어둔 시퀀스를 차례대로 반환 */
     static class FakeNumberPicker implements NumberPickerPort {
         private final Deque<List<Integer>> queue = new ArrayDeque<>();
 
@@ -71,7 +70,7 @@ class LottoGeneratorTest {
     @DisplayName("생성된 각 로또는 오름차순 정렬이 보장된다(도메인 정렬/검증 통과)")
     void numbers_are_sorted_in_ticket() {
         FakeNumberPicker picker = new FakeNumberPicker()
-                .push(List.of(43, 23, 21, 8, 42, 41)); // 뒤섞여 들어와도
+                .push(List.of(43, 23, 21, 8, 42, 41));
         LottoGenerator gen = new LottoGenerator(picker);
 
         Lottos lottos = gen.generate(1);

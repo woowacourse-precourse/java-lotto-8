@@ -18,7 +18,6 @@ class RankTest {
         @DisplayName("6개 일치 → 1등")
         void firstPrize() {
             assertThat(Rank.from(6, false)).isEqualTo(Rank.FIRST);
-            // 보너스 여부는 6개 일치에서는 무의미(동일 결과)여도 무방
             assertThat(Rank.from(6, true)).isEqualTo(Rank.FIRST);
         }
 
@@ -37,7 +36,6 @@ class RankTest {
         @DisplayName("4개/3개 일치 매핑")
         void fourthFifth(int match, Rank expected) {
             assertThat(Rank.from(match, false)).isEqualTo(expected);
-            // 4개/3개 일치에서는 보너스 여부 무관
             assertThat(Rank.from(match, true)).isEqualTo(expected);
         }
 

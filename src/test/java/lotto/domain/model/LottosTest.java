@@ -68,7 +68,6 @@ class LottosTest {
 
             Lottos lottos = Lottos.of(original);
 
-            // 원본 변경 시도
             original.add(lotto(7, 8, 9, 10, 11, 12));
 
             assertThat(lottos.count()).isEqualTo(1);

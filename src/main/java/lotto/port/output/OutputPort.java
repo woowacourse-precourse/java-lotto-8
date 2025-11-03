@@ -8,9 +8,12 @@ import lotto.domain.model.Rank;
 
 public interface OutputPort {
     void printPrompt(String message);
+
     void printError(String message);
 
     void printPurchaseResult(int count, List<Lotto> tickets);
+
     void printStatisticsHeader();
+
     void printStatistics(Map<Rank, Integer> counts, BigDecimal yieldPercent);
 }

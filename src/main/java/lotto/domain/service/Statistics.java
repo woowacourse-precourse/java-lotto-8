@@ -22,7 +22,9 @@ public final class Statistics {
     }
 
     public static Statistics of(Map<Rank, Integer> input, Money purchase) {
-        if (input == null || purchase == null) throw new IllegalArgumentException(MSG_NULL);
+        if (input == null || purchase == null) {
+            throw new IllegalArgumentException(MSG_NULL);
+        }
         EnumMap<Rank, Integer> map = new EnumMap<>(Rank.class);
         for (Rank r : Rank.values()) {
             map.put(r, defaultZero(input.get(r)));
@@ -36,7 +38,9 @@ public final class Statistics {
 
     public BigDecimal yieldPercent() {
         long spent = purchase.value();
-        if (spent == 0L) return BigDecimal.ZERO.setScale(1, RoundingMode.HALF_UP);
+        if (spent == 0L) {
+            return BigDecimal.ZERO.setScale(1, RoundingMode.HALF_UP);
+        }
 
         return BigDecimal.valueOf(totalPrize())
                 .multiply(HUNDRED)

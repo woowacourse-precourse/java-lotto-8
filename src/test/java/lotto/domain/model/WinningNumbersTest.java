@@ -79,10 +79,8 @@ class WinningNumbersTest {
             List<Integer> original = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
             WinningNumbers wn = new WinningNumbers(original, 7);
 
-            // 원본 변경 시도
             original.set(0, 45);
 
-            // 내부는 변하지 않아야 함
             assertThat(wn.numbersView()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
         }
 
