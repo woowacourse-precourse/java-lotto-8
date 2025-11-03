@@ -1,13 +1,12 @@
-package lotto.domain;
+package lotto.domain.model;
 
 import lotto.constants.ErrorMessages;
 
 import java.util.*;
 
+import static lotto.constants.LottoConstants.*;
+
 public class Lotto {
-    private static final int SIZE = 6;
-    private static final int MIN = 1;
-    private static final int MAX = 45;
 
     private final List<Integer> numbers;
 
