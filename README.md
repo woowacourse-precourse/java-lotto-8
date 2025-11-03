@@ -42,7 +42,7 @@
 ### Util - `InputParser`
 
 - `InputParser`
-    - [ ] `InputView`에서 받아온 입력값을 파싱하여 유효성을 검증하는 기능
+    - [x] `InputView`에서 받아온 입력값을 파싱하여 유효성을 검증하는 기능
         - 로또 구입 금액을 입력 받기
             - [예외] 구입 금액이 1,000원 단위가 아닐 경우 IllegalArgumentException을 발생시킨다.
             - [예외] 구입 금액이 1,000원 미만일 경우 IllegalArgumentException을 발생시킨다.
