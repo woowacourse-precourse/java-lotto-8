@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.service.LottoService;
 import lotto.view.InputView;
@@ -14,5 +15,9 @@ public class LottoController {
         int purchaseAmount = inputView.getPurchaseAmount();
         Lottos lottos = lottoService.createLottos(purchaseAmount);
         outputView.printLottos(lottos);
+
+        Lotto winningNumbers = inputView.getWinningNumbers();
+        int bonusNumber = inputView.getBonusNumber(winningNumbers);
+
     }
 }
