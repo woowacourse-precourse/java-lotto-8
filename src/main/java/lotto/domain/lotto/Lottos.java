@@ -1,0 +1,16 @@
+package lotto.domain.lotto;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Lottos {
+    private final List<Lotto> lottos;
+
+    public Lottos(List<Lotto> lottos) {
+        this.lottos = lottos;
+    }
+
+    public List<Lotto> getAll() {
+        return new ArrayList<>(lottos);
+    }
+}
