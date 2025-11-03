@@ -11,12 +11,12 @@ public enum Rank {
 
     private final int matchCount;
     private final int prizeMoney;
-    private final String winningDetails;
+    private final String winningMassage;
 
-    Rank(int matchCount, int prizeMoney, String winningDetails) {
+    Rank(int matchCount, int prizeMoney, String winningMassage) {
         this.matchCount = matchCount;
         this.prizeMoney = prizeMoney;
-        this.winningDetails = winningDetails;
+        this.winningMassage = winningMassage;
     }
 
     public static Rank of(int matchCount, boolean isBonusNumberMatched) {
@@ -40,5 +40,9 @@ public enum Rank {
 
     public int getPrizeMoney () {
         return prizeMoney;
+    }
+
+    public String getWinningMassage () {
+        return winningMassage;
     }
 }
