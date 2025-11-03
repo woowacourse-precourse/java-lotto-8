@@ -9,7 +9,11 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 public class InputView {
 
     public int inputMoney() {
-        return Integer.parseInt(readLine());
+        try {
+            return Integer.parseInt(readLine());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자만 입력해야 합니다.");
+        }
     }
 
     public List<Integer> inputLotto() {
