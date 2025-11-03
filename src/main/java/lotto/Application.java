@@ -32,6 +32,9 @@ public class Application {
             }
         }
 
+        List<Lotto> publishedLottos = LottoMachine.publishLottos(money);
+        IoHandler.printLotto(publishedLottos.size(), publishedLottos);
+
         /// 당첨 번호 입력
         while(true){
             try {
@@ -53,5 +56,6 @@ public class Application {
                 handleInputError(e);
             }
         }
+
     }
 }
