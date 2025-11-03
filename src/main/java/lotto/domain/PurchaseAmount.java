@@ -19,7 +19,7 @@ public class PurchaseAmount {
 
     public static PurchaseAmount fromInput(String input) {
         try {
-            long amount = Long.parseLong(input);
+            long amount = Long.parseLong(input.trim());
             return from(amount);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ERROR_INVALID_NUMBER_FORMAT, e);

@@ -22,7 +22,7 @@ public class LottoNumber {
 
     public static LottoNumber fromInput(String numberInput) {
         try {
-            int lottoNumber = Integer.parseInt(numberInput);
+            int lottoNumber = Integer.parseInt(numberInput.trim());
             return from(lottoNumber);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ERROR_INVALID_NUMBER_FORMAT, e);

@@ -28,6 +28,7 @@ public class Lotto {
     public static Lotto fromInput(String input) {
         try {
             List<LottoNumber> lottoNumbers = Arrays.stream(input.split(DELIMITER, -1))
+                    .map(String::trim)
                     .map(Integer::parseInt)
                     .map(LottoNumber::from)
                     .toList();
