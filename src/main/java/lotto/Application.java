@@ -2,6 +2,7 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import org.w3c.dom.ls.LSOutput;
 
 import java.util.*;
 
@@ -59,6 +60,13 @@ public class Application {
             }
         }
 
+        long totalPrize = 0;
+        for (LottoResult result : LottoResult.values()) {
+            totalPrize += (long) results.get(result) * result.getPrize();
+        }
+
+        double profitRate = (double) totalPrize / purchasePrice * 100;
+
         System.out.println("당첨 통계");
         System.out.println("---");
 
@@ -67,5 +75,7 @@ public class Application {
         System.out.printf("5개 일치 (1,500,000원) - %d개%n", results.get(LottoResult.FIVE));
         System.out.printf("5개 일치, 보너스 볼 일치 (30,000,000원) - %d개%n", results.get(LottoResult.FIVE_AND_BONUS));
         System.out.printf("6개 일치 (2,000,000,000원) - %d개%n", results.get(LottoResult.SIX));
+
+        System.out.printf("총 수익률은 %.1f입니다.\n", profitRate);
     }
 }

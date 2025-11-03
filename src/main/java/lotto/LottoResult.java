@@ -1,11 +1,21 @@
 package lotto;
 
 public enum LottoResult {
-    THREE,
-    FOUR,
-    FIVE,
-    FIVE_AND_BONUS,
-    SIX;
+    THREE(5_000L),
+    FOUR(50_000L),
+    FIVE(1_500_000L),
+    FIVE_AND_BONUS(30_000_000L),
+    SIX(2_000_000_000L);
+
+    private final long prize;
+
+    LottoResult(long prize) {
+        this.prize = prize;
+    }
+
+    public long getPrize() {
+        return prize;
+    }
 
     public static LottoResult of(long matchCount, boolean matchBonus) {
         if (matchCount == 6) return SIX;
