@@ -1,6 +1,7 @@
 package lotto.presentation.controller;
 
 import lotto.application.service.LottoService;
+import lotto.domain.model.PurchasedLotto;
 import lotto.presentation.dto.PurchaseAmountDTO;
 import lotto.presentation.view.LottoInputView;
 import lotto.presentation.view.LottoOutputView;
@@ -10,14 +11,18 @@ public class LottoController {
     LottoService lottoService = new LottoService();
 
     // 로또 게임 시작
-    public void play(){
+    public void start(){
 
         // 구입할 금액을 입력
         PurchaseAmountDTO purchaseAmount = LottoInputView.inputPurchaseAmount();
 
+        // 구입한 금액대로 로또 티켓 구입 및 번호 지정
         lottoService.purchaseLotto(purchaseAmount);
 
-        LottoOutputView lottoOutputView = new LottoOutputView();
+        // 구입한 티켓을 반환 및 출력
+        PurchasedLotto purchasedLotto = lottoService.getPurChasedLotto();
+        LottoOutputView.printPurchasedLottos(purchasedLotto);
+
 
 
     }

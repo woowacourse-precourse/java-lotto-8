@@ -1,4 +1,6 @@
 package lotto.domain.model;
 
-public class PurchasedLotto {
+import java.util.List;
+
+public record PurchasedLotto(int ticketCount, List<List<Integer>> lottos) {
 }
