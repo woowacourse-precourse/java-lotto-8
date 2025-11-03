@@ -36,7 +36,6 @@ public class LottoResult {
 
     public double getRateOfReturn() {
         long totalPrize = getTotalPrize();
-        double rateOfReturn = purchaseAmount.calculateRateOfReturn(totalPrize);
-        return Math.round(rateOfReturn * 10) / 10.0;
+        return purchaseAmount.calculateRateOfReturn(totalPrize);
     }
 }
