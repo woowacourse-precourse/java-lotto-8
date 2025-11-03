@@ -1,8 +1,11 @@
 package lotto.service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 import lotto.model.Lotto;
 import lotto.model.LottoMatcher;
@@ -28,22 +31,39 @@ public class LottoWinService {
         return rankResult;
     }
 
-    public double rateOfReturn(int money, Map<LottoRank, Integer> winningResult) {
-        double sum = 0.0;
-
+    public BigDecimal rateOfReturn(int money, Map<LottoRank, Integer> winningResult) {
         if (winningResult.isEmpty()) {
-            return sum;
+            return BigDecimal.ZERO.setScale(1);
         }
+
+        BigDecimal sum = calculateTotalPrize(winningResult);
+
+        if (sum.compareTo(BigDecimal.ZERO) == 0 || money == 0) {
+            return BigDecimal.ZERO.setScale(1);
+        }
+
+        return sum
+                .multiply(BigDecimal.valueOf(100))
+                .divide(BigDecimal.valueOf(money), 1, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal calculateTotalPrize(Map<LottoRank, Integer> winningResult) {
+        BigDecimal sum = BigDecimal.ZERO;
 
         for (Map.Entry<LottoRank, Integer> rankEntry : winningResult.entrySet()) {
-            LottoRank rank = rankEntry.getKey();
-
-            int prizeMoney = rank.getPrize();
-            int count = rankEntry.getValue();
-
-            sum += (double) prizeMoney * count;
+            BigDecimal rankTotalPrize = getRankPrize(rankEntry);
+            sum = sum.add(rankTotalPrize);
         }
-        return sum / money * 100;
+        return sum;
+    }
+
+    private BigDecimal getRankPrize(Entry<LottoRank, Integer> rankEntry) {
+        LottoRank rank = rankEntry.getKey();
+
+        BigDecimal prizeMoney = BigDecimal.valueOf(rank.getPrize());
+        BigDecimal count = BigDecimal.valueOf(rankEntry.getValue());
+
+        return prizeMoney.multiply(count);
     }
 
     private void validateLottoNumbers(int bonusNumber, Set<Integer> winningNumbers) {

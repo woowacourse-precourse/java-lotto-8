@@ -1,5 +1,6 @@
 package lotto.controller;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -50,7 +51,7 @@ public class LottoController {
         outputView.showWinningResult(lottoResult);
 
         // 수익률 집계
-        double rateOfReturn = lottoWinService.rateOfReturn(money, lottoResult);
+        BigDecimal rateOfReturn = lottoWinService.rateOfReturn(money, lottoResult);
 
         // TODO: 수익률 출력
         outputView.showReturnOfRate(rateOfReturn);

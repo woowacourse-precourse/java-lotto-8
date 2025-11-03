@@ -5,6 +5,7 @@ import static lotto.exception.LottoErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -151,11 +152,11 @@ class LottoWinServiceTest {
         );
 
         // when
-        double rateOfReturn =
+        BigDecimal rateOfReturn =
                 lottoWinService.rateOfReturn(money, winningResult);
 
         // then
-        assertThat(rateOfReturn).isEqualTo(2143.2);
+        assertThat(rateOfReturn).isEqualTo(new BigDecimal("214321.4"));
     }
 
     @Test
@@ -165,11 +166,11 @@ class LottoWinServiceTest {
         Map<LottoRank, Integer> winningResult = Map.of();
 
         // when
-        double rateOfReturn =
+        BigDecimal rateOfReturn =
                 lottoWinService.rateOfReturn(money, winningResult);
 
         // then
-        assertThat(rateOfReturn).isEqualTo(0.0);
+        assertThat(rateOfReturn).isEqualTo(new BigDecimal("0.0"));
     }
 
     @Test
@@ -181,10 +182,10 @@ class LottoWinServiceTest {
         );
 
         // when
-        double rateOfReturn =
+        BigDecimal rateOfReturn =
                 lottoWinService.rateOfReturn(money, winningResult);
 
         // then
-        assertThat(rateOfReturn).isEqualTo(2000000.0);
+        assertThat(rateOfReturn).isEqualTo(new BigDecimal("200000000.0"));
     }
 }

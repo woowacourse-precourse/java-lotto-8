@@ -1,5 +1,6 @@
 package lotto.view;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +10,7 @@ import lotto.model.LottoRank;
 public class OutputView {
     private final String purchasedLottoMessage = "개를 구매했습니다.";
     private final String winningResultMessage = "당첨 통계\n---";
-    private final String rateOfReturnMessage = "총 수익률은 %.1f%%입니다.";
+    private final String rateOfReturnMessage = "총 수익률은 %s%%입니다.";
 
     public void purchasedLottos(List<Lotto> lottos) {
         System.out.println(lottos.size() + purchasedLottoMessage);
@@ -29,8 +30,8 @@ public class OutputView {
         }
     }
 
-    public void showReturnOfRate(double rate) {
-        System.out.printf(rateOfReturnMessage, rate);
+    public void showReturnOfRate(BigDecimal rate) {
+        System.out.printf(rateOfReturnMessage, rate.toPlainString());
     }
 
     private void getWinningMessage(int count, LottoRank rank) {
