@@ -3,6 +3,7 @@ package lotto.model.service;
 import lotto.model.Lotto;
 import lotto.model.Rank;
 import lotto.model.WinningNumbers;
+import lotto.model.dto.LottoResultDTO;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -45,14 +46,14 @@ class LottoCheckServiceTest {
 
         LottoResultDTO result = service.getResult(tickets, totalPrice);
 
-        Map<Rank, Long> counts = result.getRankCounts();
+        Map<Rank, Long> counts = result.rankCounts();
         assertThat(counts.getOrDefault(Rank.FIFTH, 0L)).isEqualTo(1L);
         assertThat(counts.getOrDefault(Rank.FOURTH, 0L)).isEqualTo(0L);
         assertThat(counts.getOrDefault(Rank.THIRD, 0L)).isEqualTo(0L);
         assertThat(counts.getOrDefault(Rank.SECOND, 0L)).isEqualTo(0L);
         assertThat(counts.getOrDefault(Rank.FIRST, 0L)).isEqualTo(0L);
 
-        assertThat(result.getProfitRate()).isEqualTo(62.5);
+        assertThat(result.profitRate()).isEqualTo(62.5);
     }
 }
 
