@@ -18,4 +18,9 @@ public class InputView {
         return RetryHandler.retry(() -> InputValidator.parseIntegerList(Console.readLine()));
     }
 
+    public int inputBonusNumber() {
+        System.out.println(LottoMessages.INPUT_BONUS_NUMBER_MESSAGE);
+        return RetryHandler.retry(() -> InputValidator.parseInteger(Console.readLine()));
+    }
+
 }
