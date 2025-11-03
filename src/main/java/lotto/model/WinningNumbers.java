@@ -21,7 +21,7 @@ public class WinningNumbers {
     }
 
     public List<Integer> getWinningNumbers() {
-        return winningNumbers; // 이미 불변
+        return winningNumbers;
     }
 
     public int getBonusNumber() {
