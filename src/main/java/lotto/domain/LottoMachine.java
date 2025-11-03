@@ -32,8 +32,12 @@ public class LottoMachine {
     }
 
     private int getTryCount(Money money) {
-        if (money.won() % MONEY_UNIT != 0) {
-            throw new LayerInstantiationException(String.format("금액 단위는 %d원 입니다.", MONEY_UNIT));
+        if (!money.canDivideWith(MONEY_UNIT)) {
+            throw new IllegalArgumentException(String.format("구입 금액 단위는 %d원 입니다.", MONEY_UNIT));
+        }
+
+        if (money.lessThan(new Money(MONEY_UNIT))) {
+            throw new IllegalArgumentException(String.format("구입 금액은 %d원보다 커야합니다.", MONEY_UNIT));
         }
 
         return money.won() / MONEY_UNIT;
