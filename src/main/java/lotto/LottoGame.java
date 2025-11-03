@@ -6,9 +6,12 @@ public class LottoGame {
     public void run() {
         System.out.println("구입 금액을 입력해주세요");
         int purchaseAmount = readPurchaseAmount();
-        int numOfLottoes = purchaseAmount / 1000;
+        int numOfLottoes = caculatePurchaseNum(purchaseAmount);
     }
 
+    public int caculatePurchaseNum(int purchaseAmount) {
+        return purchaseAmount / 1000;
+    }
     public int readPurchaseAmount() {
         while (true) {
             String rawPurchaseAmount = Console.readLine();
