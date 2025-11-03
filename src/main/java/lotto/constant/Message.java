@@ -23,8 +23,10 @@ public final class Message {
      */
     public static final class Output {
 
-        public static final String PURCHASE_MESSAGE_FORMAT = "\n%d개를 구매했습니다.\n";
         public static final String PURCHASE_MESSAGE_FORMAT = "%n%d개를 구매했습니다.%n";
+        public static final String STATISTICS_HEADER = "\n당첨 통계\n---";
+        public static final String RANK_MATCH_RESULT_MESSAGE_FORMAT = "%s (%,d원) - %d개%n";
+        public static final String PROFIT_RATE_MESSAGE_FORMAT = "총 수익률은 %s입니다.%n";
 
         private Output() {
         }

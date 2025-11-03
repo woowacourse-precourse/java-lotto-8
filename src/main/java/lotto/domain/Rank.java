@@ -8,26 +8,25 @@ import lotto.domain.WinningLotto.MatchResult;
  */
 public enum Rank {
 
-    FIRST(6, false, 2_000_000_000),
-    SECOND(5, true, 30_000_000),
-    THIRD(5, false, 1_500_000),
-    FOURTH(4, false, 50_000),
-    FIFTH(3, false, 5_000),
-    NONE(0, false, 0);
+    FIRST(6, false, 2_000_000_000, "6개 일치"),
+    SECOND(5, true, 30_000_000, "5개 일치, 보너스 볼 일치"),
+    THIRD(5, false, 1_500_000, "5개 일치"),
+    FOURTH(4, false, 50_000, "4개 일치"),
+    FIFTH(3, false, 5_000, "3개 일치"),
+    NONE(0, false, 0, "");
 
     private final int matchCount;
     private final boolean bonusMatch;
     private final int prize;
+    private final String description;
 
-    Rank(int matchCount, boolean bonusMatch, int prize) {
+    Rank(int matchCount, boolean bonusMatch, int prize, String description) {
         this.matchCount = matchCount;
         this.bonusMatch = bonusMatch;
         this.prize = prize;
+        this.description = description;
     }
 
-    /**
-     * MatchResult로부터 등수를 반환
-     */
     public static Rank valueOf(MatchResult result) {
         return Arrays.stream(values())
                 .filter(rank -> rank.isSame(result))
@@ -35,16 +34,11 @@ public enum Rank {
                 .orElse(NONE);
     }
 
-    /**
-     * 등수 조건 일치 여부 판단
-     */
     private boolean isSame(MatchResult result) {
         if (this == SECOND) {
-            return result.matchCount() == this.matchCount
-                    && result.bonusMatch();
+            return result.matchCount() == this.matchCount && result.bonusMatch();
         }
-        return result.matchCount() == this.matchCount
-                && result.bonusMatch() == this.bonusMatch;
+        return result.matchCount() == this.matchCount && !result.bonusMatch();
     }
 
     public int prize() {
