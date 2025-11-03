@@ -1,7 +1,7 @@
 package lotto.controller;
 
-import lotto.view.InputView;
-import lotto.domain.Lotto;
+import lotto.view.*;
+import lotto.domain.*;
 
 import java.util.List;
 import java.util.Map;
@@ -20,10 +20,10 @@ public class LottoController {
         List<Integer> winNum = inputView.readWinNum();
         int bonusNum = inputView.readBonusNum();
 
-        Res res = new Res(winNum, bonusNum);
-        Map<LottoRank, Integer> statistic = lottoResult.calculateStatistic(ticket);
+        LottoResult res = new LottoResult(winNum, bonusNum);
+        Map<LottoRank, Integer> statistic = res.calculateStatistic(ticket);
 
         outputView.printStatistic(statistic);
-        outputView.printProfitRate(lottoStore.getTotalAmount(), lottoRes.calculateProfit(statistic));
+        outputView.printProfitRate(lottoStore.getTotalAmount(), res.calculateProfit(statistic));
     }
 }

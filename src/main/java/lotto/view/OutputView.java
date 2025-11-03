@@ -1,8 +1,10 @@
 package lotto.view;
 
+import lotto.domain.LottoRank;
 import lotto.domain.Lotto;
 
 import java.util.List;
+import java.util.Map;
 
 public class OutputView {
     public void printLotto(List<Lotto> ticket) {
