@@ -9,11 +9,13 @@ public class LottoController {
     private static final int LOTTO_PRICE = 1000;
     private final LottoView view = new LottoView();
     private final MoneyParser moneyParser = new MoneyParser();
+    private final WinningNumberParser winningNumberParser = new WinningNumberParser();
 
     public void run() {
         int ticketCount = calculateTicketCount();
         List<Lotto> purchasedLottos = makeLottos(ticketCount);
         view.printPurchasedLottos(ticketCount, purchasedLottos);
+        Lotto WinningLotto = calculateWinningLotto();
     }
 
     private int calculateTicketCount() {
@@ -35,5 +37,17 @@ public class LottoController {
             purchasedLottos.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6)));
         }
         return purchasedLottos;
+    }
+
+    private Lotto calculateWinningLotto() {
+        while (true) {
+            try {
+                String input = view.promptPurchaseAmount();
+                List<Integer> winningLottoNumbers = winningNumberParser.parseWinningNumber(input);
+                return new Lotto(winningLottoNumbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println("[ERROR] 당첨 번호는 1~45 범위의 중복되지 않는 6개 숫자여야 합니다.");
+            }
+        }
     }
 }

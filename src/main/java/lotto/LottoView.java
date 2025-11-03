@@ -23,4 +23,11 @@ public class LottoView {
         }
         System.out.println();
     }
+
+    public String promptWinningNumber() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        String winningNumber = Console.readLine();
+        System.out.println();
+        return winningNumber;
+    }
 }
