@@ -7,11 +7,6 @@ import java.util.Set;
 
 public class Lotto {
 
-    private static final int START_NUMBER = 1;
-    private static final int END_NUMBER = 45;
-
-    private static final int NUMBERS_SIZE = 6;
-
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -30,7 +25,7 @@ public class Lotto {
     }
 
     private void validateLottoNumberCount(List<Integer> numbers){
-        if (numbers.size() != NUMBERS_SIZE) {
+        if (numbers.size() != LottoConstants.LOTTO_NUMBER_COUNT) {
             throw new IllegalArgumentException(ErrorType.INVALID_COUNT_LOTTO_NUMBERS.getMessage());
         }
     }
@@ -44,7 +39,7 @@ public class Lotto {
 
     private void validateNumberRange(List<Integer> numbers){
         for (int number : numbers){
-            if (number < START_NUMBER || number > END_NUMBER){
+            if (number < LottoConstants.START_NUMBER || number > LottoConstants.END_NUMBER){
                 throw new IllegalArgumentException(ErrorType.INVALID_LOTTO_NUMBERS_RANGE.getMessage());
             }
         }

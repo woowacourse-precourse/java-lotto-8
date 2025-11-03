@@ -7,7 +7,6 @@ public class LottoValidator {
     private static final int REMAINDER = 0;
     private static final int UNIT_PRICE = 1000;
 
-    private static final String MATCH_REGEX = "\\d+";
     private static final String INVALID_VALUE = "0";
 
     public static void validateLottoPrice(String lottoPrice){
@@ -26,7 +25,7 @@ public class LottoValidator {
     }
 
     private static void validateIsNumeric(String input){
-        if (!input.matches(MATCH_REGEX)){
+        if (!input.matches(LottoConstants.NUMBER_REGEX)){
             throw new IllegalArgumentException(ErrorType.INVALID_PURCHASE_PRICE_FORMAT.getMessage());
         }
     }

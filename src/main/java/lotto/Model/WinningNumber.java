@@ -5,13 +5,7 @@ import java.util.stream.Collectors;
 
 public class WinningNumber {
 
-    private static final String NUMBER_SPLITER = ",";
-    private static final int NUMBERS_SIZE = 6;
     private static final String MATCH_REGEX = "^[0-9,]+$";
-
-    private static final int START_NUMBER = 1;
-    private static final int END_NUMBER = 45;
-
 
     private List<Integer> winningNumbers;
 
@@ -21,7 +15,7 @@ public class WinningNumber {
         validateInputFormat(winningNumbers);
         validateIsStartOrEndWithComma(winningNumbers);
 
-        String[] numbers = winningNumbers.split(NUMBER_SPLITER);
+        String[] numbers = winningNumbers.split(LottoConstants.NUMBER_SPLITER);
         this.winningNumbers = Arrays.stream(numbers)
                                     .map(Integer::parseInt)
                                     .collect(Collectors.toList());
@@ -43,7 +37,7 @@ public class WinningNumber {
     }
 
     private void validateWinningNumberCount(List<Integer> numbers){
-        if (numbers.size() != NUMBERS_SIZE){
+        if (numbers.size() != LottoConstants.LOTTO_NUMBER_COUNT){
             throw new IllegalArgumentException(ErrorType.INVALID_COUNT_WINNING_NUMBERS.getMessage());
         }
     }
@@ -56,7 +50,7 @@ public class WinningNumber {
 
     private void validateNumberRange(List<Integer> numbers){
         for (int number : numbers){
-            if (number < START_NUMBER || number > END_NUMBER){
+            if (number < LottoConstants.START_NUMBER || number > LottoConstants.END_NUMBER){
                 throw new IllegalArgumentException(ErrorType.INVALID_WINNING_NUMBERS_RANGE.getMessage());
             }
         }
@@ -71,7 +65,7 @@ public class WinningNumber {
     }
 
     private void validateIsStartOrEndWithComma(String input){
-        if (input.startsWith(NUMBER_SPLITER) || input.endsWith(NUMBER_SPLITER)){
+        if (input.startsWith(LottoConstants.NUMBER_SPLITER) || input.endsWith(LottoConstants.NUMBER_SPLITER)){
             throw new IllegalArgumentException(ErrorType.INVALID_WINNING_NUMBERS_START_OR_END_FORMAT.getMessage());
         }
     }
