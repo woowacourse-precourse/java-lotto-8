@@ -25,6 +25,9 @@ public class LottoFactory {
         return purchaseLotto;
     }
 
+    public Lotto generateWinningLotto(List<Integer> numbers) {
+        return new Lotto(numbers);
+    }
 
     private List<Integer> generateLottoNum() {
         return Randoms.pickUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_SIZE);

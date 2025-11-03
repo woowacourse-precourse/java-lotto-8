@@ -27,6 +27,7 @@ public class UserSystem {
 
         List<Integer> winningNumbers = inputWinningNum();
         int bonusNumber = inputBonusNum();
+        lottoController.generateWinningLotto(winningNumbers, bonusNumber);
     }
 
     private int inputCash() {
