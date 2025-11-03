@@ -12,10 +12,13 @@ public class LottoResult {
     }
 
     public double calculateRateOfReturn() {
-        return ((double) totalPrizeMoney() / money.getAmount()) * 100.0;
+        double totalPrize = totalPrizeMoney();
+        double amount = money.getAmount();
+
+        return Math.round((totalPrize / amount) * 1000.0) / 10.0;
     }
 
-    private long totalPrizeMoney () {
+    private long totalPrizeMoney() {
         return lottoResults.stream()
                 .mapToLong(Rank::getPrizeMoney)
                 .sum();
