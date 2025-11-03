@@ -15,7 +15,7 @@ public class LottoStore {
         List<Lotto> lottos = new ArrayList<>();
 
         for (int i = 0; i < amount; i++) {
-            List<Integer> numbers = Randoms.pickUniqueNumbersInRange(LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER, LOTTO_NUMBER_COUNT);
+            List<Integer> numbers = new ArrayList<>(Randoms.pickUniqueNumbersInRange(LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER, LOTTO_NUMBER_COUNT));
 
             numbers.sort(Comparator.naturalOrder());
 
