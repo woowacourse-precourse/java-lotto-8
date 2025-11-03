@@ -34,6 +34,7 @@ public class LottoController {
         outputView.printLottoTicket(autoTicket);
 
         Lotto lotto = createLotto();
+        LottoBall bonusBall = createBonusBall();
     }
 
     private LottoPurchaseAmount readPurchaseAmount() {
@@ -55,6 +56,15 @@ public class LottoController {
         } catch (IllegalArgumentException e) {
             outputView.printException(e);
             return createLotto();
+        }
+    }
+
+    private LottoBall createBonusBall() {
+        try {
+            return LottoBall.parse(inputView.inputWiningBonusLottoNumber());
+        } catch (IllegalArgumentException e) {
+            outputView.printException(e);
+            return createBonusBall();
         }
     }
 }
