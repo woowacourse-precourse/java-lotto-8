@@ -22,4 +22,12 @@ class LottoResultTest {
         }
     }
 
+    @Test
+    @DisplayName("등수 개수 증가")
+    void incrementRankCount() {
+        lottoResult.incrementRankCount(Rank.FIRST);
+        lottoResult.incrementRankCount(Rank.FIRST);
+
+        assertThat(lottoResult.getCount(Rank.FIRST)).isEqualTo(2);
+    }
 }
