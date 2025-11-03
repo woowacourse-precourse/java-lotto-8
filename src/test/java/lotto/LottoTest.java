@@ -7,6 +7,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertAll;
 
 class LottoTest {
     @Test
@@ -49,5 +50,12 @@ class LottoTest {
     }
 
 
+    @DisplayName("구입 금액을 1000으로 나눈 값만큼 로또를 구매한다.")
+    @Test
+    void 구입_금액에_해당하는_수량만큼_로또를_구매한다() {
+        int count = Application.getPurchaseableLottoNum(8000);
+
+        assertThat(count).isEqualTo(8);
+    }
 
 }
