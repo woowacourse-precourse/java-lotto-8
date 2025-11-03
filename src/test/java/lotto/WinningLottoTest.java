@@ -1,0 +1,33 @@
+package lotto;
+
+import lotto.domain.Lotto;
+import lotto.domain.WinningLotto;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class WinningLottoTest {
+
+    @Test
+    void 보너스_번호가_1보다_작으면_예외가_발생한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        assertThatThrownBy(() -> new WinningLotto(lotto, 0))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 보너스_번호가_45보다_크면_예외가_발생한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        assertThatThrownBy(() -> new WinningLotto(lotto, 46))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 보너스_번호가_당첨_번호와_중복되면_예외가_발생한다() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        assertThatThrownBy(() -> new WinningLotto(lotto, 6))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+}
