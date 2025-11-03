@@ -12,9 +12,12 @@ public class LottoResult {
     }
 
     public double calculateRateOfReturn() {
-        long totalPrizeMoney = lottoResults.stream().mapToLong(Rank::getPrizeMoney).sum();
-        int earlyAmount = money.getAmount();
+        return ((double) totalPrizeMoney() / money.getAmount()) * 100.0;
+    }
 
-        return ((double) totalPrizeMoney / earlyAmount) * 100.0;
+    private long totalPrizeMoney () {
+        return lottoResults.stream()
+                .mapToLong(Rank::getPrizeMoney)
+                .sum();
     }
 }
