@@ -1,5 +1,9 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
+import java.util.List;
+
 public class LottoController {
 
     private static final int LOTTO_PRICE = 1000;
@@ -8,6 +12,8 @@ public class LottoController {
 
     public void run() {
         int ticketCount = calculateTicketCount();
+        List<Lotto> purchasedLottos = makeLottos(ticketCount);
+
     }
 
     private int calculateTicketCount() {
@@ -20,5 +26,14 @@ public class LottoController {
                 System.out.println(e.getMessage());
             }
         }
+    }
+
+    private List<Lotto> makeLottos(int ticketCount) {
+        List<Lotto> purchasedLottos = new ArrayList<>();
+
+        while (ticketCount-- > 0) {
+            purchasedLottos.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6)));
+        }
+        return purchasedLottos;
     }
 }
