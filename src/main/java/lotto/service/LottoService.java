@@ -20,6 +20,22 @@ public class LottoService {
         return lottos;
     }
 
+    public int validateAndParseMoney(String moneyInput) {
+        int money;
+        try {
+            money = Integer.parseInt(moneyInput);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자여야 합니다.");
+        }
+        if (money < LottoConfig.PRICE) {
+            throw new IllegalArgumentException("[ERROR] 최소 구입 금액은 " + LottoConfig.PRICE + "원입니다.");
+        }
+        if (money % LottoConfig.PRICE != 0) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 " + LottoConfig.PRICE + "원 단위여야 합니다.");
+        }
+        return money;
+    }
+
     private List<Integer> generateLottoNumbers() {
         return Randoms.pickUniqueNumbersInRange(LottoConfig.MIN_NUMBER, LottoConfig.MAX_NUMBER, LottoConfig.SIZE);
     }
