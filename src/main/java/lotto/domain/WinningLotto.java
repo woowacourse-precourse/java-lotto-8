@@ -11,4 +11,10 @@ public class WinningLotto {
         this.winningNumbers = winningNumbers;
         this.bonusNumber = bonusNumber;
     }
+
+    public Rank match(Lotto lotto) {
+        int matchCount = winningNumbers.countMatchingNumbers(lotto);
+        boolean hasBonus = lotto.contains(bonusNumber);
+        return Rank.valueOf(matchCount, hasBonus);
+    }
 }
