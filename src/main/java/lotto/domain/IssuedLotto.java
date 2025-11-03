@@ -16,7 +16,7 @@ public class IssuedLotto {
         this.lottos = lottos;
     }
 
-    public Map<LottoRank, Integer> calculateResults(LottoDto winningLotto, LottoNumber bonusNumber) {
+    public Map<LottoRank, Integer> calculateResults(Lotto winningLotto, LottoNumber bonusNumber) {
         Map<LottoRank, Integer> results = setResults();
         for (Lotto lotto : this.lottos) {
             LottoRank rank = determineRank(lotto, winningLotto, bonusNumber);
@@ -41,14 +41,14 @@ public class IssuedLotto {
         return results;
     }
 
-    private LottoRank determineRank(Lotto issuedLotto, LottoDto winningLotto, LottoNumber bonusNumber) {
+    private LottoRank determineRank(Lotto issuedLotto, Lotto winningLotto, LottoNumber bonusNumber) {
         int matchCount = checkMatchCount(issuedLotto, winningLotto);
         boolean hasBonus = checkBonusMatch(issuedLotto, bonusNumber);
         return LottoRank.checkRank(matchCount, hasBonus);
     }
 
-    private int checkMatchCount(Lotto issuedLotto, LottoDto winningLotto) {
-        Set<Integer> winningLottoSet = new HashSet<>(winningLotto.numbers());
+    private int checkMatchCount(Lotto issuedLotto, Lotto winningLotto) {
+        Set<Integer> winningLottoSet = new HashSet<>(winningLotto.getNumbers());
         Set<Integer> issuedLottoSet = new HashSet<>(issuedLotto.getNumbers());
         winningLottoSet.retainAll(issuedLottoSet);
         return winningLottoSet.size();

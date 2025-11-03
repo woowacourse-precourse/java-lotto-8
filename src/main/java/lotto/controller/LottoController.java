@@ -24,7 +24,7 @@ public class LottoController {
         Lotto winningLotto = getLottoWinningNumbersWithRetry();
         LottoNumber bonusNumber = getBonusNumberWithRetry(winningLotto);
         Map<LottoRank, Integer> lottoResults = issuedLotto.calculateResults(
-                winningLotto.toDto(), bonusNumber);
+                winningLotto, bonusNumber);
         outputView.printWinningStatistics(lottoResults);
         long totalPrize = LottoRank.calculateTotalPrize(lottoResults);
         outputView.printProfitRate(lottoService.calculateProfitRate(totalPrize, purchaseAmount));
