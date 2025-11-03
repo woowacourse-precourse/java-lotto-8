@@ -1,10 +1,11 @@
-package lotto;
+package lotto.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -21,5 +22,21 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @Test
+    @DisplayName("로또 번호의 범위를 벗어나면 예외가 발생한다.")
+    void lottoNumberRangeTest() {
+        // given & when & then
+        assertThatThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 46)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("로또 번호의 범위는");
+    }
+
+    @Test
+    @DisplayName("오름차순으로 저장한다.")
+    void sortedLottoTest() {
+        // given
+        Lotto lotto = new Lotto(List.of(1, 41, 8, 12, 23, 4));
+        // when & then
+        assertThat(lotto.values()).containsExactly(1, 4, 8, 12, 23, 41);
+    }
 }
