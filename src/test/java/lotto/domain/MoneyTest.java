@@ -42,6 +42,14 @@ class MoneyTest {
         assertThat(count).isEqualTo(AMOUNT_COUNT);
     }
 
+    @Test
+    @DisplayName("더하기 기능")
+    public void sum() {
+        Money money = Money.from(6000);
+        Money actual = money.sum(Money.from(4000));
+        assertThat(actual).isEqualTo(Money.from(10000));
+    }
+
     private void assertMoneyException(int amount) {
         assertThatThrownBy(() -> Money.from(amount))
                 .isInstanceOf(IllegalArgumentException.class)
