@@ -2,6 +2,8 @@ package lotto.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -12,17 +14,28 @@ class LottoBuyerTest {
     void createBuyerWithInvalidPurchaseUnit() {
         String invalidPurchaseAmount = "1500";
         int lottoPrice = 1000;
-        
         assertThatThrownBy(() -> new LottoBuyer(invalidPurchaseAmount, lottoPrice))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
     }
 
     @DisplayName("구입 금액이 숫자가 아니면 예외가 발생한다.")
-    @org.junit.jupiter.params.ParameterizedTest
-    @org.junit.jupiter.params.provider.ValueSource(strings = {"abc", "1000a"})
+    @ParameterizedTest
+    @ValueSource(strings = {"abc", "1000a"})
     void createBuyerByNotNumber(String input) {
         int lottoPrice = 1000;
         assertThatThrownBy(() -> new LottoBuyer(input, lottoPrice))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 구입 금액은 숫자여야 합니다.");
+    }
+
+    @DisplayName("구입 금액이 0보다 작거나 같으면 예외가 발생한다.")
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "-1000"})
+    void createBuyerWithZeroOrNegativeAmount(String input) {
+        int lottoPrice = 1000;
+        assertThatThrownBy(() -> new LottoBuyer(input, lottoPrice))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 구입 금액은 0보다 커야 합니다.");
     }
 }
