@@ -24,4 +24,8 @@ public class Money {
             throw new IllegalArgumentException("[ERROR] 금액은 1000원 단위여야 합니다.");
         }
     }
+
+    public int getAmount() {
+        return amount;
+    }
 }
