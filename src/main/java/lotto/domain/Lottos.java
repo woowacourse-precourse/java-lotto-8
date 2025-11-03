@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.List;
+import lotto.exception.ErrorCode;
 
 public class Lottos {
 
@@ -12,7 +13,9 @@ public class Lottos {
     }
 
     private void validate(List<Lotto> lottos) {
-
+        if(lottos == null || lottos.isEmpty()) {
+            throw new IllegalArgumentException(ErrorCode.NO_ELEMENT_LOTTOS.getMessage());
+        }
     }
 
     public void judgeAll(WinningLotto winningLotto) {
