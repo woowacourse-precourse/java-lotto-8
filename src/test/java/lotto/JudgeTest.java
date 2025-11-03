@@ -45,11 +45,11 @@ public class JudgeTest {
     void checkIfBonusNumberIsInRange() {
         assertThatThrownBy(() -> new Judge(List.of(1,2,3,4,5,6), 0))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(JudgeErrorMessage.WINNING_NUMBERS_OUT_OF_RANGE);
+                .hasMessage(JudgeErrorMessage.BONUS_NUMBERS_OUT_OF_RANGE);
 
         assertThatThrownBy(() -> new Judge(List.of(1,2,3,4,5,6), 100))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(JudgeErrorMessage.WINNING_NUMBERS_OUT_OF_RANGE);
+                .hasMessage(JudgeErrorMessage.BONUS_NUMBERS_OUT_OF_RANGE);
     }
 
 

@@ -12,7 +12,6 @@ public class InputView {
 
         int price;
         String userInput = Console.readLine();
-        Console.close();
 
         checkIfBlank(userInput);
         checkIfNumber(userInput);
@@ -25,7 +24,8 @@ public class InputView {
     public List<Integer> receiveWinningNumbers() {
         System.out.println(InputMessage.ENTER_WINNING_NUMBERS_MESSAGE);
         String userInput = Console.readLine();
-        Console.close();
+
+        System.out.println();
 
         return parseIntoWinningNumbers(userInput);
     }
@@ -34,7 +34,8 @@ public class InputView {
         System.out.println(InputMessage.ENTER_BONUS_NUMBERS_MESSAGE);
         int bonusNumber;
         String userInput = Console.readLine();
-        Console.close();
+
+        System.out.println();
 
         checkIfBlank(userInput);
         checkIfNumber(userInput);
