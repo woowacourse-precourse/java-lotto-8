@@ -18,5 +18,7 @@ public class LottoController {
         LottoPurchaseResult purchaseResult = Lottos.purchase(purchaseAmount, new RandomNumberGenerator())
                 .purchaseResult();
         terminal.printPurchaseResult(purchaseResult);
+
+        terminal.readAnswer();
     }
 }

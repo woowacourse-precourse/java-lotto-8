@@ -1,6 +1,8 @@
 package lotto.view.io;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.Arrays;
+import java.util.List;
 import lotto.common.exception.LottoException;
 
 /**
@@ -19,5 +21,12 @@ public class Reader {
         } catch (NumberFormatException e) {
             throw LottoException.WRONG_NUMBER_FORMAT.makeException();
         }
+    }
+
+    public List<Integer> readNumbers() {
+        String[] s = Console.readLine().split(",");
+        return Arrays.stream(s)
+                .map(this::parseInt)
+                .toList();
     }
 }

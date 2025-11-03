@@ -1,7 +1,10 @@
 package lotto.view;
 
+import java.util.List;
 import java.util.function.Supplier;
+import lotto.common.exception.LottoException;
 import lotto.lotto.entity.LottoPurchaseResult;
+import lotto.lotto.response.AnswerResponse;
 import lotto.view.io.Reader;
 import lotto.view.io.Writer;
 
@@ -20,7 +23,7 @@ public class Terminal {
 
     public Integer readPurchaseAmount() {
         writer.printMessage("구입금액을 입력해 주세요.");
-        return handleInput(reader::inputNumber);
+        return handleInput(reader::readNumber);
     }
 
     /**
@@ -45,5 +48,20 @@ public class Terminal {
 
     public void printPurchaseResult(LottoPurchaseResult purchaseResult) {
         writer.printMessage(purchaseResult.toString());
+    }
+
+    public AnswerResponse readAnswer() {
+        writer.printMessage("당첨 번호를 입력해 주세요.");
+        List<Integer> winningNumber = handleInput(reader::readNumbers);
+
+        writer.printMessage("보너스 번호를 입력해 주세요.");
+        Integer bonusNumber = handleInput(() -> {
+            Integer bonus = reader.readNumber();
+            if (winningNumber.contains(bonus)) {
+                throw LottoException.DUPLICATE_NUMBERS.makeException();
+            }
+            return bonus;
+        });
+        return new AnswerResponse(winningNumber, bonusNumber);
     }
 }
