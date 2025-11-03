@@ -1,5 +1,7 @@
 package lotto;
 
+import java.util.List;
+
 public class Application {
     private static final int MAX_ERROR = 3;
     private static int errorCounts = 0;
@@ -16,7 +18,7 @@ public class Application {
 
     public static void main(String[] args) {
         int money = 0;
-        String winningNumbers = null;
+        List<Integer> winningNumbers = null;
         int bonusNumber = 0;
 
         /// 구입 금액 입력
@@ -32,7 +34,8 @@ public class Application {
         /// 당첨 번호 입력
         while(true){
             try {
-                winningNumbers = IoHandler.readWinningNumbers();
+                String inputWinningNumbers = IoHandler.readWinningNumbers();
+                winningNumbers = LottoValidator.validateWinningNumbers(inputWinningNumbers);
                 break;
             } catch (IllegalArgumentException e) {
                 handleInputError(e);
