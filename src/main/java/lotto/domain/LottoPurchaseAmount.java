@@ -8,13 +8,20 @@ public class LottoPurchaseAmount {
 
     private final int amount;
 
-    public LottoPurchaseAmount(final String amount) {
-        String trimmedAmount = validateNonBlank(amount);
+    public LottoPurchaseAmount(final int amount) {
+        validateRange(amount);
+        validateUnit(amount);
+        this.amount = amount;
+    }
+
+    public static LottoPurchaseAmount of(final int amount) {
+        return new LottoPurchaseAmount(amount);
+    }
+
+    public static LottoPurchaseAmount parse(final String input) {
+        String trimmedAmount = validateNonBlank(input);
         validateDigits(trimmedAmount);
-        final int parseIntAmount = parseInt(amount);
-        validateRange(parseIntAmount);
-        validateUnit(parseIntAmount);
-        this.amount = parseInt(amount);
+        return of(parseInt(trimmedAmount));
     }
 
     private static String validateNonBlank(final String amount) {
@@ -44,7 +51,7 @@ public class LottoPurchaseAmount {
     }
 
 
-    private int parseInt(String amount) {
+    private static int parseInt(String amount) {
         return Integer.parseInt(amount);
     }
 
