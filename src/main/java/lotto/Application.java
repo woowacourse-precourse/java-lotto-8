@@ -17,8 +17,11 @@ public class Application {
         Lotto userLotto = new Lotto(userInputLottoNumbers);
 
         WinLottery winLottery = new WinLottery();
+        winLottery.calculate(lottos, userLotto, bonusNumber);
         int totalPrize = winLottery.getTotalPrize();
-        double profitRate = winLottery.getProfitRate(purchaseAmount);
+        double profitRate = winLottery.getProfitRate(purchaseAmount * 1000);
+
+        ResultView.printResult(winLottery.winCalculate, profitRate);
     }
 
     static void printLottos(List<Lotto> lottos) {

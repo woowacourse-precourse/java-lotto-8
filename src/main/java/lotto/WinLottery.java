@@ -24,10 +24,6 @@ public class WinLottery {
         }
     }
 
-    public Map<LottoRank, Integer> getResult() {
-        return winCalculate;
-    }
-
     public int getTotalPrize() {
         return winCalculate.entrySet().stream()
                 .mapToInt(e -> e.getKey().getPrize() * e.getValue())
@@ -35,10 +31,10 @@ public class WinLottery {
 
     }
 
-    public double getProfitRate(int purchaseAmount) {
-        if (purchaseAmount <= 0) {
+    public double getProfitRate(int purchasePrize) {
+        if (purchasePrize <= 0) {
             return 0.0;
         }
-        return Math.round((getTotalPrize() * 1000.0 / purchaseAmount)) / 10.0;
+        return Math.round((getTotalPrize() * 1000.0 / purchasePrize)) / 10.0;
     }
 }
