@@ -13,10 +13,10 @@ public class WinningNumber {
         this.winningBonusNumber = winningBonusNumber;
     }
 
-    public static WinningNumber of(String winningNumbersString, int winningBonusNumber) {
-        Set<Integer> winningNumbers = ParseAny.parseSet(winningNumbersString);
+    public static WinningNumber of(String winningNumbers, int winningBonusNumber) {
+        Set<Integer> verifiedWinningNumbers = ParseAny.parseSet(winningNumbers);
 
-        return new WinningNumber(winningNumbers, winningBonusNumber);
+        return new WinningNumber(verifiedWinningNumbers, winningBonusNumber);
     }
 
     public int countSameNumbers(Lotto lotto) {
