@@ -1,33 +1,50 @@
 package lotto.controller;
 
-import lotto.model.Lotto;
-import lotto.model.LottoGenerator;
-import lotto.model.Lottos;
-import lotto.model.PurchaseAmount;
+import lotto.model.*;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
 import java.util.List;
 
 public class Controller {
-    private static InputView inputView = new InputView();
-    private static PurchaseAmount purchaseAmount = new PurchaseAmount();
-    private static LottoGenerator lottoGenerator = new LottoGenerator();
-    private static OutputView outputView = new OutputView();
+    private static final InputView inputView = new InputView();
+    private static final PurchaseAmount purchaseAmount = new PurchaseAmount();
+    private static final LottoGenerator lottoGenerator = new LottoGenerator();
+    private static final OutputView outputView = new OutputView();
+    private static final LottoStatistics lottoStatistics = new LottoStatistics();
 
     public void run() {
-        int price = inputView.inputPrice();
+        try {
+            int price = inputView.inputPrice();
+            LottoData data = prepareLottoData(price);
+            printStatistics(data, price);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+
+    private LottoData prepareLottoData(int price) {
         int lottoAmount = purchaseAmount.decidePurchaseAmount(price);
         outputView.outputLottoAmount(lottoAmount);
 
         Lottos lottos = lottoGenerator.generateAutoLottos(lottoAmount);
         outputView.outputPurchaseLottos(lottos.getLottoRepository());
 
-        String winningNumbers = inputView.inputWinningNumbers();
-        Lotto winningLotto = lottoGenerator.generateWinningLotto(winningNumbers);
-        List<Integer> list = winningLotto.getNumbers();
+        Lotto winningLotto = lottoGenerator.generateWinningLotto(inputView.inputWinningNumbers());
+        BonusNumber bonusNumber = new BonusNumber(inputView.inputBonusNumber(), winningLotto.getNumbers());
 
-        int bonusNumber = inputView.inputBonusNumber();
-
+        return new LottoData(lottos, winningLotto, bonusNumber);
     }
+
+    private void printStatistics(LottoData data, int price) {
+        List<StatisticsDto> statistics = lottoStatistics.calculateStatistics(
+                data.winningLotto(), data.lottos().getLottoRepository(), data.bonusNumber().getNumber());
+
+        int totalPrize = lottoStatistics.calculateTotalPrize(statistics);
+        double profitRate = lottoStatistics.calculateProfitRate(totalPrize, price);
+        outputView.outputStatistics(statistics, profitRate);
+    }
+
+
 }

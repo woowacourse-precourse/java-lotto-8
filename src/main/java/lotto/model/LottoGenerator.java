@@ -1,10 +1,12 @@
-package lotto.model.lotto;
+package lotto.model;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-import static lotto.model.lotto.LottoConstant.*;
+import static lotto.model.LottoConstant.*;
 
 public class LottoGenerator {
 
@@ -22,7 +24,6 @@ public class LottoGenerator {
 
     public Lotto generateWinningLotto(String input) {
         List<Integer> numbers = parseToNumbers(input);
-        validateWinningLotto(numbers);
         return new Lotto(numbers);
     }
 
@@ -45,16 +46,5 @@ public class LottoGenerator {
         return Arrays.stream(winningNumbers.split(LOTTO_DELIMITER))
                 .map(String::trim)
                 .toList();
-    }
-
-    private void validateWinningLotto(List<Integer> numbers) {
-        if (numbers.size() != LOTTO_NUMBER_AMOUNT) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
-        }
-
-        Set<Integer> uniqueNumbers = new HashSet<>(numbers);
-        if (uniqueNumbers.size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호에 중복된 숫자가 있습니다.");
-        }
     }
 }

@@ -1,6 +1,6 @@
 package lotto;
 
-import lotto.model.lotto.Lotto;
+import lotto.model.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
