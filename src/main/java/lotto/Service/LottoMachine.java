@@ -1,8 +1,9 @@
-package lotto.Domain;
+package lotto.Service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
+import lotto.Domain.Lotto;
 
 public class LottoMachine {
     private static final int MIN_NUMBER = 1;

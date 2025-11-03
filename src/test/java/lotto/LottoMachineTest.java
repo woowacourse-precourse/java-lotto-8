@@ -1,7 +1,7 @@
 package lotto;
 
 import lotto.Domain.Lotto;
-import lotto.Domain.LottoMachine;
+import lotto.Service.LottoMachine;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

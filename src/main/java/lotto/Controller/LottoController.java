@@ -3,7 +3,7 @@ package lotto.Controller;
 import java.util.List;
 import java.util.function.Supplier;
 import lotto.Domain.Lotto;
-import lotto.Domain.LottoMachine;
+import lotto.Service.LottoMachine;
 import lotto.View.InputView;
 import lotto.View.OutputView;
 

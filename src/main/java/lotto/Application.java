@@ -1,7 +1,7 @@
 package lotto;
 
 import lotto.Controller.LottoController;
-import lotto.Domain.LottoMachine;
+import lotto.Service.LottoMachine;
 import lotto.View.InputView;
 import lotto.View.OutputView;
 
