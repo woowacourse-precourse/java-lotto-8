@@ -25,7 +25,7 @@ class CalculatePurchaseTest {
 		CalculatePurchase calculatePurchase = new CalculatePurchase();
 		assertThatThrownBy(() -> calculatePurchase.buyLotto(inputs))
 			.isInstanceOf(IllegalArgumentException.class)
-			.hasMessageContaining(ErrorMessage.IF_PURCHASE_IS_ZERO.toString());
+			.hasMessageContaining(ErrorMessage.IF_PURCHASE_IS_ZERO.());
 	}
 
 }

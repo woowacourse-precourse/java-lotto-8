@@ -18,4 +18,14 @@ public enum ErrorMessage {
 	ErrorMessage(String message) {
 		this.message = message;
 	}
+
+	// 메시지 가져오는 getter 추가
+	public String getMessage() {
+		return message;
+	}
+
+	@Override
+	public String toString() {
+		return message;
+	}
 }

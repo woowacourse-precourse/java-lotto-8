@@ -14,25 +14,25 @@ public class Input {
 		String purchase = Console.readLine();
 
 		if (purchase == null || purchase.isEmpty()) {
-			throw new IllegalArgumentException(ErrorMessage.IF_PURCHASE_IS_ZERO.toString());
+			throw new IllegalArgumentException(ErrorMessage.IF_PURCHASE_IS_ZERO.getMessage());
 		}
 
 		if (!purchase.matches("^-?[0-9]+$")) {
-			throw new IllegalArgumentException(ErrorMessage.ENTERED_NON_NUMERIC_VALUE.toString());
+			throw new IllegalArgumentException(ErrorMessage.ENTERED_NON_NUMERIC_VALUE.getMessage());
 		}
 
 		int amount = Integer.parseInt(purchase);
 
 		if (amount < 0) {
-			throw new IllegalArgumentException(ErrorMessage.NEGATIVE_NUMBER_NOT_ALLOWED.toString());
+			throw new IllegalArgumentException(ErrorMessage.NEGATIVE_NUMBER_NOT_ALLOWED.getMessage());
 		}
 
 		if (amount < 1000) {
-			throw new IllegalArgumentException(ErrorMessage.PURCHASE_IS_LESS_THAN_1000.toString());
+			throw new IllegalArgumentException(ErrorMessage.PURCHASE_IS_LESS_THAN_1000.getMessage());
 		}
 
 		if (amount % 1000 != 0) {
-			throw new IllegalArgumentException(ErrorMessage.IF_ENTER_AN_AMOUNT_OTHER_THAN_1000.toString());
+			throw new IllegalArgumentException(ErrorMessage.IF_ENTER_AN_AMOUNT_OTHER_THAN_1000.getMessage());
 		}
 		System.out.println(amount);
 		return amount;
@@ -43,16 +43,16 @@ public class Input {
 		String goal = Console.readLine();
 
 		if (goal == null || goal.isEmpty()) {
-			throw new IllegalArgumentException(ErrorMessage.IF_GOAL_NUMBER_IS_EMPTY.toString());
+			throw new IllegalArgumentException(ErrorMessage.IF_GOAL_NUMBER_IS_EMPTY.getMessage());
 		}
 
 		// 쉼표 외 다른 문자(공백 포함) 있으면 예외
 		if (goal.contains(" ")) {
-			throw new IllegalArgumentException(ErrorMessage.INVALID_DELIMITER.toString());
+			throw new IllegalArgumentException(ErrorMessage.INVALID_DELIMITER.getMessage());
 		}
 
 		if (!goal.matches("^[0-9,]+$")) {
-			throw new IllegalArgumentException(ErrorMessage.ENTERED_NON_NUMERIC_VALUE.toString());
+			throw new IllegalArgumentException(ErrorMessage.ENTERED_NON_NUMERIC_VALUE.getMessage());
 		}
 
 		String[] parts = goal.split(",");
@@ -60,19 +60,19 @@ public class Input {
 		List<Integer> goalNumbers = new ArrayList<>();
 		for (String token : parts) {
 			if (token.isEmpty()) {
-				throw new IllegalArgumentException(ErrorMessage.INVALID_DELIMITER.toString());
+				throw new IllegalArgumentException(ErrorMessage.INVALID_DELIMITER.getMessage());
 			}
 
 			int number = Integer.parseInt(token);
 
 			// 1~45 범위 확인
 			if (number < 1 || number > 45) {
-				throw new IllegalArgumentException(ErrorMessage.OUT_OF_RANGE_NUMBER.toString());
+				throw new IllegalArgumentException(ErrorMessage.OUT_OF_RANGE_NUMBER.getMessage());
 			}
 
 			// 중복 확인
 			if (goalNumbers.contains(number)) {
-				throw new IllegalArgumentException(ErrorMessage.DUPLICATE_NUMBER.toString());
+				throw new IllegalArgumentException(ErrorMessage.DUPLICATE_NUMBER.getMessage());
 			}
 
 			goalNumbers.add(number);
@@ -80,7 +80,7 @@ public class Input {
 
 		// 총 6개인지 확인
 		if (goalNumbers.size() != 6) {
-			throw new IllegalArgumentException(ErrorMessage.MORE_TEHN_SIX.toString());
+			throw new IllegalArgumentException(ErrorMessage.MORE_TEHN_SIX.getMessage());
 		}
 
 		System.out.println(goalNumbers);
@@ -93,21 +93,21 @@ public class Input {
 		String bonusNumber = Console.readLine();
 
 		if (bonusNumber == null || bonusNumber.isEmpty()) {
-			throw new IllegalArgumentException(ErrorMessage.IF_PURCHASE_IS_ZERO.toString());
+			throw new IllegalArgumentException(ErrorMessage.IF_PURCHASE_IS_ZERO.getMessage());
 		}
 
 		if (!bonusNumber.matches("^[0-9]+$")) {
-			throw new IllegalArgumentException(ErrorMessage.ENTERED_NON_NUMERIC_VALUE.toString());
+			throw new IllegalArgumentException(ErrorMessage.ENTERED_NON_NUMERIC_VALUE.getMessage());
 		}
 
 		int bonus = Integer.parseInt(bonusNumber);
 
 		if (bonus < 1 || bonus > 45) {
-			throw new IllegalArgumentException(ErrorMessage.OUT_OF_RANGE_NUMBER.toString());
+			throw new IllegalArgumentException(ErrorMessage.OUT_OF_RANGE_NUMBER.getMessage());
 		}
 
 		if (goalNumbers.contains(bonus)) {
-			throw new IllegalArgumentException(ErrorMessage.BONUS_DUPLICATE_WITH_GOAL.toString());
+			throw new IllegalArgumentException(ErrorMessage.BONUS_DUPLICATE_WITH_GOAL.getMessage());
 		}
 
 		System.out.println(bonus);

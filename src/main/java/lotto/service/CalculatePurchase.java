@@ -11,7 +11,7 @@ public class CalculatePurchase {
 	// 로또 구매 장 수 계산
 	public int buyLotto(int purchase) {
 		if (purchase <= 0) {
-			throw new IllegalArgumentException(ErrorMessage.IF_PURCHASE_IS_ZERO.toString());
+			throw new IllegalArgumentException(ErrorMessage.IF_PURCHASE_IS_ZERO.getMessage());
 		}
 		return purchase / 1000;
 	}
