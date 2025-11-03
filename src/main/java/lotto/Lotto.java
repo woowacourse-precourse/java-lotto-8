@@ -1,6 +1,12 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
+import lotto.domain.Rank;
+import lotto.domain.WinningNumbers;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -30,5 +36,30 @@ public class Lotto {
 
     public List<Integer> getNumbers() {
         return numbers;
+    }
+
+    public static List<Lotto> createLottosByInputAmount(long amount) {
+        long numberOfLottos = amount / 1000;
+        List<Lotto> lottos = new ArrayList<>();
+        for (int i = 0; i < numberOfLottos; i++) {
+            lottos.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6)));
+        }
+        return lottos;
+    }
+
+    public static Map<Rank, Integer> summarizeResults(WinningNumbers winningNumbers, List<Lotto> playerLottos) {
+        Map<Rank, Integer> result = new EnumMap<>(Rank.class);
+        for (Rank r : Rank.values()) result.put(r, 0);
+
+        List<Integer> win = winningNumbers.getWinningLotto().getNumbers();
+        int bonus = winningNumbers.getBonusNumber();
+
+        for (Lotto lotto : playerLottos) {
+            int match = (int) lotto.getNumbers().stream().filter(win::contains).count();
+            boolean bonusMatch = lotto.getNumbers().contains(bonus);
+            Rank rank = Rank.of(match, bonusMatch);
+            result.put(rank, result.get(rank) + 1);
+        }
+        return result;
     }
 }
