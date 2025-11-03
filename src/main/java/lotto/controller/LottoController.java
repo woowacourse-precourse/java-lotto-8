@@ -6,9 +6,9 @@ import lotto.view.OutputView;
 
 public class LottoController {
 
-    private static LottoService lottoService;
-    private static InputView inputView;
-    private static OutputView outputView;
+    private final LottoService lottoService;
+    private final InputView inputView;
+    private final OutputView outputView;
 
     public LottoController(LottoService lottoService, InputView inputView, OutputView outputView) {
         this.lottoService = lottoService;
