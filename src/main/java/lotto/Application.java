@@ -91,11 +91,14 @@ public class Application {
         sb.append("5개 일치 (1,500,000원) - ").append(rankCount[3]).append("개\n");
         sb.append("5개 일치, 보너스 볼 일치 (30,000,000원) - ").append(rankCount[2]).append("개\n");
         sb.append("6개 일치 (2,000,000,000원) - ").append(rankCount[1]).append("개\n");
-
-        sb.append("총 수익률은 ").append(calculate(rankCount)).append("%입니다.\n");
+        System.out.println(sb);
     }
 
-    static int calculate(int[] rankCount) {
-        return 0;
+    static void calculate(int amount, int[] rankCount) {
+        double total = 0;
+        for (int i = 0; i < rankCount.length; i++) {
+            total += rankCount[i] * LottoConfig.DEFAULT.getWinnings()[i];
+        }
+        System.out.println("총 수익률은 " + Math.round(total / amount * 100) + "%입니다.");
     }
 }

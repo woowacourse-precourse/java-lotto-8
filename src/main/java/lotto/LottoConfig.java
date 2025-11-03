@@ -5,7 +5,7 @@ import java.util.List;
 
 public enum LottoConfig {
     DEFAULT(1000, 1, 45, 6,
-            new int[]{2_000_000_000, 30_000_000, 1_500_500, 50_000, 5000});
+            new int[]{0, 2_000_000_000, 30_000_000, 1_500_500, 50_000, 5000});
 
     private final int price;
     private final int rangeStart;
