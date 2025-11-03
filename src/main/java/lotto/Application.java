@@ -2,10 +2,13 @@ package lotto;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 enum Messages {
-    PURCHASEABLE_INPUT_MESSAGE("구입금액을 입력해 주세요.");
+    PURCHASEABLE_INPUT_MESSAGE("구입금액을 입력해 주세요."),
+    ANSWER_INPUT_MESSAGE("당첨 번호를 입력해 주세요.");
 
     private final String description;
 
@@ -32,6 +35,9 @@ public class Application {
 
         // 로또 추출기능
         List<List<Integer>> extractedLottoNums = extractLottoNumbers(totalLottoCnt);
+
+        // 당첨번호 입력받기
+        Lotto lotto = new Lotto(getJackpotInput());
 
     }
 
@@ -81,6 +87,44 @@ public class Application {
     // 추출된 로또번호 출력기능
     public static void printExtractedLottoNumbers(List<Integer> numbers){
         System.out.println(numbers);
+    }
+
+    // 로또 당첨번호 입력 기능
+    public static List<Integer> getJackpotInput() {
+        pringJackpotInputMessage();
+        String input = camp.nextstep.edu.missionutils.Console.readLine();
+        return parseAndValidateNumbers(input);
+    }
+
+    // 로또 당첨번호 입력메시지 출력 기능
+    public static void pringJackpotInputMessage(){
+        System.out.println(Messages.ANSWER_INPUT_MESSAGE.getDescription());
+    }
+
+    private static List<Integer> parseAndValidateNumbers(String input) {
+        try {
+            List<Integer> numbers = Arrays.stream(input.split(","))
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .collect(Collectors.toList());
+            validateLottoNumbers(numbers);
+            return numbers;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다.");
+        }
+    }
+
+    // 로또 번호 형태 검증기능
+    private static void validateLottoNumbers(List<Integer> numbers) {
+        if (numbers.size() != 6) {
+            throw new IllegalArgumentException("로또 번호는 6개여야 합니다.");
+        }
+        if (numbers.stream().distinct().count() != 6) {
+            throw new IllegalArgumentException("로또 번호는 중복될 수 없습니다.");
+        }
+        if (numbers.stream().anyMatch(n -> n < 1 || n > 45)) {
+            throw new IllegalArgumentException("로또 번호는 1부터 45 사이여야 합니다.");
+        }
     }
 
 }
