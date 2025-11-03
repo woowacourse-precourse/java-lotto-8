@@ -1,0 +1,59 @@
+package lotto.view;
+
+import java.util.List;
+import java.util.Map;
+import lotto.domain.Lotto;
+import lotto.domain.LottoRank;
+import lotto.domain.LottoResults;
+
+public class Output {
+    private static final String CONFIRM_PURCHASE_MESSAGE = "\n%d개를 구매했습니다.";
+    private static final String RESULTS_HEADER = "\n당첨 통계";
+    private static final String SEPARATOR = "---";
+    private static final String RESULT_FORMAT = "%d개 일치 (%,d원) - %d개";
+    private static final String RESULT_BONUS_FORMAT = "%d개 일치, 보너스 볼 일치 (%,d원) - %d개";
+    private static final String TOTAL_RETURN_RATE_MESSAGE = "총 수익률은 %.1f%%입니다.";
+
+    private Output() { }
+
+    public static void printPurchaseConfirmation(int count) {
+        System.out.println(String.format(CONFIRM_PURCHASE_MESSAGE, count));
+    }
+
+    public static void printPurchasedLottoes(List<Lotto> tickets) {
+        for (Lotto ticket : tickets) {
+            System.out.println(ticket.toString());
+        }
+    }
+
+    public static void printResultHeader() {
+        System.out.println(RESULTS_HEADER);
+        System.out.println(SEPARATOR);
+    }
+
+     public static void printWinningStatistics(LottoResults lottoResults) {
+         Map<LottoRank, Integer> results = lottoResults.results();
+         List<LottoRank> ranksToDisplay = List.of(LottoRank.FIFTH, LottoRank.FOURTH, LottoRank.THIRD, LottoRank.SECOND, LottoRank.FIRST);
+
+         for (LottoRank rank : ranksToDisplay) {
+             if (rank == LottoRank.SECOND) {
+                 System.out.println(String.format(RESULT_BONUS_FORMAT, rank.getMatchCount(), rank.getPrizeMoney(),
+                        results.getOrDefault(rank, 0)));
+                 continue;
+             }
+             System.out.println(String.format(
+                     RESULT_FORMAT,
+                     rank.getMatchCount(),
+                     rank.getPrizeMoney(),
+                     results.getOrDefault(rank, 0)));
+         }
+     }
+
+     public static void printTotalReturnRate(Double rate) {
+         System.out.println(String.format(TOTAL_RETURN_RATE_MESSAGE, rate));
+     }
+
+    public static void printErrorMessage(String message) {
+        System.out.println(message);
+    }
+}
