@@ -21,12 +21,19 @@ public class Validator {
         String[] split = canSeparate(winningNumber);
         List<Integer> digit = isAllDigit(split);
         isNotDuplicate(digit);
+        isOnlySixCount(digit);
 
         for (Integer number : digit) {
             isOverRange(number);
         }
 
         return digit;
+    }
+
+    private void isOnlySixCount(List<Integer> digit) {
+        if (digit.size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호 개수는 6개 입력해야합니다.");
+        }
     }
 
 
