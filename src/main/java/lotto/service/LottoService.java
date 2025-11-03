@@ -11,4 +11,14 @@ public class LottoService {
         return lottoGame;
     }
 
+    public double runGame(
+            LottoGame lottoGame,
+            String winningNumbersInput,
+            int bonusNumber) {
+        lottoGame.setWinningLotto(winningNumbersInput);
+        lottoGame.setBonusNumber(bonusNumber);
+        lottoGame.countMatchedLotto();
+        lottoGame.printStatistics();
+        return lottoGame.calRateOfReturn();
+    }
 }
