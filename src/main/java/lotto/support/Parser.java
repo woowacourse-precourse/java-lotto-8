@@ -17,7 +17,7 @@ public class Parser {
         }
     }
 
-    // 문자열 "7" → int 7
+
     public static int parseBonusNumber(String input) {
         try {
             return Integer.parseInt(input.trim());

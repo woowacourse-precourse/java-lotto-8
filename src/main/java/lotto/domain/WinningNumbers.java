@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.Lotto;
+
 import java.util.HashSet;
 import java.util.List;
 
@@ -37,5 +39,13 @@ public class WinningNumbers {
 
     public int getBonusNumber() {
         return bonusNumber;
+    }
+
+    public Rank compareWith(Lotto lotto) {
+        int matchCount = (int) lotto.getNumbers().stream()
+                .filter(winningNumbers::contains)
+                .count();
+        boolean bonusMatch = lotto.getNumbers().contains(bonusNumber);
+        return Rank.of(matchCount, bonusMatch);
     }
 }

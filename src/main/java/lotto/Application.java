@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.domain.LottoMachine;
+import lotto.domain.Statistics;
 import lotto.domain.WinningNumbers;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -14,6 +15,7 @@ public class Application {
         InputView inputView = new InputView();
         LottoMachine lottoMachine = new LottoMachine();
         OutputView outputView = new OutputView();
+        Statistics statistics = new Statistics();
         // TODO: 프로그램 구현
 
         int amount = inputView.readLottoCount();
@@ -22,6 +24,15 @@ public class Application {
 
         WinningNumbers winningNumbers = inputView.readWinningNumbersAndBonus();
 
+
+        statistics.count(lottoList, winningNumbers);
+
+
+        outputView.printStatistics(statistics.getRankCounts());
+
+
+        double profitRate = statistics.getProfitRate(amount * 1000);
+        outputView.printProfit(profitRate);
 
 
     }
