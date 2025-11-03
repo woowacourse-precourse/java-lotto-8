@@ -103,11 +103,30 @@ public class Application {
 
 
     public void bonusNumber() {
-        System.out.println();
-        System.out.println("보너스 번호를 입력해 주세요.");
-        String bonus = Console.readLine();
-        this.bonusNum = Integer.parseInt(bonus);
+        while (true) {
+            try {
+                System.out.println();
+                System.out.println("보너스 번호를 입력해 주세요.");
+                String bonus = Console.readLine();
+                int num = Integer.parseInt(bonus.trim());
+                validateBonus(num);
+                this.bonusNum = num;
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("[ERROR] 숫자만 입력해야 합니다.");
+            }
+        }
     }
+
+    private void validateBonus(int num) {
+        if (num < 1 || num > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이여야 합니다.");
+        }
+        if (lotto.getNumbers().contains(num)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
+
 
     public void correctCount() {
         System.out.println();
