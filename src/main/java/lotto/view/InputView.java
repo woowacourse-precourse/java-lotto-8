@@ -1,6 +1,11 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.domain.LottoValidator;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class InputView {
 
@@ -11,20 +16,39 @@ public class InputView {
     private InputView() {
     }
 
-    public static String readPurchaseAmount() {
+    public static int readPurchaseAmount() {
         System.out.println(INPUT_PURCHASE_AMOUNT);
-        return Console.readLine();
+        String input = Console.readLine().trim();
+
+        LottoValidator.validateNotEmpty(input);
+        int amount = LottoValidator.validateInteger(input);
+        LottoValidator.validatePurchaseAmount(amount);
+
+        return amount;
     }
 
-    public static String readWinningNumbers() {
+    public static List<Integer> readWinningNumbers() {
         System.out.println();
         System.out.println(INPUT_WINNING_NUMBERS);
-        return Console.readLine();
+        String input = Console.readLine().trim();
+
+        LottoValidator.validateNotEmpty(input);
+        List<Integer> numbers = Arrays.stream(input.split(","))
+                .map(String::trim)
+                .map(LottoValidator::validateInteger)
+                .collect(Collectors.toList());
+        LottoValidator.validateLottoNumbers(numbers);
+        return numbers;
     }
 
-    public static String readBonusNumber() {
+    public static int readBonusNumber(List<Integer> winningNumbers) {
         System.out.println();
         System.out.println(INPUT_BONUS_NUMBER);
-        return Console.readLine();
+        String input = Console.readLine().trim();
+
+        LottoValidator.validateNotEmpty(input);
+        int bonus = LottoValidator.validateInteger(input);
+        LottoValidator.validateBonusNumber(bonus, winningNumbers);
+        return bonus;
     }
 }

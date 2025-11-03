@@ -6,7 +6,7 @@ public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        LottoValidator.validate(numbers);
+        LottoValidator.validateLottoNumbers(numbers);
         this.numbers = List.copyOf(numbers); //  불변 리스트 복사
     }
 
