@@ -25,7 +25,7 @@ public class InputTest {
         System.setIn(new ByteArrayInputStream("5000\n".getBytes()));
 
         // when
-        long result = Input.input();
+        long result = Input.inputAmount();
 
         // then
         assertThat(result).isEqualTo(5000);
@@ -38,7 +38,7 @@ public class InputTest {
         System.setIn(new ByteArrayInputStream("abcd\n".getBytes()));
 
         // expect
-        assertThatThrownBy(Input::input)
+        assertThatThrownBy(Input::inputAmount)
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 입력값은 숫자여야 합니다.");
     }
@@ -50,7 +50,7 @@ public class InputTest {
         System.setIn(new ByteArrayInputStream("4500\n".getBytes()));
 
         // expect
-        assertThatThrownBy(Input::input)
+        assertThatThrownBy(Input::inputAmount)
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 구입금액은 1000원 단위여야 합니다.");
     }
@@ -62,8 +62,46 @@ public class InputTest {
         System.setIn(new ByteArrayInputStream("-1\n".getBytes()));
 
         // expect
-        assertThatThrownBy(Input::input)
+        assertThatThrownBy(Input::inputAmount)
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 구입금액은 0보다 커야 합니다.");
+    }
+
+    @Test
+    @DisplayName("정상적인 당첨 번호 입력 시 WinningNumbers 객체를 반환한다")
+    void inputValidWinningNumbers() {
+        // given
+        String input = "1,2,3,4,5,6\n7\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        // when
+        var winningNumbers = Input.inputWinningNumbers();
+
+        // then
+        assertThat(winningNumbers).isNotNull();
+    }
+
+    @Test
+    @DisplayName("비정상적인 로또 당첨 번호 입력 시 예외를 반환한다.")
+    void inputValidWinningNumbersContainsInvalidLotto() {
+        // given
+        String input = "1,2,3,46,5,6\n7\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        // when
+        assertThatThrownBy(Input::inputWinningNumbers)
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("비정상적인 보너스 번호 입력 시 예외를 반환한다.")
+    void inputValidWinningNumbersContainsInvalidBonusNumber() {
+        // given
+        String input = "1,2,3,4,5,6\n46\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        // when
+        assertThatThrownBy(Input::inputWinningNumbers)
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
