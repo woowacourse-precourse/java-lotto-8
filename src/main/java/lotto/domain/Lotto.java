@@ -40,6 +40,10 @@ public class Lotto {
         }
     }
 
+    public boolean contains(LottoBall otherLottoNumber) {
+        return numbers.contains(otherLottoNumber);
+    }
+
     public List<LottoBall> getNumbers() {
         return numbers;
     }
