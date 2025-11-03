@@ -32,6 +32,9 @@ public class WinningNumbersStrategy implements InputStrategy<List<Integer>>{
         if(winningNumbers.size() != WINNING_NUMBER_COUNT){
             throw new IllegalArgumentException(ErrorMessage.WINNING_COUNT.getMessage());
         }
+        if(winningNumbers.stream().distinct().count() != WINNING_NUMBER_COUNT){
+            throw new IllegalArgumentException(ErrorMessage.WINNING_DUPLICATED.getMessage());
+        }
         for (Integer number : winningNumbers) {
             if(number < MIN_NUMBER || number > MAX_NUMBER){
                 throw new IllegalArgumentException(ErrorMessage.WINNING_RANGE.getMessage());

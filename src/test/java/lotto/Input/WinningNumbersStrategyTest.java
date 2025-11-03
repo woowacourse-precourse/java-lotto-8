@@ -65,4 +65,12 @@ class WinningNumbersStrategyTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorMessage.WINNING_RANGE.getMessage());
     }
+
+    @Test
+    void 로또당첨번호가_서로_중복일경우_예외() {
+        List<Integer> input = List.of(1, 1, 2, 3, 4, 5);
+        assertThatThrownBy(() -> winningNumbersStrategy.validate(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ErrorMessage.WINNING_DUPLICATED.getMessage());
+    }
 }
