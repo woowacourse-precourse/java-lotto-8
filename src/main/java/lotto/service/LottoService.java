@@ -31,16 +31,15 @@ public class LottoService {
     }
 
     public LottoResult calculateLottoResult(LottoTickets lottoTickets, WinningLotto winningLotto) {
-        double interestRate = 0.0;
         List<Rank> ranks = new ArrayList<>();
         for (Lotto lotto : lottoTickets.getLottoTickets()) {
             int matchCount = lotto.countMatchingNumbers(winningLotto.getWinningLotto());
             boolean hasBonus = lotto.containsNumber(winningLotto.getBonusNumber().getNumber());
             Rank rank = Rank.getRankByMatchCount(matchCount, hasBonus);
             ranks.add(rank);
-            interestRate += rank.getPrize() / (double) LOTTO_PRICE;
         }
-        return new LottoResult(interestRate, ranks);
+        int purchaseAmount = lottoTickets.getLottoTickets().size() * LOTTO_PRICE;
+        return new LottoResult(ranks, purchaseAmount);
     }
 
     private Lotto createLotto(String input) {
