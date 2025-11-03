@@ -2,14 +2,12 @@ package lotto.Controller;
 
 import lotto.Lotto;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
-import static lotto.Controller.PrintController.printMoney;
+import static lotto.Controller.PrintController.printLottoMoney;
 import static lotto.LottoNumber.setBonusNumber;
 import static lotto.LottoNumber.setLottoNumber;
 import static lotto.Service.Totalvalidate.*;
@@ -21,10 +19,10 @@ public class InputController {
             String lottoMoney = readLine();
             try {
                 setLottoNumber(totalValidateMoney(lottoMoney));
-                printMoney();
+                printLottoMoney();
                 break;
             } catch (Exception e) {
-                System.err.println("[ERROR] " + e.getMessage());
+                System.out.println("[ERROR] " + e.getMessage());
             }
         }
     }
@@ -38,7 +36,7 @@ public class InputController {
                 validateList(numberlist);
                 return new Lotto(numberlist);
             } catch (Exception e) {
-                System.err.println("[ERROR] " + e.getMessage());
+                System.out.println("[ERROR] " + e.getMessage());
             }
         }
     }
@@ -51,7 +49,7 @@ public class InputController {
                 setBonusNumber(bonusNumber);
                 return lotto;
             } catch (Exception e) {
-                System.err.println("[ERROR] " + e.getMessage());
+                System.out.println("[ERROR] " + e.getMessage());
             }
         }
 
