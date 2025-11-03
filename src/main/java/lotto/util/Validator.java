@@ -44,8 +44,19 @@ public class Validator {
     }
 
     // 보너스 번호 검증
-    public static void validateBonusNumber(String input) {
-        validateLottoNumber(input);
+    public static void validateBonusNumber(String bonusInput, String winningInput) {
+        validateLottoNumber(bonusInput);
+
+        String[] numbers = winningInput.split("\\\\s*,\\\\s*");
+        Set<Integer> winningSet = new HashSet<>();
+        for (String n : numbers) {
+            winningSet.add(Integer.parseInt(n.trim()));
+        }
+
+        int bonus = Integer.parseInt(bonusInput.trim());
+        if (winningSet.contains(bonus)) {
+            throw new IllegalArgumentException(ERROR_PREFIX + "보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
     }
 
     // 로또 번호 개별 검증
