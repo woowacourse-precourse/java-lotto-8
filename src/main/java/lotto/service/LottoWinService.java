@@ -18,6 +18,7 @@ import lotto.model.LottoRank;
 public class LottoWinService {
 
     public Map<LottoRank, Integer> getWinningResult(int bonusNumber, List<Integer> winningNumbers, List<Lotto> lottos) {
+        // TODO: 어떻게 분리할지 감ㅁ이 안갑힘!!
         validateLottoNumbers(bonusNumber, winningNumbers);
         LottoMatcher matcher = new LottoMatcher(bonusNumber, winningNumbers);
 
@@ -36,7 +37,7 @@ public class LottoWinService {
             }
 
             int count = 1;
-            if (rankResult.get(rank) != null) {
+            if (rankResult.get(rank) != LottoRank.NO_PRIZE.getPrize()) {
                 count += rankResult.get(rank); // 등수 count 누적
             }
             rankResult.put(rank, count);
