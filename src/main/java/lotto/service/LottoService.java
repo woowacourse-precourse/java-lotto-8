@@ -31,7 +31,7 @@ public class LottoService {
     }
 
     private void isValidatePurchasingMoney(int money) {
-        if (money <= 1000) {
+        if (money < 1000) {
             throw new IllegalArgumentException(TOO_LITTLE_MONEY.getMessage());
         }
         if (money % 1000 > 0) {
