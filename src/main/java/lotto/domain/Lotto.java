@@ -37,11 +37,4 @@ public class Lotto {
     public List<Integer> getNumbers() {
         return this.numbers;
     }
-
-    // 수정 필요함
-    public List<Integer> getNumbersASC() {
-        List<Integer> copy = List.copyOf(this.numbers);
-        copy.sort(Comparator.naturalOrder());
-        return copy;
-    }
 }
