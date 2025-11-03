@@ -22,6 +22,18 @@ public enum Rank {
         return prize;
     }
 
+    public int getMatchCount() {
+        return matchCount;
+    }
+
+    public boolean isBonusRequired() {
+        return bonusRequired;
+    }
+
+    public boolean isMiss() {
+        return this == MISS;
+    }
+
     public static Rank from(int matchCount, boolean bonusMatch) {
         if (matchCount == 6) return FIRST;
         if (matchCount == 5 && bonusMatch) return SECOND;
