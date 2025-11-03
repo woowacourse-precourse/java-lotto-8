@@ -17,4 +17,15 @@ class WinningNumbersTest {
         assertThatThrownBy(() -> new WinningNumbers(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("당첨 번호에 숫자가 아닌 문자가 포함되어 있으면 예외가 발생한다.")
+    @Test
+    void createByNonNumeric() {
+        // given
+        String input = "1,2,3,4,5,a";
+
+        // when & then
+        assertThatThrownBy(() -> new WinningNumbers(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
