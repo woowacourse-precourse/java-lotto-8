@@ -2,12 +2,17 @@ package lotto;
 
 import lotto.validator.Validator;
 import lotto.view.InputView;
+import lotto.view.OutputView;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class LottoMachine {
 
     // private static final로 상수 처리
+    private static final int PRICE = 1000;
     private static final int LOTTO_SIZE = 6;
 
     public void run() {
@@ -19,9 +24,24 @@ public class LottoMachine {
     }
 
     protected List<Lotto> issueTickets(int amount) {
+        // 구매를 위한 금액 1000원 단위인 지 검증
         Validator.validateTicketBill(amount);
 
-        // TODO: 로또 티켓 구매
-        return null;
+        // Lotto 구매
+        int count = amount / PRICE;
+        OutputView.showLottoAmount(count);
+
+        // 해당 개수에 해당하는 로또 구매하고 반환
+        return generateTickets(count);
+    }
+
+    // 파라미터의 개수만큼 티켓 생성하고 반환
+    protected List<Lotto> generateTickets(int count) {
+        /** LottoTest에서는 new Lotto()로 생성하는 즉시 테스트한다. */
+        List<Lotto> tickets = new ArrayList<>();
+        for(int i = 0; i < count; i++) {
+            tickets.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, LOTTO_SIZE)));
+        }
+        return tickets;
     }
 }
