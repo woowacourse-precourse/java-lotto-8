@@ -1,5 +1,7 @@
 package lotto;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class Lotto {
@@ -17,4 +19,12 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
+    public void print() {
+        Collections.sort(numbers);
+        System.out.println(numbers);
+    }
+
+    public List<Integer> getNumbers(){
+        return numbers;
+    }
 }
