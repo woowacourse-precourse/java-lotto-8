@@ -30,4 +30,7 @@ public class OutputView {
         return LottoMessages.BLANK;
     }
 
+    public void printProfit(double winningProfit) {
+        System.out.printf(LottoMessages.TOTAL_PROFIT_MESSAGE, winningProfit);
+    }
 }
