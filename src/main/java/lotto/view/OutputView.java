@@ -1,21 +1,28 @@
 package lotto.view;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.Rank;
 import lotto.domain.Ranking;
 
 public class OutputView {
 
-    private static final String BUY_MESSAGE = "개를 구매헀습니다.";
+    private static final String BUY_MESSAGE = "개를 구매했습니다.";
     private static final String STATS = "당첨 통계";
     private static final String LINE_SEPARATOR = "---";
     private static final String PROFIT_RATE_FORMAT = "총 수익률은 %.1f%%입니다.%n";
-    private static final String ERROR = "[ERROR] ";
 
     public void printLottos(Lottos lottos) {
         System.out.println();
         System.out.println(lottos.size() + BUY_MESSAGE);
-        lottos.getLottos().forEach(lotto -> System.out.println(lotto.getNumbers()));
+        for (Lotto lotto : lottos.getLottos()) {
+            List<Integer> numbers = new ArrayList<>(lotto.getNumbers());
+            Collections.sort(numbers);                    // 여기서만 정렬
+            System.out.println(numbers);
+        }
     }
 
     public void printRanking(Ranking ranking) {
@@ -32,6 +39,6 @@ public class OutputView {
     }
 
     public void printError(String message) {
-        System.out.println(ERROR + message);
+        System.out.println(message);
     }
 }

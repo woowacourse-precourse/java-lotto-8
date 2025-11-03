@@ -2,13 +2,13 @@ package lotto.domain;
 
 import java.util.Collections;
 import java.util.List;
+import lotto.util.ValidationUtils;
 
 public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
-        validate(numbers);
-        Collections.sort(numbers);
+        ValidationUtils.validateWinningNumbers(numbers);
         this.numbers = numbers;
     }
 
