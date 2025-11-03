@@ -85,7 +85,6 @@ public class Validator {
                 checkIsPositiveNumber(winningDigit);
                 checkIsLotteryRange(winningDigit);
             });
-
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(COMMON_ERROR_MESSAGE +  e.getMessage());
         }

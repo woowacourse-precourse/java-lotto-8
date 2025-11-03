@@ -17,7 +17,6 @@ public class Executor {
 
     public void run() {
         int purchaseAmount = getPurchaseAmount();
-
         Lottos issuedLottos = Lottos.generateLottosByCount(purchaseAmount / LOTTO_PRICE);
         ioController.printLottos(issuedLottos.getLottos());
 
