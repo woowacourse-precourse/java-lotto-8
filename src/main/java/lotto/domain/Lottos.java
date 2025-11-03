@@ -24,4 +24,8 @@ public class Lottos {
 
         return drawResult;
     }
+
+    public List<Lotto> asList() {
+        return List.copyOf(lottos);
+    }
 }

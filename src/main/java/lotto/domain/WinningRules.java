@@ -34,4 +34,8 @@ public enum WinningRules {
     public int getPrize() {
         return prize;
     }
+
+    public int getMatchCount() {
+        return matchCount;
+    }
 }

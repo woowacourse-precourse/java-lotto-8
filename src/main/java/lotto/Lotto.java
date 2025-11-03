@@ -66,4 +66,8 @@ public class Lotto {
                 .count();
         return (int) matchCount;
     }
+
+    public List<Integer> asList() {
+        return List.copyOf(numbers);
+    }
 }
