@@ -3,13 +3,14 @@ package lotto.domain;
 import java.util.ArrayList;
 import java.util.List;
 import lotto.Lotto;
+import lotto.domain.strategy.NumberGenerateStrategy;
 
 public class LottoSeller {
 
     private static final int LOTTO_PRICE = 1_000;
-    private final LottoGenerateStrategy defaultStrategy;
+    private final NumberGenerateStrategy defaultStrategy;
 
-    public LottoSeller(LottoGenerateStrategy defaultStrategy) {
+    public LottoSeller(NumberGenerateStrategy defaultStrategy) {
         this.defaultStrategy = defaultStrategy;
     }
 
@@ -22,7 +23,7 @@ public class LottoSeller {
     private Lottos generateLottos(int ticketCount) {
         List<Lotto> lottoList = new ArrayList<>();
         for (int i = 0; i < ticketCount; i++) {
-            lottoList.add(defaultStrategy.generateLotto());
+            lottoList.add(new Lotto(defaultStrategy.generateNumbers()));
         }
         return new Lottos(lottoList);
     }
