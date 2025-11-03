@@ -72,6 +72,7 @@
 ## 패키지 구조
 Domain
 - Lotto: 로또 한 장을 나타내는 클래스
+- LottoMachine: 로또 발행 클래스
 
 Service
 
