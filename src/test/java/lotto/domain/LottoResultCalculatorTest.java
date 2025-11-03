@@ -1,0 +1,56 @@
+package lotto.domain;
+
+import lotto.common.LottoRank;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+
+
+class LottoResultCalculatorTest {
+    private LottoResultCalculator lottoResultCalculator;
+    private final List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+    private final int bonusNumber = 7;
+
+    @BeforeEach
+    void setUp() {
+        lottoResultCalculator = new LottoResultCalculator(winningNumbers, bonusNumber);
+    }
+    @Test
+    void 로또_결과_통계_반환테스트(){
+        List<Lotto> lottos = List.of(
+                new Lotto(winningNumbers),
+                new Lotto(List.of(1,2,3,4,5,bonusNumber)),
+                new Lotto(List.of(1,2,3,4,5,16)),
+                new Lotto(List.of(1,2,3,4,15,16)),
+                new Lotto(List.of(1,2,3,14,15,16))
+                );
+        Map<LottoRank, Integer> actual = lottoResultCalculator.calculateStatistics(lottos);
+        assertThat(actual.get(LottoRank.FIRST)).isEqualTo(1);
+        assertThat(actual.get(LottoRank.SECOND)).isEqualTo(1);
+        assertThat(actual.get(LottoRank.THIRD)).isEqualTo(1);
+        assertThat(actual.get(LottoRank.FOURTH)).isEqualTo(1);
+        assertThat(actual.get(LottoRank.FIFTH)).isEqualTo(1);
+
+
+    }
+
+    @Test
+    void 모두꽝인경우_테스트(){
+        List<Integer> missingNumbers = List.of(11, 12, 13, 14, 15, 16);
+        int lottoCount = 10;
+        List<Lotto> lottos = new ArrayList<>();
+        for(int i=0; i<lottoCount; i++){
+            lottos.add(new Lotto(missingNumbers));
+        }
+
+        Map<LottoRank, Integer> actual = lottoResultCalculator.calculateStatistics(lottos);
+        assertThat(actual.get(LottoRank.MISS)).isEqualTo(10);
+    }
+
+
+}
