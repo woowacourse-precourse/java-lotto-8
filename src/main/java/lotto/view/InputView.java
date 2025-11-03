@@ -1,15 +1,18 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 import lotto.domain.Money;
 import lotto.domain.WinningNumber;
+import lotto.domain.constant.Messages;
 import lotto.util.ParseAny;
 import lotto.validator.LottoValidator;
 
 public class InputView {
     public Money inputMoney() {
-        System.out.println("구입금액을 입력해 주세요.");
+        System.out.println(Messages.INPUT_MONEY);
         while (true) {
             try {
                 return new Money(ParseAny.parseInt(Console.readLine().trim()));
@@ -34,13 +37,13 @@ public class InputView {
 
     private Set<Integer> inputWinningNumber() {
         while (true) {
-            System.out.println("당첨 번호를 입력해 주세요.");
+            System.out.println(Messages.INPUT_WINNING_NUMBERS);
             String winningNumbers = Console.readLine().trim();
             try {
-                Set<Integer> numbers = ParseAny.parseSet(winningNumbers);
+                List<Integer> numbers = ParseAny.parseList(winningNumbers);
                 LottoValidator.validateWinningNumbers(numbers);
 
-                return numbers;
+                return new TreeSet<>(numbers);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
@@ -49,7 +52,7 @@ public class InputView {
 
     private int inputBonusNumber() {
         while (true) {
-            System.out.println("보너스 번호를 입력해 주세요.");
+            System.out.println(Messages.INPUT_BONUS_NUMBER);
             try {
                 return ParseAny.parseInt(Console.readLine().trim());
             } catch (IllegalArgumentException e) {

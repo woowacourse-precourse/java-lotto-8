@@ -1,20 +1,15 @@
 package lotto.util;
 
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.ArrayList;
+import java.util.List;
+import lotto.domain.constant.Errors;
 
 public class ParseAny {
-    public static Set<Integer> parseSet(String winningNumbers) {
-        if (winningNumbers == null || winningNumbers.isBlank()) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호를 입력하세요.");
-        }
+    public static List<Integer> parseList(String winningNumbers) {
 
-        Set<Integer> verifiedWinningNumbers = new TreeSet<>();
+        List<Integer> verifiedWinningNumbers = new ArrayList<>();
         for (String winningNumber : winningNumbers.split(",")) {
             verifiedWinningNumbers.add(parseInt(winningNumber.trim()));
-        }
-        if (verifiedWinningNumbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복될 수 없습니다.");
         }
 
         return verifiedWinningNumbers;
@@ -24,7 +19,7 @@ public class ParseAny {
         try {
             return Integer.parseInt(winningNumbers);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.");
+            throw new IllegalArgumentException(Errors.REQUIRE_NUMBER);
         }
     }
 }

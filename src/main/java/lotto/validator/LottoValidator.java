@@ -3,37 +3,44 @@ package lotto.validator;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import lotto.domain.constant.Errors;
+import lotto.domain.constant.Numbers;
 
 public class LottoValidator {
     public static void validateLottoNumbers(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers.size() != Numbers.LOTTO_NUMBERS_COUNT) {
+            throw new IllegalArgumentException(Errors.NUMBER_SIZE);
         }
         if (!isNumberInRange(numbers)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+            throw new IllegalArgumentException(Errors.NUMBER_RANGE);
         }
         if (!isUnique(numbers)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복이 불가능합니다.");
+            throw new IllegalArgumentException(Errors.NUMBER_DUPLICATE);
         }
     }
 
     public static void validateMoney(int amount) {
-        int lottoPrice = 1000;
-        if (amount < lottoPrice) {
-            throw new IllegalArgumentException("[ERROR] 로또는 최소 1000원부터입니다.");
+        if (amount < Numbers.LOTTO_PRICE) {
+            throw new IllegalArgumentException(Errors.MONEY_MIN);
         }
-        if (amount % lottoPrice != 0) {
-            throw new IllegalArgumentException("[ERROR] 로또 구입 금액은 1000원 단위입니다.");
+        if (amount % Numbers.LOTTO_PRICE != 0) {
+            throw new IllegalArgumentException(Errors.MONEY_UNIT);
         }
     }
 
-    public static void validateWinningNumbers(Set<Integer> winningNumbers) {
-        for (Integer winningNumber : winningNumbers) {
-            requireRange(winningNumber);
+    public static void validateWinningNumbers(List<Integer> winningNumbers) {
+        if (winningNumbers == null || winningNumbers.isEmpty()) {
+            throw new IllegalArgumentException(Errors.WINNING_NUMBER_NULL);
+        }
+        if (winningNumbers.size() != Numbers.LOTTO_NUMBERS_COUNT) {
+            throw new IllegalArgumentException(Errors.NUMBER_SIZE);
         }
 
-        if (winningNumbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복될 수 없습니다.");
+        for (int winningNumber : winningNumbers) {
+            requireRange(winningNumber);
+        }
+        if (!isUnique(winningNumbers)) {
+            throw new IllegalArgumentException(Errors.WINNING_NUMBER_DUPLICATE);
         }
     }
 
@@ -44,19 +51,19 @@ public class LottoValidator {
         requireRange(winningBonusNumber);
 
         if (winningNumbers.contains(winningBonusNumber)) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호와 보너스 번호는 동일할 수 없습니다.");
+            throw new IllegalArgumentException(Errors.WINNING_BONUS_DUPLICATE);
         }
     }
 
     public static void requireRange(int number) {
-        if (number < 1 || number > 45) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+        if (number < Numbers.MIN_NUMBER || number > Numbers.MAX_NUMBER) {
+            throw new IllegalArgumentException(Errors.WINNING_BONUS_NUMBER_RANGE);
         }
     }
 
     private static boolean isNumberInRange(List<Integer> numbers) {
         for (int n : numbers) {
-            if (n < 1 || n > 45) {
+            if (n < Numbers.MIN_NUMBER || n > Numbers.MAX_NUMBER) {
                 return false;
             }
         }
@@ -64,6 +71,6 @@ public class LottoValidator {
     }
 
     private static boolean isUnique(List<Integer> numbers) {
-        return new TreeSet<>(numbers).size() == 6;
+        return new TreeSet<>(numbers).size() == Numbers.LOTTO_NUMBERS_COUNT;
     }
 }
