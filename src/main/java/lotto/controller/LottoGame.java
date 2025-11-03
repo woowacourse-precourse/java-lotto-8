@@ -63,7 +63,7 @@ public class LottoGame {
         while (true) {
             try {
                 String bonusInput = inputView.getBonusNumber();
-                int bonusNumber = parseBonusNumber(bonusInput);
+                int bonusNumber = LottoParser.parseBonusNumber(bonusInput);
                 return new WinningLotto(winningNumbers, bonusNumber);
             } catch (IllegalArgumentException e) {
                 outputView.printError(e);
@@ -71,11 +71,4 @@ public class LottoGame {
         }
     }
 
-    private int parseBonusNumber(String input) {
-        try {
-            return Integer.parseInt(input);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(BONUS_NOT_NUMBER_ERROR);
-        }
-    }
 }

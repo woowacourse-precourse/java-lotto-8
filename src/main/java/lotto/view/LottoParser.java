@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 public class LottoParser {
     private static final String DELIMITER = ",";
     private static final String NOT_NUMBER_ERROR = "당첨 번호는 숫자여야 합니다.";
+    private static final String BONUS_NOT_NUMBER_ERROR = "보너스 번호는 숫자여야 합니다.";
 
     public static List<Integer> parseWinningNumbers(String input) {
         try {
@@ -21,6 +22,14 @@ public class LottoParser {
             return numbers;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(NOT_NUMBER_ERROR);
+        }
+    }
+
+    public static int parseBonusNumber(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(BONUS_NOT_NUMBER_ERROR);
         }
     }
 }
