@@ -6,6 +6,8 @@ import lotto.presentation.dto.LottoNumbersDTO;
 import lotto.presentation.dto.PurchaseAmountDTO;
 import lotto.presentation.util.LottoParser;
 
+import java.util.List;
+
 import static lotto.presentation.util.LottoParser.stringToInt;
 
 public class LottoInputView {
@@ -19,6 +21,22 @@ public class LottoInputView {
         int purchaseAmount = LottoParser.stringToInt(rawPurchaseAmount);
 
         return new PurchaseAmountDTO(purchaseAmount);
+
+    }
+
+    public static LottoNumbersDTO inputLottoNumbers() {
+
+        // 당첨 번호를 입력하라는 문구
+        System.out.println(GuideMessage.INPUT_WINNING_NUMBERS);
+        String rawWinnerNumbers = Console.readLine();
+        List<Integer> winnerNumbers = LottoParser.stringToIntegerList(rawWinnerNumbers);
+
+        // 보너스 번호를 입력하라는 문구
+        System.out.println(GuideMessage.INPUT_WINNING_NUMBERS);
+        String rawBonusNumber = Console.readLine();
+        int bonusNumber = stringToInt(rawBonusNumber);
+
+        return new LottoNumbersDTO(winnerNumbers, bonusNumber);
 
     }
 

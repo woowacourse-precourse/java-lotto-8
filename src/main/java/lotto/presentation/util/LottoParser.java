@@ -1,7 +1,12 @@
 package lotto.presentation.util;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class LottoParser {
 
+    // 숫자 하나 입력했을 때 int로 바꿔주는 parser
     public static int stringToInt(String inputRaw) {
 
         // 값이 비어있지 않은 지 검증
@@ -20,6 +25,16 @@ public class LottoParser {
         LottoInputValidator.validatePositive(result);
 
         return result;
+    }
+
+    // ,를 기준으로 여러 숫자를 입력했을 때 값을 숫자로 바꿔주는 parser
+    public static List<Integer> stringToIntegerList(String inputRaw) {
+        LottoInputValidator.validateNotEmpty(inputRaw);
+
+        return Arrays.stream(inputRaw.split(","))
+                .map(String::trim)
+                .map(LottoParser::stringToInt) // 기존 파서 재활용
+                .collect(Collectors.toList());
     }
 
 }

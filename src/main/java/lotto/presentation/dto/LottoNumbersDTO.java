@@ -1,4 +1,6 @@
 package lotto.presentation.dto;
 
-public class LottoNumbersDTO {
+import java.util.List;
+
+public record LottoNumbersDTO(List<Integer> winningNumbers, int bonusNumber) {
 }
