@@ -35,7 +35,7 @@ public class LottoMachine {
     }
 
     private void validateNoChange(int amount) {
-        if(amount % LOTTO_UNIT_PRICE != 0) {
+        if (amount % LOTTO_UNIT_PRICE != 0) {
             throw new IllegalArgumentException(ErrorCode.INVALID_LOTTO_PURCHASE_AMOUNT.getMessage());
         }
     }

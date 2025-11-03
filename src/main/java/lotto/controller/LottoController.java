@@ -15,6 +15,10 @@ public class LottoController {
     private final OutputView outputView;
     private final LottoMachine lottoMachine;
 
+    private int purchaseAmount;
+    private Lottos purchasedLottos;
+    private WinningLotto winningLotto;
+
     public LottoController(InputView inputView, OutputView outputView, LottoMachine lottoMachine) {
         this.inputView = inputView;
         this.outputView = outputView;
@@ -22,33 +26,44 @@ public class LottoController {
     }
 
     public void run() {
-        int amount = readPurchaseAmount();
-        Lottos purchasedLottos = purchaseLotto(amount);
+        purchaseLotto();
 
-        WinningLotto winningLotto = setUpWinningLotto();
+        setUpWinningLotto();
 
-        purchasedLottos.judgeAll(winningLotto);
+        judgeLottos();
 
-        printLottoResult(amount);
+        printLottoResult();
     }
 
-    private int readPurchaseAmount() {
+    private void purchaseLotto() {
         while (true) {
             try {
-                outputView.printLottoPurchaseAmountPrompt();
-                return inputView.readLottoPurchaseAmount();
-            } catch (NumberFormatException e) {
+                readAmount();
+                purchase();
+                break;
+            } catch (IllegalArgumentException e) {
                 outputView.printErrorMessage(e);
             }
         }
     }
 
-    private Lottos purchaseLotto(int amount) {
+    private void readAmount() {
+        outputView.printLottoPurchaseAmountPrompt();
+        purchaseAmount = inputView.readLottoPurchaseAmount();
+    }
+
+    private void purchase() {
+        purchasedLottos = lottoMachine.purchaseLottos(purchaseAmount);
+        outputView.printPurchaseLottos(purchasedLottos);
+    }
+
+    private void setUpWinningLotto() {
         while (true) {
+            Lotto lotto = readWinningNumbers();
+            int bonusNumber = readBonusNumber();
             try {
-                Lottos purchasedLottos = lottoMachine.purchaseLottos(amount);
-                outputView.printPurchaseLottos(purchasedLottos);
-                return purchasedLottos;
+                winningLotto = new WinningLotto(lotto, bonusNumber);
+                break;
             } catch (IllegalArgumentException e) {
                 outputView.printErrorMessage(e);
             }
@@ -78,22 +93,14 @@ public class LottoController {
         }
     }
 
-    private WinningLotto setUpWinningLotto() {
-        while (true) {
-            try {
-                Lotto lotto = readWinningNumbers();
-                int bonusNumber = readBonusNumber();
-                return new WinningLotto(lotto, bonusNumber);
-            } catch (IllegalArgumentException e) {
-                outputView.printErrorMessage(e);
-            }
-        }
+    private void judgeLottos() {
+        purchasedLottos.judgeAll(winningLotto);
     }
 
-    private void printLottoResult(int amount) {
+    private void printLottoResult() {
         outputView.printWinningResult();
 
         double totalReward = LottoPrize.totalReward();
-        outputView.printReturnRate(totalReward / amount * 100);
+        outputView.printReturnRate(totalReward / purchaseAmount * 100);
     }
 }
