@@ -8,7 +8,15 @@ public class IoHandler {
     public static int getMoney(){
         System.out.println("구입금액을 입력해 주세요.");
         String input = Console.readLine();
-        return Integer.parseInt(input);
+        try {
+            int money = Integer.parseInt(input);
+            if (money % 1000 != 0) {
+                throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+            }
+            return money;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.");
+        }
     }
 
     public static void printLotto(int lottoCounts, List<Lotto> publishedLottos){
