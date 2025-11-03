@@ -1,6 +1,9 @@
 package lotto;
 
+import constant.ErrorConstant;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -14,7 +17,22 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+        Set<Integer> set = new HashSet<>();
+        for (Integer i : numbers) {
+            if (set.contains(i)) {
+                throw new IllegalArgumentException("[ERROR] " + ErrorConstant.INVALID_ANSWER_NUMBER);
+            }
+            set.add(i);
+        }
     }
 
     // TODO: 추가 기능 구현
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+    
+    @Override
+    public String toString() {
+        return numbers.toString();
+    }
 }
