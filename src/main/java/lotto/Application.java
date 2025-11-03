@@ -1,6 +1,5 @@
 package lotto;
 
-import lotto.Lotto;
 import lotto.model.PurchaseAmount;
 import lotto.model.WinningNumbers;
 import lotto.service.LottoGenerator;
