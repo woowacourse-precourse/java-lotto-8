@@ -20,6 +20,9 @@ public enum Rank { //enum 안에 필드, 생성자. 메소드 모두 선언 가�
         this.bonusMatch = bonusMatch;
         this.prize = prize;
     }
+    public int getPrize() { //getter..?
+        return prize;
+    }
 
     public static Rank of(int matchCount, boolean bonusMatch) {
         if(matchCount==6){
