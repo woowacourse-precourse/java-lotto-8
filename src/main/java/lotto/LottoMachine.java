@@ -21,6 +21,13 @@ public class LottoMachine {
 
         // 로또 티켓 발행을 위한 로직 + 금액 단위 validate
         List<Lotto> tickets = issueTickets(purchaseBill);
+
+        // 당첨 번호 입력받기
+        List<Integer> winningNumbers = InputView.readWinningNumbers();
+        int bonusNumber = InputView.readBonusNumber();
+
+        // 당첨번호 및 보너스 번호 검증
+        Validator.validateWinningNumbers(winningNumbers, bonusNumber);
     }
 
     protected List<Lotto> issueTickets(int amount) {
@@ -29,7 +36,6 @@ public class LottoMachine {
 
         // Lotto 구매
         int count = amount / PRICE;
-        OutputView.showLottoAmount(count);
 
         // 해당 개수에 해당하는 로또 구매하고 반환
         return generateTickets(count);
@@ -42,6 +48,7 @@ public class LottoMachine {
         for(int i = 0; i < count; i++) {
             tickets.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, LOTTO_SIZE)));
         }
+        OutputView.showLottoResult(count, tickets);
         return tickets;
     }
 }
