@@ -15,7 +15,7 @@ public class LottoController {
     private final LottoResultCalculator calculator = new LottoResultCalculator();
 
     public void run() {
-        List<Lotto> tickets = readAndBuyLottos();
+        List<Lotto> tickets = handleLottoPurchaseInput();
 
         List<LottoDto> lottoDtos = tickets.stream()
                 .map(lotto -> new LottoDto(lotto.getNumbers()))
@@ -23,13 +23,13 @@ public class LottoController {
 
         Output.printPurchasedLottos(lottoDtos);
 
-        WinningNumbers winning = readWinningNumbers();
+        WinningNumbers winning = inputWinningNumbers();
         LottoResult stats = calculator.calculate(tickets, winning);
 
         Output.printStatistics(stats);
     }
 
-    private List<Lotto> readAndBuyLottos() {
+    private List<Lotto> handleLottoPurchaseInput() {
         while (true) {
             try {
                 String input = Input.readInputMoney();
@@ -41,13 +41,13 @@ public class LottoController {
         }
     }
 
-    private WinningNumbers readWinningNumbers() {
-        List<Integer> winningNumbers = readValidWinningNumbers();
-        int bonus = readValidBonusNumber(winningNumbers);
+    private WinningNumbers inputWinningNumbers() {
+        List<Integer> winningNumbers = inputWinningNumbersList();
+        int bonus = inputBonusNumber(winningNumbers);
         return new WinningNumbers(winningNumbers, bonus);
     }
 
-    private List<Integer> readValidWinningNumbers() {
+    private List<Integer> inputWinningNumbersList() {
         while (true) {
             try {
                 String input = Input.readLottoNumbers();
@@ -60,7 +60,7 @@ public class LottoController {
         }
     }
 
-    private int readValidBonusNumber(List<Integer> winningNumbers) {
+    private int inputBonusNumber(List<Integer> winningNumbers) {
         while (true) {
             try {
                 String input = Input.readBonusNumber();

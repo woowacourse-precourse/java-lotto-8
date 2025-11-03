@@ -22,5 +22,4 @@ public class LottoResult {
         double spent = totalTickets * 1000.0;
         return Math.round((totalPrize / spent * 100) * 10) / 10.0;
     }
-
 }
