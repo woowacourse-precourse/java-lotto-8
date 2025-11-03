@@ -9,22 +9,22 @@ public class LottoPurchaseAmount {
     private final int amount;
 
     public LottoPurchaseAmount(final String amount) {
-        String trimmedAmount = validatePurchaseAmountNonBlank(amount);
-        validatePurchaseAmountDigits(trimmedAmount);
+        String trimmedAmount = validateNonBlank(amount);
+        validateDigits(trimmedAmount);
         final int parseIntAmount = parseInt(amount);
         validateRange(parseIntAmount);
         validateUnit(parseIntAmount);
         this.amount = parseInt(amount);
     }
 
-    private String validatePurchaseAmountNonBlank(final String amount) {
+    private static String validateNonBlank(final String amount) {
         if (amount == null || amount.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 구입금액은 비어있거나 공백일 수 없습니다.");
         }
         return amount.strip();
     }
 
-    private void validatePurchaseAmountDigits(final String amount) {
+    private static void validateDigits(final String amount) {
         if (!amount.chars()
                 .allMatch(Character::isDigit)) {
             throw new IllegalArgumentException("[ERROR] 구입금액에 문자를 입력할 수 없습니다.");
