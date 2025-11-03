@@ -2,8 +2,9 @@ package lotto;
 
 import java.util.List;
 
+//필드 추가 불가능!
 public class Lotto {
-    private final List<Integer> numbers;
+    private final List<Integer> numbers; //로또 번호
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
@@ -17,4 +18,7 @@ public class Lotto {
     }
 
     // TODO: 추가 기능 구현
+    private void result(){ // 숫자 결과 출력
+
+    }
 }
