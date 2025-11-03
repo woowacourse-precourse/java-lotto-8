@@ -1,5 +1,7 @@
 package lotto.controller;
 
+import lotto.Util.LottoGenerator;
+import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 import lotto.exception.LottoException;
 import lotto.view.InputView;
@@ -11,6 +13,7 @@ public class LottoController {
 
     public void run() {
         PurchaseAmount purchaseAmount = getPurchaseAmount();
+        Lottos lottos = LottoGenerator.generate(purchaseAmount);
     }
 
     private PurchaseAmount getPurchaseAmount() {

@@ -13,7 +13,6 @@ public class PurchaseAmount {
         this.value = purchaseAmount;
     }
 
-
     private void validateNotBlank(String value) {
         if (value == null || value.isBlank()) {
             throw new LottoException(ExceptionMessage.PURCHASE_AMOUNT_REQUIRED);
@@ -31,5 +30,9 @@ public class PurchaseAmount {
     private void validateDivisibleByThousand(int value) {
         if (value % 1000 != 0)
             throw new LottoException(ExceptionMessage.PURCHASE_AMOUNT_UNIT_IS_NOT_THOUSANDS);
+    }
+
+    public int getLottoCount(int lottoPrice) {
+        return this.value / lottoPrice;
     }
 }
