@@ -1,9 +1,5 @@
 package lotto.domain;
 
-import java.util.ArrayList;
-import java.util.List;
-import javax.sound.midi.Track;
-
 public class Draw {
     private final Lotto winnerlotto;
     public final BonusNumber bonusNumber;
