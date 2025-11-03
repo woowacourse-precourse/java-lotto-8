@@ -27,6 +27,10 @@ public class OutputView {
         printProfitRate(statisticsDTO.profitRate());
     }
 
+    public void printError(String message) {
+        System.out.println(message);
+    }
+
     public void printNewLine() {
         System.out.println();
     }
