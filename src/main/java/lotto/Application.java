@@ -14,8 +14,15 @@ public class Application {
         Lotto userLotto = new Lotto(userInputLottoNumbers);
         List<Lotto> lottos = generateLottos(purchaseAmount);
         System.out.println(purchaseAmount + "개를 구매했습니다.");
+        printLottos(lottos);
     }
 
+
+    static void printLottos(List<Lotto> lottos) {
+        for (Lotto l : lottos) {
+            System.out.println(l.getLottoNumbersToString());
+        }
+    }
 
     private static List<Lotto> generateLottos(int amount) {
         List<Lotto> lottos = new ArrayList<>();
@@ -41,7 +48,7 @@ public class Application {
     private static List<Integer> readLottoNumber() {
         while (true) {
             try {
-                System.out.println("당첨 번호를 입력해 주세요");
+                System.out.println("\n당첨 번호를 입력해 주세요");
                 String userLottoNumbers = Console.readLine();
                 List<Integer> userNumbers = Validation.validateUserNumbers(userLottoNumbers);
                 return userNumbers;
@@ -54,7 +61,7 @@ public class Application {
     private static int readBonusNumber(List<Integer> userNumbers) {
         while (true) {
             try {
-                System.out.println("보너스 번호를 입력해 주세요.");
+                System.out.println("\n보너스 번호를 입력해 주세요.");
                 String userBonusNumber = Console.readLine();
                 int bonusNumber = Validation.validateBonusNumber(userBonusNumber, userNumbers);
                 return bonusNumber;

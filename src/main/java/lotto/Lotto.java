@@ -23,5 +23,14 @@ public class Lotto {
         this(Randoms.pickUniqueNumbersInRange(1, 45, 6));
     }
 
+    public List<Integer> getSortedLottoNumbers() {
+        List<Integer> sortedLottoNumbers = numbers.stream()
+                .sorted()
+                .toList();
+        return sortedLottoNumbers;
+    }
 
+    public String getLottoNumbersToString() {
+        return getSortedLottoNumbers().toString();
+    }
 }
