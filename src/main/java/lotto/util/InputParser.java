@@ -14,19 +14,24 @@ public class InputParser {
     }
 
     public static List<Integer> parseCsvToInts(String rawCsv) {
+        String[] tokens = rawCsv.split(",");
+        List<Integer> result = new ArrayList<>(tokens.length);
+
+        for (String token : tokens) {
+            result.add(parseCsvToken(token));
+        }
+        return result;
+    }
+
+    private static int parseCsvToken(String token) {
+        String trimmed = token.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_CSV_FORMAT.getMessage());
+        }
         try {
-            String[] tokens = rawCsv.split(",");
-            List<Integer> result = new ArrayList<>();
-            for (String t : tokens) {
-                if (t == null || t.isBlank()) {
-                    throw new IllegalArgumentException(ErrorMessage.INVALID_CSV_FORMAT.getMessage());
-                }
-                result.add(parseToInt(t.trim()));
-            }
-            return result;
+            return parseToInt(trimmed);
         } catch (IllegalArgumentException e) {
-            if (ErrorMessage.NOT_A_NUMBER.getMessage().equals(e.getMessage())
-                    || ErrorMessage.INVALID_CSV_FORMAT.getMessage().equals(e.getMessage())) {
+            if (ErrorMessage.NOT_A_NUMBER.getMessage().equals(e.getMessage())) {
                 throw e;
             }
             throw new IllegalArgumentException(ErrorMessage.INVALID_CSV_FORMAT.getMessage());
