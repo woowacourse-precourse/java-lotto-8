@@ -1,6 +1,6 @@
 package lotto.controller;
 
-import lotto.WinnerChecker;
+import lotto.strategy.WinnerChecker;
 import lotto.console.LottoConsole;
 import lotto.domain.Lotto;
 import lotto.dto.LottoResultResponseDto;
@@ -13,22 +13,24 @@ public class LottoController {
     private static final int LOTTO_FEE = 1000;
     private final LottoFactory lottoFactory;
     private final LottoConsole lottoConsole;
+    private final WinnerChecker winnerChecker;
 
     public LottoController(
             // 주입이 한가지 이므로 일단 자동 주입
     ) {
         this.lottoFactory = new AutoLottoFactory();
         this.lottoConsole = new LottoConsole();
+        this.winnerChecker = new WinnerChecker();
     }
 
     public void run() {
-        List<Lotto> lotto = buyLottoByMoney(lottoConsole.moneyInputFlow());
+        List<Lotto> lottos = buyLottoByMoney(lottoConsole.moneyInputFlow());
 
-        lottoConsole.showBoughtLotto(lotto);
+        lottoConsole.showBoughtLotto(lottos);
 
-        LottoResultResponseDto resultDto = WinnerChecker
+        LottoResultResponseDto resultDto = winnerChecker
                 .getResultStatus(
-                        lotto,
+                        lottos,
                         Lotto.of(lottoConsole.lottoInputFlow()),
                         lottoConsole.bonusInputFlow()
                 );
