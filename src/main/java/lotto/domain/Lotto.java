@@ -3,6 +3,7 @@ package lotto.domain;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import lotto.exception.ErrorCode;
 
 public class Lotto {
@@ -54,5 +55,15 @@ public class Lotto {
 
     public boolean contains(int number) {
         return numbers.contains(number);
+    }
+
+    @Override
+    public String toString() {
+        return "[" +
+                numbers.stream()
+                        .sorted()
+                        .map(String::valueOf)
+                        .collect(Collectors.joining(", "))
+                + "]";
     }
 }

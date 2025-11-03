@@ -12,8 +12,9 @@ public class OutputView {
     }
 
     public void printPurchaseLottos(Lottos lottos) {
-        System.out.println("개를 구매했습니다."); // TODO: 몇 개 샀는지 추가
-        // TODO: 산 로또 전부 출력
+        System.out.println();
+        System.out.println(lottos.count() + "개를 구매했습니다."); // TODO: 몇 개 샀는지 추가
+        System.out.println(lottos);
     }
 
     public void printWinningNumbersPrompt() {
