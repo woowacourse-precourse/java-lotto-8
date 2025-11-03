@@ -3,14 +3,39 @@ package lotto.domain;
 import lotto.Lotto;
 import lotto.constants.LottoConstants;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class WinningNumbers {
+    private static final String DELIMITER = ",";
     private final Lotto lotto;
 
     public WinningNumbers(List<Integer> numbers) {
         validateNumbers(numbers);
         this.lotto = new Lotto(numbers);
+    }
+
+    public WinningNumbers(String input) {
+        List<Integer> numbers = parse(input);
+        validateNumbers(numbers);
+        this.lotto = new Lotto(numbers);
+    }
+
+    private static List<Integer> parse(String input) {
+        String[] numberStrings = input.split(DELIMITER);
+        return Arrays.stream(numberStrings)
+                .map(String::trim)
+                .map(WinningNumbers::parseToInteger)
+                .collect(Collectors.toList());
+    }
+
+    private static Integer parseToInteger(String numberString) {
+        try {
+            return Integer.parseInt(numberString.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.");
+        }
     }
 
     private void validateNumbers(List<Integer> numbers) {
