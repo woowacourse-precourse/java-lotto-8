@@ -76,4 +76,18 @@ public class RankTest {
         //then
         assertThat(rank).isEqualTo(Rank.MATCH_THREE);
     }
+
+    @DisplayName("순위 3등에 보너스가 일치할 경우 바르게 나오는지 테스트")
+    @Test
+    void isCorrectRankThreeAndBonus() {
+        //given
+        int count = 3;
+        boolean bonus = true;
+
+        //when
+        Rank rank = Rank.findRank(count, bonus);
+
+        //then
+        assertThat(rank).isEqualTo(Rank.MATCH_THREE);
+    }
 }
