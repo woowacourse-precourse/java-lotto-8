@@ -20,13 +20,20 @@ public class Application {
 
         int[] rankCount = checkRank(lottoList, winningNumbers, bonusNumber);
         print(rankCount);
+        calculate(amount, rankCount);
     }
 
     static int getAmount() {
-        System.out.println("구입금액을 입력해 주세요.");
-        int amount = Parser.parseAmount(Console.readLine());
-        LottoValidator.validateAmount(amount);
-        return amount;
+        while (true) {
+            System.out.println("구입금액을 입력해 주세요.");
+            try {
+                int amount = Parser.parseAmount(Console.readLine());
+                LottoValidator.validateAmount(amount);
+                return amount;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private static int getLottoCount(int amount) {
@@ -34,17 +41,29 @@ public class Application {
     }
 
     static List<Integer> getWinningNumbers() {
-        System.out.println("당첨 번호를 입력해 주세요.");
-        List<Integer> numbers = Parser.parseNumbers(Console.readLine());
-        LottoValidator.validateNumbers(numbers);
-        return numbers;
+        while (true) {
+            System.out.println("당첨 번호를 입력해 주세요.");
+            try {
+                List<Integer> numbers = Parser.parseNumbers(Console.readLine());
+                LottoValidator.validateNumbers(numbers);
+                return numbers;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     static int getBonusNumber() {
-        System.out.println("보너스 번호를 입력해 주세요.");
-        int number = Parser.parseNumber(Console.readLine());
-        LottoValidator.validateNumber(number);
-        return number;
+        while (true) {
+            System.out.println("보너스 번호를 입력해 주세요.");
+            try {
+                int number = Parser.parseNumber(Console.readLine());
+                LottoValidator.validateNumber(number);
+                return number;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     static List<Lotto> issueLotto(int count) {

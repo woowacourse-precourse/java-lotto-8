@@ -58,6 +58,6 @@
   - [ ] 보너스 번호를 입력하지 않은 경우
   - [ ] 양수 외의 값을 입력한 경우
 - 재입력
-  - [ ] "[ERROR]"로 시작하는 에러 메시지 출력 후 그 부분부터 입력 다시 받기
+  - [x] "[ERROR]"로 시작하는 에러 메시지 출력 후 그 부분부터 입력 다시 받기
 
 💡 `Exception`이 아닌 `IllegalArgumentException`, `IllegalStateException` 등과 같은 명확한 유형 처리
