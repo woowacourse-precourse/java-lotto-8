@@ -1,29 +1,24 @@
 package lotto.service;
 
-import static lotto.constants.LottoConstant.MAXIMUM_NUMBER;
-import static lotto.constants.LottoConstant.MINIMUM_NUMBER;
-import static lotto.exception.LottoErrorMessage.DUPLICATED_LOTTO_NUMBER;
-import static lotto.exception.LottoErrorMessage.LOTTO_NUMBER_OUT_OF_RANGE;
-
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import lotto.model.Lotto;
 import lotto.model.LottoMatcher;
 import lotto.model.LottoRank;
+import lotto.validator.LottoValidator;
 
 public class LottoWinService {
 
-    public Map<LottoRank, Integer> getWinningResult(int bonusNumber, List<Integer> winningNumbers, List<Lotto> lottos) {
+    public Map<LottoRank, Integer> getWinningResult(int bonusNumber, Set<Integer> winningNumbers, Set<Lotto> lottos) {
         validateLottoNumbers(bonusNumber, winningNumbers);
         LottoMatcher matcher = new LottoMatcher(bonusNumber, winningNumbers);
 
         Map<LottoRank, Integer> rankResult = new HashMap<>();
         for (Lotto lotto : lottos) {
-            LottoRank rank = getLottoRank(lotto, matcher);
+            Set<Integer> lottoNumbers = new HashSet<>(lotto.getNumbers());
+            LottoRank rank = getLottoRank(lottoNumbers, matcher);
 
             if (rank == null) {
                 continue;
@@ -51,29 +46,17 @@ public class LottoWinService {
         return sum / money * 100;
     }
 
-    private void validateLottoNumbers(int bonusNumber, List<Integer> winningNumbers) {
-        List<Integer> lottoNumbers = new ArrayList<>(winningNumbers);
-        lottoNumbers.add(bonusNumber);
+    private void validateLottoNumbers(int bonusNumber, Set<Integer> winningNumbers) {
+        LottoValidator.validateDuplicatedLottoNumber(winningNumbers);
+        LottoValidator.validateDuplicatedBonusNumber(bonusNumber, winningNumbers);
 
-        Set<Integer> notDuplicatedNumbers = new HashSet<>(lottoNumbers);
-
-        if (lottoNumbers.size() != notDuplicatedNumbers.size()) {
-            throw new IllegalArgumentException(DUPLICATED_LOTTO_NUMBER.getMessage());
-        }
-
-        boolean isOutOfRangeNumber = lottoNumbers.stream()
-                .anyMatch((num) -> num > MAXIMUM_NUMBER || num < MINIMUM_NUMBER);
-
-        if (isOutOfRangeNumber) {
-            throw new IllegalArgumentException(LOTTO_NUMBER_OUT_OF_RANGE.getMessage());
-        }
+        LottoValidator.validateRangeOfLottoNumbers(winningNumbers);
+        LottoValidator.validateRangeOfLottoNumber(bonusNumber);
     }
 
-    private LottoRank getLottoRank(Lotto lotto, LottoMatcher matcher) {
-        List<Integer> lottoNumber = lotto.getNumbers();
-
-        int winningCount = matcher.countWinningNumber(lottoNumber);
-        boolean isHasBonus = matcher.isHasBonusNumber(lottoNumber);
+    private LottoRank getLottoRank(Set<Integer> lottoNumbers, LottoMatcher matcher) {
+        int winningCount = matcher.countWinningNumber(lottoNumbers);
+        boolean isHasBonus = matcher.isHasBonusNumber(lottoNumbers);
 
         LottoRank rank = LottoRank.from(winningCount, isHasBonus);
         return rank;

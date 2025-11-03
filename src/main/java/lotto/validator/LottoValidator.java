@@ -35,4 +35,10 @@ public class LottoValidator {
             throw new IllegalArgumentException(DUPLICATED_LOTTO_NUMBER.getMessage());
         }
     }
+
+    public static void validateDuplicatedBonusNumber(int bonusNumber, Set<Integer> winningNumbers) {
+        if (winningNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException(DUPLICATED_LOTTO_NUMBER.getMessage());
+        }
+    }
 }

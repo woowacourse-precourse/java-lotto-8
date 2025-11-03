@@ -6,8 +6,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import lotto.model.Lotto;
 import lotto.model.LottoRank;
 import org.junit.jupiter.api.Test;
@@ -20,9 +22,9 @@ class LottoWinServiceTest {
         LottoWinService lottoWinService = new LottoWinService();
         int bonusNumber = 10;
 
-        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        Set<Integer> winningNumbers = new HashSet<>(List.of(1, 2, 3, 4, 5, 6));
 
-        List<Lotto> lottos = List.of(
+        Set<Lotto> lottos = Set.of(
                 new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 5, 10))), // 2등
                 new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 44, 45))), // 4등
                 new Lotto(new ArrayList<>(List.of(1, 2, 3, 4, 44, 45))), // 4등
@@ -42,14 +44,14 @@ class LottoWinServiceTest {
     }
 
     @Test
-    void 당첨_되지_않은_경우_빈_결과를_반환한다() {
+    void 당첨_되지_않은_경우_NO_PRIZE만_존재한다() {
         // given
         LottoWinService lottoWinService = new LottoWinService();
         int bonusNumber = 10;
 
-        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        Set<Integer> winningNumbers = new HashSet<>(List.of(1, 2, 3, 4, 5, 6));
 
-        List<Lotto> lottos = List.of(
+        Set<Lotto> lottos = Set.of(
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16))),
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16)))
         );
@@ -59,7 +61,7 @@ class LottoWinServiceTest {
                 lottoWinService.getWinningResult(bonusNumber, winningNumbers, lottos);
 
         // then
-        assertThat(getRanks).isEqualTo(Map.of());
+        assertThat(getRanks).isEqualTo(Map.of(LottoRank.NO_PRIZE, 2));
     }
 
     @Test
@@ -68,9 +70,9 @@ class LottoWinServiceTest {
         LottoWinService lottoWinService = new LottoWinService();
         int bonusNumber = 0;
 
-        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        Set<Integer> winningNumbers = new HashSet<>(List.of(1, 2, 3, 4, 5, 6));
 
-        List<Lotto> lottos = List.of(
+        Set<Lotto> lottos = Set.of(
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16))),
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16)))
         );
@@ -87,9 +89,9 @@ class LottoWinServiceTest {
         LottoWinService lottoWinService = new LottoWinService();
         int bonusNumber = 1;
 
-        List<Integer> winningNumbers = List.of(-1, 2, 3, 4, 5, 46);
+        Set<Integer> winningNumbers = new HashSet<>(List.of(-1, 2, 3, 4, 5, 46));
 
-        List<Lotto> lottos = List.of(
+        Set<Lotto> lottos = Set.of(
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16))),
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16)))
         );
@@ -106,9 +108,9 @@ class LottoWinServiceTest {
         LottoWinService lottoWinService = new LottoWinService();
         int bonusNumber = 1;
 
-        List<Integer> winningNumbers = List.of(1, 2, 3, 4, 5, 6);
+        Set<Integer> winningNumbers = new HashSet<>(List.of(1, 2, 3, 4, 5, 6));
 
-        List<Lotto> lottos = List.of(
+        Set<Lotto> lottos = Set.of(
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16))),
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16)))
         );
@@ -125,9 +127,9 @@ class LottoWinServiceTest {
         LottoWinService lottoWinService = new LottoWinService();
         int bonusNumber = 10;
 
-        List<Integer> winningNumbers = List.of(1, 1, 2, 2, 3, 3);
+        Set<Integer> winningNumbers = new HashSet<>(List.of(1, 1, 2, 2, 3, 3));
 
-        List<Lotto> lottos = List.of(
+        Set<Lotto> lottos = Set.of(
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16))),
                 new Lotto(new ArrayList<>(List.of(11, 12, 13, 14, 15, 16)))
         );

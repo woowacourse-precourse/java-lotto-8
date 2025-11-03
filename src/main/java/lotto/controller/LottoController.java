@@ -1,7 +1,9 @@
 package lotto.controller;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import lotto.model.Lotto;
 import lotto.model.LottoRank;
 import lotto.service.LottoService;
@@ -35,11 +37,14 @@ public class LottoController {
 
         // TODO: 당첨, 보너스 번호 입력
         List<Integer> winningNumbers = inputView.getLottoNumbers();
+        Set<Integer> uniqueWinningNumbers = new HashSet<>(winningNumbers);
+
         int bonusNumber = inputView.getBonusNumbers();
+        Set<Lotto> purchasedUniqueLottos = new HashSet<>(purchasedLottos);
 
         // 로또 당첨 결과 집계
         Map<LottoRank, Integer> lottoResult = lottoWinService.getWinningResult(
-                bonusNumber, winningNumbers, purchasedLottos);
+                bonusNumber, uniqueWinningNumbers, purchasedUniqueLottos);
 
         // TODO: 당첨 내역 출력
         outputView.showWinningResult(lottoResult);
