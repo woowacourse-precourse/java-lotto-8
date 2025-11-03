@@ -8,6 +8,8 @@ import java.util.List;
 
 public class Application {
     int lottoCount;
+    int bonusNum;
+    int money;
     List<List<Integer>> lottoList = new ArrayList<>();
     List<Integer> correctNumsList = new ArrayList<>();
 
@@ -19,7 +21,7 @@ public class Application {
         System.out.println("구입금액을 입력해 주세요.");
         String moneyinput = Console.readLine();
 
-        int money = Integer.parseInt(moneyinput);
+        this.money = Integer.parseInt(moneyinput);
         this.lottoCount = money/1000;
 
         return lottoCount;
@@ -52,7 +54,45 @@ public class Application {
     public void bonusNumber() {
         System.out.println("보너스 번호를 입력해 주세요.");
         String bonus = Console.readLine();
-        int bonusNum = Integer.parseInt(bonus);
-        correctNumsList.add(bonusNum);
+        this.bonusNum = Integer.parseInt(bonus);
+    }
+
+    public void correctCount() {
+        System.out.println("당첨 통계");
+        System.out.println("---");
+
+        List<Integer> correctNums = correctNumsList.subList(0, 6);
+
+        int[] result = countResults(correctNums, bonusNum);
+
+        System.out.println("3개 일치 (5,000원) - " + result[0] + "개");
+        System.out.println("4개 일치 (50,000원) - " + result[1] + "개");
+        System.out.println("5개 일치 (1,500,000원) - " + result[2] + "개");
+        System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + result[3] + "개");
+        System.out.println("6개 일치 (2,000,000,000원) - " + result[4] + "개");
+    }
+
+    public int[] countResults(List<Integer> correctNums, int bonusNum) {
+        int three = 0, four = 0, five = 0, fiveBonus = 0, six = 0;
+
+        for (List<Integer> lotto : lottoList) {
+            int matchCount = countMatches(lotto, correctNums);
+            boolean bonusMatch = lotto.contains(bonusNum);
+
+            if (matchCount == 3) three++;
+            if (matchCount == 4) four++;
+            if (matchCount == 5 && bonusMatch) fiveBonus++;
+            if (matchCount == 5 && !bonusMatch) five++;
+            if (matchCount == 6) six++;
+        }
+        return new int[]{three, four, five, fiveBonus, six};
+    }
+
+    public int countMatches(List<Integer> lotto, List<Integer> correctNums) {
+        int count = 0;
+        for (int num : lotto) {
+            if (correctNums.contains(num)) count++;
+        }
+        return count;
     }
 }
