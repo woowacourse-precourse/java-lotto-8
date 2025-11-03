@@ -34,16 +34,10 @@ public class OutputView {
     }
 
     private static String formatNumbers(List<Integer> numbers) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("[");
-        for (int i = 0; i < numbers.size(); i++) {
-            sb.append(numbers.get(i));
-            if (i < numbers.size() - 1) {
-                sb.append(", ");
-            }
-        }
-        sb.append("]");
-        return sb.toString();
+        String numbersString = String.join(", ", numbers.stream()
+                .map(String::valueOf)
+                .toList());
+        return "[" + numbersString + "]";
     }
 
     public static void printStatistics(LottoStatistics statistics, int purchaseAmount) {
