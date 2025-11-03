@@ -1,6 +1,8 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import lotto.exception.ErrorMessage;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -52,7 +54,59 @@ class ApplicationTest extends NsTest {
             runException("1000j");
             assertThat(output()).contains(ERROR_MESSAGE);
         });
+
+        assertSimpleTest(() -> {
+            runException("", "1,2,3,4,5,6", "7");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5", "7");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
+
+        assertSimpleTest(() -> {
+            runException("8000", "1,2,3,4,5,6", "a");
+            assertThat(output()).contains(ERROR_MESSAGE);
+        });
     }
+
+    @Test
+    @DisplayName("모든 등수 시나리오 검증 (1등~5등 매칭 로직)")
+    void 모든_등수_계산_확인() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    run("5000", "1,2,3,4,5,6", "7");
+                    String out = output();
+
+                    assertThat(out).contains(
+                            "3개 일치 (5,000원)",
+                            "4개 일치 (50,000원)",
+                            "5개 일치 (1,500,000원)",
+                            "5개 일치, 보너스 볼 일치 (30,000,000원)",
+                            "6개 일치 (2,000,000,000원)"
+                    );
+
+                    assertThat(out).contains("당첨 통계", "---", "총 수익률");
+                },
+                List.of(1, 2, 3, 4, 5, 6),
+                List.of(1, 2, 3, 4, 5, 7),
+                List.of(1, 2, 3, 4, 5, 8),
+                List.of(1, 2, 3, 4, 9, 10),
+                List.of(1, 2, 3, 11, 12, 13)
+        );
+    }
+
+    @Test
+    @DisplayName("보너스 번호가 당첨번호와 중복되면 예외 발생")
+    void 보너스번호_중복_예외_테스트() {
+        assertSimpleTest(() -> {
+            runException("1000", "1,2,3,4,5,6", "6");
+            assertThat(output()).contains(ErrorMessage.DUPLICATE_BONUS_NUMBER.getMessage());
+        });
+    }
+
+
 
     @Override
     public void runMain() {
