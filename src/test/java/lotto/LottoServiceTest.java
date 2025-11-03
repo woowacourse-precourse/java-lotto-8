@@ -1,5 +1,8 @@
 package lotto;
 
+import lotto.domain.Result;
+import lotto.domain.WinningNumbers;
+import lotto.service.LottoService;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

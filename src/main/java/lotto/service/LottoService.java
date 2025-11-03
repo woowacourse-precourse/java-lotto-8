@@ -1,6 +1,10 @@
-package lotto;
+package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import lotto.domain.Lotto;
+import lotto.domain.Rank;
+import lotto.domain.Result;
+import lotto.domain.WinningNumbers;
 
 import java.util.ArrayList;
 import java.util.List;

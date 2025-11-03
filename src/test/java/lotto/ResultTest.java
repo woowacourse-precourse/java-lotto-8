@@ -1,5 +1,7 @@
 package lotto;
 
+import lotto.domain.Rank;
+import lotto.domain.Result;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
