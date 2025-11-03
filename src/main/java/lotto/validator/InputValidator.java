@@ -43,8 +43,6 @@ public class InputValidator {
         return this;
     }
 
-
-
     public int asInt() {
         return Integer.parseInt(input);
     }
