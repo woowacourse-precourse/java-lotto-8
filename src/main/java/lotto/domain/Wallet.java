@@ -2,6 +2,8 @@ package lotto.domain;
 
 public class Wallet {
 
+    private static final long ONE_LOTTO_TICKET_COST = 1_000L;
+
     private final Money initialInvestment;
 
     private Money currentBalance;
@@ -15,7 +17,7 @@ public class Wallet {
     }
 
     public void spend(int purchaseCount) {
-        Money lottoPrice = new Money(1_000L);
+        Money lottoPrice = new Money(ONE_LOTTO_TICKET_COST);
         Money purchaseCost = lottoPrice.multiply(purchaseCount);
 
         if (this.currentBalance.getAmount().compareTo(purchaseCost.getAmount()) < 0) {

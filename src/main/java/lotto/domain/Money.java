@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 
 public class Money {
 
+    private static final long ONE_LOTTO_TICKET_COST = 1_000L;
+
     private final BigDecimal amount;
 
     public Money(Long amount) {
@@ -37,13 +39,13 @@ public class Money {
     }
 
     private void validateMinimum(Long amount) {
-        if (amount < 1_000L) {
+        if (amount < ONE_LOTTO_TICKET_COST) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 최소 1,000원 이상이어야 합니다");
         }
     }
 
     private void validateThousandUnit(Long amount) {
-        if (amount % 1_000L != 0) {
+        if (amount % ONE_LOTTO_TICKET_COST != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 한다");
         }
     }
