@@ -16,8 +16,7 @@ public class Application {
         int bonusNumber = readBonusNumber(userInputLottoNumbers);
         Lotto userLotto = new Lotto(userInputLottoNumbers);
     }
-
-
+    
     static void printLottos(List<Lotto> lottos) {
         for (Lotto l : lottos) {
             System.out.println(l.getLottoNumbersToString());
