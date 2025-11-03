@@ -3,6 +3,7 @@ package lotto.domain;
 import java.util.HashSet;
 import java.util.List;
 import lotto.global.constant.LottoConstant;
+import lotto.global.constant.message.ErrorMessage;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -20,19 +21,19 @@ public class Lotto {
 
     private void validateRange(int number) {
         if (number < LottoConstant.MIN_LOTTO_NUMBER || number > LottoConstant.MAX_LOTTO_NUMBER) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.NUMBER_OUT_OF_RANGE.getText());
         }
     }
 
     private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != LottoConstant.LOTTO_NUMBER_AMOUNT) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        if (numbers.size() != LottoConstant.LOTTO_NUMBER_SIZE) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_SIZE.getText());
         }
     }
 
     private void validateDuplicate(List<Integer> numbers) {
         if (new HashSet<>(numbers).size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않아야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_LOTTO_NUMBER.getText());
         }
     }
 

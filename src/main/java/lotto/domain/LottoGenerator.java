@@ -23,6 +23,6 @@ public class LottoGenerator {
     }
 
     private Lotto generateRandomLotto() {
-        return new Lotto(Randoms.pickUniqueNumbersInRange(LottoConstant.MIN_LOTTO_NUMBER, LottoConstant.MAX_LOTTO_NUMBER, LottoConstant.LOTTO_NUMBER_AMOUNT));
+        return new Lotto(Randoms.pickUniqueNumbersInRange(LottoConstant.MIN_LOTTO_NUMBER, LottoConstant.MAX_LOTTO_NUMBER, LottoConstant.LOTTO_NUMBER_SIZE));
     }
 }

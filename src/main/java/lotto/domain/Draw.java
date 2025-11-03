@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.global.constant.message.ErrorMessage;
+
 public class Draw {
     private final Lotto winnerlotto;
     public final BonusNumber bonusNumber;
@@ -12,7 +14,7 @@ public class Draw {
 
     private void validateDuplicate(Lotto winnerlotto, BonusNumber bonusNumber) {
         if (winnerlotto.contains(bonusNumber.getBonusNumber())) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호가 당첨 번호와 중복되지 않아야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_BONUS_NUMBER.getText());
         }
     }
 
