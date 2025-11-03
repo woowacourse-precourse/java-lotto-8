@@ -1,7 +1,27 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Console;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        System.out.println("구입금액을 입력해 주세요.");
+        int purchaseAmount = readPurchaseAmount();
+
+        int ticketCount = purchaseAmount / 1000;
+        System.out.println(ticketCount + "개를 구매했습니다.");
+    }
+
+    private static int readPurchaseAmount() {
+        try {
+            int amount = Integer.parseInt(Console.readLine());
+
+            if (amount % 1000 != 0 || amount <= 0) {
+                throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위의 양수여야 합니다.");
+            }
+
+            return amount;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.");
+        }
     }
 }
