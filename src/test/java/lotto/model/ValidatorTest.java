@@ -2,7 +2,7 @@ package lotto.model;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import org.junit.jupiter.api.BeforeEach;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -26,4 +26,15 @@ public class ValidatorTest {
         assertThatThrownBy(() ->validator.winningNumber(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("보너스 번호 입력 예외 발생하는지 테스트")
+    @ParameterizedTest
+    @ValueSource(strings = {"1", "a", "46"})
+    void bonusNumberExceptionalSituation(String input) {
+        List<Integer> winningNumber = List.of(1,2,3,4,5,6);
+        assertThatThrownBy(() ->validator.bonusNumber(winningNumber, input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+
 }
