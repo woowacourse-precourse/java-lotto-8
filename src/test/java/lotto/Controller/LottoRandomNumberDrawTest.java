@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.stream.IntStream;
 
-import static lotto.Lotto.getLottoNumber;
-import static lotto.Lotto.getPickUpNumbers;
+import static lotto.LottoNumber.getLottoNumber;
+import static lotto.LottoNumber.getPickUpNumbers;
 import static org.assertj.core.api.Assertions.*;
 
 class LottoRandomNumberDrawTest {

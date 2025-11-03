@@ -2,8 +2,8 @@ package lotto.Controller;
 
 import java.util.Arrays;
 
-import static lotto.Lotto.getLottoNumber;
-import static lotto.Lotto.getPickUpNumbers;
+import static lotto.LottoNumber.getLottoNumber;
+import static lotto.LottoNumber.getPickUpNumbers;
 
 public class PrintController {
 
@@ -13,14 +13,14 @@ public class PrintController {
         System.out.println();
     }
 
-    public static void printLottoMoney(){
-        int lottoMoney = getLottoNumber();
-        System.out.println(lottoMoney + "개를 구매했습니다.");
-    }
+//    public static void printLottoMoney(){
+//        int lottoMoney = getLottoNumber();
+//        System.out.println(lottoMoney + "개를 구매했습니다.");
+//    }
 
     public void printLottoNumberList(){
-        printLottoMoney();
         int[][] lottoNumber = getPickUpNumbers();
         Arrays.stream(lottoNumber).map(Arrays::stream).forEach(System.out::println);
+        System.out.println();
     }
 }
