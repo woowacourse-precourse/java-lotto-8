@@ -24,4 +24,12 @@ public class LottoController {
     private boolean isInThousands(int money) {
         return (money % 1000 == 0);
     }
+
+    public Lotto winningLotto(List<Integer> numbers) {
+        return new Lotto(numbers);
+    }
+
+    public int bonusNumber(int bonus) {
+        return bonus;
+    }
 }
