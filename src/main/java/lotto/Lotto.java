@@ -7,7 +7,6 @@ import model.Validator;
 
 public class Lotto {
     private final List<Integer> numbers;
-    private static final int LOTTO_SIZE = 6;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
@@ -15,8 +14,8 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != LOTTO_SIZE) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 " + LOTTO_SIZE + "개여야 합니다.");
+        if (numbers.size() != LottoStaticNumber.LOTTO_SIZE.value()) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 " + LottoStaticNumber.LOTTO_SIZE.value() + "개여야 합니다.");
         }
         Validator.validateNoDuplicateNumbers(numbers);
     }

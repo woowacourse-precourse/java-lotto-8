@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 import java.lang.reflect.WildcardType;
 import java.util.InputMismatchException;
 import java.util.List;
+import lotto.LottoStaticNumber;
 import lotto.LottoSummary;
 import lotto.Lottos;
 import lotto.WinningNumbers;
@@ -15,7 +16,6 @@ import view.InputView;
 import view.OutputView;
 
 public class LottoController {
-    private static final int PRICE_PER_TICKET = 1_000;
     private final InputView inputView;
     private final OutputView outputView;
 
@@ -102,6 +102,6 @@ public class LottoController {
     }
 
     private int countTicket(int purchaseAmount) {
-        return purchaseAmount / PRICE_PER_TICKET;
+        return purchaseAmount / LottoStaticNumber.PRICE_PER_TICKET.value();
     }
 }

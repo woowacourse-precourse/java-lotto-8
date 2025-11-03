@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
+import lotto.LottoStaticNumber;
 
 public class Validator {
     private static final Pattern LOTTO_PATTERN = Pattern.compile("(?:[1-9]|[1-3]\\d|4[0-5])");
@@ -26,7 +27,7 @@ public class Validator {
 
         String[] parts = input.trim().split("\\s*,\\s*");
 
-        List<Integer> numbers = new ArrayList<>(LOTTO_SIZE);
+        List<Integer> numbers = new ArrayList<>(LottoStaticNumber.LOTTO_SIZE.value());
         for (String part : parts) {
             validateLottoNumber(part);
             numbers.add(Integer.parseInt(part));
@@ -75,17 +76,19 @@ public class Validator {
             throw new IllegalArgumentException("[ERROR] 유효한 정수가 아닙니다: " + input);
         }
 
-        if (parsed > MAXIMUM) {
+        if (parsed > LottoStaticNumber.MAXIMUM_NUMBER.value()) {
             throw new IllegalArgumentException("[ERROR] 구입 금액이 너무 큽니다: " + input);
         }
 
         int amount = (int) parsed;
 
-        if (amount < MINIMUM) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 " + MINIMUM + "원 이상이어야 합니다: " + amount);
+        if (amount < LottoStaticNumber.PRICE_PER_TICKET.value()) {
+            throw new IllegalArgumentException(
+                    "[ERROR] 구입 금액은 " + LottoStaticNumber.PRICE_PER_TICKET.value() + "원 이상이어야 합니다: " + amount);
         }
-        if (amount % MINIMUM != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 " + MINIMUM + "원 단위여야 합니다: " + amount);
+        if (amount % LottoStaticNumber.PRICE_PER_TICKET.value() != 0) {
+            throw new IllegalArgumentException(
+                    "[ERROR] 구입 금액은 " + LottoStaticNumber.PRICE_PER_TICKET.value() + "원 단위여야 합니다: " + amount);
         }
     }
 
