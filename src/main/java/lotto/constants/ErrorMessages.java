@@ -14,4 +14,11 @@ public class ErrorMessages {
     public static final String TICKETS_NULL = "티켓 목록은 null일 수 없습니다.";
     public static final String SUPPLIER_NULL = "로또 생성기는 null일 수 없습니다.";
     public static final String COUNT_NEGATIVE = "생성 개수는 0 이상이어야 합니다.";
+
+    public static final String PARSE_INT_INVALID = "정수 형식이 올바르지 않습니다.";
+    public static final String INVALID_INPUT_FORMAT = "입력 형식이 올바르지 않습니다.";
+    public static final String INVALID_PURCHASE_UNIT = "구입 금액은 1,000원 단위의 양수여야 합니다.";
+
+    public static final String SERVICE_SUPPLIER_NULL = "서비스 생성 공급자는 null일 수 없습니다.";
+    public static final String SERVICE_POLICY_NULL = "등수 판정 정책은 null일 수 없습니다.";
 }
