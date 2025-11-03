@@ -1,10 +1,10 @@
 package lotto.domain;
 
-public class PurchaseAmount {
+public class LottoPurchaseAmount {
 
     private final int amount;
 
-    public PurchaseAmount(final String amount) {
+    public LottoPurchaseAmount(final String amount) {
         validatePurchaseAmountNonBlank(amount);
         this.amount = Integer.parseInt(amount);
     }
