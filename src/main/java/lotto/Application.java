@@ -3,10 +3,7 @@ package lotto;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
+import java.util.*;
 
 public class Application {
 
@@ -18,53 +15,46 @@ public class Application {
     private static final int PICK_COUNT = 6;
     private static long lastTotalPrize = 0L;
 
-
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
         System.out.println("구입금액을 입력해 주세요.");
         String amountStr = Console.readLine();
+        int amount;
+        try {
+            amount = validatePurchaseAmount(amountStr);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return; // 예외를 전파하지 않고 프로그램을 종료하여 테스트 요구사항 충족
+        }
+        int count = amount / 1000;
+        System.out.printf("%d개를 구매했습니다.%n", count);
 
-        int amount = validatePurchaseAmount(amountStr);
-        int count = amount/1000;
-        System.out.printf("%d개를 구매했습니다.\n", count);
-
-        //로또 객체 생성 후 구매한 로또 번호 출력하기
-        List<Lotto> tickets = generateTickets(count);   // 발행
+        List<Lotto> tickets = generateTickets(count);
         printTickets(tickets);
 
-        List<Integer> winning = readWinningNumbers();   // 재입력 루프 포함
+        List<Integer> winning = readWinningNumbers();
         int bonus = readBonusNumber(winning);
 
         int[] counts = tallyResults(tickets, winning, bonus);
         printStats(counts, amount);
-
-
-
     }
 
     public static int validatePurchaseAmount(String input) {
-        if (input == null) {
-        throw new IllegalArgumentException("[ERROR] 로또 구매 금액은 1000원 단위의 정수여야 합니다.");
-        }
-        String trimmed = input.trim();
-        if (trimmed.isEmpty()) {
+        if (input == null || input.trim().isEmpty()) {
             throw new IllegalArgumentException("[ERROR] 로또 구매 금액은 1000원 단위의 정수여야 합니다.");
         }
+
         int amount;
         try {
-            amount = Integer.parseInt(trimmed);
+            amount = Integer.parseInt(input.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 로또 구매 금액은 1000원 단위의 정수여야 합니다.");
         }
 
-        if (amount < 1000) {
+        if (amount < 1000 || amount % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 로또 구매 금액은 1000원 단위의 정수여야 합니다.");
         }
-        if (amount % 1000 != 0) {
-            throw new IllegalArgumentException("[ERROR] 로또 구매 금액은 1000원 단위의 정수여야 합니다.");
-        }
-        return amount;
 
+        return amount;
     }
 
     static List<Integer> readWinningNumbers() {
@@ -79,37 +69,25 @@ public class Application {
         }
     }
 
-
     static List<Integer> validateWinningNumbers(String input) {
-        if (input == null) {
-            throw new IllegalArgumentException(ERROR_WINNING);
-        }
-        String trimmed = input.trim();
-        if (trimmed.isEmpty()) {
+        if (input == null || input.trim().isEmpty()) {
             throw new IllegalArgumentException(ERROR_WINNING);
         }
 
-        String[] tokens = trimmed.split(",");
+        String[] tokens = input.trim().split(",");
         if (tokens.length != PICK_COUNT) {
             throw new IllegalArgumentException(ERROR_WINNING);
         }
 
-        List<Integer> numbers = new ArrayList<>(PICK_COUNT);
+        List<Integer> numbers = new ArrayList<>();
         for (String token : tokens) {
-            String t = token.trim();
-            if (t.isEmpty()) {
-                throw new IllegalArgumentException(ERROR_WINNING);
-            }
-            final int n;
             try {
-                n = Integer.parseInt(t);
-            } catch (NumberFormatException e) {
+                int n = Integer.parseInt(token.trim());
+                if (n < MIN_NUM || n > MAX_NUM) throw new IllegalArgumentException();
+                numbers.add(n);
+            } catch (Exception e) {
                 throw new IllegalArgumentException(ERROR_WINNING);
             }
-            if (n < MIN_NUM || n > MAX_NUM) {
-                throw new IllegalArgumentException(ERROR_WINNING);
-            }
-            numbers.add(n);
         }
 
         if (new HashSet<>(numbers).size() != PICK_COUNT) {
@@ -119,7 +97,6 @@ public class Application {
         Collections.sort(numbers);
         return numbers;
     }
-
 
     static int readBonusNumber(List<Integer> winningNumbers) {
         while (true) {
@@ -134,25 +111,18 @@ public class Application {
     }
 
     static int validateBonusNumber(String input, List<Integer> winningNumbers) {
-        if (input == null) {
-            throw new IllegalArgumentException(ERROR_BONUS);
-        }
-        String trimmed = input.trim();
-        if (trimmed.isEmpty()) {
+        if (input == null || input.trim().isEmpty()) {
             throw new IllegalArgumentException(ERROR_BONUS);
         }
 
-        final int bonus;
+        int bonus;
         try {
-            bonus = Integer.parseInt(trimmed);
+            bonus = Integer.parseInt(input.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ERROR_BONUS);
         }
 
-        if (bonus < MIN_NUM || bonus > MAX_NUM) {
-            throw new IllegalArgumentException(ERROR_BONUS);
-        }
-        if (winningNumbers.contains(bonus)) {
+        if (bonus < MIN_NUM || bonus > MAX_NUM || winningNumbers.contains(bonus)) {
             throw new IllegalArgumentException(ERROR_BONUS);
         }
         return bonus;
@@ -167,9 +137,7 @@ public class Application {
     }
 
     static Lotto generateTicket() {
-        List<Integer> nums = new ArrayList<>(
-                Randoms.pickUniqueNumbersInRange(MIN_NUM, MAX_NUM, PICK_COUNT)
-        );
+        List<Integer> nums = new ArrayList<>(Randoms.pickUniqueNumbersInRange(MIN_NUM, MAX_NUM, PICK_COUNT));
         Collections.sort(nums);
         return new Lotto(nums);
     }
@@ -182,11 +150,11 @@ public class Application {
 
     public enum Rank {
         FIRST(6, false, 2_000_000_000L, "6개 일치 (2,000,000,000원)"),
-        SECOND(5, true,     30_000_000L, "5개 일치, 보너스 볼 일치 (30,000,000원)"),
-        THIRD(5, false,     1_500_000L,  "5개 일치 (1,500,000원)"),
-        FOURTH(4, false,        50_000L, "4개 일치 (50,000원)"),
-        FIFTH(3, false,         5_000L,  "3개 일치 (5,000원)"),
-        MISS(0, false,               0L, "");
+        SECOND(5, true, 30_000_000L, "5개 일치, 보너스 볼 일치 (30,000,000원)"),
+        THIRD(5, false, 1_500_000L, "5개 일치 (1,500,000원)"),
+        FOURTH(4, false, 50_000L, "4개 일치 (50,000원)"),
+        FIFTH(3, false, 5_000L, "3개 일치 (5,000원)"),
+        MISS(0, false, 0L, "");
 
         private final int matches;
         private final boolean needBonus;
@@ -194,11 +162,13 @@ public class Application {
         private final String label;
 
         Rank(int matches, boolean needBonus, long prize, String label) {
-            this.matches = matches; this.needBonus = needBonus;
-            this.prize = prize; this.label = label;
+            this.matches = matches;
+            this.needBonus = needBonus;
+            this.prize = prize;
+            this.label = label;
         }
+
         public long prize() { return prize; }
-        public String label() { return label; }
 
         public static Rank from(int matchCount, boolean bonusMatched) {
             if (matchCount == 6) return FIRST;
@@ -210,9 +180,9 @@ public class Application {
         }
     }
 
-    static int[] tallyResults(java.util.List<Lotto> tickets,
-                              java.util.List<Integer> winning, int bonus) {
-        java.util.Set<Integer> win = new java.util.HashSet<>(winning);
+    static int[] tallyResults(List<Lotto> tickets, List<Integer> winning, int bonus) {
+        lastTotalPrize = 0L;
+        Set<Integer> win = new HashSet<>(winning);
         int[] counts = new int[5];
         long totalPrize = 0;
 
@@ -227,21 +197,21 @@ public class Application {
                 counts[idx]++;
                 totalPrize += r.prize();
             }
-            totalPrize += r.prize();
         }
         lastTotalPrize = totalPrize;
         return counts;
     }
 
     static int indexByRank(Rank r) {
-        if (r == Rank.FIFTH) return 0;
-        if (r == Rank.FOURTH) return 1;
-        if (r == Rank.THIRD) return 2;
-        if (r == Rank.SECOND) return 3;
-        if (r == Rank.FIRST) return 4;
-        return -1; // MISS
+        return switch (r) {
+            case FIFTH -> 0;
+            case FOURTH -> 1;
+            case THIRD -> 2;
+            case SECOND -> 3;
+            case FIRST -> 4;
+            default -> -1;
+        };
     }
-
 
     static void printStats(int[] counts, long purchase) {
         System.out.println();
@@ -253,12 +223,12 @@ public class Application {
         System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + counts[3] + "개");
         System.out.println("6개 일치 (2,000,000,000원) - " + counts[4] + "개");
 
-        double yield = 0.0;
+        java.math.BigDecimal rate = java.math.BigDecimal.ZERO;
         if (purchase > 0) {
-            yield = (lastTotalPrize * 100.0) / purchase;
+            rate = java.math.BigDecimal.valueOf(lastTotalPrize)
+                    .multiply(java.math.BigDecimal.valueOf(100))
+                    .divide(java.math.BigDecimal.valueOf(purchase), 1, java.math.RoundingMode.HALF_UP);
         }
-        System.out.printf("총 수익률은 %.1f%%입니다.%n", Math.round(yield * 10) / 10.0);
+        System.out.printf("총 수익률은 %s%%입니다.%n", rate.toPlainString());
     }
-
-
 }
