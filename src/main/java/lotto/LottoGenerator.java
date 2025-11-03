@@ -7,11 +7,11 @@ import java.util.List;
 
 public class LottoGenerator {
     public static Lotto generate() {
-        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(
+        List<Integer> numbers = new ArrayList<>(Randoms.pickUniqueNumbersInRange(
                 Lotto.MIN_NUMBER,
                 Lotto.MAX_NUMBER,
                 Lotto.LOTTO_NUMBER_COUNT
-        );
+        ));
         Collections.sort(numbers);
         return new Lotto(numbers);
     }
