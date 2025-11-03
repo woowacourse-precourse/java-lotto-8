@@ -52,6 +52,20 @@ class LottoTest {
                 .hasMessage(ErrorCode.INVALID_LOTTO_NUMBER_COUNT.getMessage());
     }
 
+    @DisplayName("로또 생성 성공 테스트")
+    @Test
+    void lottoTest() {
+        // given
+        List<Integer> numbers = List.of(1, 2, 3, 4, 5, 6);
+        String expected = "[1, 2, 3, 4, 5, 6]";
+
+        // when
+        Lotto lotto = new Lotto(numbers);
+
+        // then
+        assertThat(lotto.toString()).isEqualTo(expected);
+    }
+
     @DisplayName("로또 비교 테스트")
     @ParameterizedTest
     @CsvSource(value = {
