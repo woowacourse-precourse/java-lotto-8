@@ -1,8 +1,16 @@
 package lotto.Model;
 
+import static java.util.stream.Collectors.summingInt;
 import static lotto.Constant.LottoConstant.*;
 
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lotto.Utils.RandomsUtil;
 
@@ -31,9 +39,30 @@ public class Lottos {
             LOTTO_NUMBER_COUNT.getValue()));
     }
 
-    public List<Rank> getRanks(List<Integer> winningNumbers, int bonusNumber) {
-        return lottos.stream()
+    public Map<Rank, Integer> getRanks(List<Integer> winningNumbers, int bonusNumber) {
+        Map<Rank, Long> actualRanks = lottos.stream()
             .map(lotto -> lotto.getRank(winningNumbers, bonusNumber))
-            .toList();
+            .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+        return Arrays.stream(Rank.values())
+            .sorted(Comparator.comparing(Rank::ordinal).reversed())
+            .collect(Collectors.toMap(
+                Function.identity(),
+                rank -> actualRanks.getOrDefault(rank, 0L).intValue(),
+                (a, b) -> a,
+                LinkedHashMap::new
+            ));
+    }
+
+    private int getTotalPrize(Map<Rank, Integer> ranks) {
+        return ranks.entrySet().stream()
+            .mapToInt(entry -> entry.getKey().getPrizeMoney() * entry.getValue())
+            .sum();
+    }
+
+    public double getEarningRate(Map<Rank, Integer> ranks) {
+        int totalPrize = getTotalPrize(ranks);
+        int totalCost = lottos.size() * LOTTO_PRICE.getValue();
+        return (double) totalPrize / totalCost * 100;
     }
 }

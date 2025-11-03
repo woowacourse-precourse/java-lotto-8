@@ -1,6 +1,7 @@
 package lotto.Model;
 
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -22,13 +23,12 @@ public class LottosTest {
 
         lottos = new Lottos(LOTTO_COUNT);
 
-        List<Rank> ranks = lottos.getRanks(
-            winningLotto.winningNumbers(), winningLotto.bonusNumber());
+        Map<Rank, Integer> ranks = lottos.getRanks(
+            winningLotto.winningNumbers(),
+            winningLotto.bonusNumber());
 
-        for (Rank rank : ranks) {
-            assert(rank != null);
-        }
-        assert(ranks.size() == LOTTO_COUNT);
+        int totalCount = ranks.values().stream().mapToInt(Integer::intValue).sum();
+        assert(totalCount == LOTTO_COUNT);
     }
 
     @Test
@@ -41,5 +41,20 @@ public class LottosTest {
         List<Lotto> lottoList = lottos.getLottos();
 
         assert(lottoList.size() == LOTTO_COUNT);
+    }
+
+    @Test
+    @DisplayName("로또 수익률 테스트")
+    void Lottos_getEarningRateTest() {
+        int LOTTO_COUNT = 2000;
+
+        lottos = new Lottos(LOTTO_COUNT);
+
+        double earningRate = lottos.getEarningRate(
+            lottos.getRanks(
+                winningLotto.winningNumbers(),
+                winningLotto.bonusNumber()));
+
+        assert(earningRate >= 0);
     }
 }
