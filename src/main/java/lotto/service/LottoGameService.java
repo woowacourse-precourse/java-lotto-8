@@ -1,0 +1,21 @@
+package lotto.service;
+
+import lotto.domain.Lotto;
+import lotto.domain.NumberGenerator;
+import lotto.domain.Rank;
+
+import java.util.List;
+import java.util.Map;
+
+public final class LottoGameService {
+
+    private LottoGameService() {
+    }
+
+    public static LottoGameResult play(final int amount,
+                                       final List<Integer> winning,
+                                       final int bonus,
+                                       final NumberGenerator generator) {
+        throw new UnsupportedOperationException("not implemented yet");
+    }
+}
