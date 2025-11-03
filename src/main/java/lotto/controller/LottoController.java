@@ -18,11 +18,14 @@ public class LottoController {
         Lottos lottos = lottoService.createLottos(purchaseAmount);
         outputView.printLottos(lottos);
 
-        Lotto winningNumbers = inputView.getWinningNumbers();
-        int bonusNumber = inputView.getBonusNumber(winningNumbers);
-        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
-
+        WinningLotto winningLotto = inputWinningNumbers();
         WinningResult result = lottoService.calculateResult(lottos, winningLotto);
         outputView.printWinningResult(result, purchaseAmount);
+    }
+
+    private WinningLotto inputWinningNumbers() {
+        Lotto winningNumbers = inputView.getWinningNumbers();
+        int bonusNumber = inputView.getBonusNumber(winningNumbers);
+        return new WinningLotto(winningNumbers, bonusNumber);
     }
 }
