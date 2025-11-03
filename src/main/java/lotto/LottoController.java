@@ -41,6 +41,18 @@ public class LottoController {
             statistics.put(rank, 0);
         }
 
+        populateStatistics(lottos, winningLotto, bonus, statistics);
+        
+        List<Integer> result = new ArrayList<>();
+        result.add(statistics.get(Rank.THREE_MATCH));
+        result.add(statistics.get(Rank.FOUR_MATCH));
+        result.add(statistics.get(Rank.FIVE_MATCH));
+        result.add(statistics.get(Rank.FIVE_MATCH_BONUS));
+        result.add(statistics.get(Rank.SIX_MATCH));
+        return result;
+    }
+
+    private void populateStatistics(List<Lotto> lottos, Lotto winningLotto, int bonus, Map<Rank, Integer> statistics) {
         for (Lotto lotto : lottos) {
             long matchCount = lotto.getNumbers().stream()
                     .filter(winningLotto.getNumbers()::contains)
@@ -50,13 +62,6 @@ public class LottoController {
             Rank rank = Rank.valueOf((int) matchCount, bonusMatch);
             statistics.put(rank, statistics.get(rank) + 1);
         }
-        List<Integer> result = new ArrayList<>();
-        result.add(statistics.get(Rank.THREE_MATCH));
-        result.add(statistics.get(Rank.FOUR_MATCH));
-        result.add(statistics.get(Rank.FIVE_MATCH));
-        result.add(statistics.get(Rank.FIVE_MATCH_BONUS));
-        result.add(statistics.get(Rank.SIX_MATCH));
-        return result;
     }
 
     public double calculateRateOfReturn(int money, List<Integer> staticsResult) {
