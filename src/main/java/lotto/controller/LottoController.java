@@ -1,10 +1,13 @@
 package lotto.controller;
 
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
+import lotto.domain.LottoResult;
 import lotto.domain.WinningLotto;
 import lotto.util.Constants;
 import lotto.view.InputView;
@@ -30,6 +33,8 @@ public class LottoController {
         Lotto winningLottoNumbers = readWinningNumbers();
         int bonusNumber = readBonusNumber(winningLottoNumbers);
         WinningLotto winningLotto = new WinningLotto(winningLottoNumbers, bonusNumber);
+
+        Map<LottoResult, Integer> results = calculateLottoResults(purchasedLottos, winningLotto);
     }
 
     private int readPurchaseAmount() {
@@ -104,6 +109,23 @@ public class LottoController {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(Constants.ERROR_INVALID_NUMBER_FORMAT);
         }
+    }
+
+    private Map<LottoResult, Integer> calculateLottoResults(List<Lotto> purchasedLottos, WinningLotto winningLotto) {
+        Map<LottoResult, Integer> results = new EnumMap<>(LottoResult.class);
+        for (LottoResult result : LottoResult.values()) {
+            results.put(result, 0);
+        }
+
+        for (Lotto purchasedLotto : purchasedLottos) {
+            int matchCount = purchasedLotto.countMatchingNumbers(winningLotto.getLotto());
+            boolean matchBonus = purchasedLotto.containsBonusNumber(winningLotto.getBonusNumber());
+            LottoResult result = LottoResult.valueOf(matchCount, matchBonus);
+            if (result != LottoResult.NONE) {
+                results.put(result, results.get(result) + 1);
+            }
+        }
+        return results;
     }
 
 }

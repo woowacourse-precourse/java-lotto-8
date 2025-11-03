@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.Collections;
 import java.util.List;
 import lotto.util.Constants;
 
@@ -8,7 +9,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers.stream().sorted().toList();
+        this.numbers = Collections.unmodifiableList(numbers.stream().sorted().toList());
     }
 
     private void validate(List<Integer> numbers) {
@@ -32,6 +33,16 @@ public class Lotto {
 
     public List<Integer> getNumbers() {
         return numbers;
+    }
+
+    public int countMatchingNumbers(Lotto winningLotto) {
+        return (int) numbers.stream()
+            .filter(winningLotto.getNumbers()::contains)
+            .count();
+    }
+
+    public boolean containsBonusNumber(int bonusNumber) {
+        return numbers.contains(bonusNumber);
     }
 
     @Override
