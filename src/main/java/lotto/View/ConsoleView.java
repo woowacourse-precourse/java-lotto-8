@@ -16,6 +16,10 @@ public class ConsoleView {
         return input.readText();
     }
 
+    public void printText(String outputText) {
+        output.printText(outputText);
+    }
+
     public void printError(String errorMessage) {
         output.printError(errorMessage);
     }

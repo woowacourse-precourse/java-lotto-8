@@ -53,6 +53,17 @@ public class ConsoleViewTest {
     }
 
     @Test
+    @DisplayName("일반 메세지 출력 테스트")
+    void ConsoleOutput_printText() {
+        String expectedInputPrintText = "test";
+
+        view.printText(expectedInputPrintText);
+
+        System.setOut(System.out);
+        Assertions.assertEquals(expectedInputPrintText, actualOutputStream.toString());
+    }
+
+    @Test
     @DisplayName("에러 출력 테스트")
     void ConsoleView_printErrorTest() {
         String expectedErrorPrintText = "[ERROR] 잘못된 입력입니다." + System.lineSeparator();

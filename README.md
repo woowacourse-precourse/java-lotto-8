@@ -70,6 +70,7 @@
 
 - [X]  View
     - [X]  printAndGetInput
+    - [X]  printText
     - [X]  printError
     - [X]  InputView
         - [X]  readText
