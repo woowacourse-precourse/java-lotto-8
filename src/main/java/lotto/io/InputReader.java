@@ -1,6 +1,7 @@
 package lotto.io;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.domain.dto.BonusNumberDto;
 import lotto.domain.dto.PurchaseAmountDto;
 import lotto.domain.dto.WinningNumbersDto;
 
@@ -39,9 +40,27 @@ public class InputReader {
         }
     }
 
+    public BonusNumberDto readBonusNumber() {
+        String input = Console.readLine().replaceAll(" ", "");
+        try {
+            int bonusNumber = Integer.parseInt(input);
+            validateBonusNumber(bonusNumber);
+
+            return new BonusNumberDto(bonusNumber);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
+        }
+    }
+
     private void validatePurchaseAmount(int amount) {
         if (amount < 1000 || amount % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위의 양수여야 합니다.");
+        }
+    }
+
+    private void validateBonusNumber(int bonusNumber) {
+        if (bonusNumber < 1 || bonusNumber > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
 

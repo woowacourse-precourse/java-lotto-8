@@ -1,6 +1,7 @@
 package lotto.presentation;
 
 import lotto.domain.Lotto;
+import lotto.domain.dto.BonusNumberDto;
 import lotto.domain.dto.PurchaseAmountDto;
 import lotto.domain.dto.WinningNumbersDto;
 import lotto.io.InputReader;
@@ -35,6 +36,9 @@ public class LottoController {
 
         outputWriter.printMessage(LottoConstant.MESSAGE_ENTER_WINNING_NUMBERS);
         WinningNumbersDto winningNumbers = getWinningNumbers();
+
+        outputWriter.printMessage(LottoConstant.MESSAGE_ENTER_BONUS_NUMBER);
+        BonusNumberDto bonusNumber = getBonusNumber();
     }
 
     private PurchaseAmountDto getPurchaseAmount() {
@@ -62,6 +66,16 @@ public class LottoController {
         } catch (IllegalArgumentException e) {
             outputWriter.printMessage(e.getMessage());
             return getWinningNumbers();
+        }
+    }
+
+
+    private BonusNumberDto getBonusNumber() {
+        try {
+            return inputReader.readBonusNumber();
+        } catch (IllegalArgumentException e) {
+            outputWriter.printMessage(e.getMessage());
+            return getBonusNumber();
         }
     }
 
