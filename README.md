@@ -5,8 +5,8 @@
 ### Model - `Lotto`, `LottoGenerator`, `WinningLotto`, `Rank`, `WinnerResult`
 
 - `Lotto`
-    - [ ] 로또 번호 유효성 검증 기능
-    - [ ] 랜덤 생성된 로또 번호를 저장하는 기능
+    - [x] 로또 번호 유효성 검증 기능
+    - [x] 랜덤 생성된 로또 번호를 저장하는 기능
 - `LottoGenerator`
     - [x] 구입 금액에 맞는 로또를 발급하는 기능
 - `WinningLotto`
