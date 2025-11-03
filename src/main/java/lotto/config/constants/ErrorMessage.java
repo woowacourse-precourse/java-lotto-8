@@ -14,4 +14,7 @@ public final class ErrorMessage {
 
     public static final String ERROR_PURCHASE_AMOUNT_POSITIVE = "구입 금액은 0보다 커야 합니다.";
     public static final String ERROR_PURCHASE_AMOUNT_UNIT = "구입 금액은 로또 금액(" + LottoConstants.LOTTO_PRICE + "원) 단위여야 합니다.";
+
+    public static final String ERROR_NOT_A_NUMBER = "입력 값은 숫자여야 합니다.";
+    public static final String ERROR_INVALID_WINNING_NUMBERS_FORMAT = "당첨 번호 입력 형식이 잘못되었습니다.";
 }

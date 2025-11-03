@@ -12,4 +12,6 @@ public final class LottoConstants {
     public static final int ZERO = 0;
 
     public static final int PERCENTAGE_MULTIPLIER = 100;
+
+    public static final String DELIMITER = ",";
 }
