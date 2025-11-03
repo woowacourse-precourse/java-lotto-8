@@ -7,10 +7,17 @@ public class LottoPurchaseAmount {
     private final long amount;
 
     public LottoPurchaseAmount(long amount) {
-        if (amount < LottoConstants.LOTTO_PRICE_MIN) {
+        validate(amount);
+        this.amount = amount;
+    }
+
+    private void validate(long amount) {
+        if (amount <= LottoConstants.LOTTO_PRICE_MIN) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_ZERO_AMOUNT.getMessage());
         }
-        this.amount = amount;
+        if (amount <= LottoConstants.ONE_LOTTO_PRICE) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_PURCHASE_MINIMUM.getMessage());
+        }
     }
 
     public long value() {
