@@ -1,4 +1,4 @@
-package lotto.domain;
+package lotto;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -21,6 +21,12 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+
+        long uniqueCount = numbers.stream().distinct().count();
+        if (uniqueCount != 6) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+        }
+
     }
 
     @Override
@@ -28,25 +34,5 @@ public class Lotto {
         return numbers.toString();
     }
 
-//    public Lotto create() {
-//        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
-//        return new Lotto(numbers);
-//    }
 
-    // 한 줄 당 매치되는 개수 반환
-    public Rank matchOther(Lotto otherLotto, int bonusNumber) {
-
-        long matchCount = numbers.stream()
-                .filter(otherLotto.getNumbers()::contains)
-                .count();
-
-        boolean hasBonus = numbers.contains(bonusNumber);
-
-        if (matchCount == 6) return Rank.SIX;
-        if (matchCount == 5 && hasBonus) return Rank.FIVE_BONUS;
-        if (matchCount == 5) return Rank.FIVE;
-        if (matchCount == 4) return Rank.FOUR;
-        if (matchCount == 3) return Rank.THREE;
-        return Rank.OTHERS;
-    }
 }
