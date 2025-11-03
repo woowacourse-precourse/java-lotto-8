@@ -34,12 +34,16 @@ public class LottoController {
         outputView.printStatistics(statisticsDto);
     }
 
-    private int requestBonusNumber() {
+    private LottosDto buyLottos() {
         while (true) {
             try {
-                String rawUserInput = inputView.readBonusNumber();
+                String rawUserInput = inputView.readPurchaseAmount();
 
-                return parser.parseBonusNumber(rawUserInput);
+                long purchaseAmount = parser.parsePuchaseAmount(rawUserInput);
+
+                lottoService.saveMoney(purchaseAmount);
+
+                return lottoService.buyLottos();
             } catch (IllegalArgumentException e) {
                 outputView.printErrorMessage(e.getMessage());
             }
@@ -58,16 +62,12 @@ public class LottoController {
         }
     }
 
-    private LottosDto buyLottos() {
+    private int requestBonusNumber() {
         while (true) {
             try {
-                String rawUserInput = inputView.readPurchaseAmount();
+                String rawUserInput = inputView.readBonusNumber();
 
-                long purchaseAmount = parser.parsePuchaseAmount(rawUserInput);
-
-                lottoService.saveMoney(purchaseAmount);
-
-                return lottoService.buyLottos();
+                return parser.parseBonusNumber(rawUserInput);
             } catch (IllegalArgumentException e) {
                 outputView.printErrorMessage(e.getMessage());
             }
