@@ -22,4 +22,5 @@ public class LottoResultService {
 		int matchCount = lotto.countMatch(winningLotto);
 		boolean bonusMatch = lotto.contains(bonus);
 		return Rank.of(matchCount, bonusMatch);
+	}
 }
