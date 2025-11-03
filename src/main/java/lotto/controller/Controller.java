@@ -14,27 +14,35 @@ public class Controller {
     private static final LottoStatistics lottoStatistics = new LottoStatistics();
 
     public void run() {
-        try {
-            int price = inputView.inputPrice();
-            LottoData data = prepareLottoData(price);
-            printStatistics(data, price);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+        while (true) {
+            try {
+                int price = inputView.inputPrice();
+                LottoData data = prepareLottoData(price);
+                printStatistics(data, price);
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 
-
     private LottoData prepareLottoData(int price) {
-        int lottoAmount = purchaseAmount.decidePurchaseAmount(price);
-        outputView.outputLottoAmount(lottoAmount);
+        while (true) {
+            try {
+                int lottoAmount = purchaseAmount.decidePurchaseAmount(price);
+                outputView.outputLottoAmount(lottoAmount);
 
-        Lottos lottos = lottoGenerator.generateAutoLottos(lottoAmount);
-        outputView.outputPurchaseLottos(lottos.getLottoRepository());
+                Lottos lottos = lottoGenerator.generateAutoLottos(lottoAmount);
+                outputView.outputPurchaseLottos(lottos.getLottoRepository());
 
-        Lotto winningLotto = lottoGenerator.generateWinningLotto(inputView.inputWinningNumbers());
-        BonusNumber bonusNumber = new BonusNumber(inputView.inputBonusNumber(), winningLotto.getNumbers());
+                Lotto winningLotto = lottoGenerator.generateWinningLotto(inputView.inputWinningNumbers());
+                BonusNumber bonusNumber = new BonusNumber(inputView.inputBonusNumber(), winningLotto.getNumbers());
 
-        return new LottoData(lottos, winningLotto, bonusNumber);
+                return new LottoData(lottos, winningLotto, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private void printStatistics(LottoData data, int price) {
@@ -45,6 +53,4 @@ public class Controller {
         double profitRate = lottoStatistics.calculateProfitRate(totalPrize, price);
         outputView.outputStatistics(statistics, profitRate);
     }
-
-
 }
