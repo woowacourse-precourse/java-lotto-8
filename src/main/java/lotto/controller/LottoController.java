@@ -1,6 +1,8 @@
 package lotto.controller;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 import lotto.domain.Lotto;
 import lotto.domain.LottoMachine;
 import lotto.util.Constants;
@@ -23,6 +25,8 @@ public class LottoController {
         int numberOfLottos = calculateNumberOfLottos(purchaseAmount);
         List<Lotto> purchasedLottos = lottoMachine.generateLottos(numberOfLottos);
         outputView.printPurchasedLottos(purchasedLottos);
+
+        Lotto winningLottoNumbers = readWinningNumbers();
     }
 
     private int readPurchaseAmount() {
@@ -49,6 +53,29 @@ public class LottoController {
 
     private int calculateNumberOfLottos(int purchaseAmount) {
         return purchaseAmount / Constants.LOTTO_PRICE;
+    }
+
+    private Lotto readWinningNumbers() {
+        while (true) {
+            try {
+                String numbersInput = inputView.readWinningNumbers();
+                List<Integer> numbers = parseLottoNumbers(numbersInput);
+                return new Lotto(numbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private List<Integer> parseLottoNumbers(String input) {
+        try {
+            return Arrays.stream(input.split(","))
+                .map(String::trim)
+                .map(Integer::parseInt)
+                .collect(Collectors.toList());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(Constants.ERROR_INVALID_NUMBER_FORMAT);
+        }
     }
 
 }
