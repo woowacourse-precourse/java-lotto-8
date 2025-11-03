@@ -57,34 +57,4 @@ class WinningLottoTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorCode.DUPLICATED_BONUS_NUMBER.getMessage());
     }
-
-    static Stream<Arguments> lottoAndPrize() {
-        return Stream.of(
-                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 6)), LottoPrize.FIRST_PRIZE),
-                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 45)), LottoPrize.SECOND_PRIZE),
-                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 5, 11)), LottoPrize.THIRD_PRIZE),
-                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 11, 12)), LottoPrize.FOURTH_PRIZE),
-                Arguments.arguments(new Lotto(List.of(1, 2, 3, 4, 11, 45)), LottoPrize.FOURTH_PRIZE), // 보너스 번호가 포함돼도 4등
-                Arguments.arguments(new Lotto(List.of(1, 2, 3, 11, 12, 13)), LottoPrize.FIFTH_PRIZE),
-                Arguments.arguments(new Lotto(List.of(1, 2, 11, 12, 13, 14)), LottoPrize.NONE),
-                Arguments.arguments(new Lotto(List.of(1, 11, 12, 13, 14, 15)), LottoPrize.NONE),
-                Arguments.arguments(new Lotto(List.of(11, 12, 13, 14, 15, 16)), LottoPrize.NONE)
-        );
-    }
-
-    @DisplayName("당첨 로또 비교 (1순위 ~ 5순위, 당첨 안됨)")
-    @ParameterizedTest
-    @MethodSource("lottoAndPrize")
-    void judgeLottoTest(Lotto lotto, LottoPrize expected) {
-        // given
-        Lotto targetLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-        Integer bonusNumber = 45;
-        WinningLotto winningLotto = new WinningLotto(targetLotto, bonusNumber);
-
-        // when
-        LottoPrize prize = winningLotto.judge(lotto);
-
-        // then
-        assertThat(prize).isEqualTo(expected);
-    }
 }

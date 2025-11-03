@@ -15,7 +15,7 @@ public class OutputView {
 
     public void printPurchaseLottos(Lottos lottos) {
         System.out.println();
-        System.out.println(lottos.count() + "개를 구매했습니다."); // TODO: 몇 개 샀는지 추가
+        System.out.println(lottos.count() + "개를 구매했습니다.");
         System.out.println(lottos);
     }
 
@@ -33,7 +33,7 @@ public class OutputView {
         System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---");
-        for (LottoPrize lottoPrize : List.of(LottoPrize.values()).reversed()) {     // 당첨금 내림차순 출력
+        for (LottoPrize lottoPrize : List.of(LottoPrize.values()).reversed()) {     // 당첨순위 내림차순 출력
             printPrizeExcludeNone(lottoPrize);
         }
     }
@@ -68,10 +68,12 @@ public class OutputView {
         System.out.printf(" - %d개", result.winningCount());
     }
 
-    public void printReturnRate(double returnRate) {
+    public void printReturnRate(int purchaseAmount) {
         DecimalFormat format = new DecimalFormat("0.##");   // 최대 소수 2자리, 불필요한 0 제거
         format.setRoundingMode(RoundingMode.HALF_UP);       // 반올림 방식 지정
         format.setGroupingUsed(true);                       // 3자리마다 콤마 설정
+
+        double returnRate = (double) LottoPrize.totalReward() / purchaseAmount * 100;
         System.out.printf("총 수익률은 %s%%입니다.\n", format.format(returnRate));
     }
 

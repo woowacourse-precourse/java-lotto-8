@@ -1,7 +1,6 @@
 package lotto.domain;
 
 import java.util.Arrays;
-import java.util.Comparator;
 
 public enum LottoPrize {
 
@@ -24,30 +23,33 @@ public enum LottoPrize {
         this.winningCount = 0;
     }
 
-    /**
-     * 조건에 맞는 LottoPrize 중 가장 당첨금이 큰 LottoPrize 찾아서 반환
-     * @param correct 당첨 번호 맞힌 개수
-     * @param isBonus 보너스 번호 맞췄는지
-     * @return 당첨 조건에 맞는 LottoPrize 반환. 순위 외: NONE 반환
-     */
-    public static LottoPrize getPrize(int correct, boolean isBonus) {
-        return Arrays.stream(values())
-                .filter(p -> p.requiredMatchCount == correct)     // 맞춘 개수가 동일한 경우만 통과
-                .filter(p -> !(p.needBonus && !isBonus))    // needBonus면 isBonus가 true여야 통과
-                .max(Comparator.comparingLong((LottoPrize p) -> p.reward))
-                .orElse(NONE);
+
+    public static void decide(int correct, boolean isBonus) {
+        if(correct == FIRST_PRIZE.requiredMatchCount) {
+            FIRST_PRIZE.winningCount++;
+            return;
+        }
+        if (correct == SECOND_PRIZE.requiredMatchCount && isBonus) {
+            SECOND_PRIZE.winningCount++;
+            return;
+        }
+        if(correct == THIRD_PRIZE.requiredMatchCount) {
+            THIRD_PRIZE.winningCount++;
+            return;
+        }
+        if(correct == FOURTH_PRIZE.requiredMatchCount) {
+            FOURTH_PRIZE.winningCount++;
+            return;
+        }
+        if(correct == FIFTH_PRIZE.requiredMatchCount) {
+            FIFTH_PRIZE.winningCount++;
+            return;
+        }
+        NONE.winningCount++;
     }
 
     public LottoPrizeResult result() {
         return new LottoPrizeResult(requiredMatchCount, needBonus, reward, winningCount);
-    }
-
-    public void countUp() {
-        this.winningCount++;
-    }
-
-    public int getWinningCount() {
-        return winningCount;
     }
 
     public static long totalReward() {

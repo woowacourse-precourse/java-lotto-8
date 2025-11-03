@@ -99,8 +99,6 @@ public class LottoController {
 
     private void printLottoResult() {
         outputView.printWinningResult();
-
-        double totalReward = LottoPrize.totalReward();
-        outputView.printReturnRate(totalReward / purchaseAmount * 100);
+        outputView.printReturnRate(purchaseAmount);
     }
 }
