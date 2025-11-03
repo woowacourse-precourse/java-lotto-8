@@ -80,4 +80,24 @@ class WinningStatisticsTest {
         Arguments.of(List.of(Rank.MISS, Rank.MISS, Rank.MISS), Rank.MISS.getPrize() * 3));
   }
 
+  @ParameterizedTest
+  @MethodSource("provideProfitRate")
+  @DisplayName("총 상금을 구입 금액으로 나눈 수익률을 정확히 계산해야 한다")
+  void calculate_profit_rate(List<Rank> ranks, int purchaseAmount, double expectedProfitRate) {
+    // given
+    WinningStatistics statistics = new WinningStatistics(purchaseAmount);
+    ranks.forEach(statistics::add);
+
+    // when
+    // then
+    System.out.println("statistics.getProfitRate(): " + statistics.getProfitRate());
+    assertThat(statistics.getProfitRate()).isEqualTo(expectedProfitRate);
+  }
+
+  private static Stream<Arguments> provideProfitRate() {
+    return Stream.of(
+        Arguments.of(List.of(Rank.FIFTH), 8_000, 62.5),
+        Arguments.of(List.of(Rank.MISS, Rank.MISS, Rank.MISS), 3_000, 0.0));
+  }
+
 }

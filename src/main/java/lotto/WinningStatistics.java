@@ -28,6 +28,10 @@ public class WinningStatistics {
         .sum();
   }
 
+  public double getProfitRate() {
+    return ((double) getTotalPrize() / purchaseAmount) * 100.0;
+  }
+
   public Map<Rank, Integer> getResults() {
     return Collections.unmodifiableMap(results);
   }
