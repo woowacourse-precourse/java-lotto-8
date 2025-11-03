@@ -24,6 +24,10 @@ public class InputView {
     }
 
     // == 메시지 출력 메서드 == //
+    public void printError(String errorMessage) {
+        System.out.println(errorMessage);
+    }
+    
     private void printInputLottoNumbersMessage() {
         System.out.println(INPUT_LOTTO_NUMBERS_MESSAGE);
     }
