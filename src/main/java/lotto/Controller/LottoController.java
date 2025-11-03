@@ -23,6 +23,7 @@ public class LottoController {
         List<Lotto> lottos = lottoMachine.purchase(purchaseAmount);
         outputView.printLottos(lottos);
 
+        // 테스트 필요
         List<Integer> winningNumbers = readWithRetry(inputView::readWinningNumbers);
         int bonusNumber = readWithRetry(() -> inputView.readBonusNumber(winningNumbers));
     }
