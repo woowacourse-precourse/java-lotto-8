@@ -38,4 +38,13 @@ public enum Rank {
         }
         return MISS;
     }
+
+    public String toStatisticsMessage(int count) {
+        if (this == SECOND) {
+            return String.format("%d개 일치, 보너스 볼 일치 (%s원) - %d개",
+                    matchCount, String.format("%,d", prize), count);
+        }
+        return String.format("%d개 일치 (%s원) - %d개",
+                matchCount, String.format("%,d", prize), count);
+    }
 }
