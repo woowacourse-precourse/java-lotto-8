@@ -1,6 +1,8 @@
 package lotto.model;
 
 
+import static lotto.model.Constants.FIVE;
+
 public enum Rank {
     MATCH_SIX(6, false, 2_000_000_000),
     MATCH_FIVE_AND_BONUS(5, true, 30_000_000),
@@ -33,7 +35,7 @@ public enum Rank {
     public static Rank findRank(int count, boolean bonus) {
         Rank[] values = Rank.values();
 
-        if (count == 5) {
+        if (count == FIVE) {
             return findFiveRank(bonus);
         }
 
