@@ -1,6 +1,9 @@
 package lotto;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
 enum Messages {
     PURCHASEABLE_INPUT_MESSAGE("구입금액을 입력해 주세요.");
 
@@ -26,6 +29,10 @@ public class Application {
 
         // 입력받은 금액 출력 기능
         printTotalLottoNum(totalLottoCnt);
+
+        // 로또 추출기능
+        List<List<Integer>> extractedLottoNums = extractLottoNumbers(totalLottoCnt);
+
     }
 
     // 예산 입력받기 기능구현
@@ -58,6 +65,22 @@ public class Application {
         if (!input.matches("\\d+")) {
             throw new IllegalArgumentException("숫자만 입력 가능합니다.");
         }
+    }
+
+    // 로또 추출기능
+    public static List<List<Integer>> extractLottoNumbers(int totalLottoCnt) {
+        List<List<Integer>> lottos = new ArrayList<>();
+        for (int i = 0; i < totalLottoCnt; i++) {
+            List<Integer> numbers = camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            printExtractedLottoNumbers(numbers);
+            lottos.add(numbers);
+        }
+        return lottos;
+    }
+
+    // 추출된 로또번호 출력기능
+    public static void printExtractedLottoNumbers(List<Integer> numbers){
+        System.out.println(numbers);
     }
 
 }
