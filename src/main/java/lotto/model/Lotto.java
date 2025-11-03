@@ -17,6 +17,10 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+
+        // copy 해도 동일한 검증을 수행하도록 함.
+        validateRange(numbers);
+        validateDuplication(numbers);
     }
 
     // TODO: 추가 기능 구현
