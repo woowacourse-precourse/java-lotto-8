@@ -8,6 +8,16 @@ public class LottoMachine {
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
     private static final int LOTTO_NUMBER_COUNT = 6;
+    private static final int LOTTO_PRICE = 1000;
+
+    public List<Lotto> purchase(int amount) {
+        int count = calculateLottoCount(amount);
+        return generateLottos(count);
+    }
+
+    private int calculateLottoCount(int amount) {
+        return amount / LOTTO_PRICE;
+    }
 
     private List<Lotto> generateLottos(int count) {
         List<Lotto> lottos = new ArrayList<>();
