@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import lotto.controller.LottoController;
-import lotto.domain.bounsball.BonusBall;
 import lotto.domain.lotto.Lotto;
 import lotto.domain.ticket.LottoTicket;
 import lotto.domain.winning.WinningLotto;
@@ -29,33 +28,40 @@ public class UserSystem {
     }
 
     public void startSystem() {
-        var result = retryUntilValid(() -> {
-            int cash = inputCash();
-            LottoTicket lottoTicket = new LottoTicket(cash);
-            List<LottoInfo> userLotto = lottoController.generateLotto(lottoTicket);
-            return new AbstractMap.SimpleEntry<>(lottoTicket, userLotto);
-        });
-
+        var result = getValidLottoPurchase();
         LottoTicket lottoTicket = result.getKey();
         List<LottoInfo> userLotto = result.getValue();
 
         outputView.printGeneratedLotto(userLotto);
 
-        Lotto winningLottoNumbers = retryUntilValid(() -> {
-            List<Integer> winningNumbers = inputWinningNum();
-            return lottoController.generateWinningLottoNumbers(winningNumbers);
-        });
-
-        WinningLotto winningLotto = retryUntilValid(() -> {
-            int bonusNumber = inputBonusNum();
-            return lottoController.generateWinningLotto(winningLottoNumbers, bonusNumber);
-        });
+        WinningLotto winningLotto = getValidWinningLotto();
 
         List<LottoResultInfo> lottoResult = lottoController.matchLottoRank(userLotto, winningLotto);
         outputView.printRankMatchResult(lottoResult);
 
         BigDecimal lottReturns = lottoController.calculateReturns(lottoResult, lottoTicket);
         outputView.printLottReturns(lottReturns);
+    }
+
+    private AbstractMap.SimpleEntry<LottoTicket, List<LottoInfo>> getValidLottoPurchase() {
+        return retryUntilValid(() -> {
+            int cash = inputCash();
+            LottoTicket lottoTicket = new LottoTicket(cash);
+            List<LottoInfo> userLotto = lottoController.generateLotto(lottoTicket);
+            return new AbstractMap.SimpleEntry<>(lottoTicket, userLotto);
+        });
+    }
+
+    private WinningLotto getValidWinningLotto() {
+        Lotto winningLottoNumbers = retryUntilValid(() -> {
+            List<Integer> winningNumbers = inputWinningNum();
+            return lottoController.generateWinningLottoNumbers(winningNumbers);
+        });
+
+        return retryUntilValid(() -> {
+            int bonusNumber = inputBonusNum();
+            return lottoController.generateWinningLotto(winningLottoNumbers, bonusNumber);
+        });
     }
 
 
@@ -68,7 +74,6 @@ public class UserSystem {
             }
         }
     }
-
 
     private int inputCash() {
         System.out.println(OutputView.PURCHASE_CASH_PROMPT);
