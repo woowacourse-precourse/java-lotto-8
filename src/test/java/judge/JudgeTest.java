@@ -1,7 +1,6 @@
-package lotto;
+package judge;
 
 import constants.JudgeErrorMessage;
-import constants.LottoErrorMessage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import utils.Judge;
