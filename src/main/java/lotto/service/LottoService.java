@@ -14,12 +14,18 @@ import lotto.domain.LottoRank;
 import lotto.domain.LottoResults;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningLotto;
+import lotto.service.strategy.LottoNumberGenerator;
 import lotto.util.NumberUtils;
-import lotto.util.RandomUtils;
 
 public class LottoService {
 
     private static final int PERCENT = 100;
+
+    private final LottoNumberGenerator lottoNumberGenerator;
+
+    public LottoService(LottoNumberGenerator lottoNumberGenerator) {
+        this.lottoNumberGenerator = lottoNumberGenerator;
+    }
 
     public int ticketCount(String amount) {
         PurchaseAmount purchaseAmount = PurchaseAmount.of(amount);
@@ -29,7 +35,7 @@ public class LottoService {
     public List<Lotto> purchaseLottos(int ticketCount) {
         List<Lotto> tickets = new ArrayList<>();
         for (int i = 0; i < ticketCount; i++) {
-            List<Integer> numbers = RandomUtils.generateUniqueNumbersInRange(MIN_NUMBER, MAX_NUMBER, LOTTO_COUNT);
+            List<Integer> numbers = lottoNumberGenerator.generate(MIN_NUMBER, MAX_NUMBER, LOTTO_COUNT);
             tickets.add(new Lotto(numbers));
         }
         return List.copyOf(tickets);
