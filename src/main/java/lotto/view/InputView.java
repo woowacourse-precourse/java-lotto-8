@@ -20,9 +20,9 @@ public class InputView {
         String input = Console.readLine();
         try {
             return Arrays.stream(input.split(","))
-                    .map(String::trim)
-                    .map(Integer::parseInt)
-                    .toList();
+                .map(String::trim)
+                .map(Integer::parseInt)
+                .toList();
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자만 입력해야 합니다.");
         }

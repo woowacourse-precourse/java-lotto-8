@@ -1,9 +1,6 @@
 package lotto;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.Collections;
+import java.util.*;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -12,7 +9,8 @@ public class Lotto {
         validate(numbers);
 
         // 정렬 로직 추가
-        Collections.sort(numbers);
+        List<Integer> sorted = new ArrayList<>(numbers);
+        Collections.sort(sorted);
         this.numbers = numbers;
     }
 
