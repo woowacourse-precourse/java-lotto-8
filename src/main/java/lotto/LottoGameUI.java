@@ -5,8 +5,23 @@ import java.util.List;
 import lotto.validator.BusinessLogicValueValidator;
 
 public class LottoGameUI {
+
+    private static final String MESSAGE_BONUS_NUMBER = "보너스번호를 입력해주세요.";
+    private static final String MESSAGE_WINNING_NUMBERS = "당첨번호를 입력해주세요.";
+    private static final String MESSAGE_PURCHASE_AMOUNT = "구입 금액을 입력해주세요";
+    private static final String MESSAGE_STATISTICS_HEADER = "\n당첨 통계";
+    private static final String MESSAGE_DIVIDER = "---";
+    private static final String MESSAGE_PURCHASED_COUNT = "%d개를 구매했습니다.%n";
+    private static final String MESSAGE_RATE = "총 수익률은 %.1f%%입니다.%n";
+
+    private static final String RESULT_MATCH_THREE = "3개 일치 (5,000원) - %d개";
+    private static final String RESULT_MATCH_FOUR = "4개 일치 (50,000원) - %d개";
+    private static final String RESULT_MATCH_FIVE = "5개 일치 (1,500,000원) - %d개";
+    private static final String RESULT_MATCH_FIVE_BONUS = "5개 일치, 보너스 볼 일치 (30,000,000원) - %d개";
+    private static final String RESULT_MATCH_SIX = "6개 일치 (2,000,000,000원) - %d개";
+
     public int readBonusNumber() {
-        System.out.println("보너스번호를 입력해주세요.");
+        System.out.println(MESSAGE_BONUS_NUMBER);
 
         while (true) {
             try {
@@ -21,7 +36,7 @@ public class LottoGameUI {
     }
 
     public List<Integer> readWinningNumbers() {
-        System.out.println("당첨번호를 입력해주세요.");
+        System.out.println(MESSAGE_WINNING_NUMBERS);
         while (true) {
             try {
                 String rawWinningNumbers = Console.readLine();
@@ -35,7 +50,7 @@ public class LottoGameUI {
     }
 
     public int readPurchaseAmount() {
-        System.out.println("구입 금액을 입력해주세요");
+        System.out.println(MESSAGE_PURCHASE_AMOUNT);
         while (true) {
             try {
                 String rawPurchaseAmount = Console.readLine();
@@ -49,7 +64,7 @@ public class LottoGameUI {
     }
 
     public void printOutLottoes(int numOfLottoes, List<Lotto> lottoes) {
-        System.out.println("\n" + numOfLottoes + "개를 구매했습니다.");
+        System.out.printf("\n" + MESSAGE_PURCHASED_COUNT, numOfLottoes);
         for (Lotto lotto : lottoes) {
             printOutLotto(lotto);
         }
@@ -65,8 +80,8 @@ public class LottoGameUI {
     }
 
     public void showResult(List<LottoResult> lottoResults) {
-        System.out.println("\n당첨 통계");
-        System.out.println("---");
+        System.out.println(MESSAGE_STATISTICS_HEADER);
+        System.out.println(MESSAGE_DIVIDER);
 
         int threeMatch = 0;
         int fourMatch = 0;
@@ -82,14 +97,14 @@ public class LottoGameUI {
             else if (result.matchCount == 6) sixMatch++;
         }
 
-        System.out.println("3개 일치 (5,000원) - " + threeMatch + "개");
-        System.out.println("4개 일치 (50,000원) - " + fourMatch + "개");
-        System.out.println("5개 일치 (1,500,000원) - " + fiveMatch + "개");
-        System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + fiveMatchWithBonus + "개");
-        System.out.println("6개 일치 (2,000,000,000원) - " + sixMatch + "개");
+        System.out.println(String.format(RESULT_MATCH_THREE, threeMatch));
+        System.out.println(String.format(RESULT_MATCH_FOUR, fourMatch));
+        System.out.println(String.format(RESULT_MATCH_FIVE, fiveMatch));
+        System.out.println(String.format(RESULT_MATCH_FIVE_BONUS, fiveMatchWithBonus));
+        System.out.println(String.format(RESULT_MATCH_SIX, sixMatch));
     }
 
     public void printOutRate(double rate) {
-        System.out.printf("총 수익률은 %.1f%%입니다.%n", rate);
+        System.out.printf(MESSAGE_RATE, rate);
     }
 }

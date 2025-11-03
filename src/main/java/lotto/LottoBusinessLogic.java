@@ -4,6 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LottoBusinessLogic {
+
+    private static final int PURCHASE_UNIT = 1000;
+    private static final int MATCH_THREE_PRIZE = 5000;
+    private static final int MATCH_FOUR_PRIZE = 50000;
+    private static final int MATCH_FIVE_PRIZE = 1500000;
+    private static final int MATCH_FIVE_BONUS_PRIZE = 30000000;
+    private static final int MATCH_SIX_PRIZE = 2000000000;
+
     public LottoResult match(Lotto lotto, int bonusNumber, List<Integer> winningNumbers) {
         LottoResult lottoResult = new LottoResult();
         List<Integer> numbers = lotto.getNumbers();
@@ -43,7 +51,7 @@ public class LottoBusinessLogic {
     }
 
     public int caculatePurchaseNum(int purchaseAmount) {
-        return purchaseAmount / 1000;
+        return purchaseAmount / PURCHASE_UNIT;
     }
 
     public List<LottoResult> match(List<Lotto> lottoes, LottoBusinessLogic lottoBusinessLogic, int bonusNumber,
@@ -57,15 +65,14 @@ public class LottoBusinessLogic {
     }
 
     public double calculateInvestRate(List<LottoResult> lottoResults, int purchaseAmount) {
-        int[] prizeMoney = {5000, 50000, 1500000, 3000000, 2000000000};
         double totalPrize = 0;
 
         for (LottoResult result : lottoResults) {
-            if (result.matchCount == 3) totalPrize += prizeMoney[0];
-            else if (result.matchCount == 4) totalPrize += prizeMoney[1];
-            else if (result.matchCount == 5 && result.bonus) totalPrize += prizeMoney[3];
-            else if (result.matchCount == 5) totalPrize += prizeMoney[2];
-            else if (result.matchCount == 6) totalPrize += prizeMoney[4];
+            if (result.matchCount == 3) totalPrize += MATCH_THREE_PRIZE;
+            else if (result.matchCount == 4) totalPrize += MATCH_FOUR_PRIZE;
+            else if (result.matchCount == 5 && result.bonus) totalPrize += MATCH_FIVE_BONUS_PRIZE;
+            else if (result.matchCount == 5) totalPrize += MATCH_FIVE_PRIZE;
+            else if (result.matchCount == 6) totalPrize += MATCH_SIX_PRIZE;
         }
 
         double rate = (totalPrize / purchaseAmount) * 100;
