@@ -43,19 +43,17 @@ lotto/
 │       ├── OutputMessage.java
 │       └── ErrorMessage.java
 ├── domain/
-│   ├── purchase/
-│   │   ├── PurchaseLottos.java     // 구입 금액으로 로또를 발행
-│   │   └── Lottos.java             // 발행된 로또 묶음 저장
-│   ├── lotto/
+│   ├── model/
 │   │   ├── Lotto.java              // 로또 번호 검증
-│   │   └── WinningLotto.java       // 당첨 로또 확인
+│   │   ├── Lottos.java             // 발행된 로또 묶음 저장
+│   │   ├── WinningLotto.java       // 당첨 로또 확인
+│   │   └── Rank.java               // 당첨 규칙 및 당첨 결과를 정의한 Enum
 │   └── result/
-│       ├── LottoResult.java        // 당첨 내역 및 수익률 계산
-│       └── Rank.java               // 일치 개수 및 상금을 정의한 Enum
+│       └── LottoResult.java        // 당첨 내역 및 수익률 계산
 ├── service/
-│   └── LottoService.java           
+│   └── LottoService.java
 ├── view/
-│   ├── InputView.java              
-│   └── OutputView.java             
+│   ├── InputView.java
+│   └── OutputView.java
 └── Application.java                // Controller 역할
 ```

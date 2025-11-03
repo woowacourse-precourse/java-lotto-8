@@ -1,4 +1,4 @@
-package lotto.domain.lotto;
+package lotto.domain.model;
 
 import lotto.config.constants.ErrorMessage;
 import lotto.config.constants.LottoConstants;
