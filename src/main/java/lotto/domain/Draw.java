@@ -17,9 +17,14 @@ public class Draw {
     }
 
     public Rank correctLotto(Lotto lotto) {
-        int matchCount = (int) lotto.getMatchCount(winnerlotto);
-        boolean isBonusNumberMatched = lotto.contains(bonusNumber.getBonusNumber());
+        return Rank.of(matchCount(lotto), isBonusNumberMatched(lotto));
+    }
 
-        return Rank.of(matchCount, isBonusNumberMatched);
+    private boolean isBonusNumberMatched(Lotto lotto) {
+        return lotto.contains(bonusNumber.getBonusNumber());
+    }
+
+    private int matchCount(Lotto lotto) {
+        return (int) lotto.getMatchCount(winnerlotto);
     }
 }
