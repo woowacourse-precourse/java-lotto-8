@@ -90,4 +90,18 @@ public class RankTest {
         //then
         assertThat(rank).isEqualTo(Rank.MATCH_THREE);
     }
+
+    @DisplayName("순위에 없을 경우 null 반환하는지 테스트")
+    @Test
+    void isCorrectReturnNull() {
+        //given
+        int count = 1;
+        boolean bonus = true;
+
+        //when
+        Rank rank = Rank.findRank(count, bonus);
+
+        //then
+        assertThat(rank).isEqualTo(null);
+    }
 }
