@@ -66,4 +66,11 @@ class LottoTest {
 
         assertThat(numbers).containsExactly(1, 2, 3, 4, 5, 6);
     }
+
+    @Test
+    @DisplayName("CI Failure Analysis Test - intentional failure")
+    void intentional_failure_for_ci_test() {
+        // This test is intentionally failing to trigger CI Failure Analysis
+        assertThat(1 + 1).isEqualTo(3);
+    }
 }
