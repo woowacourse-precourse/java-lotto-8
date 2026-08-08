@@ -1,0 +1,48 @@
+package lotto.view;
+
+import camp.nextstep.edu.missionutils.Console;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+import lotto.common.ErrorMessage;
+
+public class InputView {
+
+    public int readPurchaseAmount() {
+        String input = Console.readLine();
+        validateNotBlank(input);
+        return parseInt(input);
+    }
+
+    public List<Integer> readMainNumbers() {
+        String input = Console.readLine();
+        validateNotBlank(input);
+        return parseNumbers(input);
+    }
+
+    public int readBonusNumber() {
+        String input = Console.readLine();
+        validateNotBlank(input);
+        return parseInt(input);
+    }
+
+    private static void validateNotBlank(String input) {
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException(ErrorMessage.EMPTY_INPUT.getMessage());
+        }
+    }
+
+    private List<Integer> parseNumbers(String input) {
+        return Arrays.stream(input.split(","))
+                .map(this::parseInt)
+                .collect(Collectors.toList());
+    }
+
+    private int parseInt(String input) {
+        try {
+            return Integer.parseInt(input.strip());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.NOT_A_NUMBER.getMessage());
+        }
+    }
+}
